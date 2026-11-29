@@ -260,7 +260,7 @@
    "flagged_by": [
     "DeepInstinct: MALICIOUS"
    ],
-   "checked": "2026-11-26T03:53:52Z",
+   "checked": "2026-11-29T15:52:14Z",
    "settle": false
   },
   "26891642f2a88bff63e398404863f193156b1ac5e637850e90aa4dcc467fb66e": {
@@ -1214,8 +1214,8 @@
    "malicious": 0,
    "suspicious": 0,
    "engines": 68,
-   "analysed": "2026-11-28T15:39:11Z",
-   "checked": "2026-11-28T15:51:07Z",
+   "analysed": "2026-11-29T15:18:20Z",
+   "checked": "2026-11-29T15:53:02Z",
    "settle": true,
    "flagged_by": []
   },
@@ -1606,9 +1606,9 @@
    "bytes": 50112,
    "malicious": 0,
    "suspicious": 0,
-   "engines": 68,
-   "analysed": "2026-11-28T14:41:00Z",
-   "checked": "2026-11-28T15:55:08Z",
+   "engines": 67,
+   "analysed": "2026-11-29T15:20:27Z",
+   "checked": "2026-11-29T15:54:07Z",
    "settle": true,
    "flagged_by": []
   },
@@ -1630,7 +1630,7 @@
    "suspicious": 0,
    "engines": 65,
    "analysed": "2026-11-24T15:55:43Z",
-   "checked": "2026-11-25T17:38:17Z",
+   "checked": "2026-11-29T15:52:30Z",
    "settle": false,
    "flagged_by": []
   },
@@ -1666,7 +1666,7 @@
    "flagged_by": [
     "Skyhigh: BehavesLike.Win64.Dropper.wh"
    ],
-   "checked": "2026-11-26T03:54:08Z",
+   "checked": "2026-11-29T15:52:46Z",
    "settle": false
   },
   "b1d7395aebd7b9722841d64dcf7433680020b6a8e421f851c16d5ba0c2182edf": {
@@ -1982,8 +1982,8 @@
    "malicious": 0,
    "suspicious": 0,
    "engines": 67,
-   "analysed": "2026-11-28T15:34:09Z",
-   "checked": "2026-11-28T15:52:27Z",
+   "analysed": "2026-11-29T11:58:57Z",
+   "checked": "2026-11-29T15:53:34Z",
    "settle": true,
    "flagged_by": []
   },
@@ -2003,9 +2003,9 @@
    "bytes": 178616,
    "malicious": 0,
    "suspicious": 0,
-   "engines": 68,
-   "analysed": "2026-11-28T14:22:47Z",
-   "checked": "2026-11-28T15:54:51Z",
+   "engines": 67,
+   "analysed": "2026-11-29T15:19:04Z",
+   "checked": "2026-11-29T15:53:51Z",
    "settle": true,
    "flagged_by": []
   },
@@ -2073,8 +2073,8 @@
    "suspicious": 0,
    "engines": 68,
    "analysed": "2026-11-28T15:40:47Z",
-   "checked": "2026-11-28T15:51:39Z",
-   "settle": true,
+   "checked": "2026-11-29T15:53:18Z",
+   "settle": false,
    "flagged_by": []
   },
   "d5cf8864a0b8649aa2c25d3b71a31ba194d5298f8ffe444053ef2f1065767d0d": {
