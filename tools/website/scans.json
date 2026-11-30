@@ -433,7 +433,7 @@
    "engines": 69,
    "analysed": "2026-11-25T23:50:09Z",
    "flagged_by": [],
-   "checked": "2026-11-26T17:21:29Z",
+   "checked": "2026-11-30T19:46:28Z",
    "settle": false
   },
   "38eea3b4209afc455636ea372b5933d65fcc13becec6c84d101dcfc4d8648f75": {
@@ -465,7 +465,7 @@
    "engines": 68,
    "analysed": "2026-11-25T23:57:43Z",
    "flagged_by": [],
-   "checked": "2026-11-26T17:21:13Z",
+   "checked": "2026-11-30T19:46:13Z",
    "settle": false
   },
   "3b68a332a0c115aed7127c567a4dec7827f9b96f9212d090fbec4aeeb53934b9": {
@@ -541,7 +541,7 @@
    "engines": 69,
    "analysed": "2026-11-25T23:56:08Z",
    "flagged_by": [],
-   "checked": "2026-11-26T17:20:57Z",
+   "checked": "2026-11-30T19:45:56Z",
    "settle": false
   },
   "4353811500cde0829ddb70e1ab5d6180ebaf498559105f0644c1a029584eecae": {
@@ -689,7 +689,7 @@
    "flagged_by": [
     "Bkav: W32.Malware.59D06933"
    ],
-   "checked": "2026-11-26T17:19:53Z",
+   "checked": "2026-11-30T19:44:20Z",
    "settle": false
   },
   "4e1cb37d967ebbd168b6f21a34db988085d02d4a2d9fbd44d9bc6414973c4960": {
@@ -1131,7 +1131,7 @@
    "engines": 70,
    "analysed": "2026-11-26T00:01:49Z",
    "flagged_by": [],
-   "checked": "2026-11-26T17:21:45Z",
+   "checked": "2026-11-30T19:46:44Z",
    "settle": false
   },
   "74fda10b1c51640faec7c2272ea256580cec437cff8b9bfe96dfd5cfad004762": {
@@ -1214,8 +1214,8 @@
    "malicious": 0,
    "suspicious": 0,
    "engines": 68,
-   "analysed": "2026-11-29T15:18:20Z",
-   "checked": "2026-11-29T15:53:02Z",
+   "analysed": "2026-11-30T17:22:08Z",
+   "checked": "2026-11-30T19:44:37Z",
    "settle": true,
    "flagged_by": []
   },
@@ -1607,8 +1607,8 @@
    "malicious": 0,
    "suspicious": 0,
    "engines": 67,
-   "analysed": "2026-11-29T15:20:27Z",
-   "checked": "2026-11-29T15:54:07Z",
+   "analysed": "2026-11-30T17:22:08Z",
+   "checked": "2026-11-30T19:45:24Z",
    "settle": true,
    "flagged_by": []
   },
@@ -1726,7 +1726,7 @@
    "engines": 67,
    "analysed": "2026-11-26T00:03:23Z",
    "flagged_by": [],
-   "checked": "2026-11-26T17:22:01Z",
+   "checked": "2026-11-30T19:47:00Z",
    "settle": false
   },
   "b48a0fda2d1c4bd37ad5202cf711a5feaa2303f978de3d56b5ad81b4e6793647": {
@@ -1924,24 +1924,23 @@
   "ca8594f9b1af06bbc19e599e23cdf7681789899ba7afb8e5a5ea3d6caf528263": {
    "name": "platinum-engine.bin",
    "bytes": 4503552,
-   "malicious": 11,
+   "malicious": 10,
    "suspicious": 0,
-   "engines": 68,
-   "analysed": "2026-11-26T11:52:51Z",
+   "engines": 59,
+   "analysed": "2026-11-29T14:46:58Z",
    "flagged_by": [
     "ALYac: Gen:Variant.Yogi.138291",
     "Arcabit: Trojan.Yogi.D21C33",
-    "BitDefender: Gen:Variant.Yogi.138291",
     "CTX: exe.unknown.yogi",
-    "DeepInstinct: MALICIOUS",
     "Emsisoft: Gen:Variant.Yogi.138291 (B)",
     "GData: Gen:Variant.Yogi.138291",
+    "McAfeeD: ti!CA8594F9B1AF",
     "MicroWorld-eScan: Gen:Variant.Yogi.138291",
-    "Microsoft: Trojan:Win32/Wacatac.B!ml",
-    "TrendMicro-HouseCall: TROJ_GEN.R002H09KQ26",
+    "Sophos: Mal/Generic-S",
+    "TrendMicro-HouseCall: Trojan.Win64.YOGI.TL0101KR26ZM",
     "VIPRE: Gen:Variant.Yogi.138291"
    ],
-   "checked": "2026-11-27T17:00:07Z",
+   "checked": "2026-11-30T19:45:41Z",
    "settle": false
   },
   "cc1f03cf2f2ff2d1b8a3866cb47972173c1a486264125375d87c0af0111a6e01": {
@@ -1981,10 +1980,10 @@
    "bytes": 58956912,
    "malicious": 0,
    "suspicious": 0,
-   "engines": 67,
-   "analysed": "2026-11-29T11:58:57Z",
-   "checked": "2026-11-29T15:53:34Z",
-   "settle": true,
+   "engines": 66,
+   "analysed": "2026-11-30T00:54:44Z",
+   "checked": "2026-11-30T19:44:52Z",
+   "settle": false,
    "flagged_by": []
   },
   "d096ac27978746df7a6027e96d3c25ec9a8f513f5db704d146114c51685a36d4": {
@@ -2003,9 +2002,9 @@
    "bytes": 178616,
    "malicious": 0,
    "suspicious": 0,
-   "engines": 67,
-   "analysed": "2026-11-29T15:19:04Z",
-   "checked": "2026-11-29T15:53:51Z",
+   "engines": 68,
+   "analysed": "2026-11-30T17:22:08Z",
+   "checked": "2026-11-30T19:45:08Z",
    "settle": true,
    "flagged_by": []
   },
@@ -2377,7 +2376,7 @@
    "engines": 64,
    "analysed": "2026-11-26T00:06:59Z",
    "flagged_by": [],
-   "checked": "2026-11-26T17:22:17Z",
+   "checked": "2026-11-30T19:47:16Z",
    "settle": false
   },
   "fa577da7a055cc96aeed494339996226544666f235dbe419f5c60e49cb01ae03": {
