@@ -79,7 +79,7 @@ Every surface in the game now knows what it is made of. Brick, concrete, wood, m
 
 **Rain that soaks in.** When it rains, surfaces darken and start to shine. Porous stone soaks up water, smooth tiles bead it, and puddles form where the ground actually dips, mapped for every official map from the level geometry. Raindrops ripple in the puddles and run down walls. Under a roof or a deep overhang, the ground stays dry, with a soft edge where blown rain reaches just under the eaves. When the rain stops, everything dries out again over the following minutes.
 
-**Water.** Northport's harbour and Lockgate's canal are real water now: moving, reflecting, refracting the ground beneath them and reacting when something hits them.
+**Water.** Northport's harbour is real water now: moving, reflecting, refracting the ground beneath it and reacting when something hits it.
 
 **Depth in every brick.** Cobblestones, brick walls and rough stone have real depth now. Parallax and tessellation push the surface out of the flat texture, so a brick wall seen along its length has edges you can actually see.
 

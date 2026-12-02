@@ -79,7 +79,7 @@ Elk oppervlak in het spel weet nu waaruit het bestaat. Baksteen, beton, hout, me
 
 **Regen die intrekt.** Als het regent, worden oppervlakken donkerder en beginnen ze te glanzen. Poreuze steen zuigt water op, gladde tegels laten het parelen, en plassen vormen zich waar de grond echt daalt, voor elke officiële map in kaart gebracht vanuit de geometrie van het level. Regendruppels rimpelen in de plassen en lopen langs muren naar beneden. Onder een dak of een diepe overkapping blijft de grond droog, met een zachte rand waar verwaaide regen net onder de dakrand komt. Als de regen stopt, droogt alles de minuten daarna weer op.
 
-**Water.** De haven van Northport en het kanaal van Lockgate zijn nu echt water: bewegend, weerspiegelend, met de bodem die erdoor breekt, en reagerend als er iets in terechtkomt.
+**Water.** De haven van Northport is nu echt water: bewegend, weerspiegelend, met de bodem die erdoor breekt, en reagerend als er iets in terechtkomt.
 
 **Diepte in elke baksteen.** Kasseien, bakstenen muren en ruwe steen hebben nu echte diepte. Parallax en tessellation duwen het oppervlak uit de platte textuur, zodat een bakstenen muur die je in de lengte bekijkt randen heeft die je echt ziet.
 
