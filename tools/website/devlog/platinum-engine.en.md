@@ -27,7 +27,7 @@ You will notice it the moment the game starts: a short new intro card for the Pl
 
 ### A modern renderer core
 
-Most of the work in this phase sits where nobody sees it. The DirectX 12 renderer now builds and caches its shader pipelines ahead of time, so the small stutters you could feel the first time an effect appeared on a map are gone after the first load. A render graph plans each frame as a whole, so the GPU spends less time waiting on itself. Heavy work such as lighting and particle simulation runs on the GPU's compute queue alongside drawing instead of after it.
+Most of the work in this phase sits where nobody sees it. The DirectX 12 renderer now builds and caches its shader pipelines ahead of time, so the small stutters you could feel the first time an effect appeared on a map are gone after the first load. A render graph plans each frame as a whole, so the GPU spends less time waiting on itself.
 
 The renderer moved to Shader Model 6.6 and gained support for mesh shaders and variable rate shading. In plain terms: dense geometry like grass is generated on the graphics card instead of being fed to it piece by piece, and parts of the screen that do not need full detail, such as fast motion or deep shadow, cost less to draw.
 
@@ -162,8 +162,6 @@ Blast dust is heavier than before and casts a deeper shadow. It looks the way a 
 **Grass** on DirectX 12 is real geometry now, generated on the graphics card in dense, natural patches that bend as you walk through them and spring back after. Flowers and weeds break up open ground.
 
 **Trees** are new on Village, with thirteen broadleaf trees, and on Snow, with bare winter trees. They sway in the shared wind, let sunlight glow through their leaves and shake when an explosion goes off nearby, along with the grass and bushes around them.
-
-**Draw distance** is further, and the transition between detail levels is smoother, so trees, grass and props no longer pop into view as you move.
 
 **Soldiers** have new skin and fabric shading, with each part of a uniform shaded as what it is: cloth, leather, rubber, steel or polymer. Animation blending is smoother, and feet now plant properly on slopes and stairs instead of floating above them or sinking in.
 

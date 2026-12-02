@@ -27,7 +27,7 @@ Je merkt het meteen bij het opstarten: voor het Team Terminus-logo speelt nu een
 
 ### Een moderne renderer-kern
 
-Het meeste werk in deze fase zit waar niemand het ziet. De DirectX 12-renderer bouwt en bewaart zijn shaderpipelines nu op voorhand, zodat de kleine haperingen die je voelde wanneer een effect voor het eerst op een map verscheen na de eerste keer laden verdwenen zijn. Een render graph plant elk frame als geheel, zodat de GPU minder op zichzelf moet wachten. Zwaar werk zoals belichting en de simulatie van deeltjes draait op de compute-wachtrij van de GPU, tegelijk met het tekenen in plaats van erna.
+Het meeste werk in deze fase zit waar niemand het ziet. De DirectX 12-renderer bouwt en bewaart zijn shaderpipelines nu op voorhand, zodat de kleine haperingen die je voelde wanneer een effect voor het eerst op een map verscheen na de eerste keer laden verdwenen zijn. Een render graph plant elk frame als geheel, zodat de GPU minder op zichzelf moet wachten.
 
 De renderer stapte over op Shader Model 6.6 en kreeg ondersteuning voor mesh shaders en variable rate shading. Eenvoudig gezegd: dichte geometrie zoals gras wordt op de grafische kaart zelf gemaakt in plaats van er stukje per stukje naartoe gestuurd, en delen van het scherm die geen volle detail nodig hebben, zoals snelle bewegingen of diepe schaduw, kosten minder om te tekenen.
 
@@ -162,8 +162,6 @@ Explosiestof is zwaarder dan vroeger en werpt een diepere schaduw. Het ziet erui
 **Gras** is op DirectX 12 nu echte geometrie, op de grafische kaart gemaakt in dichte, natuurlijke plukken die buigen als je erdoor loopt en daarna terugveren. Bloemen en onkruid breken open terrein op.
 
 **Bomen** zijn nieuw op Village, met dertien loofbomen, en op Snow, met kale winterbomen. Ze wiegen in de gedeelde wind, laten zonlicht door hun bladeren gloeien en schudden als er in de buurt een explosie afgaat, samen met het gras en de struiken eromheen.
-
-**De kijkafstand** is groter en de overgang tussen detailniveaus vloeiender, zodat bomen, gras en objecten niet meer in beeld springen terwijl je beweegt.
 
 **Soldaten** hebben nieuwe huid- en stofshading, met elk deel van een uniform belicht als wat het is: stof, leer, rubber, staal of kunststof. Animaties lopen vloeiender in elkaar over, en voeten staan nu echt op hellingen en trappen in plaats van erboven te zweven of erin weg te zakken.
 
