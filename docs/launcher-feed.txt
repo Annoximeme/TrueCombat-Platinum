@@ -9,7 +9,7 @@ url=https://truecombat.eu/news.html
 [slide]
 eyebrow=Devlog
 title=The Platinum|Engine.
-text=A living sky, real-time sunlight, nights that are truly dark, glass that breaks where you shoot it, ray tracing, a rebuilt graphics menu, smarter netcode, parties and much more.
+text=A living sky, real-time sunlight, nights that are truly dark, glass that breaks where you shoot it, a rebuilt graphics menu, smarter netcode, parties and much more.
 button=Read the devlog
 url=https://truecombat.eu/devlog-platinum-engine.html
 [slide]
@@ -27,7 +27,7 @@ url=https://discord.gg/7Dg4yhhvGF
 [news]
 tag=Devlog
 title=The Platinum Engine
-text=A living sky, real-time sunlight, nights that are truly dark, glass that breaks where you shoot it, ray tracing, a rebuilt graphics menu, smarter…
+text=A living sky, real-time sunlight, nights that are truly dark, glass that breaks where you shoot it, a rebuilt graphics menu, smarter netcode…
 url=https://truecombat.eu/devlog-platinum-engine.html
 [news]
 tag=Community

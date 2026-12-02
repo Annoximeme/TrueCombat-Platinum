@@ -5,7 +5,7 @@
 <meta http-equiv="Content-Security-Policy" content="script-src 'self' 'sha256-RQHbOa0XrS2vvFK7APvDDxlWe5W0xJC2+8MgxnnMRpg='">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>The Platinum Engine · TrueCombat: Platinum</title>
-<meta name="description" content="A living sky, real-time sunlight, nights that are truly dark, glass that breaks where you shoot it, ray tracing, a rebuilt graphics menu, smarter netcode…">
+<meta name="description" content="A living sky, real-time sunlight, nights that are truly dark, glass that breaks where you shoot it, a rebuilt graphics menu, smarter netcode, parties and much…">
 <meta name="theme-color" content="#0d1016">
 <link rel="canonical" href="https://truecombat.eu/devlog-platinum-engine">
 <meta property="og:type" content="article">
@@ -13,7 +13,7 @@
 <meta property="og:site_name" content="TrueCombat: Platinum">
 <meta property="og:locale" content="en_GB">
 <meta property="og:title" content="The Platinum Engine">
-<meta property="og:description" content="A living sky, real-time sunlight, nights that are truly dark, glass that breaks where you shoot it, ray tracing, a rebuilt graphics menu, smarter netcode…">
+<meta property="og:description" content="A living sky, real-time sunlight, nights that are truly dark, glass that breaks where you shoot it, a rebuilt graphics menu, smarter netcode, parties and much…">
 <meta property="og:image" content="https://truecombat.eu/img/og-devlog-platinum-engine.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -21,7 +21,7 @@
 <meta name="twitter:image" content="https://truecombat.eu/img/og-devlog-platinum-engine.jpg">
 <meta property="article:published_time" content="2026-12-02">
 <meta property="article:section" content="Update">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"The Platinum Engine","description":"A living sky, real-time sunlight, nights that are truly dark, glass that breaks where you shoot it, ray tracing, a rebuilt graphics menu, smarter netcode, parties and much more. Update 0.41.0 brings everything we planned for 0.40.1, 0.41 and 0.42 in one release. This is the full story.","datePublished":"2026-12-02","dateModified":"2026-12-02","inLanguage":"en","articleSection":"Update","timeRequired":"PT24M","image":"https://truecombat.eu/img/og-devlog-platinum-engine.jpg","mainEntityOfPage":"https://truecombat.eu/devlog-platinum-engine","author":{"@type":"Organization","name":"Team Terminus","url":"https://truecombat.eu/studio"},"publisher":{"@type":"Organization","name":"Team Terminus","logo":{"@type":"ImageObject","url":"https://truecombat.eu/img/team-terminus.webp"}}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"The Platinum Engine","description":"A living sky, real-time sunlight, nights that are truly dark, glass that breaks where you shoot it, a rebuilt graphics menu, smarter netcode, parties and much more. Update 0.41.0 brings everything we planned for 0.40.1, 0.41 and 0.42 in one release. This is the full story.","datePublished":"2026-12-02","dateModified":"2026-12-02","inLanguage":"en","articleSection":"Update","timeRequired":"PT23M","image":"https://truecombat.eu/img/og-devlog-platinum-engine.jpg","mainEntityOfPage":"https://truecombat.eu/devlog-platinum-engine","author":{"@type":"Organization","name":"Team Terminus","url":"https://truecombat.eu/studio"},"publisher":{"@type":"Organization","name":"Team Terminus","logo":{"@type":"ImageObject","url":"https://truecombat.eu/img/team-terminus.webp"}}}</script>
 <!--alt-->
 <link rel="preload" href="fonts/ibm-plex-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/saira-condensed-700-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -29,7 +29,7 @@
 <link rel="manifest" href="site.webmanifest">
 <script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/press/*"}},{"not":{"href_matches":"/devlog-stats*"}},{"not":{"selector_matches":"[download],[target=_blank]"}}]},"eagerness":"moderate"}]}</script>
 <meta name="twitter:title" content="The Platinum Engine">
-<meta name="twitter:description" content="A living sky, real-time sunlight, nights that are truly dark, glass that breaks where you shoot it, ray tracing, a rebuilt graphics menu, smarter netcode…">
+<meta name="twitter:description" content="A living sky, real-time sunlight, nights that are truly dark, glass that breaks where you shoot it, a rebuilt graphics menu, smarter netcode, parties and much…">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"TrueCombat: Platinum","item":"https://truecombat.eu/"},{"@type":"ListItem","position":2,"name":"Devlog","item":"https://truecombat.eu/devlog"},{"@type":"ListItem","position":3,"name":"The Platinum Engine","item":"https://truecombat.eu/devlog-platinum-engine"}]}</script>
 <link rel="alternate" type="application/atom+xml" title="TrueCombat: Platinum devlog" href="https://truecombat.eu/devlog.xml">
 <link rel="alternate" hreflang="en" href="https://truecombat.eu/devlog-platinum-engine">
@@ -80,15 +80,15 @@
 <!--/nav-->
 
 <main id="top">
-<article class="post" data-post="platinum-engine" data-min="24">
+<article class="post" data-post="platinum-engine" data-min="23">
   <header class="page-head post-head cine-post">
     <div class="head-art" style="--art: url(img/devlog/pe-teaser-clean-1920.webp); --art-s: url(img/devlog/pe-teaser-clean-640.webp)" aria-hidden="true"></div>
     <div class="wrap">
       <a class="back" href="devlog">All devlog posts</a>
       <span class="cine-kicker">Update 0.41.0</span>
-      <p class="post-meta"><span class="tag">Update</span><span class="state testing">Next update · in testing</span><time datetime="2026-12-02">2 Dec 2026</time><span>24 min read</span><span>Team Terminus</span><span class="post-stat" data-post-stat="platinum-engine" hidden></span><span class="post-cmts" data-post-cmts="platinum-engine" hidden></span></p>
+      <p class="post-meta"><span class="tag">Update</span><span class="state testing">Next update · in testing</span><time datetime="2026-12-02">2 Dec 2026</time><span>23 min read</span><span>Team Terminus</span><span class="post-stat" data-post-stat="platinum-engine" hidden></span><span class="post-cmts" data-post-cmts="platinum-engine" hidden></span></p>
       <h1>The Platinum Engine</h1>
-      <p class="lede">A living sky, real-time sunlight, nights that are truly dark, glass that breaks where you shoot it, ray tracing, a rebuilt graphics menu, smarter netcode, parties and much more. Update 0.41.0 brings everything we planned for 0.40.1, 0.41 and 0.42 in one release. This is the full story.</p>
+      <p class="lede">A living sky, real-time sunlight, nights that are truly dark, glass that breaks where you shoot it, a rebuilt graphics menu, smarter netcode, parties and much more. Update 0.41.0 brings everything we planned for 0.40.1, 0.41 and 0.42 in one release. This is the full story.</p>
     </div>
   </header>
   <div class="band">
@@ -100,7 +100,6 @@
           <li><a href="#a-sky-that-moves">A sky that moves</a></li>
           <li><a href="#sunlight-in-real-time">Sunlight in real time</a></li>
           <li><a href="#light-that-fills-a-room">Light that fills a room</a></li>
-          <li><a href="#ultra-rt">Ultra RT</a></li>
           <li><a href="#surfaces-water-and-rain">Surfaces, water and rain</a></li>
           <li><a href="#when-night-falls">When night falls</a></li>
           <li><a href="#built-to-break">Built to break</a></li>
@@ -137,7 +136,7 @@
 <p>You will notice it the moment the game starts: a short new intro card for the Platinum Engine now plays before the Team Terminus logo. It quietly says what we think is the honest description of this engine, an extensively re-engineered evolution of ET: Legacy. If you would rather skip it, one setting removes it.</p>
 <h3>A modern renderer core</h3>
 <p>Most of the work in this phase sits where nobody sees it. The DirectX 12 renderer now builds and caches its shader pipelines ahead of time, so the small stutters you could feel the first time an effect appeared on a map are gone after the first load. A render graph plans each frame as a whole, so the GPU spends less time waiting on itself. Heavy work such as lighting and particle simulation runs on the GPU's compute queue alongside drawing instead of after it.</p>
-<p>The renderer moved to Shader Model 6.6 and gained support for mesh shaders, variable rate shading and DirectStorage. In plain terms: dense geometry like grass is generated on the graphics card instead of being fed to it piece by piece, parts of the screen that do not need full detail, such as fast motion or deep shadow, cost less to draw, and textures stream from disk straight to the GPU. Virtual texturing builds on that, so the large new textures in 0.41.0 only occupy video memory where you can actually see them.</p>
+<p>The renderer moved to Shader Model 6.6 and gained support for mesh shaders and variable rate shading. In plain terms: dense geometry like grass is generated on the graphics card instead of being fed to it piece by piece, and parts of the screen that do not need full detail, such as fast motion or deep shadow, cost less to draw.</p>
 <p>None of this changes how the game plays. It is what made everything else in this post possible.</p>
 <h2 id="a-sky-that-moves">A sky that moves</h2>
 <p>Since the first release, every map in Platinum has had a painted sky: a picture of clouds that never changed. On DirectX 12 it is now a real sky.</p>
@@ -171,13 +170,9 @@
 <p><strong>Ambient occlusion.</strong> Corners, creases and the space where a wall meets the floor now darken the way they do in reality, with a modern technique that reads the shape of the scene far more accurately than the old one. Soldiers ground properly where they stand.</p>
 <p><strong>Volumetric light and fog.</strong> The air itself catches light now. Sunbeams through a window, the cone of a street lamp in the rain and the glow of a fire through smoke are all real volumes of light rather than flat sprites. Distance has weight: long sightlines fade into haze, heat shimmers above hot ground on a summer afternoon, and heavy rain swallows a figure at the far end of a street.</p>
 <p><strong>Lamps with shadows.</strong> Every lamp in every official map has been placed, measured and given a real light with real shadows. Up to eight lamps near you cast shadows at the same time on Ultra, four on High, and they keep the cost low by remembering what does not move.</p>
-<h2 id="ultra-rt">Ultra RT</h2>
-<p>For graphics cards with hardware ray tracing, 0.41.0 adds a new top preset: Ultra RT.</p>
-<p>Ray tracing follows real light paths through the scene instead of estimating them from what is on screen. Reflections show what is really there, including things outside your view: a player coming around the corner behind you appears in a shop window before they appear on your screen. Shadows from the sun and from lamps are traced too, which makes them pin-sharp where objects touch the ground and naturally soft further away. Global illumination uses traced rays to find where light bounces, which makes interiors noticeably more accurate. A dedicated denoiser keeps the result clean and stable in motion.</p>
-<p>Ultra RT is a choice, not a requirement. Every map, every mode and every effect described in this post works without it, and the rest of the presets were built first.</p>
 <h2 id="surfaces-water-and-rain">Surfaces, water and rain</h2>
 <p>Every surface in the game now knows what it is made of. Brick, concrete, wood, metal, glass, tile, asphalt, plaster and earth all have their own physically based material, which decides how rough they are, how they catch the light and what happens when they get wet.</p>
-<p><strong>Reflections.</strong> Screen-space reflections are now part of every shiny surface instead of just puddles. Glass, polished floors, wet stone and metal reflect the world around them on High and Ultra, with ray-traced reflections on Ultra RT.</p>
+<p><strong>Reflections.</strong> Screen-space reflections are now part of every shiny surface instead of just puddles. Glass, polished floors, wet stone and metal reflect the world around them on High and Ultra.</p>
 <p><strong>Rain that soaks in.</strong> When it rains, surfaces darken and start to shine. Porous stone soaks up water, smooth tiles bead it, and puddles form where the ground actually dips, mapped for every official map from the level geometry. Raindrops ripple in the puddles and run down walls. Under a roof or a deep overhang, the ground stays dry, with a soft edge where blown rain reaches just under the eaves. When the rain stops, everything dries out again over the following minutes.</p>
 <p><strong>Water.</strong> Northport's harbour and Lockgate's canal are real water now: moving, reflecting, refracting the ground beneath them and reacting when something hits them.</p>
 <p><strong>Depth in every brick.</strong> Cobblestones, brick walls and rough stone have real depth now. Parallax and tessellation push the surface out of the flat texture, so a brick wall seen along its length has edges you can actually see.</p>
@@ -244,7 +239,7 @@
 <p><strong>Frame generation and latency.</strong> DLSS and FSR frame generation are both supported, together with NVIDIA Reflex and AMD Anti-Lag 2 to keep input latency low.</p>
 <h2 id="a-new-graphics-menu">A new graphics menu</h2>
 <p>With this many new options, the old graphics menu would have collapsed under the weight. So we rebuilt it.</p>
-<p>The new Options &gt; Graphics is organised by what a setting does, not where it lives in the engine. Every setting shows a live preview of what it changes, and a meter shows how much video memory and performance your choices cost before you apply them. Presets now run from Low to Ultra RT.</p>
+<p>The new Options &gt; Graphics is organised by what a setting does, not where it lives in the engine. Every setting shows a live preview of what it changes, and a meter shows how much video memory and performance your choices cost before you apply them.</p>
 <p><strong>Auto-detect</strong> looks at your hardware and picks the best settings for it. If your PC falls short of a smooth frame rate, it lowers resolution and quality steps first and only switches off an effect when it has to, and it tells you which.</p>
 <p><strong>Benchmark.</strong> A built-in benchmark runs a fixed route through Village, in a quick 20-second version or a full 60-second one, and keeps a history of your results, so you can see exactly what a change did.</p>
 <p>OpenGL and the Low preset keep the look you know from 0.40.0, so older machines are not left behind.</p>

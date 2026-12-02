@@ -1,7 +1,7 @@
 ---
 title: De Platinum Engine
 date: 2026-12-02
-summary: Een levende lucht, zonlicht in realtime, nachten die echt donker zijn, glas dat breekt waar je schiet, raytracing, een vernieuwd grafisch menu, slimmere netcode, party's en nog veel meer. Update 0.41.0 bundelt alles wat we voor 0.40.1, 0.41 en 0.42 gepland hadden in één release. Dit is het volledige verhaal.
+summary: Een levende lucht, zonlicht in realtime, nachten die echt donker zijn, glas dat breekt waar je schiet, een vernieuwd grafisch menu, slimmere netcode, party's en nog veel meer. Update 0.41.0 bundelt alles wat we voor 0.40.1, 0.41 en 0.42 gepland hadden in één release. Dit is het volledige verhaal.
 image: img/devlog/pe-teaser-clean.webp
 tag: Update
 kicker: Update 0.41.0
@@ -29,7 +29,7 @@ Je merkt het meteen bij het opstarten: voor het Team Terminus-logo speelt nu een
 
 Het meeste werk in deze fase zit waar niemand het ziet. De DirectX 12-renderer bouwt en bewaart zijn shaderpipelines nu op voorhand, zodat de kleine haperingen die je voelde wanneer een effect voor het eerst op een map verscheen na de eerste keer laden verdwenen zijn. Een render graph plant elk frame als geheel, zodat de GPU minder op zichzelf moet wachten. Zwaar werk zoals belichting en de simulatie van deeltjes draait op de compute-wachtrij van de GPU, tegelijk met het tekenen in plaats van erna.
 
-De renderer stapte over op Shader Model 6.6 en kreeg ondersteuning voor mesh shaders, variable rate shading en DirectStorage. Eenvoudig gezegd: dichte geometrie zoals gras wordt op de grafische kaart zelf gemaakt in plaats van er stukje per stukje naartoe gestuurd, delen van het scherm die geen volle detail nodig hebben, zoals snelle bewegingen of diepe schaduw, kosten minder om te tekenen, en textures stromen rechtstreeks van de schijf naar de GPU. Virtual texturing bouwt daarop verder, zodat de grote nieuwe textures in 0.41.0 alleen videogeheugen innemen waar je ze echt kunt zien.
+De renderer stapte over op Shader Model 6.6 en kreeg ondersteuning voor mesh shaders en variable rate shading. Eenvoudig gezegd: dichte geometrie zoals gras wordt op de grafische kaart zelf gemaakt in plaats van er stukje per stukje naartoe gestuurd, en delen van het scherm die geen volle detail nodig hebben, zoals snelle bewegingen of diepe schaduw, kosten minder om te tekenen.
 
 Niets hiervan verandert hoe het spel speelt. Het is wat al de rest in deze post mogelijk maakte.
 
@@ -71,19 +71,11 @@ Zonlicht is maar de helft van het verhaal. De andere helft is hoe licht zich ver
 
 **Lampen met schaduwen.** Elke lamp op elke officiële map is geplaatst, opgemeten en kreeg een echt licht met echte schaduwen. Tot acht lampen in je buurt werpen tegelijk schaduwen op Ultra, vier op High, en ze houden de kost laag door te onthouden wat niet beweegt.
 
-## Ultra RT
-
-Voor grafische kaarten met hardwarematige raytracing voegt 0.41.0 een nieuwe hoogste preset toe: Ultra RT.
-
-Raytracing volgt echte lichtpaden door de scène in plaats van ze te schatten op basis van wat er op het scherm staat. Reflecties tonen wat er echt is, ook dingen buiten je beeld: een speler die achter je de hoek om komt, verschijnt in een etalageruit voordat hij op je scherm verschijnt. Schaduwen van de zon en van lampen worden ook getraced, waardoor ze haarscherp zijn waar voorwerpen de grond raken en natuurlijk zacht verderop. Global illumination gebruikt getracete stralen om te vinden waar licht weerkaatst, wat interieurs merkbaar nauwkeuriger maakt. Een eigen denoiser houdt het resultaat zuiver en stabiel in beweging.
-
-Ultra RT is een keuze, geen vereiste. Elke map, elke modus en elk effect in deze post werkt zonder, en de andere presets werden eerst gebouwd.
-
 ## Oppervlakken, water en regen
 
 Elk oppervlak in het spel weet nu waaruit het bestaat. Baksteen, beton, hout, metaal, glas, tegels, asfalt, pleister en aarde hebben elk hun eigen fysiek correct materiaal, dat bepaalt hoe ruw ze zijn, hoe ze het licht vangen en wat er gebeurt als ze nat worden.
 
-**Reflecties.** Screen-space reflecties horen nu bij elk glanzend oppervlak, niet alleen bij plassen. Glas, gepolijste vloeren, natte steen en metaal weerspiegelen de wereld rondom op High en Ultra, met getracete reflecties op Ultra RT.
+**Reflecties.** Screen-space reflecties horen nu bij elk glanzend oppervlak, niet alleen bij plassen. Glas, gepolijste vloeren, natte steen en metaal weerspiegelen de wereld rondom op High en Ultra.
 
 **Regen die intrekt.** Als het regent, worden oppervlakken donkerder en beginnen ze te glanzen. Poreuze steen zuigt water op, gladde tegels laten het parelen, en plassen vormen zich waar de grond echt daalt, voor elke officiële map in kaart gebracht vanuit de geometrie van het level. Regendruppels rimpelen in de plassen en lopen langs muren naar beneden. Onder een dak of een diepe overkapping blijft de grond droog, met een zachte rand waar verwaaide regen net onder de dakrand komt. Als de regen stopt, droogt alles de minuten daarna weer op.
 
@@ -193,7 +185,7 @@ Het uiteindelijke beeld gaat nu door een nieuwe pipeline. De scène wordt gerend
 
 Met zoveel nieuwe opties zou het oude grafische menu onder het gewicht bezweken zijn. Dus bouwden we het opnieuw.
 
-Het nieuwe Opties > Graphics is ingedeeld volgens wat een instelling doet, niet volgens waar ze in de engine zit. Elke instelling toont een live voorbeeld van wat ze verandert, en een meter toont hoeveel videogeheugen en prestaties je keuzes kosten voordat je ze toepast. Presets lopen nu van Low tot Ultra RT.
+Het nieuwe Opties > Graphics is ingedeeld volgens wat een instelling doet, niet volgens waar ze in de engine zit. Elke instelling toont een live voorbeeld van wat ze verandert, en een meter toont hoeveel videogeheugen en prestaties je keuzes kosten voordat je ze toepast.
 
 **Auto-detect** bekijkt je hardware en kiest er de beste instellingen voor. Haalt je pc geen vloeiende framerate, dan verlaagt het eerst resolutie en kwaliteitsstappen en zet het pas een effect uit als het moet, en het vertelt je welk.
 

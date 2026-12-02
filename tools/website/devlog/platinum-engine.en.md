@@ -1,7 +1,7 @@
 ---
 title: The Platinum Engine
 date: 2026-12-02
-summary: A living sky, real-time sunlight, nights that are truly dark, glass that breaks where you shoot it, ray tracing, a rebuilt graphics menu, smarter netcode, parties and much more. Update 0.41.0 brings everything we planned for 0.40.1, 0.41 and 0.42 in one release. This is the full story.
+summary: A living sky, real-time sunlight, nights that are truly dark, glass that breaks where you shoot it, a rebuilt graphics menu, smarter netcode, parties and much more. Update 0.41.0 brings everything we planned for 0.40.1, 0.41 and 0.42 in one release. This is the full story.
 image: img/devlog/pe-teaser-clean.webp
 tag: Update
 kicker: Update 0.41.0
@@ -29,7 +29,7 @@ You will notice it the moment the game starts: a short new intro card for the Pl
 
 Most of the work in this phase sits where nobody sees it. The DirectX 12 renderer now builds and caches its shader pipelines ahead of time, so the small stutters you could feel the first time an effect appeared on a map are gone after the first load. A render graph plans each frame as a whole, so the GPU spends less time waiting on itself. Heavy work such as lighting and particle simulation runs on the GPU's compute queue alongside drawing instead of after it.
 
-The renderer moved to Shader Model 6.6 and gained support for mesh shaders, variable rate shading and DirectStorage. In plain terms: dense geometry like grass is generated on the graphics card instead of being fed to it piece by piece, parts of the screen that do not need full detail, such as fast motion or deep shadow, cost less to draw, and textures stream from disk straight to the GPU. Virtual texturing builds on that, so the large new textures in 0.41.0 only occupy video memory where you can actually see them.
+The renderer moved to Shader Model 6.6 and gained support for mesh shaders and variable rate shading. In plain terms: dense geometry like grass is generated on the graphics card instead of being fed to it piece by piece, and parts of the screen that do not need full detail, such as fast motion or deep shadow, cost less to draw.
 
 None of this changes how the game plays. It is what made everything else in this post possible.
 
@@ -71,19 +71,11 @@ Sunlight is only half the story. The other half is how light moves once it arriv
 
 **Lamps with shadows.** Every lamp in every official map has been placed, measured and given a real light with real shadows. Up to eight lamps near you cast shadows at the same time on Ultra, four on High, and they keep the cost low by remembering what does not move.
 
-## Ultra RT
-
-For graphics cards with hardware ray tracing, 0.41.0 adds a new top preset: Ultra RT.
-
-Ray tracing follows real light paths through the scene instead of estimating them from what is on screen. Reflections show what is really there, including things outside your view: a player coming around the corner behind you appears in a shop window before they appear on your screen. Shadows from the sun and from lamps are traced too, which makes them pin-sharp where objects touch the ground and naturally soft further away. Global illumination uses traced rays to find where light bounces, which makes interiors noticeably more accurate. A dedicated denoiser keeps the result clean and stable in motion.
-
-Ultra RT is a choice, not a requirement. Every map, every mode and every effect described in this post works without it, and the rest of the presets were built first.
-
 ## Surfaces, water and rain
 
 Every surface in the game now knows what it is made of. Brick, concrete, wood, metal, glass, tile, asphalt, plaster and earth all have their own physically based material, which decides how rough they are, how they catch the light and what happens when they get wet.
 
-**Reflections.** Screen-space reflections are now part of every shiny surface instead of just puddles. Glass, polished floors, wet stone and metal reflect the world around them on High and Ultra, with ray-traced reflections on Ultra RT.
+**Reflections.** Screen-space reflections are now part of every shiny surface instead of just puddles. Glass, polished floors, wet stone and metal reflect the world around them on High and Ultra.
 
 **Rain that soaks in.** When it rains, surfaces darken and start to shine. Porous stone soaks up water, smooth tiles bead it, and puddles form where the ground actually dips, mapped for every official map from the level geometry. Raindrops ripple in the puddles and run down walls. Under a roof or a deep overhang, the ground stays dry, with a soft edge where blown rain reaches just under the eaves. When the rain stops, everything dries out again over the following minutes.
 
@@ -193,7 +185,7 @@ The final image now goes through a new pipeline. The scene is rendered in true h
 
 With this many new options, the old graphics menu would have collapsed under the weight. So we rebuilt it.
 
-The new Options > Graphics is organised by what a setting does, not where it lives in the engine. Every setting shows a live preview of what it changes, and a meter shows how much video memory and performance your choices cost before you apply them. Presets now run from Low to Ultra RT.
+The new Options > Graphics is organised by what a setting does, not where it lives in the engine. Every setting shows a live preview of what it changes, and a meter shows how much video memory and performance your choices cost before you apply them.
 
 **Auto-detect** looks at your hardware and picks the best settings for it. If your PC falls short of a smooth frame rate, it lowers resolution and quality steps first and only switches off an effect when it has to, and it tells you which.
 

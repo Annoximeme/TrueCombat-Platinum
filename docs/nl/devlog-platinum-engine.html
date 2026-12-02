@@ -5,7 +5,7 @@
 <meta http-equiv="Content-Security-Policy" content="script-src 'self' 'sha256-RQHbOa0XrS2vvFK7APvDDxlWe5W0xJC2+8MgxnnMRpg='">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>De Platinum Engine · TrueCombat: Platinum</title>
-<meta name="description" content="Een levende lucht, zonlicht in realtime, nachten die echt donker zijn, glas dat breekt waar je schiet, raytracing, een vernieuwd grafisch menu, slimmere…">
+<meta name="description" content="Een levende lucht, zonlicht in realtime, nachten die echt donker zijn, glas dat breekt waar je schiet, een vernieuwd grafisch menu, slimmere netcode, party&#x27;s…">
 <meta name="theme-color" content="#0d1016">
 <link rel="canonical" href="https://truecombat.eu/nl/devlog-platinum-engine">
 <meta property="og:type" content="article">
@@ -13,7 +13,7 @@
 <meta property="og:site_name" content="TrueCombat: Platinum">
 <meta property="og:locale" content="nl_NL">
 <meta property="og:title" content="De Platinum Engine">
-<meta property="og:description" content="Een levende lucht, zonlicht in realtime, nachten die echt donker zijn, glas dat breekt waar je schiet, raytracing, een vernieuwd grafisch menu, slimmere…">
+<meta property="og:description" content="Een levende lucht, zonlicht in realtime, nachten die echt donker zijn, glas dat breekt waar je schiet, een vernieuwd grafisch menu, slimmere netcode, party&#x27;s…">
 <meta property="og:image" content="https://truecombat.eu/img/og-devlog-platinum-engine.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -21,7 +21,7 @@
 <meta name="twitter:image" content="https://truecombat.eu/img/og-devlog-platinum-engine.jpg">
 <meta property="article:published_time" content="2026-12-02">
 <meta property="article:section" content="Update">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"De Platinum Engine","description":"Een levende lucht, zonlicht in realtime, nachten die echt donker zijn, glas dat breekt waar je schiet, raytracing, een vernieuwd grafisch menu, slimmere netcode, party's en nog veel meer. Update 0.41.0 bundelt alles wat we voor 0.40.1, 0.41 en 0.42 gepland hadden in één release. Dit is het volledige verhaal.","datePublished":"2026-12-02","dateModified":"2026-12-02","inLanguage":"nl","articleSection":"Update","timeRequired":"PT24M","image":"https://truecombat.eu/img/og-devlog-platinum-engine.jpg","mainEntityOfPage":"https://truecombat.eu/nl/devlog-platinum-engine","author":{"@type":"Organization","name":"Team Terminus","url":"https://truecombat.eu/studio"},"publisher":{"@type":"Organization","name":"Team Terminus","logo":{"@type":"ImageObject","url":"https://truecombat.eu/img/team-terminus.webp"}}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"De Platinum Engine","description":"Een levende lucht, zonlicht in realtime, nachten die echt donker zijn, glas dat breekt waar je schiet, een vernieuwd grafisch menu, slimmere netcode, party's en nog veel meer. Update 0.41.0 bundelt alles wat we voor 0.40.1, 0.41 en 0.42 gepland hadden in één release. Dit is het volledige verhaal.","datePublished":"2026-12-02","dateModified":"2026-12-02","inLanguage":"nl","articleSection":"Update","timeRequired":"PT23M","image":"https://truecombat.eu/img/og-devlog-platinum-engine.jpg","mainEntityOfPage":"https://truecombat.eu/nl/devlog-platinum-engine","author":{"@type":"Organization","name":"Team Terminus","url":"https://truecombat.eu/studio"},"publisher":{"@type":"Organization","name":"Team Terminus","logo":{"@type":"ImageObject","url":"https://truecombat.eu/img/team-terminus.webp"}}}</script>
 <!--alt-->
 <link rel="preload" href="../fonts/ibm-plex-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../fonts/saira-condensed-700-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -29,7 +29,7 @@
 <link rel="manifest" href="../site.webmanifest">
 <script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/press/*"}},{"not":{"href_matches":"/devlog-stats*"}},{"not":{"selector_matches":"[download],[target=_blank]"}}]},"eagerness":"moderate"}]}</script>
 <meta name="twitter:title" content="De Platinum Engine">
-<meta name="twitter:description" content="Een levende lucht, zonlicht in realtime, nachten die echt donker zijn, glas dat breekt waar je schiet, raytracing, een vernieuwd grafisch menu, slimmere…">
+<meta name="twitter:description" content="Een levende lucht, zonlicht in realtime, nachten die echt donker zijn, glas dat breekt waar je schiet, een vernieuwd grafisch menu, slimmere netcode, party&#x27;s…">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"TrueCombat: Platinum","item":"https://truecombat.eu/nl/"},{"@type":"ListItem","position":2,"name":"Devlog","item":"https://truecombat.eu/nl/devlog"},{"@type":"ListItem","position":3,"name":"De Platinum Engine","item":"https://truecombat.eu/nl/devlog-platinum-engine"}]}</script>
 <link rel="alternate" type="application/atom+xml" title="TrueCombat: Platinum devlog" href="https://truecombat.eu/nl/devlog.xml">
 <link rel="alternate" hreflang="en" href="https://truecombat.eu/devlog-platinum-engine">
@@ -80,15 +80,15 @@
 <!--/nav-->
 
 <main id="top">
-<article class="post" data-post="platinum-engine" data-min="24">
+<article class="post" data-post="platinum-engine" data-min="23">
   <header class="page-head post-head cine-post">
     <div class="head-art" style="--art: url(../img/devlog/pe-teaser-clean-1920.webp); --art-s: url(../img/devlog/pe-teaser-clean-640.webp)" aria-hidden="true"></div>
     <div class="wrap">
       <a class="back" href="devlog">Alle devlogartikelen</a>
       <span class="cine-kicker">Update 0.41.0</span>
-      <p class="post-meta"><span class="tag">Update</span><span class="state testing">Volgende update · in test</span><time datetime="2026-12-02">2 dec 2026</time><span>24 min lezen</span><span>Team Terminus</span><span class="post-stat" data-post-stat="platinum-engine" hidden></span><span class="post-cmts" data-post-cmts="platinum-engine" hidden></span></p>
+      <p class="post-meta"><span class="tag">Update</span><span class="state testing">Volgende update · in test</span><time datetime="2026-12-02">2 dec 2026</time><span>23 min lezen</span><span>Team Terminus</span><span class="post-stat" data-post-stat="platinum-engine" hidden></span><span class="post-cmts" data-post-cmts="platinum-engine" hidden></span></p>
       <h1>De Platinum Engine</h1>
-      <p class="lede">Een levende lucht, zonlicht in realtime, nachten die echt donker zijn, glas dat breekt waar je schiet, raytracing, een vernieuwd grafisch menu, slimmere netcode, party&#x27;s en nog veel meer. Update 0.41.0 bundelt alles wat we voor 0.40.1, 0.41 en 0.42 gepland hadden in één release. Dit is het volledige verhaal.</p>
+      <p class="lede">Een levende lucht, zonlicht in realtime, nachten die echt donker zijn, glas dat breekt waar je schiet, een vernieuwd grafisch menu, slimmere netcode, party&#x27;s en nog veel meer. Update 0.41.0 bundelt alles wat we voor 0.40.1, 0.41 en 0.42 gepland hadden in één release. Dit is het volledige verhaal.</p>
     </div>
   </header>
   <div class="band">
@@ -100,7 +100,6 @@
           <li><a href="#een-lucht-die-beweegt">Een lucht die beweegt</a></li>
           <li><a href="#zonlicht-in-realtime">Zonlicht in realtime</a></li>
           <li><a href="#licht-dat-een-kamer-vult">Licht dat een kamer vult</a></li>
-          <li><a href="#ultra-rt">Ultra RT</a></li>
           <li><a href="#oppervlakken-water-en-regen">Oppervlakken, water en regen</a></li>
           <li><a href="#wanneer-de-nacht-valt">Wanneer de nacht valt</a></li>
           <li><a href="#gemaakt-om-te-breken">Gemaakt om te breken</a></li>
@@ -137,7 +136,7 @@
 <p>Je merkt het meteen bij het opstarten: voor het Team Terminus-logo speelt nu een korte introkaart van de Platinum Engine. Ze zegt in stilte wat volgens ons de eerlijke omschrijving van deze engine is: een grondig herontworpen evolutie van ET: Legacy. Wil je ze liever overslaan, dan zet één instelling ze uit.</p>
 <h3>Een moderne renderer-kern</h3>
 <p>Het meeste werk in deze fase zit waar niemand het ziet. De DirectX 12-renderer bouwt en bewaart zijn shaderpipelines nu op voorhand, zodat de kleine haperingen die je voelde wanneer een effect voor het eerst op een map verscheen na de eerste keer laden verdwenen zijn. Een render graph plant elk frame als geheel, zodat de GPU minder op zichzelf moet wachten. Zwaar werk zoals belichting en de simulatie van deeltjes draait op de compute-wachtrij van de GPU, tegelijk met het tekenen in plaats van erna.</p>
-<p>De renderer stapte over op Shader Model 6.6 en kreeg ondersteuning voor mesh shaders, variable rate shading en DirectStorage. Eenvoudig gezegd: dichte geometrie zoals gras wordt op de grafische kaart zelf gemaakt in plaats van er stukje per stukje naartoe gestuurd, delen van het scherm die geen volle detail nodig hebben, zoals snelle bewegingen of diepe schaduw, kosten minder om te tekenen, en textures stromen rechtstreeks van de schijf naar de GPU. Virtual texturing bouwt daarop verder, zodat de grote nieuwe textures in 0.41.0 alleen videogeheugen innemen waar je ze echt kunt zien.</p>
+<p>De renderer stapte over op Shader Model 6.6 en kreeg ondersteuning voor mesh shaders en variable rate shading. Eenvoudig gezegd: dichte geometrie zoals gras wordt op de grafische kaart zelf gemaakt in plaats van er stukje per stukje naartoe gestuurd, en delen van het scherm die geen volle detail nodig hebben, zoals snelle bewegingen of diepe schaduw, kosten minder om te tekenen.</p>
 <p>Niets hiervan verandert hoe het spel speelt. Het is wat al de rest in deze post mogelijk maakte.</p>
 <h2 id="een-lucht-die-beweegt">Een lucht die beweegt</h2>
 <p>Sinds de eerste release had elke map in Platinum een geschilderde lucht: een afbeelding van wolken die nooit veranderde. Op DirectX 12 is het nu een echte lucht.</p>
@@ -171,13 +170,9 @@
 <p><strong>Ambient occlusion.</strong> Hoeken, naden en de plek waar een muur de vloer raakt worden nu donkerder zoals in het echt, met een moderne techniek die de vorm van de scène veel nauwkeuriger leest dan de oude. Soldaten staan echt op de grond waar ze staan.</p>
 <p><strong>Volumetrisch licht en mist.</strong> De lucht zelf vangt nu licht. Zonnestralen door een raam, de lichtbundel van een straatlamp in de regen en de gloed van een vuur door rook zijn allemaal echte volumes licht in plaats van platte sprites. Afstand weegt: lange zichtlijnen vervagen in de nevel, boven hete grond trilt de lucht op een zomerse namiddag, en zware regen slokt een gestalte aan het einde van een straat op.</p>
 <p><strong>Lampen met schaduwen.</strong> Elke lamp op elke officiële map is geplaatst, opgemeten en kreeg een echt licht met echte schaduwen. Tot acht lampen in je buurt werpen tegelijk schaduwen op Ultra, vier op High, en ze houden de kost laag door te onthouden wat niet beweegt.</p>
-<h2 id="ultra-rt">Ultra RT</h2>
-<p>Voor grafische kaarten met hardwarematige raytracing voegt 0.41.0 een nieuwe hoogste preset toe: Ultra RT.</p>
-<p>Raytracing volgt echte lichtpaden door de scène in plaats van ze te schatten op basis van wat er op het scherm staat. Reflecties tonen wat er echt is, ook dingen buiten je beeld: een speler die achter je de hoek om komt, verschijnt in een etalageruit voordat hij op je scherm verschijnt. Schaduwen van de zon en van lampen worden ook getraced, waardoor ze haarscherp zijn waar voorwerpen de grond raken en natuurlijk zacht verderop. Global illumination gebruikt getracete stralen om te vinden waar licht weerkaatst, wat interieurs merkbaar nauwkeuriger maakt. Een eigen denoiser houdt het resultaat zuiver en stabiel in beweging.</p>
-<p>Ultra RT is een keuze, geen vereiste. Elke map, elke modus en elk effect in deze post werkt zonder, en de andere presets werden eerst gebouwd.</p>
 <h2 id="oppervlakken-water-en-regen">Oppervlakken, water en regen</h2>
 <p>Elk oppervlak in het spel weet nu waaruit het bestaat. Baksteen, beton, hout, metaal, glas, tegels, asfalt, pleister en aarde hebben elk hun eigen fysiek correct materiaal, dat bepaalt hoe ruw ze zijn, hoe ze het licht vangen en wat er gebeurt als ze nat worden.</p>
-<p><strong>Reflecties.</strong> Screen-space reflecties horen nu bij elk glanzend oppervlak, niet alleen bij plassen. Glas, gepolijste vloeren, natte steen en metaal weerspiegelen de wereld rondom op High en Ultra, met getracete reflecties op Ultra RT.</p>
+<p><strong>Reflecties.</strong> Screen-space reflecties horen nu bij elk glanzend oppervlak, niet alleen bij plassen. Glas, gepolijste vloeren, natte steen en metaal weerspiegelen de wereld rondom op High en Ultra.</p>
 <p><strong>Regen die intrekt.</strong> Als het regent, worden oppervlakken donkerder en beginnen ze te glanzen. Poreuze steen zuigt water op, gladde tegels laten het parelen, en plassen vormen zich waar de grond echt daalt, voor elke officiële map in kaart gebracht vanuit de geometrie van het level. Regendruppels rimpelen in de plassen en lopen langs muren naar beneden. Onder een dak of een diepe overkapping blijft de grond droog, met een zachte rand waar verwaaide regen net onder de dakrand komt. Als de regen stopt, droogt alles de minuten daarna weer op.</p>
 <p><strong>Water.</strong> De haven van Northport en het kanaal van Lockgate zijn nu echt water: bewegend, weerspiegelend, met de bodem die erdoor breekt, en reagerend als er iets in terechtkomt.</p>
 <p><strong>Diepte in elke baksteen.</strong> Kasseien, bakstenen muren en ruwe steen hebben nu echte diepte. Parallax en tessellation duwen het oppervlak uit de platte textuur, zodat een bakstenen muur die je in de lengte bekijkt randen heeft die je echt ziet.</p>
@@ -244,7 +239,7 @@
 <p><strong>Frame generation en latency.</strong> Frame generation van zowel DLSS als FSR wordt ondersteund, samen met NVIDIA Reflex en AMD Anti-Lag 2 om de invoervertraging laag te houden.</p>
 <h2 id="een-nieuw-grafisch-menu">Een nieuw grafisch menu</h2>
 <p>Met zoveel nieuwe opties zou het oude grafische menu onder het gewicht bezweken zijn. Dus bouwden we het opnieuw.</p>
-<p>Het nieuwe Opties &gt; Graphics is ingedeeld volgens wat een instelling doet, niet volgens waar ze in de engine zit. Elke instelling toont een live voorbeeld van wat ze verandert, en een meter toont hoeveel videogeheugen en prestaties je keuzes kosten voordat je ze toepast. Presets lopen nu van Low tot Ultra RT.</p>
+<p>Het nieuwe Opties &gt; Graphics is ingedeeld volgens wat een instelling doet, niet volgens waar ze in de engine zit. Elke instelling toont een live voorbeeld van wat ze verandert, en een meter toont hoeveel videogeheugen en prestaties je keuzes kosten voordat je ze toepast.</p>
 <p><strong>Auto-detect</strong> bekijkt je hardware en kiest er de beste instellingen voor. Haalt je pc geen vloeiende framerate, dan verlaagt het eerst resolutie en kwaliteitsstappen en zet het pas een effect uit als het moet, en het vertelt je welk.</p>
 <p><strong>Benchmark.</strong> Een ingebouwde benchmark volgt een vaste route door Village, in een snelle versie van 20 seconden of een volledige van 60 seconden, en houdt een geschiedenis van je resultaten bij, zodat je precies ziet wat een wijziging deed.</p>
 <p>OpenGL en de Low-preset houden de look die je kent uit 0.40.0, zodat oudere machines niet achterblijven.</p>
