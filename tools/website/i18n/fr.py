@@ -2573,8 +2573,8 @@ TABLES = {'LABELS': {'banners': 'Bannières serveur', 'maps': 'Maps',
                        "versions sont annoncées d'abord sur Discord. Le devlog et les notes de version sont en anglais."),
                       ('support',
                        'Comment soutenir le projet ?',
-                       'Jouer et amener un ami, c\'est ce qui aide le plus. Si vous souhaitez participer aux frais des serveurs, la <a href="support.html">page de soutien</a> montre où va chaque '
-                       "euro. Rien n'est vendu dans le jeu."),
+                       "Jouer et amener un ami, c'est ce qui aide le plus. Si vous souhaitez soutenir l'équipe, la <a href=\"support.html\">page de soutien</a> explique le fonctionnement des dons "
+                       "et montre où va chaque euro. Un don ne débloque jamais le jeu ni quoi que ce soit dans le jeu, et rien n'y est vendu."),
                       ('press', 'Je veux écrire à ce sujet', 'Récupérez le <a href="press.html">kit presse</a> avec les logos, des captures non retouchées et une fiche d\'information.')])]},
  'ELITE_T': {'title': 'TrueCombat: Elite en 2026 · Jouer à TC:E sur Windows 10 et 11',
              'desc': 'TrueCombat: Elite (TC:E) était le FPS tactique réaliste bâti sur Enemy Territory. TrueCombat: Platinum amène ses maps, ses armes et ses déplacements sur Windows 10 et 11 sous '

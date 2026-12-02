@@ -270,7 +270,6 @@ def nav(lang, current):
     <div class="tu">
       <button type="button" data-search-open aria-label="{L['search']}" title="{L['search']} (Ctrl K)">{SEARCH_SVG}<kbd>Ctrl K</kbd></button>
       <details class="nav-langs"><summary aria-label="{L['language']}" title="{L['language']}">{lang.upper()}</summary><div>{lang_links}</div></details>
-      <a class="tu-heart" href="{href('support')}"{' aria-current="page"' if current == 'support' else ''} aria-label="{L['support']}" title="{L['support']}">{HEART_SVG}</a>
       <a href="{href('account')}"{' aria-current="page"' if current == 'account' else ''} aria-label="{label['account']}" title="{label['account']}" data-nav-account>{PROFILE_SVG}</a>
     </div>
     <a class="btn btn-play tb-dl" href="{download}">{DL_SVG}<span>{L['download']}</span><small>v{version}</small></a>
@@ -282,7 +281,7 @@ def nav(lang, current):
     <a class="ms-live" href="{href('servers')}"><i></i><b>{L['servers']}</b><u>{M['all']} {ARROW_SM}</u></a>
     <a class="ms-dev" href="devlog-{post['slug']}.html"><img src="{up}{small(post['image'])}" alt="" loading="lazy" decoding="async"><span><em>{T['new'] if fresh(post) else L['devlog']}</em>{htmlmod.escape(post['title'])}</span></a>
     {sheet_groups}
-    <div class="ms-langs">{chips}<a class="ms-heart" href="{href('support')}">{HEART_SVG}{L['support']}</a></div>
+    <div class="ms-langs">{chips}</div>
     <div class="ms-foot"><a class="btn btn-play" href="{download}">{DL_SVG}{L['download']} <small>v{version}</small></a></div>
   </div>
 </header>

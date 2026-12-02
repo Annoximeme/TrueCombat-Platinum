@@ -2303,8 +2303,8 @@ TABLES = {'LABELS': {'banners': 'Banery serwerów', 'maps': 'Mapy',
                        'na Discordzie. Devlog i informacje o wersjach są po angielsku.'),
                       ('support',
                        'Jak mogę wesprzeć projekt?',
-                       'Najbardziej pomaga granie i przyprowadzenie znajomego. Jeśli chcesz dorzucić się do serwerów, <a href="support.html">strona wsparcia</a> pokazuje, na co idzie każde euro. W '
-                       'grze nic nie jest sprzedawane.'),
+                       'Najbardziej pomaga granie i przyprowadzenie znajomego. Jeśli chcesz wesprzeć zespół, <a href="support.html">strona wsparcia</a> wyjaśnia, jak działają darowizny, i pokazuje, '
+                       'na co idzie każde euro. Darowizna nigdy nie odblokowuje gry ani niczego w grze, a w grze nic nie jest sprzedawane.'),
                       ('press', 'Chcę o tym napisać', 'Pobierz <a href="press.html">pakiet prasowy</a> z logotypami, nieretuszowanymi zrzutami ekranu i zestawieniem faktów.')])]},
  'ELITE_T': {'title': 'TrueCombat: Elite w 2026 roku · Zagraj w TC:E na Windows 10 i 11',
              'desc': 'TrueCombat: Elite (TC:E) było realistyczną strzelanką taktyczną zbudowaną na Enemy Territory. TrueCombat: Platinum przenosi jego mapy, broń i ruch na Windows 10 i 11 jako '
