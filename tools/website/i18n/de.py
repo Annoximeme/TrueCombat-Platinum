@@ -2326,6 +2326,7 @@ TABLES = {'LABELS': {'banners': 'Server-Banner', 'maps': 'Maps',
                        'Gibt es einen Modus für Clan-Matches?',
                        'Ja. Der <a href="competitive.html">Match-Modus</a> bringt Ready-up, eine Messerrunde um die Seiten, Halbzeit und taktische Auszeiten, die das ganze Match einfrieren. Er '
                        'steckt in jedem Server.'),
+                      ('anticheat', 'Ein Server verlangt Anti-Cheat. Wie schalte ich es ein?', 'Offizielle Server verlangen Easy Anti-Cheat. Starte das Spiel mit <b>PLAY</b> im Launcher, der es mit Anti-Cheat startet, und öffne nicht direkt die Spieldatei. Beim ersten Mal fragt Windows einmal nach der Erlaubnis, den Anti-Cheat-Dienst zu installieren: Erlaube es. Klappt es dann noch nicht, lass im Launcher unter <b>Einstellungen &gt; Updates</b> die Spieldateien prüfen und reparieren, und prüfe, dass <code>Enabled</code> unter <code>[AntiCheat]</code> in <code>player.ini</code> nicht auf 0 steht. Community-Server ohne das grüne Schild in der Serverliste funktionieren auch ohne.'),
                       ('offline', 'Kann ich offline spielen?', 'Ja. <b>Practice offline with bots</b> im Launcher startet ein Match mit einem Klick, ganz ohne Verbindung.'),
                       ('players',
                        'Wo finde ich Mitspieler?',

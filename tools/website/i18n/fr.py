@@ -2537,6 +2537,7 @@ TABLES = {'LABELS': {'banners': 'Bannières serveur', 'maps': 'Maps',
                        'Y a-t-il un mode pour les matchs de clan ?',
                        'Oui. Le <a href="competitive.html">mode match</a> ajoute le ready-up, un round au couteau pour les côtés, la mi-temps et des temps morts tactiques qui figent tout le match. '
                        'Il est intégré à chaque serveur.'),
+                      ('anticheat', "Un serveur exige l'anti-triche. Comment l'activer ?", "Les serveurs officiels exigent Easy Anti-Cheat. Lancez le jeu avec <b>PLAY</b> dans le launcher, qui le démarre avec l'anti-triche, plutôt qu'en ouvrant directement le fichier du jeu. La première fois, Windows demande une seule fois l'autorisation d'installer le service anti-triche : acceptez. Si cela ne fonctionne toujours pas, ouvrez <b>Paramètres &gt; Mises à jour</b> dans le launcher pour vérifier et réparer les fichiers du jeu, et vérifiez que <code>Enabled</code> sous <code>[AntiCheat]</code> dans <code>player.ini</code> n'est pas à 0. Les serveurs communautaires sans le bouclier vert dans la liste fonctionnent sans."),
                       ('offline', 'Peut-on jouer hors ligne ?', 'Oui. <b>Practice offline with bots</b>, dans le launcher, lance un match en un clic, sans aucune connexion.'),
                       ('players',
                        'Où trouver des joueurs ?',

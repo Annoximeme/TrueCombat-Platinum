@@ -2271,6 +2271,7 @@ TABLES = {'LABELS': {'banners': 'Banery serwerów', 'maps': 'Mapy',
                        'Czy jest tryb do meczów klanowych?',
                        'Tak. <a href="competitive.html">Tryb meczowy</a> dodaje ready-up, rundę na noże o strony, przerwę w połowie i taktyczne timeouty, które zamrażają cały mecz. Jest wbudowany w '
                        'każdy serwer.'),
+                      ('anticheat', 'Serwer wymaga anty-cheata. Jak go włączyć?', 'Oficjalne serwery wymagają Easy Anti-Cheat. Uruchamiaj grę przyciskiem <b>PLAY</b> w launcherze, który startuje ją z anty-cheatem, zamiast otwierać plik gry bezpośrednio. Za pierwszym razem Windows raz poprosi o zgodę na instalację usługi anty-cheat: zezwól na to. Jeśli nadal nie działa, w launcherze otwórz <b>Ustawienia &gt; Aktualizacje</b> i sprawdź oraz napraw pliki gry, a także upewnij się, że <code>Enabled</code> w sekcji <code>[AntiCheat]</code> w pliku <code>player.ini</code> nie jest ustawione na 0. Serwery społeczności bez zielonej tarczy na liście serwerów działają bez niego.'),
                       ('offline', 'Czy mogę grać offline?', 'Tak. <b>Practice offline with bots</b> w launcherze uruchamia mecz jednym kliknięciem, bez żadnego połączenia.'),
                       ('players',
                        'Gdzie znajdę graczy?',
