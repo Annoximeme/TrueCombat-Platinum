@@ -74,7 +74,15 @@ The kit folder holds `patches/*.patch` (applied in name order with `git apply`, 
 `files/` (copied over the tree). The script composes the base release source, applies the kit, scans
 it, cross-builds Windows (with the probes when wine is installed), builds the Linux server and runs the
 bots soak. It writes `kit-gate/SUMMARY.md` with the base tag and the kit's checksum; put that summary
-next to the kit manifest. The integrator accepts only kits whose summary passed on the current base and
+next to the kit manifest.
+
+When a kit changes `renderer_dx12`, the `shaders` step compiles every phase 1 world shader variant (the
+3D, lightmap and material layouts, plain, temporal, static, merged batches, instanced foliage, GPU
+skinning and mesh compute) with Microsoft's shader compiler under Wine, exactly as the renderer builds
+them at start-up (`shadercheck.py`). It fails only on variants that compile on the base and not with
+the kit. The compiler is not in this repository: `FXC10` (default
+`/mnt/project-files/integration/tools/fxc10`) holds `d3dcompiler_47.dll` 10.0 from the Windows SDK and
+`fc.exe` built from `fxc-fc.c`. The integrator accepts only kits whose summary passed on the current base and
 matches the kit's checksum.
 
 The base can also be a checkout of the development repository: `build-windows.sh` then copies the
@@ -97,6 +105,8 @@ another work folder reuses almost every object.
 | `compose-source.sh` | Base release source + a request's changed files |
 | `bots-soak.sh` | Bots-only soak of a Linux server build, with server CPU per map |
 | `kit-gate.sh` | Kit gate for feature threads: apply, scan, build, soak, summary |
+| `shadercheck.py` | Compiles the DX12 world shader variants with FXC under Wine (kit gate `shaders` step) |
+| `fxc-fc.c` | Source of the small `fc.exe` that calls `D3DCompile` for `shadercheck.py` |
 | `scan_metadata.py` | Provenance / tool metadata scanner (files, folders, pk3 members, embedded image arrays) |
 | `request.py` | Send a tree, check status, fetch results, clean up |
 | `draft.py` | Hidden draft release storage (used by the above and the workflow) |

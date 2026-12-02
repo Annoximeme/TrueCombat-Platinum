@@ -3,6 +3,8 @@
 # Runs in a cloud thread's own container (or any Linux box), never on the VPS, never on the release PC:
 #   1. compose the base release source and apply the kit's patches in order (git apply, no fuzz)
 #   2. metadata scan of the whole tree (C2PA / tool metadata in images, paks, embedded image arrays)
+#   2b. shader check: when the kit changes renderer_dx12, every phase 1 world shader variant through Microsoft's FXC
+#       under Wine (shadercheck.py, compiler in $FXC10); fails only on variants that compile on the base and not with the kit
 #   3. Windows cross-build with -Werror flags as the PC uses, plus the native probes under wine
 #   4. Linux dedicated server build
 #   5. bots soak on the given maps (crash / hang / no join / no combat fail it), with server CPU per map
@@ -21,6 +23,7 @@
 #
 # Environment: as build-windows.sh (LLVM_MINGW, SL_SDK, EOS_INCLUDE, BUILD_CACHE); TOOLCHAIN (default ~/toolchain) is set up
 # on first use with setup-toolchain.sh. SKIP="windows bots" skips steps (the summary then says NOT a full gate).
+# FXC10 (default /mnt/project-files/integration/tools/fxc10) holds fc.exe + Microsoft's d3dcompiler_47.dll 10.0.
 # SCAN_CHANGED=1 scans only the files the kit changes (for a base that already passed a full scan); DATA
 # shares the soak game data between runs (downloaded once).
 set -uo pipefail
@@ -68,6 +71,33 @@ scan_changed() {  # the kit's files only: the base passed a full scan before
   [ -s "$W/changed.lst" ] || return 0
   (cd "$W/src" && xargs -0 python3 "$HERE/scan_metadata.py" < "$W/changed.lst")
 }
+shader_tree() {  # $1 tree, $2 out: renderer_dx12 as the Windows build compiles it (dev repo: shipped files on top)
+  local m="$1/analysis_scripts/dlss/patch-manifest.json" x="$1/experiments/dlss/source" f
+  mkdir -p "$2" && cp -r "$1/reference/etlegacy/src/renderer_dx12/." "$2/" || return 1
+  [ -d "$x/src" ] && [ -f "$m" ] || return 0
+  for f in $(python3 -c 'import json,sys; print(" ".join(json.load(open(sys.argv[1]))["files"]))' "$m"); do
+    case $f in src/renderer_dx12/*) cp "$x/$f" "$2/${f#src/renderer_dx12/}" || return 1;; esac
+  done
+}
+shaders() {  # every phase 1 world shader variant through Microsoft's FXC; fails only on variants the kit breaks
+  local FC=${FXC10:-/mnt/project-files/integration/tools/fxc10} D="$W/shaders" new p
+  local P="reference/etlegacy/src/renderer_dx12 experiments/dlss/source/src/renderer_dx12 analysis_scripts/dlss/patch-manifest.json"
+  (cd "$W/src" && git add -A >/dev/null && git diff --cached --quiet HEAD -- $P) && { echo "the kit does not change renderer_dx12"; return 0; }
+  [ -f "$FC/fc.exe" ] && [ -f "$FC/d3dcompiler_47.dll" ] || { echo "no FXC in $FC (fc.exe + d3dcompiler_47.dll, see shadercheck.py); SKIP=shaders gates without it"; return 1; }
+  command -v wine >/dev/null || { echo "wine missing (apt-get install wine64)"; return 1; }
+  rm -rf "$D" && mkdir -p "$D/base-src" "$D/fxc" && cp "$FC/fc.exe" "$FC/d3dcompiler_47.dll" "$D/fxc/" || return 1
+  for p in $P; do  # the base's renderer sources from the gate's base commit
+    git -C "$W/src" cat-file -e "HEAD:$p" 2>/dev/null || continue
+    git -C "$W/src" archive HEAD "$p" | tar x -C "$D/base-src" || return 1
+  done
+  shader_tree "$D/base-src" "$D/base" && shader_tree "$W/src" "$D/kit" || return 1
+  python3 -I "$HERE/shadercheck.py" "$D/base" "$D/fxc" "$D/base-out" > "$D/base.txt" 2>&1
+  python3 -I "$HERE/shadercheck.py" "$D/kit" "$D/fxc" "$D/kit-out" > "$D/kit.txt" 2>&1 && { cat "$D/kit.txt"; return 0; }
+  cat "$D/kit.txt"; grep -q ' variants compile ' "$D/kit.txt" || { echo "shadercheck did not finish"; return 1; }
+  new=$(comm -13 <(awk '$1=="FAIL"{print $2"/"$3}' "$D/base.txt" | sort) <(awk '$1=="FAIL"{print $2"/"$3}' "$D/kit.txt" | sort))
+  [ -n "$new" ] && { echo "the kit breaks:" $new; return 1; }
+  echo "every failing variant fails on the base too ($(grep ' variants compile ' "$D/base.txt"))"
+}
 toolchain() {
   [ -x "$TOOLCHAIN/llvm-mingw/bin/x86_64-w64-mingw32-clang" ] || "$HERE/setup-toolchain.sh" "$TOOLCHAIN" || return 1
   command -v wine >/dev/null || echo "wine missing: probes will not run (apt-get install wine64)"
@@ -82,6 +112,7 @@ step compose compose && {
   else
     step scan python3 "$HERE/scan_metadata.py" "$W/src"
   fi
+  step shaders shaders
   step toolchain toolchain && step windows windows && step scan-built python3 "$HERE/scan_metadata.py" "$W/win/game"
   step linux "$REPO/tools/linux-server/build-linux-server.sh" "$W/src" "$W/linux" && \
     step bots env LOGS="$W/soak-logs" DATA="${DATA:-$W/soak-data}" "$HERE/bots-soak.sh" "$W/linux" "$DATA_TAG" "$MAPS" "$MIN"
