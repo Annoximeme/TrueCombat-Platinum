@@ -29,7 +29,7 @@
    "suspicious": 0,
    "engines": 71,
    "analysed": "2026-11-13T21:38:17Z",
-   "checked": "2026-11-24T18:25:12Z",
+   "checked": "2026-12-02T03:40:09Z",
    "settle": false,
    "flagged_by": []
   },
@@ -180,10 +180,10 @@
    "bytes": 422016,
    "malicious": 0,
    "suspicious": 0,
-   "engines": 66,
-   "analysed": "2026-11-16T05:40:45Z",
-   "checked": "2026-11-24T18:23:52Z",
-   "settle": false,
+   "engines": 69,
+   "analysed": "2026-12-02T03:27:17Z",
+   "checked": "2026-12-02T03:38:49Z",
+   "settle": true,
    "flagged_by": []
   },
   "18f8b418fc01a262c6128252a5cfde4291b59de3f222df07eb0f967a9bbc8091": {
@@ -244,9 +244,9 @@
    "bytes": 35768,
    "malicious": 0,
    "suspicious": 0,
-   "engines": 71,
-   "analysed": "2026-11-19T00:30:38Z",
-   "checked": "2026-11-24T18:22:00Z",
+   "engines": 68,
+   "analysed": "2026-12-01T11:54:43Z",
+   "checked": "2026-12-02T03:37:29Z",
    "settle": false,
    "flagged_by": []
   },
@@ -260,7 +260,7 @@
    "flagged_by": [
     "DeepInstinct: MALICIOUS"
    ],
-   "checked": "2026-11-26T03:53:52Z",
+   "checked": "2026-11-29T15:52:14Z",
    "settle": false
   },
   "26891642f2a88bff63e398404863f193156b1ac5e637850e90aa4dcc467fb66e": {
@@ -433,7 +433,7 @@
    "engines": 69,
    "analysed": "2026-11-25T23:50:09Z",
    "flagged_by": [],
-   "checked": "2026-11-26T17:21:29Z",
+   "checked": "2026-11-30T19:46:28Z",
    "settle": false
   },
   "38eea3b4209afc455636ea372b5933d65fcc13becec6c84d101dcfc4d8648f75": {
@@ -441,10 +441,10 @@
    "bytes": 843904,
    "malicious": 0,
    "suspicious": 0,
-   "engines": 70,
-   "analysed": "2026-11-22T05:47:06Z",
-   "checked": "2026-11-24T18:23:36Z",
-   "settle": false,
+   "engines": 69,
+   "analysed": "2026-12-02T03:27:20Z",
+   "checked": "2026-12-02T03:38:33Z",
+   "settle": true,
    "flagged_by": []
   },
   "3913a3896035fcf783b61882dfbcb513826ef3ee45dcc7b5f633f29eedf9f3a2": {
@@ -465,7 +465,7 @@
    "engines": 68,
    "analysed": "2026-11-25T23:57:43Z",
    "flagged_by": [],
-   "checked": "2026-11-26T17:21:13Z",
+   "checked": "2026-11-30T19:46:13Z",
    "settle": false
   },
   "3b68a332a0c115aed7127c567a4dec7827f9b96f9212d090fbec4aeeb53934b9": {
@@ -494,9 +494,9 @@
    "bytes": 57792,
    "malicious": 0,
    "suspicious": 0,
-   "engines": 68,
-   "analysed": "2026-11-27T14:27:03Z",
-   "checked": "2026-11-27T16:59:19Z",
+   "engines": 69,
+   "analysed": "2026-12-02T02:31:35Z",
+   "checked": "2026-12-02T03:37:45Z",
    "settle": true,
    "flagged_by": []
   },
@@ -505,10 +505,10 @@
    "bytes": 637056,
    "malicious": 0,
    "suspicious": 0,
-   "engines": 71,
-   "analysed": "2026-11-22T05:48:40Z",
-   "checked": "2026-11-24T18:24:08Z",
-   "settle": false,
+   "engines": 69,
+   "analysed": "2026-12-02T03:27:26Z",
+   "checked": "2026-12-02T03:39:05Z",
+   "settle": true,
    "flagged_by": []
   },
   "40767558e318537fba176efffce940f37c27d921d129cde8e070db1b7e14cdb0": {
@@ -527,9 +527,9 @@
    "bytes": 38840,
    "malicious": 0,
    "suspicious": 0,
-   "engines": 71,
-   "analysed": "2026-11-13T21:41:17Z",
-   "checked": "2026-11-24T18:25:28Z",
+   "engines": 70,
+   "analysed": "2026-11-20T16:25:16Z",
+   "checked": "2026-12-02T03:40:57Z",
    "settle": false,
    "flagged_by": []
   },
@@ -541,7 +541,7 @@
    "engines": 69,
    "analysed": "2026-11-25T23:56:08Z",
    "flagged_by": [],
-   "checked": "2026-11-26T17:20:57Z",
+   "checked": "2026-11-30T19:45:56Z",
    "settle": false
   },
   "4353811500cde0829ddb70e1ab5d6180ebaf498559105f0644c1a029584eecae": {
@@ -571,10 +571,10 @@
    "bytes": 388736,
    "malicious": 0,
    "suspicious": 0,
-   "engines": 70,
-   "analysed": "2026-11-22T05:48:37Z",
-   "checked": "2026-11-24T18:24:56Z",
-   "settle": false,
+   "engines": 69,
+   "analysed": "2026-12-02T03:27:33Z",
+   "checked": "2026-12-02T03:39:53Z",
+   "settle": true,
    "flagged_by": []
   },
   "4554ae35d85d6073a6fa2ef5da99e5d84adf37b268a46f6fe29f0e56af293ad3": {
@@ -606,8 +606,8 @@
    "malicious": 0,
    "suspicious": 0,
    "engines": 70,
-   "analysed": "2026-11-24T01:06:23Z",
-   "checked": "2026-11-24T18:20:40Z",
+   "analysed": "2026-11-24T21:37:47Z",
+   "checked": "2026-12-02T03:36:41Z",
    "settle": false,
    "flagged_by": []
   },
@@ -689,7 +689,7 @@
    "flagged_by": [
     "Bkav: W32.Malware.59D06933"
    ],
-   "checked": "2026-11-26T17:19:53Z",
+   "checked": "2026-11-30T19:44:20Z",
    "settle": false
   },
   "4e1cb37d967ebbd168b6f21a34db988085d02d4a2d9fbd44d9bc6414973c4960": {
@@ -744,9 +744,9 @@
    "bytes": 374200,
    "malicious": 0,
    "suspicious": 0,
-   "engines": 71,
-   "analysed": "2026-11-15T10:19:53Z",
-   "checked": "2026-11-24T18:21:28Z",
+   "engines": 68,
+   "analysed": "2026-12-01T11:53:59Z",
+   "checked": "2026-12-02T03:36:57Z",
    "settle": false,
    "flagged_by": []
   },
@@ -766,10 +766,10 @@
    "bytes": 360064,
    "malicious": 0,
    "suspicious": 0,
-   "engines": 71,
-   "analysed": "2026-11-22T05:48:39Z",
-   "checked": "2026-11-24T18:24:40Z",
-   "settle": false,
+   "engines": 69,
+   "analysed": "2026-12-02T03:27:29Z",
+   "checked": "2026-12-02T03:39:37Z",
+   "settle": true,
    "flagged_by": []
   },
   "58c36f4a64132e3a9ada03f3fa6b8484935a195d793fdb1f792ed07b5a49896e": {
@@ -1131,7 +1131,7 @@
    "engines": 70,
    "analysed": "2026-11-26T00:01:49Z",
    "flagged_by": [],
-   "checked": "2026-11-26T17:21:45Z",
+   "checked": "2026-11-30T19:46:44Z",
    "settle": false
   },
   "74fda10b1c51640faec7c2272ea256580cec437cff8b9bfe96dfd5cfad004762": {
@@ -1213,9 +1213,9 @@
    "bytes": 643512,
    "malicious": 0,
    "suspicious": 0,
-   "engines": 68,
-   "analysed": "2026-11-27T14:27:00Z",
-   "checked": "2026-11-27T16:59:03Z",
+   "engines": 69,
+   "analysed": "2026-12-02T03:23:16Z",
+   "checked": "2026-12-02T03:37:13Z",
    "settle": true,
    "flagged_by": []
   },
@@ -1315,7 +1315,7 @@
    "suspicious": 0,
    "engines": 71,
    "analysed": "2026-11-16T09:15:33Z",
-   "checked": "2026-11-24T18:22:48Z",
+   "checked": "2026-12-02T03:38:01Z",
    "settle": false,
    "flagged_by": []
   },
@@ -1324,9 +1324,9 @@
    "bytes": 985896,
    "malicious": 0,
    "suspicious": 0,
-   "engines": 71,
-   "analysed": "2026-10-22T00:24:16Z",
-   "checked": "2026-11-24T18:20:24Z",
+   "engines": 69,
+   "analysed": "2026-11-24T22:30:20Z",
+   "checked": "2026-12-02T03:36:25Z",
    "settle": false,
    "flagged_by": []
   },
@@ -1335,10 +1335,10 @@
    "bytes": 7506544,
    "malicious": 0,
    "suspicious": 0,
-   "engines": 70,
-   "analysed": "2026-11-23T21:53:24Z",
-   "checked": "2026-11-24T18:23:20Z",
-   "settle": false,
+   "engines": 69,
+   "analysed": "2026-12-02T03:27:23Z",
+   "checked": "2026-12-02T03:38:17Z",
+   "settle": true,
    "flagged_by": []
   },
   "8e8fb44aba0fa64e57a44031782422a3a8b20d44ff706a253b14d3de1d2beff6": {
@@ -1606,9 +1606,9 @@
    "bytes": 50112,
    "malicious": 0,
    "suspicious": 0,
-   "engines": 66,
-   "analysed": "2026-11-27T14:27:22Z",
-   "checked": "2026-11-27T16:59:51Z",
+   "engines": 68,
+   "analysed": "2026-12-02T03:23:13Z",
+   "checked": "2026-12-02T03:40:41Z",
    "settle": true,
    "flagged_by": []
   },
@@ -1630,7 +1630,7 @@
    "suspicious": 0,
    "engines": 65,
    "analysed": "2026-11-24T15:55:43Z",
-   "checked": "2026-11-25T17:38:17Z",
+   "checked": "2026-11-29T15:52:30Z",
    "settle": false,
    "flagged_by": []
   },
@@ -1666,7 +1666,7 @@
    "flagged_by": [
     "Skyhigh: BehavesLike.Win64.Dropper.wh"
    ],
-   "checked": "2026-11-26T03:54:08Z",
+   "checked": "2026-11-29T15:52:46Z",
    "settle": false
   },
   "b1d7395aebd7b9722841d64dcf7433680020b6a8e421f851c16d5ba0c2182edf": {
@@ -1674,10 +1674,10 @@
    "bytes": 652928,
    "malicious": 0,
    "suspicious": 0,
-   "engines": 71,
-   "analysed": "2026-11-19T03:42:14Z",
-   "checked": "2026-11-24T18:24:24Z",
-   "settle": false,
+   "engines": 69,
+   "analysed": "2026-12-02T03:27:31Z",
+   "checked": "2026-12-02T03:39:21Z",
+   "settle": true,
    "flagged_by": []
   },
   "b1ec65685308117bfb6bb4d491f2f0a82d63fbd67869971c3ead699be2589184": {
@@ -1726,7 +1726,7 @@
    "engines": 67,
    "analysed": "2026-11-26T00:03:23Z",
    "flagged_by": [],
-   "checked": "2026-11-26T17:22:01Z",
+   "checked": "2026-11-30T19:47:00Z",
    "settle": false
   },
   "b48a0fda2d1c4bd37ad5202cf711a5feaa2303f978de3d56b5ad81b4e6793647": {
@@ -1924,24 +1924,23 @@
   "ca8594f9b1af06bbc19e599e23cdf7681789899ba7afb8e5a5ea3d6caf528263": {
    "name": "platinum-engine.bin",
    "bytes": 4503552,
-   "malicious": 11,
+   "malicious": 10,
    "suspicious": 0,
-   "engines": 68,
-   "analysed": "2026-11-26T11:52:51Z",
+   "engines": 59,
+   "analysed": "2026-11-29T14:46:58Z",
    "flagged_by": [
     "ALYac: Gen:Variant.Yogi.138291",
     "Arcabit: Trojan.Yogi.D21C33",
-    "BitDefender: Gen:Variant.Yogi.138291",
     "CTX: exe.unknown.yogi",
-    "DeepInstinct: MALICIOUS",
     "Emsisoft: Gen:Variant.Yogi.138291 (B)",
     "GData: Gen:Variant.Yogi.138291",
+    "McAfeeD: ti!CA8594F9B1AF",
     "MicroWorld-eScan: Gen:Variant.Yogi.138291",
-    "Microsoft: Trojan:Win32/Wacatac.B!ml",
-    "TrendMicro-HouseCall: TROJ_GEN.R002H09KQ26",
+    "Sophos: Mal/Generic-S",
+    "TrendMicro-HouseCall: Trojan.Win64.YOGI.TL0101KR26ZM",
     "VIPRE: Gen:Variant.Yogi.138291"
    ],
-   "checked": "2026-11-27T17:00:07Z",
+   "checked": "2026-11-30T19:45:41Z",
    "settle": false
   },
   "cc1f03cf2f2ff2d1b8a3866cb47972173c1a486264125375d87c0af0111a6e01": {
@@ -1981,9 +1980,9 @@
    "bytes": 58956912,
    "malicious": 0,
    "suspicious": 0,
-   "engines": 70,
-   "analysed": "2026-11-17T03:45:50Z",
-   "checked": "2026-11-24T18:23:04Z",
+   "engines": 66,
+   "analysed": "2026-11-30T00:54:44Z",
+   "checked": "2026-11-30T19:44:52Z",
    "settle": false,
    "flagged_by": []
   },
@@ -2004,8 +2003,8 @@
    "malicious": 0,
    "suspicious": 0,
    "engines": 68,
-   "analysed": "2026-11-27T14:27:14Z",
-   "checked": "2026-11-27T16:59:35Z",
+   "analysed": "2026-12-02T03:23:17Z",
+   "checked": "2026-12-02T03:40:25Z",
    "settle": true,
    "flagged_by": []
   },
@@ -2071,9 +2070,9 @@
    "bytes": 274872,
    "malicious": 0,
    "suspicious": 0,
-   "engines": 71,
-   "analysed": "2026-11-13T21:34:54Z",
-   "checked": "2026-11-24T18:22:16Z",
+   "engines": 68,
+   "analysed": "2026-11-28T15:40:47Z",
+   "checked": "2026-11-29T15:53:18Z",
    "settle": false,
    "flagged_by": []
   },
@@ -2377,7 +2376,7 @@
    "engines": 64,
    "analysed": "2026-11-26T00:06:59Z",
    "flagged_by": [],
-   "checked": "2026-11-26T17:22:17Z",
+   "checked": "2026-11-30T19:47:16Z",
    "settle": false
   },
   "fa577da7a055cc96aeed494339996226544666f235dbe419f5c60e49cb01ae03": {
