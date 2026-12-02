@@ -89,7 +89,7 @@ This is the feature we are most excited about, and the one we spent the longest 
 
 Time of day is now part of every round, the same way weather is. A round can take place in full daylight, at golden hour, in the cold blue light before dawn or at night. The server rolls it, everyone on the server plays in the same light, and it applies to every mode, Ranked included.
 
-And when it is night, it is dark. Not a blue filter over a daytime map: real darkness, where the only light is the light that is actually there. Moonlight, the glow of the sky, street lamps, lit windows, fires and whatever you bring with you.
+And when it is night, it is dark. Not a blue filter over a daytime map: real darkness, where the only light is the light that is actually there. Moonlight, the glow of the sky, street lamps, lit windows, fires and whatever you bring with you. On a night without a moon, the sky fills with stars and the streets get darker still.
 
 We know what you are thinking, because it was our first question too: will it be pitch black? Rarely, and only where it would be in reality. An interior with no windows and the lights out, at night, is dark. A street under lamps is not. Most of the time you will be able to see, and the fun is in what you do about the places you cannot.
 
@@ -233,10 +233,6 @@ Bots fight more like a team. They take cover and crouch behind it to reload or a
 - **Menus** move with smoother animation and sound, every icon in the game comes from one consistent set, and the whole interface is sharp in 4K and laid out correctly on ultrawide monitors.
 
 On our official servers, the loading screen and scoreboard now carry a Team Terminus official server signature. Community servers are not affected.
-
-## Lockgate, upgraded
-
-Lockgate, our newest map, received a full visual pass: a skyline beyond the canal, hundreds of new details across the walls and floors, new lamps, a crane, trusses in the pump hall, pipes and hazard paint, large A and B markings on the bomb sites and puddles at the locks. It has a soundscape of its own now, too. The layout and collision are exactly the same, so everything you have learned about the map still holds.
 
 ## Realism first
 

@@ -89,7 +89,7 @@ Dit is de feature waar we het meest naar uitkijken, en die waar we het langst aa
 
 Het tijdstip van de dag hoort nu bij elke ronde, net zoals het weer. Een ronde kan plaatsvinden bij vol daglicht, tijdens het gouden uur, in het koude blauwe licht voor de dageraad of 's nachts. De server bepaalt het, iedereen op de server speelt in hetzelfde licht, en het geldt voor elke modus, Ranked inbegrepen.
 
-En als het nacht is, is het donker. Geen blauwe filter over een map overdag: echte duisternis, waar het enige licht het licht is dat er echt is. Maanlicht, de gloed van de lucht, straatlampen, verlichte ramen, vuur en wat je zelf meebrengt.
+En als het nacht is, is het donker. Geen blauwe filter over een map overdag: echte duisternis, waar het enige licht het licht is dat er echt is. Maanlicht, de gloed van de lucht, straatlampen, verlichte ramen, vuur en wat je zelf meebrengt. In een nacht zonder maan staat de hemel vol sterren en worden de straten nog donkerder.
 
 We weten wat je denkt, want het was ook onze eerste vraag: wordt het pikdonker? Zelden, en alleen waar het dat in het echt ook zou zijn. Een interieur zonder ramen met de lichten uit, 's nachts, is donker. Een straat onder lampen niet. Meestal kun je zien, en het plezier zit in wat je doet met de plekken waar dat niet lukt.
 
@@ -233,10 +233,6 @@ Bots vechten meer als een team. Ze zoeken dekking en duiken erachter om te herla
 - **Menu's** bewegen met vloeiendere animatie en geluid, elk icoon in het spel komt uit één consistente set, en de hele interface is scherp in 4K en correct opgebouwd op ultrabrede monitors.
 
 Op onze officiële servers dragen het laadscherm en het scorebord nu een handtekening van Team Terminus als officiële server. Communityservers blijven ongewijzigd.
-
-## Lockgate, opgewaardeerd
-
-Lockgate, onze nieuwste map, kreeg een volledige visuele beurt: een skyline achter het kanaal, honderden nieuwe details op muren en vloeren, nieuwe lampen, een kraan, spanten in de pomphal, leidingen en waarschuwingsverf, grote A- en B-markeringen op de bomlocaties en plassen bij de sluizen. De map heeft nu ook een eigen geluidslandschap. De indeling en collision zijn exact hetzelfde, dus alles wat je over de map geleerd hebt, blijft gelden.
 
 ## Realisme eerst
 
