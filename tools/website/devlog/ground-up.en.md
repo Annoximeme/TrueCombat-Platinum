@@ -6,6 +6,7 @@ image: img/devlog/ground-up-teaser-clean.webp
 tag: Update
 kicker: Update 0.40.0
 version: 0.40.0
+updated: 2026-12-02
 ---
 ![Update 0.40.0 key art: Ground Up](img/devlog/ground-up-teaser.webp "Update 0.40.0: Ground Up. Village, Ultra preset, DirectX 12.")
 
@@ -150,6 +151,8 @@ First-person muzzle flashes were easy to miss in bright daylight, and on some we
 When a team's spawn points were crowded, the game could place a player in the enemy half of the map. That can no longer happen. If your own side is full, you spawn as close to it as the map allows.
 
 ## A new map: Lockgate
+
+> **Update, 2 December 2026:** Lockgate is out of the official server rotation while we rework it. It is not yet at the standard we hold every Platinum map to, so we are taking the time to get it right. It returns once it is ready.
 
 0.40.0 brings a map built from the ground up for Platinum. Lockgate is a drained canal lock in an old industrial quarter: a pump house on the west side, the lock chamber and its gate catwalks in the middle and a rail swing bridge to the east. The Terrorists start in a brick brewery quarter to the north, the Special Forces in the concrete customs buildings to the south.
 

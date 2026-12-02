@@ -6,6 +6,7 @@ image: img/devlog/ground-up-teaser-clean.webp
 tag: Update
 kicker: Update 0.40.0
 version: 0.40.0
+updated: 2026-12-02
 ---
 ![Key art voor update 0.40.0: Ground Up](img/devlog/ground-up-teaser.webp "Update 0.40.0: Ground Up. Village, Ultra-preset, DirectX 12.")
 
@@ -150,6 +151,8 @@ Mondingsvuur in first person was bij fel daglicht makkelijk te missen, en bij so
 Als de spawnpunten van een team vol stonden, kon het spel een speler in de vijandelijke helft van de map plaatsen. Dat kan niet meer. Is je eigen kant vol, dan spawn je zo dicht mogelijk bij die kant als de map toelaat.
 
 ## Een nieuwe map: Lockgate
+
+> **Update, 2 december 2026:** Lockgate is uit de rotatie van de officiële servers gehaald terwijl we de map herwerken. Hij haalt nog niet de lat die we voor elke Platinum-map leggen, dus we nemen de tijd om het goed te doen. Zodra hij klaar is, komt hij terug.
 
 0.40.0 brengt een map die van de grond af voor Platinum gebouwd is. Lockgate is een drooggelegde kanaalsluis in een oude industriewijk: een pomphuis aan de westkant, de sluiskolk met zijn loopbruggen in het midden en een draaibrug voor het spoor in het oosten. De Terrorists starten in een bakstenen brouwerijwijk in het noorden, de Special Forces in de betonnen douanegebouwen in het zuiden.
 
