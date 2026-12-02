@@ -83,15 +83,13 @@ Every surface in the game now knows what it is made of. Brick, concrete, wood, m
 
 **Depth in every brick.** Cobblestones, brick walls and rough stone have real depth now. Parallax and tessellation push the surface out of the flat texture, so a brick wall seen along its length has edges you can actually see.
 
-**Sharper textures.** 165 textures across the official maps have been rebuilt at 2048 pixels, including 48 that were never remastered before, and an optional 4K pack sharpens the 40 largest ground and wall textures even further for graphics cards with memory to spare.
-
 ## When night falls
 
 This is the feature we are most excited about, and the one we spent the longest getting right.
 
 Time of day is now part of every round, the same way weather is. A round can take place in full daylight, at golden hour, in the cold blue light before dawn or at night. The server rolls it, everyone on the server plays in the same light, and it applies to every mode, Ranked included.
 
-And when it is night, it is dark. Not a blue filter over a daytime map: real darkness, where the only light is the light that is actually there. Moonlight, the glow of the sky, street lamps, lit windows, fires and whatever you bring with you. On a night without a moon, the sky fills with stars and the streets get darker still.
+And when it is night, it is dark. Not a blue filter over a daytime map: real darkness, where the only light is the light that is actually there. Moonlight, the glow of the sky, street lamps, lit windows, fires and whatever you bring with you.
 
 We know what you are thinking, because it was our first question too: will it be pitch black? Rarely, and only where it would be in reality. An interior with no windows and the lights out, at night, is dark. A street under lamps is not. Most of the time you will be able to see, and the fun is in what you do about the places you cannot.
 
@@ -211,7 +209,7 @@ Hit registration is the part of a shooter you should never have to think about. 
 
 **Smoother players.** Remote players are now played out from a short, steady buffer that adapts to your connection, so they no longer freeze for a frame and then jump. On an unstable connection, the share of frames where other players stuttered fell from about one in five to none, at the cost of about 20 milliseconds of extra delay.
 
-**Fewer corrections, better rejoins.** Your own movement is corrected by the server far less often when packets are lost, and rejoining a server over a poor connection now succeeds almost every time instead of getting stuck.
+**Fewer corrections.** Your own movement is corrected by the server far less often when packets are lost.
 
 The free server kit for community servers now runs at 128 ticks per second by default, the same as our official servers.
 

@@ -83,15 +83,13 @@ Elk oppervlak in het spel weet nu waaruit het bestaat. Baksteen, beton, hout, me
 
 **Diepte in elke baksteen.** Kasseien, bakstenen muren en ruwe steen hebben nu echte diepte. Parallax en tessellation duwen het oppervlak uit de platte textuur, zodat een bakstenen muur die je in de lengte bekijkt randen heeft die je echt ziet.
 
-**Scherpere textures.** 165 textures op de officiële maps zijn opnieuw opgebouwd op 2048 pixels, waaronder 48 die nog nooit geremasterd waren, en een optioneel 4K-pakket maakt de 40 grootste grond- en muurtextures nog scherper voor grafische kaarten met geheugen over.
-
 ## Wanneer de nacht valt
 
 Dit is de feature waar we het meest naar uitkijken, en die waar we het langst aan gewerkt hebben om ze goed te krijgen.
 
 Het tijdstip van de dag hoort nu bij elke ronde, net zoals het weer. Een ronde kan plaatsvinden bij vol daglicht, tijdens het gouden uur, in het koude blauwe licht voor de dageraad of 's nachts. De server bepaalt het, iedereen op de server speelt in hetzelfde licht, en het geldt voor elke modus, Ranked inbegrepen.
 
-En als het nacht is, is het donker. Geen blauwe filter over een map overdag: echte duisternis, waar het enige licht het licht is dat er echt is. Maanlicht, de gloed van de lucht, straatlampen, verlichte ramen, vuur en wat je zelf meebrengt. In een nacht zonder maan staat de hemel vol sterren en worden de straten nog donkerder.
+En als het nacht is, is het donker. Geen blauwe filter over een map overdag: echte duisternis, waar het enige licht het licht is dat er echt is. Maanlicht, de gloed van de lucht, straatlampen, verlichte ramen, vuur en wat je zelf meebrengt.
 
 We weten wat je denkt, want het was ook onze eerste vraag: wordt het pikdonker? Zelden, en alleen waar het dat in het echt ook zou zijn. Een interieur zonder ramen met de lichten uit, 's nachts, is donker. Een straat onder lampen niet. Meestal kun je zien, en het plezier zit in wat je doet met de plekken waar dat niet lukt.
 
@@ -211,7 +209,7 @@ Hitregistratie is het deel van een shooter waar je nooit bij stil zou moeten sta
 
 **Vloeiendere spelers.** Andere spelers worden nu afgespeeld vanuit een korte, stabiele buffer die zich aan je verbinding aanpast, zodat ze niet meer een frame bevriezen en dan verspringen. Op een onstabiele verbinding daalde het aandeel frames waarin andere spelers haperden van ongeveer één op vijf naar nul, ten koste van ongeveer 20 milliseconden extra vertraging.
 
-**Minder correcties, betere herverbindingen.** Je eigen beweging wordt veel minder vaak door de server gecorrigeerd als er pakketten verloren gaan, en opnieuw verbinden met een server over een slechte verbinding lukt nu bijna altijd in plaats van vast te lopen.
+**Minder correcties.** Je eigen beweging wordt veel minder vaak door de server gecorrigeerd als er pakketten verloren gaan.
 
 De gratis serverkit voor communityservers draait nu standaard op 128 ticks per seconde, net als onze officiële servers.
 
