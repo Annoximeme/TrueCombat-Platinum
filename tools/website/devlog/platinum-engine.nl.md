@@ -1,6 +1,6 @@
 ---
 title: De Platinum Engine
-date: 2026-11-28
+date: 2026-12-02
 summary: Een levende lucht, zonlicht in realtime, nachten die echt donker zijn, glas dat breekt waar je schiet, raytracing, een vernieuwd grafisch menu, slimmere netcode, party's en nog veel meer. Update 0.41.0 bundelt alles wat we voor 0.40.1, 0.41 en 0.42 gepland hadden in één release. Dit is het volledige verhaal.
 image: img/devlog/pe-teaser-clean.webp
 tag: Update
@@ -53,7 +53,7 @@ De horizon van elke officiële map is opnieuw getekend in hogere resolutie, zoda
 
 Het zonlicht op de klassieke maps was gebakken: jaren geleden één keer berekend en als textuur in de wereld geschilderd. Het zag er goed uit, maar het stond stil. Spelers, wapens en alles wat bewoog kregen er alleen een ruwe benadering van, en niets kon ooit veranderen.
 
-In 0.41.0 wordt de zon op DirectX 12 in realtime berekend. We behielden het gebakken weerkaatste licht, dat de maps hun karakter geeft, en vervingen het directe zonlicht door een live versie voor elke pixel op het scherm. Schaduwen hebben zachte randen die zachter worden naarmate ze verder liggen van wat ze werpt, zoals echte schaduwen. Spelers werpen echte schaduwen op muren en vloeren en ontvangen ze ook correct. Je eigen wapen staat nu in hetzelfde licht als de wereld rondom: stap in de schaduw van een gebouw en de schaduw valt over je geweer.
+In 0.41.0 wordt de zon op DirectX 12 in realtime berekend. Op de zes officiële maps gingen we verder dan we eerst van plan waren. Met de Remastered-look is het oude gebakken licht verdwenen: elke map is volledig opnieuw belicht met fysiek correct licht, waarbij de zon, de lucht en elke lamp in dezelfde eenheden gemeten zijn en het licht door elke ruimte weerkaatst zoals het in werkelijkheid zou doen. De live zon levert nu al het directe zonlicht, voor elke pixel op het scherm. De Oldschool-look houdt de originele belichting. Schaduwen hebben zachte randen die zachter worden naarmate ze verder liggen van wat ze werpt, zoals echte schaduwen. Spelers werpen echte schaduwen op muren en vloeren en ontvangen ze ook correct. Je eigen wapen staat nu in hetzelfde licht als de wereld rondom: stap in de schaduw van een gebouw en de schaduw valt over je geweer.
 
 Zonlicht in realtime betekent ook dat het licht kan veranderen. Overdrijvende wolken dimmen het, bliksemflitsen werpen hun eigen schaduwen en rook tussen jou en de zon werpt zelf een schaduw. Schaduwen reiken veel verder dan vroeger, zodat een lange straat haar schaduwen tot helemaal achteraan houdt.
 
@@ -99,7 +99,7 @@ Dit is de feature waar we het meest naar uitkijken, en die waar we het langst aa
 
 Het tijdstip van de dag hoort nu bij elke ronde, net zoals het weer. Een ronde kan plaatsvinden bij vol daglicht, tijdens het gouden uur, in het koude blauwe licht voor de dageraad of 's nachts. De server bepaalt het, iedereen op de server speelt in hetzelfde licht, en het geldt voor elke modus, Ranked inbegrepen.
 
-En als het nacht is, is het donker. Geen blauwe filter over een map overdag: echte duisternis, waar het enige licht het licht is dat er echt is. Maanlicht, de gloed van de lucht, straatlampen, verlichte ramen, vuur en wat je zelf meebrengt.
+En als het nacht is, is het donker. Geen blauwe filter over een map overdag: echte duisternis, waar het enige licht het licht is dat er echt is. Maanlicht, de gloed van de lucht, straatlampen, verlichte ramen, vuur en wat je zelf meebrengt. In een nacht zonder maan staat de hemel vol sterren en worden de straten nog donkerder.
 
 We weten wat je denkt, want het was ook onze eerste vraag: wordt het pikdonker? Zelden, en alleen waar het dat in het echt ook zou zijn. Een interieur zonder ramen met de lichten uit, 's nachts, is donker. Een straat onder lampen niet. Meestal kun je zien, en het plezier zit in wat je doet met de plekken waar dat niet lukt.
 
@@ -269,7 +269,7 @@ We hebben onze beveiligingsmaatregelen aangescherpt en uitgebreid.
 
 ## Hoe we het getest hebben
 
-Elk onderdeel van 0.41.0 ging eerst afzonderlijk door onze geautomatiseerde build- en testpipeline voordat het met de rest gecombineerd werd, en de gecombineerde update doorloopt nu onze volledige regressietest op echte hardware: het spel en de server, DirectX 12 en OpenGL, en de launcher. De nieuwe effecten zijn veeleisend, en we willen dat ze goed werken op jouw pc voordat ze aankomen. De screenshots in deze post komen uit die release candidate.
+Elk onderdeel van 0.41.0 ging eerst afzonderlijk door onze geautomatiseerde build- en testpipeline voordat het met de rest gecombineerd werd, en de definitieve build doorliep onze volledige regressietest op echte hardware: het spel en de server, DirectX 12 en OpenGL, en de launcher. We hielden de update ook terug voor een extra ronde visuele controles. Elke officiële map werd vergeleken met 0.40.0, overdag, 's nachts en onder bewolking, in stilstaande beelden en in beweging, tot de laatste flikkering en de laatste misplaatste schaduw verdwenen waren. De nieuwe effecten zijn veeleisend, en we wilden dat ze goed werkten op jouw pc voordat ze aankomen. De screenshots in deze post komen uit die definitieve build.
 
 ## Wat volgt
 

@@ -1,6 +1,6 @@
 ---
 title: The Platinum Engine
-date: 2026-11-28
+date: 2026-12-02
 summary: A living sky, real-time sunlight, nights that are truly dark, glass that breaks where you shoot it, ray tracing, a rebuilt graphics menu, smarter netcode, parties and much more. Update 0.41.0 brings everything we planned for 0.40.1, 0.41 and 0.42 in one release. This is the full story.
 image: img/devlog/pe-teaser-clean.webp
 tag: Update
@@ -53,7 +53,7 @@ The horizon of every official map has been redrawn in higher resolution, so the 
 
 The sunlight on the classic maps was baked: calculated once, years ago, and painted into the world as a texture. It looked good, but it was frozen. Players, weapons and anything that moved received only a rough approximation of it, and nothing could ever change.
 
-In 0.41.0 the sun is calculated in real time on DirectX 12. We kept the baked bounce light, which is what gives the maps their character, and replaced the direct sunlight with a live version for every pixel on screen. Shadows have soft edges that grow softer with distance from whatever casts them, the way real shadows do. Players cast proper shadows across walls and floors and receive them correctly in return. Your own weapon now sits in the same light as the world around it: step into the shade of a building and the shadow falls across your rifle.
+In 0.41.0 the sun is calculated in real time on DirectX 12. On the six official maps we went further than we first planned. With the Remastered look, the old baked lighting is gone: every map has been relit from scratch with physically based light, where the sun, the sky and every lamp are measured in the same units and light bounces through each space the way it would in reality. The live sun now provides all of the direct sunlight, for every pixel on screen. The Oldschool look keeps the original lighting. Shadows have soft edges that grow softer with distance from whatever casts them, the way real shadows do. Players cast proper shadows across walls and floors and receive them correctly in return. Your own weapon now sits in the same light as the world around it: step into the shade of a building and the shadow falls across your rifle.
 
 Real-time sunlight also means the light can change. Passing clouds dim it, lightning flashes cast their own shadows, and smoke between you and the sun casts a shadow of its own. Shadows reach much further than before, so a long street keeps its shadows all the way to the end.
 
@@ -99,7 +99,7 @@ This is the feature we are most excited about, and the one we spent the longest 
 
 Time of day is now part of every round, the same way weather is. A round can take place in full daylight, at golden hour, in the cold blue light before dawn or at night. The server rolls it, everyone on the server plays in the same light, and it applies to every mode, Ranked included.
 
-And when it is night, it is dark. Not a blue filter over a daytime map: real darkness, where the only light is the light that is actually there. Moonlight, the glow of the sky, street lamps, lit windows, fires and whatever you bring with you.
+And when it is night, it is dark. Not a blue filter over a daytime map: real darkness, where the only light is the light that is actually there. Moonlight, the glow of the sky, street lamps, lit windows, fires and whatever you bring with you. On a night without a moon, the sky fills with stars and the streets get darker still.
 
 We know what you are thinking, because it was our first question too: will it be pitch black? Rarely, and only where it would be in reality. An interior with no windows and the lights out, at night, is dark. A street under lamps is not. Most of the time you will be able to see, and the fun is in what you do about the places you cannot.
 
@@ -269,7 +269,7 @@ We've tightened and expanded our security measures.
 
 ## How we tested it
 
-Every piece of 0.41.0 passed through our automated build and test pipeline on its own before it was combined with the rest, and the combined update is now going through our full regression on real hardware: the game and the server, DirectX 12 and OpenGL, and the launcher. The new effects are demanding, and we want them to be right on your PC before they arrive. The screenshots in this post come from that release candidate.
+Every piece of 0.41.0 passed through our automated build and test pipeline on its own before it was combined with the rest, and the final build went through our full regression on real hardware: the game and the server, DirectX 12 and OpenGL, and the launcher. We also held the update back for an extra round of visual checks. Every official map was compared with 0.40.0 by day, by night and under cloud, in still frames and in motion, until the last flicker and the last out-of-place shadow were gone. The new effects are demanding, and we wanted them to be right on your PC before they arrive. The screenshots in this post come from that final build.
 
 ## What is next
 
