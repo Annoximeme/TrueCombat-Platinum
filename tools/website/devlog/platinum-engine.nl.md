@@ -151,7 +151,7 @@ Er kwamen veel kleine details mee:
 - In de regen spatten druppels rond je laarzen als je over harde grond loopt. Sprinten door sneeuw schopt kluiten op.
 - Een moment nadat een kogel een stenen muur raakt, loopt er een dun straaltje gruis uit het gat.
 - Stofdeeltjes zweven in zonnige kamers, en bladeren en papier schuiven over open terrein.
-- Zeilen, luifels, vlaggen en netten in de wereld zijn echte stof die meebeweegt met de wind en reageert op explosies. Ook de kleding van soldaten beweegt: mouwen, broekspijpen en losse riemen zwaaien mee als ze lopen.
+- Zeilen, luifels, vlaggen en netten in de wereld zijn echte stof die meebeweegt met de wind en reageert op explosies.
 
 Explosiestof is zwaarder dan vroeger en werpt een diepere schaduw. Het ziet eruit zoals een echte explosie eruitziet, ook als dat betekent dat het iemand even verbergt.
 

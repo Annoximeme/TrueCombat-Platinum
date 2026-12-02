@@ -151,7 +151,7 @@ Many small details came with it:
 - In the rain, running on hard ground splashes droplets around your boots. Sprinting through snow kicks up clumps.
 - A moment after a bullet hits a stone wall, a thin trickle of grit runs out of the hole.
 - Dust motes drift in sunlit rooms, and leaves and paper skate across open ground.
-- Tarps, awnings, flags and nets in the world are real cloth that moves with the wind and reacts to blasts. Cloth on soldiers moves too: sleeves, trouser legs and loose straps sway as they run.
+- Tarps, awnings, flags and nets in the world are real cloth that moves with the wind and reacts to blasts.
 
 Blast dust is heavier than before and casts a deeper shadow. It looks the way a real explosion looks, even when that means it briefly hides someone.
 
