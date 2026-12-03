@@ -77,7 +77,7 @@ def test_recovered_and_reminder_wording_and_colours():
     assert r.title.endswith("Recovered") and r.colour.value == embeds.GREEN
     m = health.event_embed(cfg, ev(6, "crit", "reminder"))
     assert m.title.endswith("Still failing") and m.colour.value == embeds.RED
-    assert "staff.truecombat.eu/health" in m.fields[1].value
+    assert "staff.truecombat.eu/#/health" in m.fields[1].value
 
 
 def test_bursts_merge_and_dms_go_to_opted_in_staff_only():
