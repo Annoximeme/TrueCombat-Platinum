@@ -250,6 +250,18 @@ sends shows anywhere until it is approved here.
 * **1.8.1:** Home lists waiting clan logos under Needs attention; the clan's current logo reads "Live now"; the history
   dialog has a single Close button.
 
+### Clan services watchdog (1.9.0, needs accounts 1.8.0)
+
+* **Health page:** a Clan services panel lists every watchdog check from the accounts service (logo worker, services,
+  logo queue, logo hand-over, clan requests, logo images, disk space, logo reviews) with its state, since when, and the
+  last 7 days of problems and recoveries.
+* **Banner:** while any check is critical, a red banner on every page names the failing checks and links to Health.
+  The portal caches the state every minute; a cache older than 5 minutes never shows a banner.
+* **Mark service failures as handled** (admins, `health.restart`): once systemd's failed service is running again,
+  earlier failure markers stop counting. Audit log: `health.ack`.
+* Discord alerts for these checks come from the bot (1.7.0), not from the portal. `"clan_health": false` in the
+  config stops the minute check.
+
 ## Server settings (1.6.0)
 
 The Settings page (admins, per server) covers the server settings added through 0.39.5, in groups, with a search box.

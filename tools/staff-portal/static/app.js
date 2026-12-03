@@ -160,6 +160,7 @@ async function boot() {
   every(refreshAcCount, 60000);
   every(refreshCommentCount, 60000);
   every(refreshLogoCount, 60000);
+  every(refreshClanHealth, 60000);
   every(refreshDuty, 60000);
   liveSetup();
   await loadServers().catch(() => {});
@@ -334,6 +335,7 @@ function route() {
     main.insertAdjacentHTML("afterbegin", '<div class="banner"><span>Admin tools stay locked until you turn on two-step sign-in.</span><button class="btn btn-small" id="mfa-now">Set it up</button></div>');
     $("#mfa-now").onclick = accountDialog;
   }
+  drawClanHealthBanner();
   if (page === "alerts") $("#nav-alerts").hidden = true;
   main.focus({ preventScroll: true });
 }
@@ -895,6 +897,7 @@ function pageStaff(main) {
 function pageHealth(main) {
   main.innerHTML = `<div class="head"><div><p class="eyebrow">Infrastructure</p><h1>Health</h1></div></div>
     <div class="cards" id="h-top"></div><div class="panel table-wrap" id="h-units"></div>
+    <div class="panel" id="h-clans"></div>
     ${can("backup") ? '<div class="panel" id="h-backup"></div>' : ""}`;
   const bk = $("#h-backup");
   const drawBackup = async () => {
@@ -907,6 +910,30 @@ function pageHealth(main) {
     $("#bk-now").onclick = async () => { try { const r = await api("backup", {}); toast(r.ok ? "Snapshot written." : "Snapshot failed: " + r.error, !r.ok); drawBackup(); } catch (e) { toast(e.message, true); } };
   };
   if (bk) drawBackup();
+  const ch = $("#h-clans");
+  const drawClans = async () => {
+    let h;
+    try { h = await api("health/clans"); } catch (e) {
+      ch.innerHTML = `<h3>Clan services</h3><p class="empty">${esc(e.message)}</p>`; return;
+    }
+    S.clanHealth = { state: h.state, bad: (h.checks || []).filter((c) => c.state === "crit"), at: h.at };
+    drawClanHealthBanner();
+    const units = (h.checks || []).find((c) => c.name === "units");
+    const ev = h.events || [];
+    ch.innerHTML = `<div class="head"><div><h3>Clan services ${chTag(h.state)}</h3><p class="dim small">The accounts service checks clan pages, the logo worker and the logo pipeline every minute. Problems and recoveries also go to the staff channel on Discord.</p></div>
+      ${units && units.state !== "ok" && can("health.restart") ? '<div class="actions"><button class="btn btn-small" id="ch-ack">Mark service failures as handled</button></div>' : ""}</div>
+      <div class="table-wrap"><table><tr><th>Check</th><th>State</th><th>Since</th></tr>${(h.checks || []).map((c) =>
+        `<tr><td><b>${esc(c.title)}</b>${c.detail ? `<div class="ch-detail small">${esc(c.detail)}</div>` : ""}</td><td>${chTag(c.state)}</td><td>${c.since ? ago(c.since) : "–"}</td></tr>`).join("")
+        || '<tr><td colspan="3" class="empty">No checks have run yet. The first runs about 20 seconds after the service starts.</td></tr>'}</table></div>
+      <h4 class="ch-sub">Last 7 days</h4>
+      ${ev.length ? `<ul class="list ch-events">${ev.slice(0, 50).map((e) => `<li>${chTag(e.state)} <b>${esc(e.title)}</b>${e.kind === "recovered" ? " recovered" : e.kind === "reminder" ? " still not right" : ""}<span class="dim"> · ${when(e.at)}</span>${e.detail ? `<div class="dim small">${esc(e.detail)}</div>` : ""}</li>`).join("")}</ul>${ev.length > 50 ? `<p class="dim small">${ev.length - 50} older events not shown.</p>` : ""}`
+        : '<p class="empty">Nothing went wrong in the last 7 days.</p>'}`;
+    const ack = $("#ch-ack");
+    if (ack) ack.onclick = () => modal({ title: "Mark service failures as handled", ok: "Mark as handled",
+      sub: "Use this once the failed service is running again. Earlier failures stop counting; a new failure turns the check red again.",
+      onOk: async () => { await api("health/clans/ack", {}); toast("Marked as handled."); drawClans(); } });
+  };
+  every(drawClans, 60000, "health");
   $("#h-units").onclick = (e) => {
     const b = e.target.closest("button[data-restart]"); if (!b) return;
     const key = b.dataset.restart;
@@ -2295,6 +2322,23 @@ function pageLogos(main) {
   }
   every(draw, 30000, "logos");
 }
+/* clan services watchdog (accounts 1.8.0): a red banner on every page while a check is critical */
+async function refreshClanHealth() {
+  if (!can("health")) return;
+  try { S.clanHealth = await api("health/clans/state"); } catch (e) { S.clanHealth = null; }
+  drawClanHealthBanner();
+}
+function drawClanHealthBanner() {
+  const old = $("#ch-banner"); if (old) old.remove();
+  const h = S.clanHealth;
+  if (!h || h.state !== "crit") return;
+  const what = (h.bad || []).map((c) => c.title).filter(Boolean);
+  const text = what.length ? "Clan services need attention: " + what.join(", ") + "." : "Clan services need attention.";
+  $("#main").insertAdjacentHTML("afterbegin", `<div class="banner crit" id="ch-banner" role="alert"><span>${esc(text)}</span>${S.page === "health" ? "" : '<a class="btn btn-small" href="#/health">Open Health</a>'}</div>`);
+}
+const CH_STATE = { ok: ["ok", "OK"], info: ["", "Note"], warn: ["warn", "Warning"], crit: ["bad", "Critical"] };
+function chTag(st) { const [cls, label] = CH_STATE[st] || ["", st || "Unknown"]; return `<span class="tag ${cls}">${esc(label)}</span>`; }
+
 async function refreshLogoCount() {
   if (!can("logos")) return;
   try {

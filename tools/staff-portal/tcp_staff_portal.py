@@ -45,7 +45,7 @@ import urllib.request
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
-VERSION = "1.8.1"
+VERSION = "1.9.0"
 STAFF_KEY_LINK_SECONDS = 600
 HERE = Path(__file__).resolve().parent
 STATIC = HERE / "static"
@@ -2760,6 +2760,37 @@ class Operations:
                     log.debug("logos check: %s", e.message)
             self.stop.wait(60)
 
+    def clan_health_loop(self) -> None:
+        """Every minute: the accounts service's watchdog (accounts 1.8.0), cached for the red banner on every page.
+        Discord alerts come from the bot, so this loop only remembers the state; it never posts."""
+        while not self.stop.is_set():
+            if self.accounts_token() and self.cfg.get("clan_health", True):
+                self.clan_health_refresh()
+            self.stop.wait(60)
+
+    def clan_health_refresh(self, h: dict | None = None) -> dict:
+        """Caches the banner's part of a watchdog snapshot: h when the caller already has one, else a fresh one."""
+        try:
+            if h is None:
+                h = self.accounts_api("GET", "health", what="The clan services", needs="1.8.0")
+            bad = [{"name": str(c.get("name", ""))[:32], "title": str(c.get("title", ""))[:80], "detail": str(c.get("detail", ""))[:200]}
+                   for c in h.get("checks", []) if c.get("state") == "crit"]
+            out = {"state": h.get("state") if h.get("state") in ("ok", "info", "warn", "crit") else "unknown", "bad": bad[:8], "at": now()}
+        except ApiError as e:
+            log.debug("clan health: %s", e.message)
+            out = {"state": "unknown", "bad": [], "at": now(), "error": e.message[:200]}
+        self.meta("clan_health", json.dumps(out))
+        return out
+
+    def clan_health_cached(self) -> dict:
+        try:
+            out = json.loads(self.meta("clan_health") or "{}")
+        except ValueError:
+            out = {}
+        if not out or now() - int(out.get("at") or 0) > 300:   # the loop stopped or the link broke: never show an old red state
+            return {"state": "unknown", "bad": [], "at": int(out.get("at") or 0)}
+        return out
+
     def comments_audit(self, who: dict, action: str, row: dict | None, detail: str = "") -> None:
         author = ((row or {}).get("author") or {})
         target = author.get("name", "")
@@ -3951,7 +3982,7 @@ class Portal(Moderation, Watchers, Operations, Overview, Casework, Team):
                  (self.prune_loop, "prune"), (self.alert_loop, "alerts"), (self.suspicion_loop, "suspicion"),
                  (self.schedule_loop, "schedule"), (self.enforce_loop, "enforce"), (self.weekly_loop, "weekly"),
                  (self.backup_loop, "backup"), (self.push_loop, "push"), (self.comments_loop, "comments"),
-                 (self.logos_loop, "logos")]
+                 (self.logos_loop, "logos"), (self.clan_health_loop, "clan-health")]
         for s in self.servers.values():
             loops.append((lambda s=s: self.chat_loop(s), "chat-" + s.key))
         for fn, name in loops:
@@ -5730,6 +5761,21 @@ def make_handler(portal: Portal):
                 d = self.body_json()
                 out = portal.logos_api("POST", "unlock", {"clan": d.get("clan"), "by": s["name"]})
                 portal.store.audit(s, "logo.unlock", target=str(d.get("tag", ""))[:8])
+                return self.json(out)
+            # the clan services watchdog (accounts 1.8.0): Health page panel and the banner on every page
+            if route == "health/clans/state" and G:
+                self.need(s, "health")
+                return self.json(portal.clan_health_cached())
+            if route == "health/clans" and G:
+                self.need(s, "health")
+                out = portal.accounts_api("GET", "health", what="The clan services", needs="1.8.0")
+                portal.clan_health_refresh(out)
+                return self.json(out)
+            if route == "health/clans/ack" and P:
+                who = self.need(s, "health.restart")
+                out = portal.accounts_api("POST", "health/ack", {"by": who["name"]}, what="The clan services", needs="1.8.0")
+                portal.clan_health_refresh(out)
+                portal.store.audit(who, "health.ack", detail="clan services: systemd failures acknowledged")
                 return self.json(out)
             # website insights
             if route == "insights" and G:
