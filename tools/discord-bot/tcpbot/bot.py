@@ -46,6 +46,7 @@ EXTENSIONS = (
     "tcpbot.cogs.accounts",
     "tcpbot.cogs.staffportal",
     "tcpbot.cogs.health",
+    "tcpbot.cogs.clannotify",
 )
 
 

@@ -237,6 +237,13 @@ class AccountsAPI:
     async def health_events(self, after: int) -> dict:
         return await self._call("GET", "/internal/health/events?after=%d&limit=50" % max(0, int(after)))
 
+    async def clan_dm_batch(self) -> dict:
+        """Clan notifications to send by DM now (accounts 1.8.0), already filtered and grouped per player."""
+        return await self._call("GET", "/internal/clan-events/dm?limit=50")
+
+    async def clan_dm_sent(self, sent: list, closed: list) -> dict:
+        return await self._call("POST", "/internal/clan-events/sent", {"sent": list(sent), "closed": list(closed)})
+
     async def clan_of_player(self, pid: str) -> dict | None:
         """The clan on a player's public profile (accounts 1.7.4+): tag, showTag, name, colour, logo, role.
         Found through names.json (public accounts only, cached two minutes). None for a player without a
