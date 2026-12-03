@@ -11,9 +11,9 @@ kicker: Op weg naar 0.40
 
 Het meeste van wat je vandaag in Platinum ziet, stamt nog uit 2006. De maps, de wapens en de spelermodellen zijn gemaakt voor de hardware van toen, en lange tijd bestond ons werk vooral uit ze aan de praat houden op een moderne Windows. Nu de nieuwe renderer, de HD-textures en de Ultra-preset er staan, is de engine niet langer de grens. Dat zijn de modellen zelf.
 
-Daarom zijn we begonnen met het opnieuw modelleren van de game. Rustig, zorgvuldig, en stuk voor stuk.
+Daarom zijn we begonnen met het opnieuw modelleren van de game, stuk voor stuk.
 
-Dit is de lange versie van waar dat werk nu staat. Het gaat over drie dingen voor update 0.40: nieuwe 3D-modellen, een vernieuwde interface en een reeks upgrades aan licht en rendering. Er staan meer beelden in dan in alles wat we eerder publiceerden, en de meeste zijn nog vroeg.
+Hier lees je waar dat werk nu staat. Het gaat over drie dingen voor update 0.40: nieuwe 3D-modellen, een vernieuwde interface en een reeks upgrades aan licht en rendering. Er staan meer beelden in dan in alles wat we eerder publiceerden, en de meeste zijn nog vroeg.
 
 > Alles in deze post is **werk in uitvoering**. De renders van de modellen komen uit onze studioscène, niet uit de game. De beelden van de interface en het licht zijn **concept art**: ze tonen de richting, niet het uiteindelijke beeld in de game. 0.40 staat voorlopig gepland voor begin februari 2027. Die datum ligt nog niet vast.
 
