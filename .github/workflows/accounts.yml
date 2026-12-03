@@ -1,0 +1,43 @@
+name: Accounts
+
+on:
+  pull_request:
+    paths:
+      - "tools/accounts/**"
+      - ".github/workflows/accounts.yml"
+  push:
+    branches: [main]
+    paths:
+      - "tools/accounts/**"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Packages
+        run: sudo apt-get update -q && sudo apt-get install -y -q python3-pil python3-cryptography librsvg2-bin
+      - name: Unit tests
+        working-directory: tools/accounts
+        run: |
+          set -e
+          for t in test_accounts.py test_clans.py test_logos.py test_health.py; do
+            echo "== $t"; /usr/bin/python3 "$t" > "/tmp/$t.log" 2>&1 || { cat "/tmp/$t.log"; exit 1; }; tail -n 1 "/tmp/$t.log"
+          done
+
+  sandbox-smoke:
+    # the logo pipeline under the real systemd sandbox of the VPS units (RestrictSUIDSGID, ProtectSystem=strict,
+    # separate ReadWritePaths mounts); the unit tests can only imitate it
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Packages
+        run: sudo apt-get update -q && sudo apt-get install -y -q python3-pil python3-cryptography librsvg2-bin
+      - name: Smoke test
+        run: sudo sh tools/accounts/smoke/smoke_sandbox.sh
