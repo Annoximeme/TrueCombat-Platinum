@@ -26,7 +26,7 @@ jobs:
         working-directory: tools/accounts
         run: |
           set -e
-          for t in test_accounts.py test_clans.py test_logos.py test_health.py test_clan_events.py; do
+          for t in test_accounts.py test_clans.py test_logos.py test_health.py test_clan_events.py test_clan_lfc.py; do
             echo "== $t"; /usr/bin/python3 "$t" > "/tmp/$t.log" 2>&1 || { cat "/tmp/$t.log"; exit 1; }; tail -n 1 "/tmp/$t.log"
           done
 

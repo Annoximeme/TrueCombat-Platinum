@@ -1639,6 +1639,44 @@ class PortalTest(unittest.TestCase):
                 pass
             _sh.rmtree(tmp, ignore_errors=True)
 
+    def test_lfc_note_reports_reach_the_portal(self):
+        """1.9.0: reported looking-for-clan notes show on the Clan logos page and staff clear or dismiss them."""
+        import sys as _sys
+        import tempfile as _tf
+        acc_dir = Path(__file__).resolve().parents[1] / "accounts"
+        _sys.path.insert(0, str(acc_dir))
+        try:
+            import tcp_accounts
+            from test_clans import Player
+        except ImportError:
+            self.skipTest("accounts 1.8.0 or its test helpers are not in this checkout")
+        if not hasattr(tcp_accounts.tcp_clans, "tcp_clan_lfc"):
+            self.skipTest("accounts without the looking-for-clan board")
+        from http.server import ThreadingHTTPServer
+        acc = tcp_accounts.Accounts({"data_dir": _tf.mkdtemp(), "comments_token": "ctok", "internal_token": "itok", "clans": {"enabled": True}})
+        ana = Player(acc, "Ana")
+        acc.clans.lfc.act(ana.id, {"action": "list", "region": "EU", "langs": ["en"], "slots": ["wd_evening"], "tz": 0, "note": "Buy gold here"})
+        for i in range(3):
+            acc.clans.lfc.report(Player(acc, "Rep%d" % i).id, {"player": "Ana", "reason": "advertising"})
+        srv = ThreadingHTTPServer(("127.0.0.1", 0), tcp_accounts.make_handler(acc))
+        threading.Thread(target=srv.serve_forever, daemon=True).start()
+        try:
+            self.portal.cfg["accounts_api"] = "http://127.0.0.1:%d" % srv.server_address[1]
+            self.portal.cfg["accounts_token"] = "ctok"
+            self.assertEqual(self.call(None, "GET", "/api/logos/lfc")[0], 401)
+            code, body = self.call("moderator", "GET", "/api/logos/lfc")
+            self.assertEqual(code, 200, body)
+            self.assertEqual((body["notes"][0]["name"], body["notes"][0]["note"], body["notes"][0]["hidden"]), ("Ana", "Buy gold here", True))
+            self.assertEqual(self.call("moderator", "POST", "/api/logos/lfc/act", {"action": "nuke", "player": ana.pid})[0], 400)
+            self.assertEqual(self.call("moderator", "POST", "/api/logos/lfc/act", {"action": "clear", "player": "Ana"})[0], 400)
+            code, body = self.call("moderator", "POST", "/api/logos/lfc/act", {"action": "clear", "player": ana.pid, "name": "Ana"})
+            self.assertEqual(code, 200, body)
+            self.assertEqual(acc.store.one("SELECT note FROM cl_lfc WHERE account=?", (ana.id,))["note"], "")
+            self.assertEqual(self.call("moderator", "GET", "/api/logos/lfc")[1]["notes"], [])
+            self.assertEqual(self.portal.store.one("SELECT * FROM audit WHERE action='lfc.clear' ORDER BY id DESC LIMIT 1")["target"], "Ana")
+        finally:
+            srv.shutdown()
+
     def test_logos_page_drives_the_accounts_service(self):
         """1.8.0: Clan logos reads the review queue and decides through the accounts service's /internal/clans/logos/*."""
         import os as _os

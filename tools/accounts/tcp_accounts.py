@@ -1085,6 +1085,8 @@ class Accounts:
             out["lookingForSquad"] = {"until": a["lfs_until"], "note": a["lfs_note"] or ""}
         if self.clans.enabled():
             out["clan"] = self.clans.of_account(a["id"])
+            if not out["clan"] and self.clans.lfc.looking(a["id"]):
+                out["lookingForClan"] = True                  # 1.8.0: the profile ribbon
         if a["show_discord"] and a["discord_name"]:
             out["discord"] = {"name": a["discord_name"],
                               "avatar": ("https://cdn.discordapp.com/avatars/%s/%s.png?size=128" % (a["discord_id"], a["discord_avatar"]))
@@ -1255,10 +1257,15 @@ class Accounts:
         """The stats service's last match (and match count) per account: playing keeps an account active and its name
         reserved, and the match count feeds the clean-record and trusted badges."""
         if isinstance(players, dict) and players:
+            ratings = {}
             for r in self.store.all("SELECT id, matches FROM accounts"):
                 info = players.get(account_pid(r["id"]))
                 if isinstance(info, dict) and isinstance(info.get("matches"), int) and info["matches"] != r["matches"]:
                     self.store.x("UPDATE accounts SET matches=? WHERE id=?", (max(0, info["matches"]), r["id"]))
+                if isinstance(info, dict):
+                    ratings[r["id"]] = info.get("rating")      # stats 1.8.0: Ranked rating once rated, for the LFC match
+            if self.clans.enabled():
+                self.clans.lfc.set_ratings(ratings)
         if not isinstance(seen, dict) or not seen:
             return
         for r in self.store.all("SELECT id, last_active FROM accounts"):
@@ -1722,6 +1729,27 @@ def make_handler(acc: Accounts):
             self.json(acc.clans.act(s["account"]["id"], "view", {}), extra={"Cache-Control": "no-store"})
 
         # -- clan notifications (1.8.0): the bell and the Discord DM preferences
+        # -- looking for a clan (1.8.0): the listing, the board and the Recruit tab's suggestions
+        def get_lfc(self, qs):
+            s = self.need_account(False)
+            acc.clans.need_on()
+            a = acc.account(s["account"]["id"])
+            out = acc.clans.lfc.view(a)
+            if not out["listing"] or not out["listing"]["active"]:
+                region, lang = qs.get("region", ""), qs.get("lang", "")      # the board's own pick when not listed
+                if not out["problem"] and (region or lang):
+                    out["clans"] = acc.clans.lfc.clans_for(a, None, region if region in tcp_clans.REGIONS else "",
+                                                           lang if lang in tcp_clans.LANGS else "")
+            self.json(out, extra={"Cache-Control": "no-store"})
+
+        def post_lfc(self, qs):
+            s = self.need_account(True)
+            self.json(acc.clans.lfc.act(s["account"]["id"], self.body_json(4096)))
+
+        def post_lfc_report(self, qs):
+            s = self.need_account(True)
+            self.json(acc.clans.lfc.report(s["account"]["id"], self.body_json(1024)))
+
         def get_clan_events(self, qs):
             s = self.need_account(False)
             self.json(acc.clans.events.feed(s["account"]["id"]), extra={"Cache-Control": "no-store"})
@@ -1875,12 +1903,25 @@ def make_handler(acc: Accounts):
                 return self.send(200, cl.clans_txt().encode(), "text/plain; charset=utf-8")
             if method == "POST" and sub == "staff":
                 return self.json(cl.staff_act(self.body_json()))
+            if method == "GET" and sub == "lfc-reports":           # 1.8.0: reported looking-for-clan notes
+                return self.json(cl.lfc.staff_reports())
+            if method == "POST" and sub == "lfc-staff":
+                return self.json(cl.lfc.staff_act(self.body_json()))
             if sub.startswith("logos/"):
                 return self.internal_logos(method, sub[len("logos/"):], qs)
             if method == "POST" and sub == "import":         # bot 1.6.0, once: its old teams become clans
                 return self.json(cl.import_teams(self.body_json(1 << 20)))
             if method == "POST" and sub == "discord":        # the bot, for a Discord user
                 d = self.body_json(4096)
+                if str(d.get("action", "")) == "lfc":              # 1.8.0: /lfc
+                    a = acc.by_discord(str(d.get("discord", "")))
+                    if not a:
+                        raise ApiError(409, "Make a TrueCombat account first: https://truecombat.eu/account.html")
+                    args = d.get("args") if isinstance(d.get("args"), dict) else {}
+                    if args.get("action") in (None, "", "view"):
+                        cl.need_on()
+                        return self.json(cl.lfc.view(acc.account(a["id"])))
+                    return self.json(cl.lfc.act(a["id"], args))
                 return self.json(cl.for_discord(str(d.get("discord", "")), str(d.get("action", "")), d.get("args") or {}))
             raise ApiError(404, "Not found.")
 

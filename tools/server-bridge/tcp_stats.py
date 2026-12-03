@@ -1680,13 +1680,16 @@ class StatsStore:
         return copy.deepcopy(out)
 
     def account_summary(self, aliases):
-        """For the account service: last match and match count of each account's stats id."""
+        """For the account service: last match, match count and (once rated) Ranked rating of each account's stats id."""
         ids = sorted({str(a.get("canonical", "")) for a in aliases or [] if isinstance(a, dict)})[:5000]
         if not ids:
             return {}
         with self.lock:
-            return {r["pid"]: {"lastSeen": r["last_seen"], "matches": r["matches"] or 0} for r in self.db.execute(
-                "SELECT pid, last_seen, matches FROM players WHERE pid IN (%s)" % ",".join("?" * len(ids)), ids)}
+            return {r["pid"]: {"lastSeen": r["last_seen"], "matches": r["matches"] or 0,
+                               # 1.8.0: the looking-for-clan match uses the Ranked rating once it means something
+                               "rating": int(round(r["rating"])) if r["rating"] is not None and (r["rated"] or 0) >= 10 else None}
+                    for r in self.db.execute("SELECT pid, last_seen, matches, rating, rated FROM players WHERE pid IN (%s)"
+                                             % ",".join("?" * len(ids)), ids)}
 
     @staticmethod
     def ranks():

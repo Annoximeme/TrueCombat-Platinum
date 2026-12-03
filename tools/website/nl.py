@@ -1170,6 +1170,18 @@ PAGES["clans"] = [
      '<p class="lede">Clans openen binnenkort. Maak nu je account en je kunt op dag één een clan beginnen.</p>'),
     ('<p><a class="btn btn-play" href="account.html">Your account</a></p>',
      '<p><a class="btn btn-play" href="account.html">Je account</a></p>'),
+    # looking for a clan (accounts 1.8.0)
+    ('<header><h2>Clans for you</h2>', '<header><h2>Clans voor jou</h2>'),
+    ('data-lf-board-state>Your listing</a>', 'data-lf-board-state>Je vermelding</a>'),
+    ('<select name="region" aria-label="Region"></select>', '<select name="region" aria-label="Regio"></select>'),
+    ('<select name="lang" aria-label="Language"></select>', '<select name="lang" aria-label="Taal"></select>'),
+    ('<h3 class="cl-sub">Suggested players</h3>', '<h3 class="cl-sub">Voorgestelde spelers</h3>'),
+    ('<h3 class="cl-sub">What your clan plays</h3>', '<h3 class="cl-sub">Wat jullie clan speelt</h3>'),
+    ('<legend>When you usually play (your time)</legend>', '<legend>Wanneer jullie meestal spelen (jouw tijd)</legend>'),
+    ('<legend>What you play</legend>', '<legend>Wat jullie spelen</legend>'),
+    ('<p class="acct-hint">Clans that fill this in get better suggestions. Pick the times in your own time zone: players in other time zones are matched correctly.</p>',
+     '<p class="acct-hint">Clans die dit invullen krijgen betere voorstellen. Kies de tijden in je eigen tijdzone: spelers in andere tijdzones worden correct gekoppeld.</p>'),
+    ('<button class="btn" type="submit">Save</button>\n          </form>\n        </div>', '<button class="btn" type="submit">Opslaan</button>\n          </form>\n        </div>'),
     # clan stats (accounts 1.8.0)
     ('<header><h2>In the field</h2>', '<header><h2>In actie</h2>'),
     ("<p class=\"muted\" data-cl-stats-none hidden>No matches together yet. Once two or more members play on the same side in verified matches, the clan's record shows here.</p>",

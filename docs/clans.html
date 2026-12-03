@@ -34,7 +34,7 @@
 <link rel="alternate" type="application/atom+xml" title="Patch notes (RSS)" href="https://github.com/Annoximeme/TrueCombat-Platinum/releases.atom">
 <!--/alt-->
 <link rel="icon" type="image/png" href="img/favicon.png">
-<link rel="stylesheet" href="style.css?v=b3aa3490ba">
+<link rel="stylesheet" href="style.css?v=4e38a44cb3">
 </head>
 <body>
 <!--nav-->
@@ -104,6 +104,17 @@
     <div class="server-card full" data-cl-applied hidden>
       <header><h2>Your applications</h2></header>
       <ul class="acct-keys cl-list" data-cl-applied-list></ul>
+    </div>
+    <div class="server-card full lf-board" data-lf-board hidden>
+      <header><h2>Clans for you</h2><a class="pill" href="account#lfc" data-lf-board-state>Your listing</a></header>
+      <div class="acct-body">
+        <p class="acct-hint" data-lf-board-hint></p>
+        <form class="acct-inline lf-pick" data-lf-pick hidden>
+          <select name="region" aria-label="Region"></select>
+          <select name="lang" aria-label="Language"></select>
+        </form>
+        <div class="cl-grid lf-grid" data-lf-grid></div>
+      </div>
     </div>
     <p class="acct-error" data-cl-mine-error hidden></p>
     <details class="server-card full cl-create" data-cl-create hidden>
@@ -204,6 +215,18 @@
         <ul class="acct-keys cl-list" data-cl-apps></ul>
         <h3 class="cl-sub">Open invites</h3>
         <ul class="acct-keys cl-list" data-cl-out></ul>
+        <div data-lf-recruit hidden>
+          <h3 class="cl-sub">Suggested players</h3>
+          <p class="acct-hint" data-lf-sug-hint></p>
+          <ul class="acct-keys cl-list lf-sug" data-lf-sug></ul>
+          <h3 class="cl-sub">What your clan plays</h3>
+          <form class="lf-prefs" data-lf-prefs-form>
+            <fieldset class="lf-checks" data-lf-prefs-slots><legend>When you usually play (your time)</legend></fieldset>
+            <fieldset class="lf-checks" data-lf-prefs-modes><legend>What you play</legend></fieldset>
+            <p class="acct-hint">Clans that fill this in get better suggestions. Pick the times in your own time zone: players in other time zones are matched correctly.</p>
+            <button class="btn" type="submit">Save</button>
+          </form>
+        </div>
         <p class="acct-error" data-cl-manage-error hidden></p>
       </div>
     </div>
@@ -292,6 +315,6 @@
 </footer>
 <!--/footer-->
 
-<script src="js/site.js?v=60bf6f0238"></script>
+<script src="js/site.js?v=600fe0a84d"></script>
 </body>
 </html>

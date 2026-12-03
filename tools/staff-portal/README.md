@@ -250,6 +250,12 @@ sends shows anywhere until it is approved here.
 * **1.8.1:** Home lists waiting clan logos under Needs attention; the clan's current logo reads "Live now"; the history
   dialog has a single Close button.
 
+### Looking-for-clan notes (1.9.0, needs accounts 1.8.0)
+
+* **Clan logos page, "Looking-for-clan notes" tab** (`logos`): notes from the looking-for-clan board that players
+  reported. Three reports hide a note on their own until someone looks. **Nothing wrong** closes the reports and shows
+  the note again; **Remove note** clears the note and keeps the listing up. Audit log: `lfc.dismiss`, `lfc.clear`.
+
 ### Clan services watchdog (1.9.0, needs accounts 1.8.0)
 
 * **Health page:** a Clan services panel lists every watchdog check from the accounts service (logo worker, services,

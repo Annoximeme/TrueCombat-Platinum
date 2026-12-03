@@ -190,6 +190,22 @@ var TCP_API = 'https://api.truecombat.eu';
     clRole_leader: 'Leader', clRole_officer: 'Officer', clRole_member: 'Member', clRole_recruit: 'Recruit', pfClanTip: 'Open the clan page',
     clRecruit_open: 'Open to join', clRecruit_apply: 'Taking applications', clRecruit_invite: 'Invite only',
     clRegion_EU: 'Europe', clRegion_NA: 'North America', clRegion_SA: 'South America', clRegion_AS: 'Asia', clRegion_OC: 'Oceania', clRegion_AF: 'Africa',
+    lfTitle: 'Looking for a clan', lfIntro: 'List yourself and recruiting clans see you on their Recruit tab. A listing lasts 30 days and ends when you join a clan.',
+    lfRegion: 'Region', lfLangs: 'Languages (up to 3)', lfTimes: 'When you usually play (your time)', lfModes: 'What you like to play',
+    lfNote: 'Note for clans', lfNotePh: 'What you bring and what you look for', lfList: 'List me', lfUpdate: 'Save changes',
+    lfRenew: 'Renew for 30 days', lfEnd: 'End listing', lfUntil: 'Listed until {d}.', lfExpired: 'Your listing ran out on {d}. Renew it to show up again.',
+    lfNoteHidden: 'Your note is hidden while our team looks at reports about it.', lfSaved: 'Saved.', lfSave: 'Save', lfEnded: 'Listing ended.',
+    lfListedPill: 'Listed', lfExpiredPill: 'Expired', lfListMe: 'List yourself', lfSeeClans: 'See clans for you',
+    lfNeedMatches: 'Play {n} verified matches to list yourself. You have {m} so far.', lfNeedPublic: 'Make your profile public to list yourself.',
+    lfInClan: 'You are already in a clan.', lfBanned: 'Clans are not available for this account.',
+    lfSlot_wd_afternoon: 'Weekday afternoons', lfSlot_wd_evening: 'Weekday evenings', lfSlot_wd_late: 'Weekday late nights',
+    lfSlot_we_morning: 'Weekend mornings', lfSlot_we_afternoon: 'Weekend afternoons', lfSlot_we_evening: 'Weekend evenings',
+    lfMode_ranked: 'Ranked', lfMode_casual: 'Casual', lfMode_objective: 'Objective', lfMode_elimination: 'Elimination', lfMode_clanmatch: 'Clan matches',
+    lfBoardListed: 'Recruiting clans, best fit for your listing first.', lfBoardPick: 'Pick a region and a language, or list yourself on your account page so clans can find you too.',
+    lfBoardEmpty: 'No recruiting clan fits yet. Check back soon.', lfFit: '{n}% fit', lfSkip: 'Not for me',
+    lfSugHint: 'Players looking for a clan, best fit first. Your clan can invite {n} more of them today.', lfInvite: 'Invite', lfInvited: 'Invited',
+    lfNone: 'Nobody who fits is looking right now.', lfReport: 'Report note', lfReportAsk: 'Report this note to our team?',
+    lfRatingN: 'Rating {n}', lfMatchesN: '{n} matches', pfLfc: 'Looking for a clan',
     clKMonth: '{n} in the last 30 days', clMonthN: '{n} matches together in the last 30 days', clMonth1: '1 match together in the last 30 days', clWinsOf: '{w} wins in {n} matches',
     clTop5: 'Top 5: {n}', clRatedN: '{n} rated members', clNoRating: 'No member has 10 Ranked matches yet',
     clW: 'W', clL: 'L', clRanked: 'Ranked', clPrivate1: '1 private member', clPrivateN: '{n} private members',
@@ -214,6 +230,22 @@ var TCP_API = 'https://api.truecombat.eu';
     clRole_leader: 'Leider', clRole_officer: 'Officier', clRole_member: 'Lid', clRole_recruit: 'Rekruut', pfClanTip: 'Open de clanpagina',
     clRecruit_open: 'Vrij toegankelijk', clRecruit_apply: 'Aanmelden mogelijk', clRecruit_invite: 'Alleen op uitnodiging',
     clRegion_EU: 'Europa', clRegion_NA: 'Noord-Amerika', clRegion_SA: 'Zuid-Amerika', clRegion_AS: 'Azië', clRegion_OC: 'Oceanië', clRegion_AF: 'Afrika',
+    lfTitle: 'Op zoek naar een clan', lfIntro: 'Zet jezelf op de lijst en clans die werven zien je op hun wervingstab. Een vermelding loopt 30 dagen en stopt zodra je bij een clan gaat.',
+    lfRegion: 'Regio', lfLangs: 'Talen (maximaal 3)', lfTimes: 'Wanneer je meestal speelt (jouw tijd)', lfModes: 'Wat je graag speelt',
+    lfNote: 'Bericht voor clans', lfNotePh: 'Wat je meebrengt en wat je zoekt', lfList: 'Zet me op de lijst', lfUpdate: 'Wijzigingen opslaan',
+    lfRenew: 'Verlengen met 30 dagen', lfEnd: 'Vermelding stoppen', lfUntil: 'Op de lijst tot {d}.', lfExpired: 'Je vermelding liep af op {d}. Verleng ze om weer zichtbaar te zijn.',
+    lfNoteHidden: 'Je bericht is verborgen terwijl ons team meldingen erover bekijkt.', lfSaved: 'Opgeslagen.', lfSave: 'Opslaan', lfEnded: 'Vermelding gestopt.',
+    lfListedPill: 'Op de lijst', lfExpiredPill: 'Verlopen', lfListMe: 'Zet jezelf op de lijst', lfSeeClans: 'Bekijk clans voor jou',
+    lfNeedMatches: 'Speel {n} geverifieerde wedstrijden om jezelf op de lijst te zetten. Je hebt er nu {m}.', lfNeedPublic: 'Maak je profiel openbaar om jezelf op de lijst te zetten.',
+    lfInClan: 'Je zit al in een clan.', lfBanned: 'Clans zijn niet beschikbaar voor dit account.',
+    lfSlot_wd_afternoon: 'Doordeweekse middagen', lfSlot_wd_evening: 'Doordeweekse avonden', lfSlot_wd_late: 'Doordeweekse late avonden',
+    lfSlot_we_morning: 'Weekendochtenden', lfSlot_we_afternoon: 'Weekendmiddagen', lfSlot_we_evening: 'Weekendavonden',
+    lfMode_ranked: 'Ranked', lfMode_casual: 'Casual', lfMode_objective: 'Objective', lfMode_elimination: 'Elimination', lfMode_clanmatch: 'Clanwedstrijden',
+    lfBoardListed: 'Clans die werven, best passend bij je vermelding eerst.', lfBoardPick: 'Kies een regio en een taal, of zet jezelf op de lijst op je accountpagina zodat clans jou ook vinden.',
+    lfBoardEmpty: 'Nog geen wervende clan die past. Kijk binnenkort opnieuw.', lfFit: '{n}% match', lfSkip: 'Niet voor mij',
+    lfSugHint: 'Spelers die een clan zoeken, best passend eerst. Jullie clan kan er vandaag nog {n} uitnodigen.', lfInvite: 'Uitnodigen', lfInvited: 'Uitgenodigd',
+    lfNone: 'Er zoekt nu niemand die past.', lfReport: 'Bericht melden', lfReportAsk: 'Dit bericht melden bij ons team?',
+    lfRatingN: 'Rating {n}', lfMatchesN: '{n} wedstrijden', pfLfc: 'Op zoek naar een clan',
     clKMonth: '{n} in de laatste 30 dagen', clMonthN: '{n} wedstrijden samen in de laatste 30 dagen', clMonth1: '1 wedstrijd samen in de laatste 30 dagen', clWinsOf: '{w} gewonnen van {n}',
     clTop5: 'Top 5: {n}', clRatedN: '{n} leden met rating', clNoRating: 'Nog geen lid met 10 Ranked-wedstrijden',
     clW: 'W', clL: 'V', clRanked: 'Ranked', clPrivate1: '1 besloten lid', clPrivateN: '{n} besloten leden',
@@ -1257,6 +1289,34 @@ var TCP_API = 'https://api.truecombat.eu';
     });
   }
 
+  /* looking for a clan (accounts 1.8.0) */
+  var LF_REGIONS = ['EU', 'NA', 'SA', 'AS', 'OC', 'AF'], LF_LANGS = ['en', 'nl', 'de', 'fr', 'pl', 'es', 'it', 'pt', 'other'];
+  function lfPost(path, body) {
+    return acctCsrf().then(function (csrf) {
+      return acctFetch(path, { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-CSRF': csrf }, body: JSON.stringify(body) });
+    });
+  }
+  function lfTz() { return -new Date().getTimezoneOffset(); }
+  function lfWhy(d) {
+    return { matches: L.lfNeedMatches.replace('{n}', d.minMatches).replace('{m}', d.matches), 'private': L.lfNeedPublic,
+             clan: L.lfInClan, banned: L.lfBanned }[d.problemCode] || '';
+  }
+  function lfChecks(name, keys, on, label, max) {
+    return keys.map(function (k) {
+      return '<label class="acct-check lf-check"><input type="checkbox" name="' + name + '" value="' + esc(k) + '"' + (on.indexOf(k) >= 0 ? ' checked' : '') +
+        (max ? ' data-lf-max="' + max + '"' : '') + '> <span>' + esc(label(k)) + '</span></label>';
+    }).join('');
+  }
+  function lfPicked(form, name) { return [].filter.call(form.querySelectorAll('input[name="' + name + '"]'), function (i) { return i.checked; }).map(function (i) { return i.value; }); }
+  function lfList(keys, prefix) { return keys.map(function (k) { return L[prefix + k] || k; }).join(', '); }
+  /* at most N boxes of a group: the rest are disabled once N are ticked */
+  document.addEventListener('change', function (e) {
+    var t = e.target, max = t && t.getAttribute && +t.getAttribute('data-lf-max');
+    if (!max) return;
+    var all = t.form.querySelectorAll('input[name="' + t.name + '"]'), n = [].filter.call(all, function (i) { return i.checked; }).length;
+    [].forEach.call(all, function (i) { i.disabled = !i.checked && n >= max; });
+  });
+
   $all('[data-clans]').forEach(function (root) {
     function q(sel) { return root.querySelector(sel); }
     function err(sel, e) { var el = q(sel); if (!el) return; el.textContent = e ? (e.message || String(e)) : ''; el.hidden = !e; }
@@ -1297,6 +1357,7 @@ var TCP_API = 'https://api.truecombat.eu';
         q('[data-cl-create-why]').textContent = why;
         q('[data-cl-create-why]').hidden = !why;
         q('[data-cl-create-form] button[type=submit]').disabled = !!why;
+        if (!tag && !c) lfBoard(); else q('[data-lf-board]').hidden = true;
         return v;
       }, function (e) {
         if (e.status === 404) throw e;                       /* clans are not open yet */
@@ -1304,6 +1365,84 @@ var TCP_API = 'https://api.truecombat.eu';
         return null;
       });
     }
+
+    /* "Clans for you": from the player's listing, or from a region and language picked here */
+    function lfBoard() {
+      var pick = q('[data-lf-pick]');
+      var qs = pick.hidden ? '' : '?region=' + pick.region.value + '&lang=' + pick.lang.value;
+      return acctFetch('/lfc' + qs).then(function (d) {
+        var box = q('[data-lf-board]'), listed = d.listing && d.listing.active;
+        if (d.problemCode && d.problemCode !== 'matches' && d.problemCode !== 'private') { box.hidden = true; return; }
+        box.hidden = false;
+        var st = q('[data-lf-board-state]');
+        st.textContent = listed ? L.lfListedPill : L.lfListMe;
+        st.classList.toggle('ok', !!listed);
+        if (!pick.region.options.length) {
+          pick.region.innerHTML = LF_REGIONS.map(function (r) { return '<option value="' + r + '">' + esc(L['clRegion_' + r]) + '</option>'; }).join('');
+          pick.lang.innerHTML = LF_LANGS.map(function (k) { return '<option value="' + k + '"' + (k === lang ? ' selected' : '') + '>' + esc(L['clLang_' + k]) + '</option>'; }).join('');
+        }
+        var blocked = d.problemCode === 'matches' || d.problemCode === 'private';
+        pick.hidden = listed || blocked;
+        q('[data-lf-board-hint]').textContent = blocked ? lfWhy(d) : listed ? L.lfBoardListed : L.lfBoardPick;
+        if (!listed && !blocked && !qs) return lfBoard();       /* first visit: rank by the picked defaults */
+        q('[data-lf-grid]').innerHTML = (d.clans || []).map(function (c) {
+          return '<div class="cl-card lf-card" style="--cl:' + clanColour(c.colour) + '">' + clanMark(c, 48) +
+            '<span class="cl-card-txt"><a href="' + clanUrl(c.tag) + '"><b>' + tagHTML(c) + ' ' + esc(c.name) + '</b></a><small>' + esc(L['clRegion_' + c.region] || c.region) + ' · ' +
+            esc(L['clLang_' + c.lang] || c.lang) + ' · ' + membersN(c.members) + '</small><em class="cl-rec cl-rec-' + c.recruit + '">' + L['clRecruit_' + c.recruit] + '</em></span>' +
+            '<span class="lf-fit"><b>' + L.lfFit.replace('{n}', c.score) + '</b>' + (listed ? '<button type="button" class="btn lf-skip" data-lf-skip="' + esc(c.tag) + '">' + L.lfSkip + '</button>' : '') + '</span></div>';
+        }).join('') || (blocked ? '' : '<p class="srv-empty">' + L.lfBoardEmpty + '</p>');
+      }, function () { q('[data-lf-board]').hidden = true; });
+    }
+    q('[data-lf-pick]').addEventListener('change', function () { lfBoard(); });
+    q('[data-lf-board]').addEventListener('click', function (e) {
+      var b = e.target.closest('[data-lf-skip]');
+      if (!b) return;
+      b.disabled = true;
+      lfPost('/lfc', { action: 'skip', clan: b.getAttribute('data-lf-skip') }).then(function () { lfBoard(); }, function (x) { b.disabled = false; err('[data-cl-mine-error]', x); });
+    });
+
+    /* the Recruit tab: suggested players and what the clan plays */
+    function lfRecruit(on) {
+      var box = q('[data-lf-recruit]');
+      if (!on) { box.hidden = true; return; }
+      acctFetch('/lfc').then(function (d) {
+        var fc = d.forClan;
+        if (!fc || fc.tag !== tag) { box.hidden = true; return; }
+        box.hidden = false;
+        q('[data-lf-sug-hint]').textContent = L.lfSugHint.replace('{n}', fc.invitesLeft);
+        q('[data-lf-sug]').innerHTML = fc.players.map(function (p) {
+          var bits = [esc(L['clRegion_' + p.region] || p.region), esc(lfList(p.langs, 'clLang_'))];
+          if (p.rating != null) bits.push(L.lfRatingN.replace('{n}', num(p.rating)));
+          bits.push(L.lfMatchesN.replace('{n}', num(p.matches)));
+          return '<li class="lf-player"><span class="lf-player-txt"><span><a href="' + esc(profileUrl(p.name)) + '">' + esc(p.name) + '</a> <span class="pill ok">' + L.lfFit.replace('{n}', p.score) + '</span></span>' +
+            '<small>' + bits.join(' · ') + '</small><small>' + esc(lfList(p.slots, 'lfSlot_')) + (p.modes.length ? ' · ' + esc(lfList(p.modes, 'lfMode_')) : '') + '</small>' +
+            (p.note ? '<q>' + esc(p.note) + '</q>' : '') + '</span><span class="cl-btns">' +
+            (p.invited ? '<span class="muted">' + L.lfInvited + '</span>' : '<button type="button" class="btn btn-play" data-cl-do="invite" data-cl-who="' + esc(p.pid) + '"' + (fc.invitesLeft ? '' : ' disabled') + '>' + L.lfInvite + '</button>') +
+            (p.note ? '<button type="button" class="btn" data-lf-report="' + esc(p.pid) + '">' + L.lfReport + '</button>' : '') + '</span></li>';
+        }).join('') || '<li class="muted">' + L.lfNone + '</li>';
+        var f = q('[data-lf-prefs-form]'), pr = fc.prefs;
+        if (!f.dataset.loaded) {
+          f.dataset.loaded = '1';
+          /* the clan's blocks were saved in the setter's time zone: shown as saved, the hint says so */
+          q('[data-lf-prefs-slots]').insertAdjacentHTML('beforeend', lfChecks('slots', d.slots, pr.slots, function (k) { return L['lfSlot_' + k]; }));
+          q('[data-lf-prefs-modes]').insertAdjacentHTML('beforeend', lfChecks('modes', d.modes, pr.modes, function (k) { return L['lfMode_' + k]; }));
+        }
+      }, function () { box.hidden = true; });
+    }
+    q('[data-lf-prefs-form]').addEventListener('submit', function (e) {
+      e.preventDefault();
+      var f = e.target, btn = f.querySelector('button[type=submit]');
+      btn.disabled = true;
+      lfPost('/lfc', { action: 'clan_prefs', slots: lfPicked(f, 'slots'), modes: lfPicked(f, 'modes'), tz: lfTz() }).then(function () {
+        btn.disabled = false; err('[data-cl-manage-error]', null); btn.textContent = L.lfSaved; setTimeout(function () { btn.textContent = L.lfSave; }, 1600); lfRecruit(true);
+      }, function (x) { btn.disabled = false; err('[data-cl-manage-error]', x); });
+    });
+    q('[data-lf-sug]').addEventListener('click', function (e) {
+      var b = e.target.closest('[data-lf-report]');
+      if (!b || !window.confirm(L.lfReportAsk)) return;
+      b.disabled = true;
+      lfPost('/lfc/report', { player: b.getAttribute('data-lf-report'), reason: 'other' }).then(function () { b.textContent = L.clReported; }, function (x) { b.disabled = false; err('[data-cl-manage-error]', x); });
+    });
 
     /* the directory's match counts and online counts: fetched once per visit, and never in the way of the list */
     var actP = null;
@@ -1429,6 +1568,7 @@ var TCP_API = 'https://api.truecombat.eu';
             pickers();
           }
         }
+        lfRecruit(rank >= 2);
         if (rank === 3) {
           var n = mineC.nameChangeIn, t = mineC.tagChangeIn;
           q('[data-cl-change-note]').textContent = (n > 0 ? L.clNameIn.replace('{n}', days(n)) : L.clNameNow) + ' ' + (t > 0 ? L.clTagIn.replace('{n}', days(t)) : L.clTagNow);
@@ -1747,6 +1887,69 @@ var TCP_API = 'https://api.truecombat.eu';
     }, function () {});
   });
 
+  /* the account page: the looking-for-clan listing (after the clan card, before the notification switches) */
+  $all('[data-acct-clan]').forEach(function (card) {
+    var holder = document.createElement('div');
+    holder.className = 'server-card full acct-card lf-card-acct';
+    holder.id = 'lfc';
+    holder.hidden = true;
+    card.parentNode.insertBefore(holder, card.nextSibling);
+    var st = null;
+    function draw(msg, bad) {
+      var li = st.listing, why = lfWhy(st), on = li && li.active;
+      var pill = on ? '<span class="pill ok">' + L.lfListedPill + '</span>' : li ? '<span class="pill">' + L.lfExpiredPill + '</span>' : '';
+      var regionSel = '<select name="region">' + LF_REGIONS.map(function (r) {
+        return '<option value="' + r + '"' + ((li ? li.region : 'EU') === r ? ' selected' : '') + '>' + esc(L['clRegion_' + r]) + '</option>';
+      }).join('') + '</select>';
+      holder.innerHTML = '<header><h2>' + esc(L.lfTitle) + '</h2>' + pill + '</header><div class="acct-body">' +
+        '<p class="acct-hint">' + esc(L.lfIntro) + '</p>' +
+        (why ? '<p class="acct-hint">' + esc(why) + '</p>' :
+        (li ? '<p class="' + (on ? 'acct-hint' : 'acct-error') + '">' + esc((on ? L.lfUntil : L.lfExpired).replace('{d}', fmtDate(new Date(li.expires * 1000).toISOString()))) + '</p>' : '') +
+        (li && li.noteHidden ? '<p class="acct-error">' + esc(L.lfNoteHidden) + '</p>' : '') +
+        '<form class="lf-form" data-lf-form>' +
+        '<label class="acct-field"><span>' + esc(L.lfRegion) + '</span>' + regionSel + '</label>' +
+        '<fieldset class="lf-checks"><legend>' + esc(L.lfLangs) + '</legend>' + lfChecks('langs', LF_LANGS, li ? li.langs : [LF_LANGS.indexOf(lang) >= 0 ? lang : 'en'], function (k) { return L['clLang_' + k]; }, 3) + '</fieldset>' +
+        '<fieldset class="lf-checks"><legend>' + esc(L.lfTimes) + '</legend>' + lfChecks('slots', st.slots, li ? li.slots : [], function (k) { return L['lfSlot_' + k]; }) + '</fieldset>' +
+        '<fieldset class="lf-checks"><legend>' + esc(L.lfModes) + '</legend>' + lfChecks('modes', st.modes, li ? li.modes : [], function (k) { return L['lfMode_' + k]; }) + '</fieldset>' +
+        '<label class="acct-field"><span>' + esc(L.lfNote) + '</span><input name="note" maxlength="140" value="' + esc(li ? li.note : '') + '" placeholder="' + esc(L.lfNotePh) + '"></label>' +
+        '<p class="acct-row cl-actions"><button class="btn btn-play" type="submit">' + esc(li ? L.lfUpdate : L.lfList) + '</button>' +
+        (li ? '<button class="btn" type="button" data-lf-act="renew">' + esc(L.lfRenew) + '</button><button class="btn" type="button" data-lf-act="end">' + esc(L.lfEnd) + '</button>' : '') +
+        '</p></form>') +
+        '<p class="' + (bad ? 'acct-error' : 'acct-hint') + '" role="status">' + esc(msg || '') + '</p>' +
+        (st.clans && st.clans.length ? '<p><a class="btn" href="' + (/^(de|fr|pl)$/.test(lang) ? '../' : '') + 'clans">' + esc(L.lfSeeClans) + '</a></p>' : '') + '</div>';
+      /* the 3-language cap holds for the boxes already ticked */
+      var langs = holder.querySelectorAll('input[name="langs"]'), n = [].filter.call(langs, function (i) { return i.checked; }).length;
+      [].forEach.call(langs, function (i) { i.disabled = !i.checked && n >= 3; });
+    }
+    function send(body, ok) {
+      [].forEach.call(holder.querySelectorAll('button'), function (b) { b.disabled = true; });
+      lfPost('/lfc', body).then(function (d) { st = d; draw(ok); }, function (x) {
+        /* keep what the player typed: only the message and the buttons change */
+        var m = holder.querySelector('[role=status]');
+        m.className = 'acct-error'; m.textContent = x.message || String(x);
+        [].forEach.call(holder.querySelectorAll('button'), function (b) { b.disabled = false; });
+      });
+    }
+    holder.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var f = e.target;
+      send({ action: 'list', region: f.region.value, langs: lfPicked(f, 'langs'), slots: lfPicked(f, 'slots'), modes: lfPicked(f, 'modes'),
+             tz: lfTz(), note: f.note.value.trim() }, L.lfSaved);
+    });
+    holder.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-lf-act]');
+      if (!b) return;
+      var a = b.getAttribute('data-lf-act');
+      send({ action: a }, a === 'end' ? L.lfEnded : L.lfSaved);
+    });
+    acctFetch('/lfc').then(function (d) {
+      st = d;
+      if (d.problemCode === 'clan' || d.problemCode === 'banned') return;      /* in a clan already: nothing to list */
+      draw(); holder.hidden = false;
+      if (location.hash === '#lfc') holder.scrollIntoView();
+    }, function () {});
+  });
+
   /* ---------- servers page: who is looking for a squad right now ---------- */
   $all('[data-lfs]').forEach(function (box) {
     acctFetch('/lfs.json').then(function (d) {
@@ -1827,6 +2030,7 @@ var TCP_API = 'https://api.truecombat.eu';
       function extras(a) {      // badge, former names and "looking for a squad" under the name
         var html = teamHTML(a.team) ? '<p class="pf-team">' + teamHTML(a.team) + '</p>' : '';
         html += clanLineHTML(a.clan);
+        if (a.lookingForClan && !a.clan) html += '<p class="pf-lfc"><a href="' + (/^(de|fr|pl)$/.test(lang) ? '../' : '') + 'clans">' + esc(L.pfLfc) + '</a></p>';
         var b = badgesHTML(a.badges);
         if (b) html += '<p class="pf-badges">' + b + '</p>';
         if ((a.formerly || []).length) html += '<p class="acct-formerly">' + esc(L.acctFormerly.replace('{names}', a.formerly.join(', '))) + '</p>';

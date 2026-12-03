@@ -136,6 +136,9 @@ check("30-day rating line ends at today's figure", len(sp) == 30 and sp[-1] == c
 check("rating line starts at the pre-match rating", sp[0] == 1000, sp[:3])
 check("rating line moves with the matches", len(set(sp)) > 2, sp)
 check("roster rating once rated", c["byMember"][P["Ana"]]["rating"] is not None)
+sm = r2.account_summary([{"canonical": P["Ana"]}])
+check("account summary carries the rating once rated", sm[P["Ana"]]["rating"] == round(r2.player(P["Ana"])["rating"]))
+check("unrated players have no rating in the summary", store.account_summary([{"canonical": P["Ana"]}])[P["Ana"]]["rating"] is None)
 
 # a busy server: 10,000 matches, 50 clans, every page built in well under 2 s
 big = tcp_stats.StatsStore(str(tmp / "big.db"), min_matches=1, require_anticheat=False)
