@@ -57,7 +57,7 @@ Everything the bot says is written in `tcpbot/embeds.py` and the module that own
 | `/ask question` · `/appeal` | `/mod raid` · `/mod automod` |
 | `/chat message [server]` (when the bridge allows it) | `/clan migrate [apply]` · move the old teams into clans, once |
 | `/clan info [tag]` · `list` · `invite` · `join` · `apply` · `leave` | |
-| `/lfc status` · `renew` · `end` · `browse` | Looking for a clan (1.7.0, accounts 1.8.0): your listing and the clans that fit; `browse` shows officers the best listed players |
+| `/lfc status` · `renew` · `end` · `browse` (officers) | |
 
 Staff commands are hidden from members by default. Server owners can fine-tune
 who sees what under Server Settings → Integrations.
