@@ -45,7 +45,7 @@ import urllib.request
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
-VERSION = "1.7.2"
+VERSION = "1.8.0"
 STAFF_KEY_LINK_SECONDS = 600
 HERE = Path(__file__).resolve().parent
 STATIC = HERE / "static"
@@ -99,6 +99,8 @@ PERMS = {
     "anticheat": "admin",             # anti-cheat review queue
     "comments": "moderator",          # devlog comments on truecombat.eu: review, hide, remove, pause, pin, reply
     "comments.close": "admin",        # close or reopen comments on a whole devlog post
+    "logos": "moderator",             # clan logos on truecombat.eu: approve, reject, take down (accounts 1.7.0)
+    "logos.unlock": "admin",          # lift a clan's pause on sending logos early
     "duty": "trial",                  # go on duty: phone alerts for everything, not only urgent ones
     "2fa.reset": "owner",
 }
@@ -1924,11 +1926,11 @@ class Watchers:
     COLOURS = {"server_down": 0xD63B3B, "server_up": 0x4FBF7A, "suspicion": 0xD63B3B, "dodger": 0xD63B3B,
                "reports": 0xE7A73C, "mod_ban": 0x5B9BD5, "watch": 0xE7A73C, "appeal": 0x5B9BD5, "filter": 0xE7A73C,
                "teamkill": 0xE7A73C, "weekly": 0xFF9914, "bugreport": 0x9AA3B3, "backup": 0xD63B3B,
-               "comments": 0xE7A73C}
+               "comments": 0xE7A73C, "logos": 0xE7A73C}
     LINKS = {"suspicion": "player", "dodger": "player", "reports": "reports", "watch": "player", "appeal": "reports",
              "mod_ban": "bans", "filter": "chat", "teamkill": "player", "server_down": "health", "server_up": "health",
              "weekly": "weekly", "bugreport": "reports", "backup": "health",
-             "comments": "comments"}
+             "comments": "comments", "logos": "logos"}
 
     def alert_loop(self) -> None:
         import queue
@@ -2679,11 +2681,19 @@ class Operations:
         return token or str(self.cfg.get("accounts_token", "") or "")
 
     def comments_api(self, method: str, sub: str, body: dict | None = None, qs: dict | None = None) -> dict:
+        return self.accounts_api(method, "comments/" + sub, body, qs, what="Devlog comments", needs="1.3.0")
+
+    def logos_api(self, method: str, sub: str, body: dict | None = None, qs: dict | None = None, raw: bool = False):
+        return self.accounts_api(method, "clans/logos/" + sub, body, qs, what="Clan logos", needs="1.7.0", raw=raw)
+
+    def accounts_api(self, method: str, sub: str, body: dict | None = None, qs: dict | None = None, what: str = "The accounts link",
+                     needs: str = "1.3.0", raw: bool = False):
+        """The accounts service's /internal/<sub> (loopback only). raw: the answer's bytes, only when they are a PNG."""
         base = str(self.cfg.get("accounts_api", "http://127.0.0.1:8095")).rstrip("/")
         token = self.accounts_token()
         if not token:
-            raise ApiError(409, "Devlog comments are not connected yet (run install.sh accounts-link on the VPS).")
-        url = "%s/internal/comments/%s" % (base, sub)
+            raise ApiError(409, "%s are not connected yet (run install.sh accounts-link on the VPS)." % what)
+        url = "%s/internal/%s" % (base, sub)
         if qs:
             url += "?" + urllib.parse.urlencode({k: v for k, v in qs.items() if v not in (None, "")})
         data = json.dumps(body).encode() if body is not None else None
@@ -2691,14 +2701,21 @@ class Operations:
             "X-Accounts-Token": token, "User-Agent": "TCPStaff", "Content-Type": "application/json"})
         try:
             with urllib.request.urlopen(req, timeout=15) as r:
-                return json.loads(r.read().decode() or "{}")
+                data = r.read(4 * 1024 * 1024 + 1)
+                if raw:
+                    if len(data) > 4 * 1024 * 1024 or not data.startswith(b"\x89PNG\r\n\x1a\n"):
+                        raise ApiError(502, "The accounts service sent something that is not a PNG.")
+                    return data
+                return json.loads(data.decode() or "{}")
         except urllib.error.HTTPError as e:
             try:
                 msg = json.loads(e.read().decode()).get("error") or ""
             except (ValueError, OSError, AttributeError):
                 msg = ""
+            if e.code == 404 and raw:
+                raise ApiError(404, "That logo's picture is no longer kept.") from e
             if e.code == 404 and msg in ("", "Not found."):     # an old accounts service, or a token it does not know
-                msg = "The accounts service refused: it needs accounts 1.3.0 and the token from install.sh accounts-link."
+                msg = "The accounts service refused: it needs accounts %s and the token from install.sh accounts-link." % needs
             raise ApiError(e.code if 400 <= e.code < 500 else 502, msg or "The accounts service said: %s" % e.code) from e
         except (urllib.error.URLError, OSError, ValueError) as e:
             raise ApiError(502, "The accounts service did not answer.") from e
@@ -2720,6 +2737,27 @@ class Operations:
                         self.meta("comments_needs", str(n))
                 except ApiError as e:
                     log.debug("comments check: %s", e.message)
+            self.stop.wait(60)
+
+    def logos_loop(self) -> None:
+        """Every minute: one alert when more clan logos wait than before, and a reminder twice a day while one has
+        waited over 12 hours. Alerts carry no picture and no logo text."""
+        while not self.stop.is_set():
+            if self.accounts_token() and self.cfg.get("clan_logos", True):
+                try:
+                    st = self.logos_api("GET", "stale", qs={"hours": 12})
+                    n, old = int(st.get("pending") or 0), int(st.get("older") or 0)
+                    last = int(self.meta("logos_pending") or 0)
+                    if n > last:
+                        self.alert("logos", "Clan logos: %d waiting" % n, "Open Clan logos in the portal to approve or reject them.",
+                                   key="logos:%d" % n, window=600)
+                    if old:                                       # at most one reminder per 12 hours, however many wait
+                        self.alert("logos", "Clan logos: %d waiting over 12 hours" % old, "Clans are waiting on a decision. Open Clan logos in the portal.",
+                                   key="logos:stale", window=43200)
+                    if n != last:
+                        self.meta("logos_pending", str(n))
+                except ApiError as e:
+                    log.debug("logos check: %s", e.message)
             self.stop.wait(60)
 
     def comments_audit(self, who: dict, action: str, row: dict | None, detail: str = "") -> None:
@@ -3910,7 +3948,8 @@ class Portal(Moderation, Watchers, Operations, Overview, Casework, Team):
         loops = [(self.poll_loop, "poll"), (self.report_loop, "reports"), (self.ban_loop, "bans"),
                  (self.prune_loop, "prune"), (self.alert_loop, "alerts"), (self.suspicion_loop, "suspicion"),
                  (self.schedule_loop, "schedule"), (self.enforce_loop, "enforce"), (self.weekly_loop, "weekly"),
-                 (self.backup_loop, "backup"), (self.push_loop, "push"), (self.comments_loop, "comments")]
+                 (self.backup_loop, "backup"), (self.push_loop, "push"), (self.comments_loop, "comments"),
+                 (self.logos_loop, "logos")]
         for s in self.servers.values():
             loops.append((lambda s=s: self.chat_loop(s), "chat-" + s.key))
         for fn, name in loops:
@@ -4683,9 +4722,12 @@ def make_handler(portal: Portal):
                 self.send_header("Connection", "close")
             self.send_header("Content-Type", ctype)
             self.send_header("Content-Length", str(len(body)))
-            self.send_header("Cache-Control", "no-store")
+            mine = {k.lower() for k in (extra or {})}           # a header in extra replaces the default, never doubles it
+            if "cache-control" not in mine:
+                self.send_header("Cache-Control", "no-store")
             for k, v in SECURITY_HEADERS.items():
-                self.send_header(k, v)
+                if k.lower() not in mine:
+                    self.send_header(k, v)
             if secure_cookie:
                 self.send_header("Strict-Transport-Security", "max-age=31536000")
             for k, v in (extra or {}).items():
@@ -5635,6 +5677,57 @@ def make_handler(portal: Portal):
                 out = portal.comments_api("POST", "reply", {"parent": d.get("parent"), "text": d.get("text", ""),
                                                             "discord": s["discord_id"], "by": s["name"]})
                 portal.store.audit(s, "comment.reply", detail="on #%s: %s" % (d.get("parent"), str(d.get("text", ""))[:200]))
+                return self.json(out)
+            # clan logos (accounts service 1.7.0)
+            if route == "logos" and G:
+                self.need(s, "logos")
+                return self.json(portal.logos_api("GET", "queue"))
+            if route == "logos/stats" and G:
+                self.need(s, "logos")
+                return self.json(portal.logos_api("GET", "stale", qs={"hours": 12}))
+            if route == "logos/png" and G:
+                self.need(s, "logos")
+                lid, size = str(qs.get("id", "")), str(qs.get("size", "256"))
+                if not re.fullmatch(r"[0-9a-f]{32}", lid) or size not in ("512", "256", "128", "64", "32"):
+                    raise ApiError(400, "Bad logo.")
+                data = portal.logos_api("GET", "png", qs={"id": lid, "size": size}, raw=True)
+                return self.send(200, data, "image/png", {"Cache-Control": "private, max-age=300", "Content-Security-Policy": "default-src 'none'",
+                                                          "Content-Disposition": "inline"})
+            if route == "logos/clans" and G:
+                self.need(s, "logos")
+                rows = portal.accounts_api("GET", "clans/list", qs={"q": str(qs.get("q", ""))[:24]}, what="Clans", needs="1.6.0").get("clans", [])
+                return self.json({"clans": [{k: r.get(k) for k in ("id", "tag", "name", "state", "members", "reports", "hidden", "created", "logo")}
+                                            for r in rows if r.get("state") != "disbanded"]})
+            if route == "logos/clan" and G:
+                self.need(s, "logos")
+                cid = str(qs.get("id", ""))
+                if not cid.isdigit():
+                    raise ApiError(400, "Bad clan.")
+                return self.json(portal.logos_api("GET", "clan", qs={"id": cid}))
+            if route in ("logos/decide", "logos/revoke") and P:
+                self.need(s, "logos")
+                d = self.body_json()
+                reason = re.sub(r"[^a-z_]", "", str(d.get("reason") or ""))[:32]      # a reason id from the queue's list
+                note = re.sub(r"[\x00-\x1f\x7f]", " ", str(d.get("note") or ""))[:300].strip()
+                if route == "logos/decide":
+                    decision = str(d.get("decision", ""))
+                    if decision not in ("approve", "reject", "lock"):
+                        raise ApiError(400, "Unknown decision.")
+                    out = portal.logos_api("POST", "decide", {"id": str(d.get("id", ""))[:32], "decision": decision, "reason": reason or None,
+                                                              "note": note, "by": s["name"], "discord": s["discord_id"]})
+                    portal.store.audit(s, "logo." + decision, target=str(d.get("tag", ""))[:8],
+                                       detail=" · ".join(x for x in ("logo %s" % str(d.get("id", ""))[:32], reason, note) if x))
+                else:
+                    out = portal.logos_api("POST", "revoke", {"clan": d.get("clan"), "reason": reason, "note": note, "lock": bool(d.get("lock")),
+                                                              "by": s["name"], "discord": s["discord_id"]})
+                    portal.store.audit(s, "logo.revoke", target=str(d.get("tag", ""))[:8],
+                                       detail=" · ".join(x for x in (reason, "paused 30 days" if d.get("lock") else "", note) if x))
+                return self.json(out)
+            if route == "logos/unlock" and P:
+                self.need(s, "logos.unlock")
+                d = self.body_json()
+                out = portal.logos_api("POST", "unlock", {"clan": d.get("clan"), "by": s["name"]})
+                portal.store.audit(s, "logo.unlock", target=str(d.get("tag", ""))[:8])
                 return self.json(out)
             # website insights
             if route == "insights" and G:
