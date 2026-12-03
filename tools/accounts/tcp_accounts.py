@@ -44,11 +44,12 @@ import urllib.request
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
+import tcp_clans
 import tcp_comments
 import tcp_friends
 import tcp_webauthn as webauthn
 
-VERSION = "1.4.0"
+VERSION = "1.6.0"
 log = logging.getLogger("tcp-accounts")
 
 LINK_TAG = b"TrueCombat account link v1\n"
@@ -370,6 +371,8 @@ class Accounts:
         self.dirty.set()
         self.friends = tcp_friends.Friends(self, ApiError, ed25519_verify, key_id, display_name, now)
         self.comments = tcp_comments.Comments(self, ApiError, note_problem, account_pid, now)
+        self.clans = tcp_clans.Clans(self, ApiError, ed25519_verify, key_id, key_tag, skeleton, display_name, note_problem,
+                                     account_pid, now)
 
     # -- small helpers
     def limited(self, key: str, count: int, window: int) -> bool:
@@ -543,6 +546,7 @@ class Accounts:
         return self.account(acct["id"])
 
     def delete(self, acct: dict) -> None:
+        self.clans.forget(acct["id"])          # first, while the account row is there: the lead passes on, the roster updates
         with self.store.tx() as db:
             db.db.execute("UPDATE bans SET account=NULL WHERE account=?", (acct["id"],))   # a ban outlives the account
             for table, col in (("keys", "account"), ("names", "account"), ("links", "account"), ("name_history", "account"),
@@ -572,6 +576,7 @@ class Accounts:
             "lookingForSquad": {"until": a["lfs_until"], "note": a["lfs_note"]}, "weeklyReport": bool(a["weekly"]),
             "sanctions": self.store.all("SELECT kind, reason, created, until, lifted FROM bans WHERE account=?", (a["id"],)),
             "devlogComments": self.comments.export(a["id"]),
+            "clan": self.clans.export(a["id"]),
             "note": "Match stats are public and anonymous; see your profile or the stats service for them.",
         }
 
@@ -1074,6 +1079,8 @@ class Accounts:
             out["team"] = {"name": "Team Terminus", "role": self.team_role(a)}
         if (a["lfs_until"] or 0) > t:
             out["lookingForSquad"] = {"until": a["lfs_until"], "note": a["lfs_note"] or ""}
+        if self.clans.enabled():
+            out["clan"] = self.clans.of_account(a["id"])
         if a["show_discord"] and a["discord_name"]:
             out["discord"] = {"name": a["discord_name"],
                               "avatar": ("https://cdn.discordapp.com/avatars/%s/%s.png?size=128" % (a["discord_id"], a["discord_avatar"]))
@@ -1166,6 +1173,7 @@ class Accounts:
         out["sessions"] = self.store.x("DELETE FROM sessions WHERE created<?", (t - SESSION_DAYS * 86400,)).rowcount
         self.friends.purge(INACTIVE_DAYS)
         out["comments"] = self.comments.tidy()
+        out["clans"] = self.clans.tidy()
         # names of accounts with no sign-in and no linked-PC use for a year are released; the account stays
         idle = self.store.all("SELECT id, skeleton FROM accounts WHERE last_active<?", (t - INACTIVE_DAYS * 86400,))
         released = 0
@@ -1193,7 +1201,7 @@ class Accounts:
         """Writes the reserved list for local game servers and sends the aliases to the stats service."""
         done = []
         files = {"names.txt": self.reserved_txt(), "bans.txt": self.bans_txt(), "trusted.txt": self.trusted_txt(),
-                 "badges.txt": self.badges_txt()}
+                 "badges.txt": self.badges_txt(), "clans.txt": self.clans.clans_txt()}
         for folder in self.cfg.get("reserved_dirs", []):
             for fname, text in files.items():
                 done += self._write_list(folder, fname, text)
@@ -1317,6 +1325,13 @@ PREFIX = "/api/account"
 RETURN_TO = re.compile(r"/(?:(?:nl|de|fr|pl)/)?devlog-[a-z0-9][a-z0-9-]{0,79}(?:\.html)?")
 
 
+def _int_arg(v) -> int:
+    try:
+        return int(v or 0)
+    except (TypeError, ValueError):
+        return 0
+
+
 def make_handler(acc: Accounts):
     cfg = acc.cfg
     public = cfg.get("public_url", "http://127.0.0.1:%d" % cfg.get("port", 8095)).rstrip("/")
@@ -1428,6 +1443,7 @@ def make_handler(acc: Accounts):
             self.route("POST")
 
         def route(self, method: str) -> None:
+            self._body_read = False             # one handler serves every request on a kept-alive connection
             u = urllib.parse.urlsplit(self.path)
             path = u.path
             qs = {k: v[0] for k, v in urllib.parse.parse_qs(u.query).items()}
@@ -1440,7 +1456,7 @@ def make_handler(acc: Accounts):
                 fn = getattr(self, "%s_%s" % (method.lower(), sub.replace("/", "_").replace(".", "_")), None)
                 if not fn or not re.fullmatch(r"[a-z_/.]+", sub):
                     raise ApiError(404, "Not found.")
-                if method == "POST" and sub not in ("claim", "pair/start", "friends"):      # the launcher sends no Origin
+                if method == "POST" and sub not in ("claim", "pair/start", "friends", "clans"):      # the launcher sends no Origin
                     origin = self.headers.get("Origin")
                     if origin and origin.rstrip("/") not in (site, public):
                         raise ApiError(403, "Cross-site request refused.")
@@ -1572,6 +1588,9 @@ def make_handler(acc: Accounts):
         def post_friends(self, qs):
             self.json(acc.friends.call(self.body_json(2048), self.client_ip()))
 
+        def post_clans(self, qs):
+            self.json(acc.clans.call(self.body_json(4096), self.client_ip()))
+
         def post_pair_start(self, qs):
             d = self.body_json(2048)
             self.json(acc.pair_start(d.get("public", ""), d.get("t", ""), d.get("signature", ""), str(d.get("label", "")),
@@ -1675,6 +1694,27 @@ def make_handler(acc: Accounts):
             s = self.need_account()
             self.json(acc.comments.report(s, self.body_json()))
 
+        # -- clans: the website
+        def post_clan_act(self, qs):
+            s = self.need_account(True)
+            d = self.body_json(4096)
+            self.json(acc.clans.act(s["account"]["id"], str(d.get("action", "")), d.get("args") or {}))
+
+        def get_clan_me(self, qs):
+            s = self.need_account(False)
+            self.json(acc.clans.act(s["account"]["id"], "view", {}), extra={"Cache-Control": "no-store"})
+
+        def get_clans_json(self, qs):
+            self.json(acc.clans.directory(qs.get("q", ""), qs.get("region", ""), qs.get("recruit", ""),
+                                          _int_arg(qs.get("offset"))),
+                      extra={"Cache-Control": "public, max-age=60", "Access-Control-Allow-Origin": "*"})
+
+        def get_clan_json(self, qs):
+            s = self.session()
+            viewer = s["account"]["id"] if s and s.get("account") else None
+            self.json(acc.clans.public(qs.get("tag", ""), viewer),
+                      extra={"Cache-Control": "private, max-age=30"})      # members see more than visitors
+
         # -- public reads (cacheable)
         def get_profile(self, qs):
             p = acc.profile(qs.get("u", ""))
@@ -1705,6 +1745,8 @@ def make_handler(acc: Accounts):
                 raise ApiError(404, "Not found.")
             if path.startswith("/internal/comments/"):
                 return self.internal_comments(method, path[len("/internal/comments/"):], qs)
+            if path.startswith("/internal/clans/"):
+                return self.internal_clans(method, path[len("/internal/clans/"):], qs)
             if method == "GET" and path == "/internal/lookup":
                 a = acc.internal_lookup(qs.get("discord", ""), qs.get("name", ""), qs.get("pid", ""))
                 return self.json(a) if a else self.json({"error": "No such account."}, 404)
@@ -1734,6 +1776,21 @@ def make_handler(acc: Accounts):
                     if re.fullmatch(r"[0-9a-f]{40}", str(kid)):
                         acc.touch_key(str(kid))
                 return self.json({"ok": True})
+            raise ApiError(404, "Not found.")
+
+        def internal_clans(self, method, sub, qs):
+            cl = acc.clans
+            if method == "GET" and sub == "list":
+                return self.json(cl.staff_list(qs.get("q", ""), qs.get("state", "")))
+            if method == "GET" and sub == "clan":
+                return self.json(cl.staff_clan(qs.get("id", "")))
+            if method == "GET" and sub == "txt":
+                return self.send(200, cl.clans_txt().encode(), "text/plain; charset=utf-8")
+            if method == "POST" and sub == "staff":
+                return self.json(cl.staff_act(self.body_json()))
+            if method == "POST" and sub == "discord":        # the bot, for a Discord user
+                d = self.body_json(4096)
+                return self.json(cl.for_discord(str(d.get("discord", "")), str(d.get("action", "")), d.get("args") or {}))
             raise ApiError(404, "Not found.")
 
         def internal_comments(self, method, sub, qs):

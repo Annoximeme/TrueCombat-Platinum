@@ -10,7 +10,7 @@ Optional accounts for TrueCombat: Platinum. Nobody needs one to play. A player w
 
 `tcp_accounts.py` is the whole service: Python 3.10+ standard library, one SQLite file. Tests: `python3 test_accounts.py`
 (111 checks), `python3 test_accounts_more.py` (102 checks, everything added in 1.1.0), `python3 test_friends.py` and
-`python3 test_comments.py` (102 checks, devlog comments, 1.3.0); both need the `cryptography`
+`python3 test_comments.py` (102 checks, devlog comments, 1.3.0) and `python3 test_clans.py` (95 checks, clans, 1.6.0); these need the `cryptography`
 package to sign like the launcher, the service itself does not. Passkeys are verified by `tcp_webauthn.py` (standard
 library only: CBOR, P-256 ECDSA and the WebAuthn checks).
 
@@ -265,3 +265,41 @@ at the top of `tcp_comments.py`.
 
 Deploy: `install.sh install` (copies `tcp_comments.py`, makes `comments-token`), then `install.sh comments` (sets
 `site_root`, restarts), then the staff portal's `install.sh accounts-link`.
+
+## Clans (1.6.0)
+
+`tcp_clans.py`, same database and sign-in. Off until config `clans.enabled` is true (every player-facing clan route answers 404
+until then). Actions and routes are listed at the top of `tcp_clans.py`.
+
+* **A clan belongs to accounts.** One clan per account. Starting one needs a linked PC and 10 verified matches
+  (`clans.min_matches`), one new clan per 30 days. 30 members (`clans.max_members`), up to 5 officers.
+* **Name** 3 to 24 characters, **tag** 2 to 5 letters or digits, both matched by look-alike skeleton against live
+  clans, the reserved list (built in plus staff additions) and the name filter. Leaders change each once per 90 days;
+  a dropped name or tag stays with its clan for 30 days, a disbanded clan's for 30 days.
+* **Roles:** leader, officer, member, recruit (the first 7 days, or until an officer promotes). Officers invite, take
+  applications, edit settings, promote recruits and remove members and recruits; the leader also makes and demotes
+  officers, renames, retags, hands over and disbands (typing the clan name). A leader who leaves passes the lead to the
+  longest-serving officer, else member; a leader idle 30 days passes it to an active member. An empty clan disbands.
+* **Ways in:** invite by exact name, player id or friend code (7 days, 20 open per clan, 10 sent an hour), application
+  (3 open per player, 14 days, a 140-character note, 7 days before re-applying after a decline), or open join.
+  A player can block a clan: its invites never arrive and the inviter is not told.
+* **Rated play:** a member can play clan matches 72 hours after joining, and not within 7 days of leaving a clan
+  (`eligible`, `eligibleIn` on the roster, members only).
+* **Moderation:** reports on name, tag, description, emblem or conduct (10 a day). Reports from 3 established players
+  (the creation bar) hide that field until staff decide; a hidden tag also leaves `clans.txt`. Staff (portal,
+  `/internal/clans/*`): rename, retag, clear text, freeze (no roster or settings changes, no disband), unfreeze,
+  disband, remove a member, reserve words, unhide, close reports. Every change is in the clan's audit log (1 year).
+* **Game servers:** `clans.txt` next to `names.txt` in every `reserved_dirs` folder: `TCPCLANS1 <time>`, then
+  `<key tag> <clan id> <TAG> <colour 0-21> <role l|o|m|r>` per linked PC of every member. Banned accounts are left out.
+* **Launcher:** `POST /api/account/clans`, signed with the PC key like Friends (`TrueCombat clans v1`, fields `t`,
+  `public`, `action`, `args` as a JSON string up to 2 KB; the stamp must grow per PC; 5 minutes clock skew).
+* **Website:** `GET clans.json` (directory: `q`, `region`, `recruit`, `offset`), `GET clan.json?tag=`, `GET clan/me`,
+  `POST clan/act` (`{action, args}`, CSRF). Public rosters show accounts set to hidden as "Private member".
+* **Discord bot:** `POST /internal/clans/discord` `{discord, action, args}` acts for the account that Discord user
+  signs in with.
+* **Privacy:** deleting an account takes it out of its clan and removes its invites, applications, blocks and reports;
+  the audit log keeps the action under "deleted". `GET export` has a `clan` section. Closed invites and applications
+  go after 30 days, a disbanded clan's description and emblem after 90.
+
+Deploy: `install.sh install` (now also copies `tcp_clans.py`; tables are added on start), then set
+`"clans": {"enabled": true}` when the website and launcher pages are live. Needs Gianni's typed go.
