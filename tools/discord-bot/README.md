@@ -57,6 +57,7 @@ Everything the bot says is written in `tcpbot/embeds.py` and the module that own
 | `/ask question` · `/appeal` | `/mod raid` · `/mod automod` |
 | `/chat message [server]` (when the bridge allows it) | `/clan migrate [apply]` · move the old teams into clans, once |
 | `/clan info [tag]` · `list` · `invite` · `join` · `apply` · `leave` | |
+| `/lfc status` · `renew` · `end` · `browse` (officers) | |
 
 Staff commands are hidden from members by default. Server owners can fine-tune
 who sees what under Server Settings → Integrations.
@@ -204,6 +205,25 @@ a clan with its name and tag when both pass the checks, members with an account 
 the clan's log, and members without an account get a DM with 30 days to make one. Then set `teams.closed` to true: the
 old `/team` commands take no new teams or players, while scrims and tournaments keep using the old teams until clan
 matches open. New clan logos waiting for review are announced to staff by the staff portal (1.8.0), not by the bot.
+
+## Service alerts and clan notifications (1.7.0, needs accounts 1.8.0)
+
+**Service alerts.** Every minute the bot reads the account service's watchdog (`GET /internal/health/events`) and posts
+new problems, reminders and recoveries in `channels.health` (else `channels.staff`); more than five at once become one
+summary. The first run starts from now and never replays old events. `/health now` shows every check; `/health dm on`
+sends a staff member critical alerts and their recoveries by DM (at most one per 2 minutes). The watchdog decides what
+is worth an alert, so restarting the bot never repeats or loses one. Each alert links to Health in the staff portal.
+
+**Clan notifications by DM.** Every 30 seconds the bot asks `GET /internal/clan-events/dm` which clan events to send:
+invites, applications and their answers, role changes, a new leader, a disbanded clan, logo decisions (with the
+reason) and details hidden by reports. The account service has already applied each player's switches (account page,
+"Clan notifications"), a 2-minute cooldown, 10 DMs a day and a 1-hour limit, and grouped the rows, so a burst arrives
+as one message with one button to the right page. The bot reports back with `POST /internal/clan-events/sent`; a player
+whose DMs are closed gets nothing for a week, and other Discord errors wait 10 minutes. Removals never say who did it.
+
+`/clan` also shows the clan's record from the stats service (needs stats with accounts 1.8.0): matches together, the last 30 days, the win rate, the average member rating and the 5 most recent results with links to the match pages. Without the stats service the card shows as before.
+
+`/lfc` (looking for a clan): `status` shows your listing and the 3 recruiting clans that fit you best, `renew` keeps it up for another 30 days, `end` takes you off the list, and `browse` shows a clan's leader and officers the 10 best listed players with their fit, region, languages, rating and note. A listing is set up on truecombat.eu/account, because play times need the player's own time zone. Everything is private to the person who asked.
 
 ## Staff portal commands (1.4.0)
 

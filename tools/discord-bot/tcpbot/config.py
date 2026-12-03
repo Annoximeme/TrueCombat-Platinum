@@ -57,6 +57,8 @@ DEFAULTS: dict = {
         "support": 0,
         # One live list of players looking for a squad (from player accounts); empty = off
         "lfs": 0,
+        # Service alerts from the account service's watchdog: clans, logos, disk (private; defaults to staff)
+        "health": 0,
     },
     "servers": [
         {

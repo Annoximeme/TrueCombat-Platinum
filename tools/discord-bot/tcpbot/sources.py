@@ -117,6 +117,10 @@ class StatsAPI:
     async def servers(self):
         return await self._get("/servers.json", ttl=20)
 
+    async def clan(self, tag: str):
+        """A clan's record from verified matches (stats 1.8.0, fed by accounts 1.8.0). None when it has none yet."""
+        return await self._get("/clan.json", {"tag": str(tag)[:8].upper()}, ttl=120)
+
     async def leaderboard(self, sort="rating", period="all", limit=10, fresh=False, since="", until=""):
         params = {"sort": sort, "period": period, "limit": limit}
         if since:
@@ -229,6 +233,20 @@ class AccountsAPI:
 
     async def bans(self) -> list[dict]:
         return (await self._call("GET", "/internal/bans")).get("bans", [])
+
+    async def health(self) -> dict:
+        """The accounts watchdog (accounts 1.8.0): every check's state and the last week's events."""
+        return await self._call("GET", "/internal/health")
+
+    async def health_events(self, after: int) -> dict:
+        return await self._call("GET", "/internal/health/events?after=%d&limit=50" % max(0, int(after)))
+
+    async def clan_dm_batch(self) -> dict:
+        """Clan notifications to send by DM now (accounts 1.8.0), already filtered and grouped per player."""
+        return await self._call("GET", "/internal/clan-events/dm?limit=50")
+
+    async def clan_dm_sent(self, sent: list, closed: list) -> dict:
+        return await self._call("POST", "/internal/clan-events/sent", {"sent": list(sent), "closed": list(closed)})
 
     async def clan_of_player(self, pid: str) -> dict | None:
         """The clan on a player's public profile (accounts 1.7.4+): tag, showTag, name, colour, logo, role.
