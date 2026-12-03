@@ -107,7 +107,7 @@ Dit is het nuttigste wat je voor de game kunt doen. Een rapport dat je verstuurt
 
 ## Beveiliging
 
-We hebben onze beveiligingsmaatregelen in deze update aangescherpt en uitgebreid. Zoals altijd gaan we niet in detail in op hoe.
+De launcher controleert joinlinks en updatebestanden nu strikt voordat hij ze gebruikt, en voicechat aanvaardt alleen nog correcte spraakgegevens.
 
 ## Fixes
 

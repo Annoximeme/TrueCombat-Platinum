@@ -63,7 +63,7 @@ We hebben de botwijzigingen getest in vergelijkende matches tegen 0.36.0 op alle
 
 Bij een stemming over de kaart worden nu alleen kaarten uit de eigen rotatie van de server aangeboden, en een stemming breekt de modusrotatie van een server niet meer. Het aantal stemmingen dat elke speler mag starten, blijft nu ook bewaard na een herstart van de kaart.
 
-Daarnaast hebben we onze beveiligingsmaatregelen aangescherpt en uitgebreid.
+Daarnaast is inloggen op een officiële server strenger, en een ban blijft gelden als een speler opnieuw verbindt.
 
 ## De launcher
 
