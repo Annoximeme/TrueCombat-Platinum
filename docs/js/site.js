@@ -11,6 +11,7 @@
      [data-compare] [data-post-filter] [data-copy-link]   devlog sliders, topic filter and copy-link button
      [data-post] [data-rate] [data-post-stat]             devlog reads and star ratings (tools/server-bridge/tcp_devlog.py, no cookies)
      [data-cmt] [data-post-cmts]                          devlog comments and comment counts (tools/accounts/tcp_comments.py)
+     [data-clans] [data-acct-clan]                       clan directory and pages, the account page's clan card (tools/accounts/tcp_clans.py)
      [data-search-open]           opens the site search (also Ctrl+K and /), index in js/search-<lang>.json
    Every page also sends one cookie-free page view, and download clicks, to tools/server-bridge/tcp_insights.py
    (no cookies, nothing stored in the browser; skipped for Global Privacy Control and Do Not Track).
@@ -172,6 +173,43 @@ var TCP_API = 'https://api.truecombat.eu';
       cmErr400: 'Controleer je reactie: minstens 2 en hoogstens 1.000 tekens.', cmErr403: 'Dat kan nu niet met jouw account.', cmErr409: 'Dat kan niet meer. Vernieuw de pagina en probeer opnieuw.', cmErr429: 'Even rustig aan. Probeer het zo meteen opnieuw.'
     }
   };
+  /* clan pages (clans.html, the clan card on the account page) */
+  Object.assign(DICT.en, {
+    clAccept: 'Accept', clDecline: 'Decline', clBlock: 'Block clan', clBlockAsk: 'Block this clan? Its invites will no longer reach you.',
+    clWithdraw: 'Withdraw', clApply: 'Apply', clApplied: 'Application sent. The clan officers will see it on their clan page.',
+    clJoin: 'Join the clan', clLeave: 'Leave the clan', clLeaveAsk: 'Leave this clan? You can join another one, but clan matches stay locked for 7 days.',
+    clSignIn: 'Sign in to join', clReport: 'Report', clReported: 'Thanks. Our team will take a look.',
+    clMembersN: '{n} members', clMembers1: '1 member', clInvitesN: 'You have {n} clan invites waiting.', clInvites1: 'You have a clan invite waiting.', clReadyInD: 'Ready in {n} days', clNone: 'You are not in a clan yet.', clFind: 'Find a clan',
+    clCreateReady: 'Ready', clCreateLocked: 'Not yet', clFrozen: 'This clan is under review by our team. Its roster and settings are locked for now.',
+    clNoDesc: 'This clan has not written a description yet.', clPrivate: 'Private member', clReady: 'Ready', clReadyIn: 'Ready in {n} h',
+    clMakeMember: 'Make member', clMakeOfficer: 'Make officer', clDemote: 'Demote', clHandover: 'Make leader',
+    clHandoverAsk: 'Make {name} the clan leader? You become an officer.', clKick: 'Remove', clKickAsk: 'Remove {name} from the clan?',
+    clNoApps: 'No open applications.', clNoInvites: 'No open invites.', clExpires: 'until {d}',
+    clNameIn: 'The name can change again in {n} days.', clNameNow: 'The name can change now.', clTagIn: 'The tag can change again in {n} days.', clTagNow: 'The tag can change now.',
+    clColourN: 'Colour {n}', clShapeN: 'Shape {n}', clIconN: 'Icon {n}',
+    clRole_leader: 'Leader', clRole_officer: 'Officer', clRole_member: 'Member', clRole_recruit: 'Recruit',
+    clRecruit_open: 'Open to join', clRecruit_apply: 'Taking applications', clRecruit_invite: 'Invite only',
+    clRegion_EU: 'Europe', clRegion_NA: 'North America', clRegion_SA: 'South America', clRegion_AS: 'Asia', clRegion_OC: 'Oceania', clRegion_AF: 'Africa',
+    clLang_en: 'English', clLang_nl: 'Dutch', clLang_de: 'German', clLang_fr: 'French', clLang_pl: 'Polish', clLang_es: 'Spanish', clLang_it: 'Italian', clLang_pt: 'Portuguese', clLang_other: 'Other'
+  });
+  Object.assign(DICT.nl, {
+    clAccept: 'Accepteren', clDecline: 'Weigeren', clBlock: 'Clan blokkeren', clBlockAsk: 'Deze clan blokkeren? Zijn uitnodigingen bereiken je dan niet meer.',
+    clWithdraw: 'Intrekken', clApply: 'Aanmelden', clApplied: 'Aanmelding verstuurd. De officieren van de clan zien ze op hun clanpagina.',
+    clJoin: 'Word lid', clLeave: 'Clan verlaten', clLeaveAsk: 'Deze clan verlaten? Je kunt bij een andere clan, maar clanwedstrijden blijven 7 dagen op slot.',
+    clSignIn: 'Meld je aan om mee te doen', clReport: 'Melden', clReported: 'Bedankt. Ons team kijkt ernaar.',
+    clMembersN: '{n} leden', clMembers1: '1 lid', clInvitesN: 'Er wachten {n} clanuitnodigingen op je.', clInvites1: 'Er wacht een clanuitnodiging op je.', clReadyInD: 'Klaar over {n} dagen', clNone: 'Je zit nog niet in een clan.', clFind: 'Zoek een clan',
+    clCreateReady: 'Klaar', clCreateLocked: 'Nog niet', clFrozen: 'Ons team bekijkt deze clan. De ledenlijst en instellingen liggen voorlopig vast.',
+    clNoDesc: 'Deze clan heeft nog geen beschrijving.', clPrivate: 'Besloten lid', clReady: 'Klaar', clReadyIn: 'Klaar over {n} u',
+    clMakeMember: 'Maak lid', clMakeOfficer: 'Maak officier', clDemote: 'Degraderen', clHandover: 'Maak leider',
+    clHandoverAsk: '{name} clanleider maken? Jij wordt officier.', clKick: 'Verwijderen', clKickAsk: '{name} uit de clan verwijderen?',
+    clNoApps: 'Geen open aanmeldingen.', clNoInvites: 'Geen open uitnodigingen.', clExpires: 'tot {d}',
+    clNameIn: 'De naam kan over {n} dagen weer veranderen.', clNameNow: 'De naam kan nu veranderen.', clTagIn: 'De tag kan over {n} dagen weer veranderen.', clTagNow: 'De tag kan nu veranderen.',
+    clColourN: 'Kleur {n}', clShapeN: 'Vorm {n}', clIconN: 'Symbool {n}',
+    clRole_leader: 'Leider', clRole_officer: 'Officier', clRole_member: 'Lid', clRole_recruit: 'Rekruut',
+    clRecruit_open: 'Vrij toegankelijk', clRecruit_apply: 'Aanmelden mogelijk', clRecruit_invite: 'Alleen op uitnodiging',
+    clRegion_EU: 'Europa', clRegion_NA: 'Noord-Amerika', clRegion_SA: 'Zuid-Amerika', clRegion_AS: 'Azië', clRegion_OC: 'Oceanië', clRegion_AF: 'Afrika',
+    clLang_en: 'Engels', clLang_nl: 'Nederlands', clLang_de: 'Duits', clLang_fr: 'Frans', clLang_pl: 'Pools', clLang_es: 'Spaans', clLang_it: 'Italiaans', clLang_pt: 'Portugees', clLang_other: 'Anders'
+  });
   /* German, French and Polish strings arrive in js/lang-<code>.js (window.TCP_L); English fills any gap */
   var L = Object.assign({}, DICT.en, DICT[lang] || window.TCP_L || {});
 
@@ -1106,6 +1144,290 @@ var TCP_API = 'https://api.truecombat.eu';
       err('[data-acct-delete-error]', null);
       post('/delete', { confirm: e.target.confirm.value }).then(function () { location.replace('./'); }, function (x) { err('[data-acct-delete-error]', x); });
     });
+  });
+
+  /* ---------- clans: directory, clan pages, your clan (tools/accounts/tcp_clans.py) ---------- */
+  /* The clan palette and emblem parts. The game (tcp_clans.h) and the launcher draw the same 22 colours by index. */
+  var CLAN_COLOURS = ['#e8ecf1', '#f05f5f', '#7bd680', '#f4d05c', '#73a3fa', '#61d1f2', '#db80eb', '#b9c0ca', '#ff9e2e', '#9aa3ad', '#59c08f',
+    '#c9a76a', '#4f8ad8', '#e0607e', '#9b7be8', '#3fb8b0', '#d9e36a', '#ff7aa8', '#8fd1ff', '#c47b4f', '#5fd6c3', '#ffd9a0'];
+  var EMB_SHAPES = ['M8 4H56L60 8V40Q60 58 32 66Q4 58 4 40V8Z', 'M32 3A31 31 0 1 1 31.9 3Z', 'M32 2L60 18V50L32 66L4 50V18Z', 'M32 2L62 34L32 66L2 34Z',
+    'M6 6H58V62H6Z', 'M4 6H60V44L32 66L4 44Z', 'M32 2L41 12H56V27L62 34L56 41V56H41L32 66L23 56H8V41L2 34L8 27V12H23Z', 'M20 3H44L61 20V48L44 65H20L3 48V20Z'];
+  var EMB_ICONS = [
+    'M36 14L22 36H31L27 54L43 30H34L38 14Z', 'M32 16L37 29H51L40 38L44 51L32 43L20 51L24 38L13 29H27Z',
+    'M32 18L48 50H16Z', 'M32 16A18 18 0 1 0 32.1 16ZM32 25A9 9 0 1 1 31.9 25Z', 'M28 16H36V30H50V38H36V52H28V38H14V30H28Z',
+    'M18 18L32 30L46 18V28L32 40L18 28ZM18 32L32 44L46 32V42L32 54L18 42Z', 'M32 14L50 34L32 54L14 34Z', 'M20 18H44V26H36V50H28V26H20Z',
+    'M32 14C42 24 48 30 48 38A16 16 0 0 1 16 38C16 30 22 24 32 14Z', 'M18 46L32 16L46 46L32 38Z', 'M16 30H48V38H16ZM28 18H36V50H28Z',
+    'M24 16H40L46 30L32 54L18 30Z', 'M32 15L35 31L50 34L35 37L32 53L29 37L14 34L29 31Z', 'M16 20H48L40 34L48 48H16L24 34Z',
+    'M32 16A18 18 0 0 1 32 52A12 12 0 0 0 32 16Z', 'M18 50L30 18H34L46 50H38L32 32L26 50Z', 'M20 16H44V24L28 44H44V52H20V44L36 24H20Z',
+    'M32 16L36 26H46L38 33L41 44L32 37L23 44L26 33L18 26H28ZM24 48H40V54H24Z', 'M17 24L32 14L47 24V44L32 54L17 44Z',
+    'M22 16H42V22H35V46H42V52H22V46H29V22H22Z', 'M18 34A14 14 0 0 1 46 34H40A8 8 0 0 0 24 34ZM29 34H35V52H29Z',
+    'M16 40L26 18L32 30L38 18L48 40Z', 'M32 16L46 30H38V52H26V30H18Z', 'M20 20L44 44M44 20L20 44', 'M18 22H46V30H18ZM18 38H46V46H18Z'];
+  function clanColour(i) { return CLAN_COLOURS[i] || CLAN_COLOURS[0]; }
+  function emblemSVG(e, size) {
+    if (!e) return '<span class="cl-emb cl-emb-none" aria-hidden="true"></span>';
+    var shape = EMB_SHAPES[e.shape] || EMB_SHAPES[0], icon = EMB_ICONS[e.icon] || EMB_ICONS[0], c2 = clanColour(e.c2);
+    var stroke = e.icon === 23 ? ' fill="none" stroke="' + c2 + '" stroke-width="6" stroke-linecap="square"' : ' fill="' + c2 + '" fill-rule="evenodd"';
+    return '<svg class="cl-emb" width="' + size + '" height="' + Math.round(size * 68 / 64) + '" viewBox="0 0 64 68" aria-hidden="true">' +
+      '<path d="' + shape + '" fill="' + clanColour(e.c1) + '" stroke="rgba(255,255,255,.28)" stroke-width="1.5"/><path d="' + icon + '"' + stroke + '/></svg>';
+  }
+  function tagHTML(c) { return c.showTag === false ? '' : '<span class="cl-tag" style="color:' + clanColour(c.colour) + '">[' + esc(c.tag) + ']</span>'; }
+  function clanUrl(tag) { return 'clans?tag=' + encodeURIComponent(tag); }
+  function membersN(n) { return (n === 1 ? L.clMembers1 : L.clMembersN).replace('{n}', n); }
+  function days(sec) { return Math.max(1, Math.ceil(sec / 86400)); }
+  function clanAct(action, args) {
+    return acctFetch('/me').then(function (me) {
+      return acctFetch('/clan/act', { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-CSRF': me.csrf || '' },
+        body: JSON.stringify({ action: action, args: args || {} }) });
+    });
+  }
+
+  $all('[data-clans]').forEach(function (root) {
+    function q(sel) { return root.querySelector(sel); }
+    function err(sel, e) { var el = q(sel); if (!el) return; el.textContent = e ? (e.message || String(e)) : ''; el.hidden = !e; }
+    var params = new URLSearchParams(location.search), tag = (params.get('tag') || '').toUpperCase();
+    var view = null, signedIn = false, dirOffset = 0;
+
+    function off() { ['[data-cl-dir]', '[data-cl-page]', '[data-cl-mine]', '[data-cl-search]', '[data-cl-missing]'].forEach(function (s) { q(s).hidden = true; }); q('[data-cl-off]').hidden = false; }
+
+    /* the signed-in player's own clan, invites, applications and the create form */
+    function mine() {
+      return acctFetch('/clan/me').then(function (v) {
+        view = v; signedIn = true;
+        var box = q('[data-cl-mine]');
+        box.hidden = !!tag && !v.invites.length && !(v.clan && v.clan.tag !== tag);
+        var c = v.clan;
+        q('[data-cl-my-clan]').hidden = !c;
+        if (c) {
+          q('[data-cl-my-role]').textContent = L['clRole_' + c.role];
+          q('[data-cl-my-emblem]').innerHTML = emblemSVG(c.emblem, 36);
+          q('[data-cl-my-name]').innerHTML = tagHTML(c) + ' ' + esc(c.name);
+          q('[data-cl-my-open]').href = clanUrl(c.tag);
+        }
+        q('[data-cl-invites]').hidden = !v.invites.length;
+        q('[data-cl-invite-list]').innerHTML = v.invites.map(function (i) {
+          return '<li>' + emblemSVG(i.emblem, 28) + ' <a href="' + clanUrl(i.tag) + '">' + tagHTML(i) + ' ' + esc(i.name) + '</a> <span class="muted">' + membersN(i.members) + '</span>' +
+            '<span class="cl-btns"><button type="button" class="btn btn-play" data-cl-do="accept_invite" data-cl-clan="' + esc(i.tag) + '">' + L.clAccept + '</button>' +
+            '<button type="button" class="btn" data-cl-do="decline_invite" data-cl-clan="' + esc(i.tag) + '">' + L.clDecline + '</button>' +
+            '<button type="button" class="btn" data-cl-do="block" data-cl-clan="' + esc(i.tag) + '" data-cl-confirm="' + esc(L.clBlockAsk) + '">' + L.clBlock + '</button></span></li>';
+        }).join('');
+        q('[data-cl-applied]').hidden = !v.applications.length;
+        q('[data-cl-applied-list]').innerHTML = v.applications.map(function (i) {
+          return '<li>' + emblemSVG(i.emblem, 28) + ' <a href="' + clanUrl(i.tag) + '">' + tagHTML(i) + ' ' + esc(i.name) + '</a>' +
+            '<span class="cl-btns"><button type="button" class="btn" data-cl-do="withdraw" data-cl-clan="' + esc(i.tag) + '">' + L.clWithdraw + '</button></span></li>';
+        }).join('');
+        var create = q('[data-cl-create]'), why = v.canCreate === true ? '' : (v.canCreate || '');
+        create.hidden = !!c || !!tag;
+        q('[data-cl-create-state]').textContent = why ? L.clCreateLocked : L.clCreateReady;
+        q('[data-cl-create-why]').textContent = why;
+        q('[data-cl-create-why]').hidden = !why;
+        q('[data-cl-create-form] button[type=submit]').disabled = !!why;
+        return v;
+      }, function (e) {
+        if (e.status === 404) throw e;                       /* clans are not open yet */
+        signedIn = false; view = null;                       /* signed out, or no account: the directory still works */
+        return null;
+      });
+    }
+
+    /* the directory */
+    function directory(more) {
+      var f = q('[data-cl-search]');
+      if (!more) dirOffset = 0;
+      var qs = '?q=' + encodeURIComponent(f.q.value.trim()) + '&region=' + f.region.value + '&recruit=' + f.recruit.value + '&offset=' + dirOffset;
+      return acctFetch('/clans.json' + qs).then(function (d) {
+        q('[data-cl-dir]').hidden = false;
+        var html = d.clans.map(function (c) {
+          return '<a class="cl-card" href="' + clanUrl(c.tag) + '" style="--cl:' + clanColour(c.colour) + '">' + emblemSVG(c.emblem, 56) +
+            '<span class="cl-card-txt"><b>' + tagHTML(c) + ' ' + esc(c.name) + '</b><small>' + esc(L['clRegion_' + c.region] || c.region) + ' · ' +
+            membersN(c.members) + '</small><em class="cl-rec cl-rec-' + c.recruit + '">' + L['clRecruit_' + c.recruit] + '</em></span></a>';
+        }).join('');
+        var grid = q('[data-cl-grid]');
+        grid.innerHTML = more ? grid.innerHTML + html : html;
+        q('[data-cl-empty]').hidden = !!grid.innerHTML;
+        q('[data-cl-more]').hidden = !d.more;
+        dirOffset += d.clans.length;
+      });
+    }
+
+    /* one clan's page */
+    function page() {
+      return acctFetch('/clan.json?tag=' + encodeURIComponent(tag)).then(function (c) {
+        var mineC = view && view.clan && view.clan.tag === c.tag ? view.clan : null, me = mineC ? mineC.role : '';
+        var rank = { leader: 3, officer: 2, member: 1, recruit: 0 }[me];
+        document.title = '[' + c.tag + '] ' + c.name + ' · TrueCombat: Platinum';
+        q('[data-cl-back]').hidden = false;
+        q('[data-cl-eyebrow]').innerHTML = emblemSVG(c.emblem, 44) + ' ' + tagHTML(c);
+        q('[data-cl-title]').textContent = c.name;
+        q('[data-cl-lede]').textContent = c.frozen ? L.clFrozen : '';
+        q('[data-cl-lede]').hidden = !c.frozen;
+        q('[data-cl-search]').hidden = true;
+        q('[data-cl-page]').hidden = false;
+        q('[data-cl-recruit]').textContent = L['clRecruit_' + c.recruit];
+        q('[data-cl-desc]').textContent = c.description || L.clNoDesc;
+        q('[data-cl-region]').textContent = L['clRegion_' + c.region] || c.region;
+        q('[data-cl-lang]').textContent = L['clLang_' + c.lang] || c.lang;
+        q('[data-cl-count]').textContent = String(c.members);
+        q('[data-cl-founded]').textContent = fmtDate(new Date(c.created * 1000).toISOString());
+        q('[data-cl-roster-count]').textContent = membersN(c.members);
+
+        /* visitor and member actions */
+        var acts = [];
+        if (mineC) acts.push('<button type="button" class="btn" data-cl-do="leave">' + L.clLeave + '</button>');
+        else if (signedIn && !view.clan) {
+          if (c.recruit === 'open') acts.push('<button type="button" class="btn btn-play" data-cl-do="join">' + L.clJoin + '</button>');
+          if (c.recruit === 'apply' && !view.applications.some(function (a) { return a.tag === c.tag; })) acts.push('<button type="button" class="btn btn-play" data-cl-apply>' + L.clApply + '</button>');
+        } else if (!signedIn) acts.push('<a class="btn btn-play" href="account">' + L.clSignIn + '</a>');
+        if (signedIn && !mineC) acts.push('<button type="button" class="btn" data-cl-report>' + L.clReport + '</button>');
+        if (signedIn && !mineC) acts.push('<button type="button" class="btn" data-cl-do="block" data-cl-clan="' + esc(c.tag) + '" data-cl-confirm="' + esc(L.clBlockAsk) + '">' + L.clBlock + '</button>');
+        q('[data-cl-actions]').innerHTML = acts.join(' ');
+
+        /* roster: members see clan-match eligibility; officers and the leader get tools */
+        q('[data-cl-elig-h]').hidden = !mineC;
+        q('[data-cl-tools-h]').hidden = !(rank >= 2);
+        var roster = mineC ? mineC.roster : c.roster;
+        q('[data-cl-roster]').innerHTML = roster.map(function (m) {
+          var who = m.pid ? '<a href="player?id=' + esc(m.pid) + '">' + esc(m.name) + '</a>' : '<span class="muted">' + esc(L.clPrivate) + '</span>';
+          var tools = '';
+          if (rank >= 2 && m.pid && m.pid !== mineC.you) {
+            var r = { leader: 3, officer: 2, member: 1, recruit: 0 }[m.role];
+            if (m.role === 'recruit') tools += '<button type="button" class="btn" data-cl-do="promote" data-cl-member="' + esc(m.pid) + '">' + L.clMakeMember + '</button>';
+            if (rank === 3 && m.role === 'member') tools += '<button type="button" class="btn" data-cl-do="promote" data-cl-member="' + esc(m.pid) + '">' + L.clMakeOfficer + '</button>';
+            if (rank === 3 && m.role === 'officer') tools += '<button type="button" class="btn" data-cl-do="demote" data-cl-member="' + esc(m.pid) + '">' + L.clDemote + '</button>';
+            if (rank === 3 && m.role !== 'leader') tools += '<button type="button" class="btn" data-cl-do="handover" data-cl-member="' + esc(m.pid) + '" data-cl-confirm="' + esc(L.clHandoverAsk.replace('{name}', m.name)) + '">' + L.clHandover + '</button>';
+            if (r < rank) tools += '<button type="button" class="btn" data-cl-do="kick" data-cl-member="' + esc(m.pid) + '" data-cl-confirm="' + esc(L.clKickAsk.replace('{name}', m.name)) + '">' + L.clKick + '</button>';
+          }
+          return '<tr><td>' + who + '</td><td><span class="cl-role cl-role-' + m.role + '">' + L['clRole_' + m.role] + '</span></td><td>' + fmtDate(new Date(m.joined * 1000).toISOString()) + '</td>' +
+            (mineC ? '<td>' + (m.eligible ? '<span class="pill ok">' + L.clReady + '</span>' : '<span class="muted">' + (m.eligibleIn > 172800 ? L.clReadyInD.replace('{n}', days(m.eligibleIn)) : L.clReadyIn.replace('{n}', Math.ceil(m.eligibleIn / 3600))) + '</span>') + '</td>' : '') +
+            (rank >= 2 ? '<td class="cl-tools">' + tools + '</td>' : '') + '</tr>';
+        }).join('');
+
+        /* officers: recruiting and settings; the leader: name, tag, disband */
+        q('[data-cl-manage]').hidden = !(rank >= 2);
+        q('[data-cl-settings]').hidden = !(rank >= 2);
+        q('[data-cl-leader]').hidden = rank !== 3;
+        if (rank >= 2) {
+          q('[data-cl-apps]').innerHTML = (mineC.applications || []).map(function (a) {
+            return '<li><a href="player?id=' + esc(a.pid) + '">' + esc(a.name) + '</a> <span class="muted">' + esc(a.note || '') + '</span><span class="cl-btns">' +
+              '<button type="button" class="btn btn-play" data-cl-do="accept_app" data-cl-member="' + esc(a.pid) + '">' + L.clAccept + '</button>' +
+              '<button type="button" class="btn" data-cl-do="decline_app" data-cl-member="' + esc(a.pid) + '">' + L.clDecline + '</button></span></li>';
+          }).join('') || '<li class="muted">' + L.clNoApps + '</li>';
+          q('[data-cl-out]').innerHTML = (mineC.invitesOut || []).map(function (i) {
+            return '<li>' + esc(i.name) + ' <span class="muted">' + L.clExpires.replace('{d}', fmtDate(new Date(i.expires * 1000).toISOString())) + '</span><span class="cl-btns">' +
+              '<button type="button" class="btn" data-cl-do="uninvite" data-cl-who="' + esc(i.pid) + '">' + L.clWithdraw + '</button></span></li>';
+          }).join('') || '<li class="muted">' + L.clNoInvites + '</li>';
+          var ef = q('[data-cl-edit-form]');
+          if (!ef.dataset.loaded) {
+            ef.dataset.loaded = '1';
+            ef.description.value = mineC.description || '';
+            ef.recruit.value = mineC.recruit; ef.region.value = mineC.region; ef.lang.value = mineC.lang;
+            pick.colour = mineC.colour; pick.emb = Object.assign({ shape: 0, icon: 0, c1: 0, c2: 1 }, mineC.emblem || {});
+            pickers();
+          }
+        }
+        if (rank === 3) {
+          var n = mineC.nameChangeIn, t = mineC.tagChangeIn;
+          q('[data-cl-change-note]').textContent = (n > 0 ? L.clNameIn.replace('{n}', days(n)) : L.clNameNow) + ' ' + (t > 0 ? L.clTagIn.replace('{n}', days(t)) : L.clTagNow);
+          q('[data-cl-rename-form] input').placeholder = mineC.name;
+          q('[data-cl-retag-form] input').placeholder = mineC.tag;
+        }
+      }, function (e) {
+        if (e.status === 404 && /open/i.test(e.message)) throw e;
+        q('[data-cl-missing]').hidden = false;
+        q('[data-cl-search]').hidden = true;
+      });
+    }
+
+    /* tag colour and emblem pickers (settings) */
+    var pick = { colour: 0, emb: { shape: 0, icon: 0, c1: 0, c2: 1 } };
+    function swatches(key, sel) {
+      q(sel).innerHTML = CLAN_COLOURS.map(function (hex, i) {
+        var on = key === 'colour' ? pick.colour === i : pick.emb[key] === i;
+        return '<button type="button" class="cl-sw' + (on ? ' on' : '') + '" style="background:' + hex + '" data-cl-pick="' + key + '" data-cl-val="' + i + '" aria-label="' + L.clColourN.replace('{n}', i + 1) + '" aria-pressed="' + on + '"></button>';
+      }).join('');
+    }
+    function pickers() {
+      swatches('colour', '[data-cl-colours]'); swatches('c1', '[data-cl-c1]'); swatches('c2', '[data-cl-c2]');
+      q('[data-cl-shapes]').innerHTML = EMB_SHAPES.map(function (_, i) {
+        return '<button type="button" class="cl-opt' + (pick.emb.shape === i ? ' on' : '') + '" data-cl-pick="shape" data-cl-val="' + i + '" aria-pressed="' + (pick.emb.shape === i) + '" aria-label="' + L.clShapeN.replace('{n}', i + 1) + '">' +
+          emblemSVG({ shape: i, icon: pick.emb.icon, c1: pick.emb.c1, c2: pick.emb.c2 }, 30) + '</button>';
+      }).join('');
+      q('[data-cl-icons]').innerHTML = EMB_ICONS.map(function (_, i) {
+        return '<button type="button" class="cl-opt' + (pick.emb.icon === i ? ' on' : '') + '" data-cl-pick="icon" data-cl-val="' + i + '" aria-pressed="' + (pick.emb.icon === i) + '" aria-label="' + L.clIconN.replace('{n}', i + 1) + '">' +
+          emblemSVG({ shape: pick.emb.shape, icon: i, c1: pick.emb.c1, c2: pick.emb.c2 }, 30) + '</button>';
+      }).join('');
+      q('[data-cl-emb-preview]').innerHTML = emblemSVG(pick.emb, 72) + '<span class="cl-tag cl-tag-big" style="color:' + clanColour(pick.colour) + '">[' + esc(view && view.clan ? view.clan.tag : 'TAG') + ']</span>';
+    }
+    root.addEventListener('click', function (e) {
+      var p = e.target.closest('[data-cl-pick]');
+      if (p) {
+        var k = p.dataset.clPick, v = +p.dataset.clVal;
+        if (k === 'colour') pick.colour = v; else pick.emb[k] = v;
+        pickers();
+        return;
+      }
+      var b = e.target.closest('[data-cl-do]');
+      if (b) {
+        if (b.dataset.clConfirm && !window.confirm(b.dataset.clConfirm)) return;
+        var a = b.dataset.clDo, args = {};
+        if (b.dataset.clClan) args.clan = b.dataset.clClan;
+        else if (a === 'join' || a === 'apply') args.clan = tag;
+        if (b.dataset.clMember) args.member = b.dataset.clMember;
+        if (b.dataset.clWho) args.who = b.dataset.clWho;
+        if (a === 'leave' && !window.confirm(L.clLeaveAsk)) return;
+        b.disabled = true;
+        clanAct(a, args).then(function () { if (a === 'leave' || a === 'handover') location.reload(); else refresh(); },
+          function (x) { b.disabled = false; err(b.closest('[data-cl-mine]') || !tag ? '[data-cl-mine-error]' : '[data-cl-error]', x); });
+        return;
+      }
+      if (e.target.closest('[data-cl-apply]')) { q('[data-cl-apply-form]').hidden = false; q('[data-cl-apply-form] input').focus(); return; }
+      if (e.target.closest('[data-cl-report]')) { q('[data-cl-report-form]').hidden = false; }
+    });
+    function form(sel, action, args, errSel, after) {
+      q(sel).addEventListener('submit', function (e) {
+        e.preventDefault();
+        var btn = e.target.querySelector('button[type=submit]');
+        btn.disabled = true;
+        err(errSel, null);
+        clanAct(action, args(e.target)).then(function (v) { btn.disabled = false; if (after) after(v, e.target); else refresh(); },
+          function (x) { btn.disabled = false; err(errSel, x); });
+      });
+    }
+    form('[data-cl-create-form]', 'create', function (f) { return { name: f.name.value.trim(), tag: f.tag.value.trim().toUpperCase(), recruit: f.recruit.value, region: f.region.value }; },
+      '[data-cl-create-error]', function (v) { location.href = clanUrl(v.clan.tag); });
+    form('[data-cl-apply-form]', 'apply', function (f) { return { clan: tag, note: f.note.value.trim() }; }, '[data-cl-error]',
+      function () { q('[data-cl-apply-form]').hidden = true; var n = q('[data-cl-note]'); n.textContent = L.clApplied; n.hidden = false; refresh(); });
+    form('[data-cl-report-form]', 'report', function (f) { return { clan: tag, field: f.field.value, reason: f.reason.value }; }, '[data-cl-error]',
+      function () { q('[data-cl-report-form]').hidden = true; var n = q('[data-cl-note]'); n.textContent = L.clReported; n.hidden = false; });
+    form('[data-cl-invite-form]', 'invite', function (f) { return { who: f.who.value.trim() }; }, '[data-cl-manage-error]',
+      function (v, f) { f.reset(); refresh(); });
+    form('[data-cl-edit-form]', 'edit', function (f) {
+      return { description: f.description.value, recruit: f.recruit.value, region: f.region.value, lang: f.lang.value, colour: pick.colour, emblem: pick.emb };
+    }, '[data-cl-edit-error]', function () { q('[data-cl-edit-form]').dataset.loaded = ''; refresh(); });
+    form('[data-cl-rename-form]', 'rename', function (f) { return { name: f.name.value.trim() }; }, '[data-cl-leader-error]', function (v) { location.href = clanUrl(v.clan.tag); });
+    form('[data-cl-retag-form]', 'retag', function (f) { return { tag: f.tag.value.trim().toUpperCase() }; }, '[data-cl-leader-error]', function (v) { location.href = clanUrl(v.clan.tag); });
+    form('[data-cl-disband-form]', 'disband', function (f) { return { confirm: f.confirm.value }; }, '[data-cl-leader-error]', function () { location.href = 'clans'; });
+
+    var sf = q('[data-cl-search]'), timer = null;
+    sf.addEventListener('submit', function (e) { e.preventDefault(); directory(false); });
+    sf.addEventListener('input', function () { clearTimeout(timer); timer = setTimeout(function () { directory(false); }, 300); });
+    q('[data-cl-more] button').addEventListener('click', function () { directory(true); });
+
+    function refresh() {
+      return mine().then(function () { return tag ? page() : directory(false); }).catch(function (e) {
+        if (e && e.status === 404) off();
+      });
+    }
+    refresh();
+  });
+
+  /* the account page: a short clan card (hidden while clans are closed) */
+  $all('[data-acct-clan]').forEach(function (card) {
+    acctFetch('/clan/me').then(function (v) {
+      var body = card.querySelector('[data-acct-clan-body]');
+      if (v.clan) body.innerHTML = '<p class="cl-mine-row">' + emblemSVG(v.clan.emblem, 36) + ' <a href="' + clanUrl(v.clan.tag) + '">' + tagHTML(v.clan) + ' ' + esc(v.clan.name) + '</a> <span class="pill">' + L['clRole_' + v.clan.role] + '</span></p>';
+      else body.innerHTML = '<p class="acct-hint">' + (v.invites.length ? (v.invites.length === 1 ? L.clInvites1 : L.clInvitesN.replace('{n}', v.invites.length)) : L.clNone) + '</p><p><a class="btn" href="clans">' + L.clFind + '</a></p>';
+      card.hidden = false;
+    }, function () { card.hidden = true; });
   });
 
   /* ---------- servers page: who is looking for a squad right now ---------- */

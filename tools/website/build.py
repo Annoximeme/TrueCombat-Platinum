@@ -48,9 +48,9 @@ MAPLIST = ["delta", "northport", "railhouse", "snow", "stadtrand", "village"]
 # written out in full by this script from landing.py (the other pages are hand-edited)
 LANDING = ["download", "faq", "truecombat-elite", "privacy", "banners"]
 PAGES = ["index", "maps", "weapons", "media", "guide", "servers", "leaderboards", "player", "competitive", "news", "devlog", "press", "studio", "support",
-         "account"]
+         "account", "clans"]
 # pages that only make sense with a signed-in player or a query (player?u=, account): not in the sitemap or site search
-HIDDEN = ("player", "account")
+HIDDEN = ("player", "account", "clans")      # clans join the sitemap and the menu when they open
 
 LABELS = {
     "en": {
@@ -188,7 +188,7 @@ def weapon_count():
 
 def nav_active(current):
     """The page a nav item stands for: sub-pages light up their section."""
-    active = {"player": "leaderboards", "match": "servers"}.get(current, current)
+    active = {"player": "leaderboards", "match": "servers", "clans": "account"}.get(current, current)
     for pre_, page in (("devlog-", "devlog"), ("map-", "maps"), ("weapon-", "weapons"), ("release-", "news")):
         if current.startswith(pre_):
             active = page

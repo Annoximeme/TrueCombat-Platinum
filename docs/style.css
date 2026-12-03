@@ -2410,3 +2410,61 @@ h1 .acct-tick { width: .6em; height: .6em; vertical-align: .08em; }
 .trailer-lb .tl-close:hover { border-color: var(--red-hi); }
 @media (prefers-reduced-motion: reduce) { .yt-trailer picture img { transition: none; transform: none; } }
 .tb-media { border-top: 0; }
+/* clans (clans.html, account page card) */
+.cl-search { display: flex; flex-wrap: wrap; gap: 10px; }
+.cl-search select, .cl-form select, .cl-form textarea { background: var(--panel); color: inherit; border: 1px solid var(--line); border-radius: 6px; padding: 8px 12px; font: inherit; }
+.cl-form textarea { resize: vertical; min-height: 90px; }
+.cl-mine .wrap { display: grid; gap: 16px; }
+.cl-mine-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.cl-mine-name { font: 700 var(--step-1)/1.1 var(--f-display); text-transform: uppercase; letter-spacing: .04em; }
+.cl-mine-row .btn { margin-left: auto; }
+.cl-create > summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; cursor: pointer; padding: 16px 18px; list-style: none; }
+.cl-create > summary::-webkit-details-marker { display: none; }
+.cl-create > summary h2 { margin: 0; font-size: 1.05rem; text-transform: uppercase; letter-spacing: 0.04em; }
+.cl-mine { padding-bottom: 0; }
+.cl-mine:not([hidden]) + .cl-dir, .cl-mine:not([hidden]) ~ .cl-page { padding-top: 24px; }
+.cl-form { display: grid; gap: 14px; }
+.cl-tag-input { text-transform: uppercase; }
+.cl-grid { display: grid; gap: 14px; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); }
+.cl-card { display: flex; gap: 14px; align-items: center; padding: 16px 18px; background: var(--panel); border: 1px solid var(--line); border-left: 3px solid var(--cl, var(--line)); border-radius: 8px; color: inherit; text-decoration: none; min-width: 0; }
+.cl-card:hover, .cl-card:focus-visible { border-color: var(--cl, var(--fg)); }
+.cl-card-txt { display: grid; gap: 4px; min-width: 0; }
+.cl-card-txt b { font: 700 var(--step-0)/1.2 var(--f-display); text-transform: uppercase; letter-spacing: .03em; overflow-wrap: anywhere; }
+.cl-card-txt small { color: var(--muted); }
+.cl-rec { font: 600 .72rem/1 var(--f-display); font-style: normal; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.cl-rec-open, .cl-rec-apply { color: var(--ok); }
+.cl-tag { font-family: var(--f-display); font-weight: 700; letter-spacing: .06em; }
+.cl-tag-big { font-size: var(--step-2); }
+.cl-emb { flex: none; display: inline-block; vertical-align: middle; }
+.cl-emb-none { width: 36px; height: 38px; border: 1px dashed var(--line); border-radius: 6px; }
+.cl-more { text-align: center; margin-top: 18px; }
+.cl-head h1 { overflow-wrap: anywhere; }
+.cl-head .eyebrow { display: inline-flex; align-items: center; gap: 10px; }
+.cl-page-grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); }
+.cl-page-grid > * { grid-column: 1 / -1; }
+.cl-desc { white-space: pre-line; overflow-wrap: anywhere; }
+.cl-facts { width: 100%; display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 12px; margin: 16px 0; }
+.cl-facts dt { color: var(--muted); font: 600 var(--step--1)/1 var(--f-display); text-transform: uppercase; letter-spacing: .12em; margin-bottom: 4px; }
+.cl-facts dd { margin: 0; }
+.cl-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+.cl-role { font: 600 .78rem/1 var(--f-display); letter-spacing: .1em; text-transform: uppercase; }
+.cl-role-leader { color: var(--amber); }
+.cl-role-officer { color: var(--ok); }
+.cl-role-recruit { color: var(--muted); }
+.cl-tools { white-space: nowrap; }
+.cl-tools .btn, .cl-btns .btn { padding: 6px 10px; font-size: .8rem; }
+.cl-tools .btn + .btn { margin-left: 6px; }
+.cl-btns { margin-left: auto; display: flex; gap: 6px; flex-wrap: wrap; }
+.cl-list li .cl-btns .btn { margin-left: 0; }
+.cl-sub { font: 600 var(--step--1)/1 var(--f-display); text-transform: uppercase; letter-spacing: .12em; color: var(--muted); margin: 18px 0 8px; }
+.cl-pick { border: 0; padding: 0; margin: 0; display: grid; gap: 10px; }
+.cl-pick legend { font: 600 var(--step--1)/1 var(--f-display); text-transform: uppercase; letter-spacing: .12em; color: var(--muted); margin-bottom: 8px; }
+.cl-pick-row { display: grid; grid-template-columns: 110px 1fr; gap: 10px; align-items: center; margin: 0; }
+.cl-pick-row > span:first-child { color: var(--muted); font-size: .88rem; }
+.cl-pick-row > span:last-child, [data-cl-colours] { display: flex; flex-wrap: wrap; gap: 6px; }
+.cl-sw { width: 26px; height: 26px; border-radius: 50%; border: 2px solid transparent; cursor: pointer; padding: 0; }
+.cl-sw.on { border-color: var(--fg); box-shadow: 0 0 0 2px var(--bg, #0d1016) inset; }
+.cl-opt { background: var(--panel-2); border: 1px solid var(--line); border-radius: 6px; padding: 4px; cursor: pointer; line-height: 0; }
+.cl-opt.on { border-color: var(--fg); }
+.cl-emb-preview { display: flex; align-items: center; gap: 16px; }
+@media (max-width: 560px) { .cl-pick-row { grid-template-columns: 1fr; } .cl-tools { white-space: normal; } .cl-mine-row .btn { margin-left: 0; } }
