@@ -319,6 +319,11 @@ Deploy: `install.sh install` (now also copies `tcp_clans.py`; tables are added o
 refused that call, so every job crashed the worker. The folders inherit setgid and group `tcplogo` from the outbox, and
 `test_logos.py` now runs under the same rule.
 
+1.7.2: the service copies a finished logo from the worker's outbox into the store file by file. Under systemd these
+are separate mounts, so a rename fails, and `shutil.move`'s fallback copied the folder's setgid mode, which the
+unit's `RestrictSUIDSGID` refuses. Every logo then timed out as "took too long". The tests now run with setgid
+spool folders and refuse such a move like the unit does.
+
 `tcp_logos.py` (submissions, review, files), `tcp_logo_doc.py` (the editor document check and the SVG drawn from it),
 `tcp_logo_worker.py` (the image worker, its own service) and `logo-lib-1.json` (every shape, icon, pattern and font
 outline; built by `tools/logos/build_logo_lib.py`). Off until `logos.enabled` (and `clans.enabled`).

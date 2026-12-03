@@ -12,6 +12,7 @@ import pathlib
 import shutil
 import struct
 import sys
+import errno
 import stat
 import tempfile
 import zlib
@@ -41,6 +42,19 @@ def _chmod_like_the_unit(path, mode, *a, **k):
 
 
 os.chmod = _chmod_like_the_unit
+
+# Under systemd the outbox and the logo store are separate mounts (ReadWritePaths): a folder cannot be renamed
+# from one to the other (EXDEV). The tests run the same way.
+_rename = os.rename
+
+
+def _rename_like_the_unit(src, dst, *a, **k):
+    if os.path.isdir(src) and "outbox" in str(src) and "outbox" not in str(dst):
+        raise OSError(errno.EXDEV, "Invalid cross-device link", str(src))
+    return _rename(src, dst, *a, **k)
+
+
+os.rename = _rename_like_the_unit
 
 
 def check(name, ok):
@@ -243,6 +257,8 @@ def flow_tests(tmp, libs_path):
                      "lib_dir": os.path.dirname(libs_path)}}
     cfg.update({"internal_token": "tok-internal", "comments_token": "tok-portal"})
     acc = A.Accounts(cfg)
+    for d in ("inbox", "outbox"):            # setgid folders, as install.sh makes them on the server
+        _chmod(os.path.join(spool, d), 0o2770)
     clock = Clock()
     acc.clans.now = clock
     acc.clans.logos.now = clock
@@ -443,6 +459,7 @@ def main():
         spool = os.path.join(tmp, "spool")
         for d in ("inbox", "outbox"):
             os.makedirs(os.path.join(spool, d))
+            _chmod(os.path.join(spool, d), 0o2770)
         worker_tests(spool, libs)
         http_tests(acc, leader2)
     finally:
