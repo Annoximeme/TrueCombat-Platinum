@@ -143,6 +143,8 @@ def doc_tests(libs, lg):
     check("duplicate layer id refused", bad(lambda d: d["layers"][1].update(id="bg"), "id"))
     check("clip on the bottom layer refused", bad(lambda d: d["layers"][0].update(clip=True), "bottom"))
     check("clip to a line refused", bad(lambda d: d["layers"].append({"id": "z", "kind": "shape", "ref": "circle", "clip": True}), "line"))
+    check("a group that is not a name is refused, not a crash",
+          bad(lambda d: d["layers"][0].update(group=[]), "does not exist") and bad(lambda d: d["layers"][0].update(group={}), "does not exist"))
     check("a group's layers must sit together", bad(lambda d: d["layers"][4].update(group="g1") or d["layers"][0].update(group="g1"), "together"))
     check("fill on a line refused", bad(lambda d: d["layers"][4].update(fill={"type": "none"}), "does not apply"))
     check("newer document version refused", bad(lambda d: d.update(v=2), "newer"))

@@ -342,7 +342,7 @@ def check(doc, libs: dict, text_problem=None, raw_size: int = 0) -> dict:
         if kind not in KINDS:
             raise LogoError("%s: unknown layer kind." % where)
         group = ly.get("group")
-        if group is not None and group not in gids:
+        if group is not None and (not isinstance(group, str) or group not in gids):
             raise LogoError("%s belongs to a group that does not exist." % where)
         out = {"id": lid, "kind": kind, "name": _label(ly, "name", where), "group": group,
                "hidden": _bool(ly, "hidden", where), "locked": _bool(ly, "locked", where), "clip": _bool(ly, "clip", where),
