@@ -248,6 +248,17 @@ Wat niet verandert: hitboxen, collision, het gezag van de server over elk schot 
 
 Elk nieuw bestand in deze update valt onder de bestandscontroles van het spel, zodat aangepaste graphics- of effectbestanden geen voordeel opleveren, en de nieuwe cameratools werken alleen in replays, als toeschouwer en op je eigen server.
 
+## Het moeilijkste deel
+
+Geen enkele update verzette zich zo hard als deze. Begin december was de release klaar om te verschijnen, en ik heb ze tegengehouden, omdat ze op een echte pc nog niet goed was. Dit zijn de problemen die ons de meeste tijd kostten:
+
+- **De nacht juist krijgen.** Te donker en een ronde is onspeelbaar. Te licht en het is gewoon een blauwe filter. We hebben de nacht meer dan eens opnieuw afgesteld, tot een straat onder de maan echt als nacht aanvoelde en je een kamer nog kon lezen.
+- **Lijnen in de schaduwen.** De nieuwe ambient occlusion tekende dunne donkere lijnen langs randen waar er geen hoorden. Pas na een herziening van hoe ze de scène leest, waren ze weg.
+- **Flikkerende hekken.** Fijne draadhekken flikkerden als je bewoog of rondkeek.
+- **Gras en bomen.** De eerste versie van het nieuwe gras kwam niet overeen met wat we goedgekeurd hadden, en boomschors zag er van dichtbij niet goed uit. Beide gingen terug voor een nieuwe ronde.
+
+Elke fix ging opnieuw door de volledige testrun en door een nieuwe ronde vergelijkingen met 0.40.0 voordat we hem afgewerkt noemden.
+
 ## Hoe we het getest hebben
 
 Elk onderdeel van 0.41.0 ging eerst afzonderlijk door onze geautomatiseerde build- en testpipeline voordat het met de rest gecombineerd werd, en de definitieve build doorliep onze volledige regressietest op echte hardware: het spel en de server, DirectX 12 en OpenGL, en de launcher. We hielden de update ook terug voor een extra ronde visuele controles. Elke officiële map werd vergeleken met 0.40.0, overdag, 's nachts en onder bewolking, in stilstaande beelden en in beweging, tot de laatste flikkering en de laatste misplaatste schaduw verdwenen waren. De nieuwe effecten zijn veeleisend, en we wilden dat ze goed werkten op jouw pc voordat ze aankomen. De screenshots in deze post komen uit die definitieve build.
@@ -257,3 +268,5 @@ Elk onderdeel van 0.41.0 ging eerst afzonderlijk door onze geautomatiseerde buil
 Met 0.41.0 is de tweede fase van de Platinum Engine af. Er blijft genoeg te doen, en je hoort er hier als eerste over.
 
 De launcher installeert 0.41.0 vanzelf zodra de update live gaat, en de patch notes op Discord bevatten elke wijziging. Ziet of klinkt iets niet goed? Druk in het spel op F12 of laat het ons weten op Discord. Tot op het slagveld, dag of nacht.
+
+*Gianni, Team Terminus*

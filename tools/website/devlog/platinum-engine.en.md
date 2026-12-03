@@ -248,6 +248,17 @@ What doesn't change: hitboxes, collision, the server's authority over every shot
 
 Every new file in this update is covered by the game's file checks, so altered graphics or effect files can't be used for an edge, and the new camera tools only work in replays, as a spectator and on your own server.
 
+## The hard part
+
+This update fought back more than any before it. In early December the release was ready to go, and I put it on hold, because on a real PC it wasn't right yet. These are the problems that cost us the most time:
+
+- **Getting night right.** Too dark and a round is unplayable. Too bright and it's just a blue filter. We regraded the night more than once before a moonlit street looked like night and you could still read a room.
+- **Lines in the shadows.** The new ambient occlusion drew thin dark lines along edges where there shouldn't be any. It took a rework of how it reads the scene to get rid of them.
+- **Shimmering fences.** Fine wire fences flickered as you moved or looked around.
+- **Grass and trees.** The first version of the new grass didn't match what we'd signed off on, and tree bark looked wrong up close. Both went back for another pass.
+
+Every fix went back through the full test run and another round of side-by-side checks against 0.40.0 before we called it done.
+
 ## How we tested it
 
 Every piece of 0.41.0 passed through our automated build and test pipeline on its own before it was combined with the rest, and the final build went through our full regression on real hardware: the game and the server, DirectX 12 and OpenGL, and the launcher. We also held the update back for an extra round of visual checks. Every official map was compared with 0.40.0 by day, by night and under cloud, in still frames and in motion, until the last flicker and the last out-of-place shadow were gone. The new effects are demanding, and we wanted them to be right on your PC before they arrive. The screenshots in this post come from that final build.
@@ -257,3 +268,5 @@ Every piece of 0.41.0 passed through our automated build and test pipeline on it
 With 0.41.0, the second phase of the Platinum Engine is complete. There's plenty left to do, and you'll hear about it here first.
 
 The launcher installs 0.41.0 by itself when it goes live, and the patch notes on Discord list every change. If something looks or sounds wrong, press F12 in the game or tell us on Discord. See you on the front line, day or night.
+
+*Gianni, Team Terminus*
