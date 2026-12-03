@@ -1,0 +1,175 @@
+"""Bot 1.6.0: /clan is a window onto the account clans, and the old teams move over once."""
+
+import asyncio
+import importlib
+import os
+import pathlib
+import sys
+import tempfile
+import threading
+import time
+import types
+
+import aiohttp
+import pytest
+from test_flows import FakeBot, make_cfg
+
+from tcpbot.bot import UserFacingError
+from tcpbot.cogs import clanhub, clans
+from tcpbot.sources import AccountsAPI
+
+H = "ab" * 32
+
+
+def test_clan_card_logo_roster_and_escaping():
+    cfg = make_cfg()
+    roster = [{"name": "P%d" % i, "role": "member"} for i in range(25)]
+    e = clanhub.clan_card(cfg, {"tag": "NRV", "name": "Nerve *Unit*", "colour": 4, "logo": H, "members": 40, "roster": roster,
+                                "region": "EU", "recruit": "apply", "created": 1700000000})
+    assert e.title == "[NRV] Nerve \\*Unit\\*" and e.colour.value == clanhub.COLOURS[4]
+    assert e.thumbnail.url == "https://media.truecombat.eu/clan/%s-128.png" % H
+    fields = {f.name: f.value for f in e.fields}
+    assert fields["Members"] == "40" and "and 20 more" in fields["Roster"] and fields["Recruiting"] == "Taking applications"
+    for bad in ("AB" * 32, H[:-1], "../x", None, 7):
+        assert clanhub.logo_url(cfg, {"logo": bad}) is None
+    hidden = clanhub.clan_card(cfg, {"tag": "NRV", "name": "Clan under review", "showTag": False, "colour": 99})
+    assert hidden.title.startswith("[under review]") and hidden.colour.value == clanhub.COLOURS[0] and not hidden.thumbnail.url
+
+
+def test_closed_teams_take_no_new_players():
+    bot = FakeBot(make_cfg(teams={"closed": True}), {})
+    cog = clans.Clans(bot)
+    with pytest.raises(UserFacingError, match="clans"):
+        cog.open_teams()
+
+
+# ---------------------------------------------------------------- against the real account service, when it is here
+def _accounts_module():
+    here = os.environ.get("TCP_ACCOUNTS_DIR") or str(pathlib.Path(__file__).resolve().parents[2] / "accounts")
+    if not (pathlib.Path(here) / "tcp_clans.py").exists():
+        return None
+    sys.path.insert(0, here)
+    try:
+        A = importlib.import_module("tcp_accounts")
+    except ImportError:
+        return None
+    return A if hasattr(importlib.import_module("tcp_clans").Clans, "import_teams") else None
+
+
+class Resp:
+    def __init__(self):
+        self.ephemeral = None
+
+    async def defer(self, ephemeral=False, thinking=False):
+        self.ephemeral = ephemeral
+
+
+class Followup:
+    def __init__(self):
+        self.sent = []
+
+    async def send(self, content=None, embed=None, ephemeral=False, **kw):
+        self.sent.append((embed, ephemeral))
+
+
+def person(uid, inbox=None):
+    async def send(embed=None, **kw):
+        if inbox is None:
+            raise clanhub.discord.Forbidden(types.SimpleNamespace(status=403, reason="closed"), "DMs closed")
+        inbox.append((uid, embed))
+    return types.SimpleNamespace(id=uid, display_name="U%d" % uid, mention="<@%d>" % uid, send=send)
+
+
+def inter(uid):
+    return types.SimpleNamespace(user=person(uid), response=Resp(), followup=Followup())
+
+
+def test_clan_commands_and_migration_against_the_account_service():
+    A = _accounts_module()
+    if A is None:
+        pytest.skip("accounts 1.6.0+ with the team import is not in this checkout")
+    from http.server import ThreadingHTTPServer
+    acc = A.Accounts({"data_dir": tempfile.mkdtemp(), "internal_token": "itok", "clans": {"enabled": True}})
+    t = int(time.time())
+    for i, (discord_id, name) in enumerate((("111", "Captain"), ("222", "Mate"), ("444", "Newbie"))):
+        aid = "acct%d" % i
+        acc.store.x("INSERT INTO accounts(id, discord_id, name, skeleton, created, name_changed, last_active, matches, visibility) "
+                    "VALUES(?,?,?,?,?,?,?,?,?)", (aid, discord_id, name, A.skeleton(name), t, t, t, 20, "public"))
+        acc.store.x("INSERT INTO names(skeleton, account, display) VALUES(?,?,?)", (A.skeleton(name), aid, name))
+    lg = acc.clans.logos                                       # an approved logo, without running the image worker
+    lg.enabled, lg.collect, lg.public_logo = (lambda: True), (lambda: 0), (lambda c: H)
+    srv = ThreadingHTTPServer(("127.0.0.1", 0), A.make_handler(acc))
+    threading.Thread(target=srv.serve_forever, daemon=True).start()
+    inbox = []
+
+    async def go():
+        async with aiohttp.ClientSession() as s:
+            bot = FakeBot(make_cfg(), {})
+            bot.accounts = AccountsAPI(s, "http://127.0.0.1:%d" % srv.server_address[1], "itok")
+            bot.get_user = lambda uid: person(uid, inbox) if uid == 333 else None
+            tid = bot.store.team_create("Iron Saints", "ISN", 111)
+            bot.store.team_join(tid, 222)
+            bot.store.team_join(tid, 333)                     # no account
+            bot.store.team_update(tid, rating=1100.0, wins=3)
+            cog = clanhub.ClanHub(bot)
+            out = {}
+
+            it = inter(1)
+            await cog.migrate.callback(cog, it, False)
+            out["dry"] = it.followup.sent[0][0].description
+            out["dry_clan"] = acc.clans.clan_by_tag("ISN")
+            it = inter(1)
+            await cog.migrate.callback(cog, it, True)
+            out["applied"] = it.followup.sent[0][0].description
+            it = inter(5)
+            await cog.info.callback(cog, it, "isn")
+            out["card"] = it.followup.sent[0][0]
+            it = inter(222)
+            await cog.info.callback(cog, it, None)
+            out["mine"] = it.followup.sent[0]
+            it = inter(111)
+            await cog.invite.callback(cog, it, person(444, inbox))
+            out["invited"] = it.followup.sent[0][0].description
+            it = inter(444)
+            await cog.join.callback(cog, it, "ISN")
+            out["joined"] = it.followup.sent[0][0].description
+            try:
+                await cog.leave.callback(cog, inter(444), "NOPE")
+                out["wrong_confirm"] = None
+            except UserFacingError as e:
+                out["wrong_confirm"] = str(e)
+            await cog.leave.callback(cog, inter(444), "[isn]")
+            try:
+                await cog.invite.callback(cog, inter(222), person(444, inbox))
+                out["member_invite"] = None
+            except UserFacingError as e:
+                out["member_invite"] = str(e)
+            try:
+                await cog.info.callback(cog, inter(5), "ZZZ")
+                out["missing"] = None
+            except UserFacingError as e:
+                out["missing"] = str(e)
+            it = inter(5)
+            await cog.list_.callback(cog, it, "iron")
+            out["list"] = it.followup.sent[0][0].description
+            return out
+
+    try:
+        out = asyncio.run(go())
+    finally:
+        srv.shutdown()
+    assert "1 would create" in out["dry"] and out["dry_clan"] is None
+    assert "1 created" in out["applied"] and "Told 1 member" in out["applied"]
+    assert any(uid == 333 and "30 days" in e.description for uid, e in inbox)
+    card = out["card"]
+    assert card.title == "[ISN] Iron Saints" and card.thumbnail.url.endswith("%s-128.png" % H)
+    assert "Captain · Leader" in {f.name: f.value for f in card.fields}["Roster"]
+    mine, ephemeral = out["mine"]
+    assert ephemeral and {f.name: f.value for f in mine.fields}["Your role"] == "Member"
+    assert "invited to **[ISN]**" in out["invited"] and any(uid == 444 for uid, _ in inbox)
+    assert "You're in **[ISN] Iron Saints**" in out["joined"]
+    assert out["wrong_confirm"] and "ISN" in out["wrong_confirm"]
+    assert acc.store.one("SELECT COUNT(*) n FROM cl_members")["n"] == 2
+    assert out["member_invite"] and "officer" in out["member_invite"].lower()
+    assert out["missing"] and "ZZZ" in out["missing"]
+    assert "Iron Saints" in out["list"]
