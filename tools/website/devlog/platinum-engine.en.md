@@ -13,29 +13,29 @@ A week ago we wrote that 0.40.0 was a milestone, not a finish line. We meant it.
 
 We had a choice. Ship them one after another over the coming weeks, or hold them back and release them together. We chose the second. Many of the new graphics features lean on each other: the sky drives the sunlight, the sunlight drives the shadows, the shadows and the weather drive the water, and the darkness at night depends on all of them. Releasing them in pieces would have meant shipping half a picture. So 0.41.0 is one update with everything in it.
 
-It is the largest update we have ever made. This post is long because there is a lot to tell, and because we want you to know what is coming before you play it.
+It's the largest update we've ever made, so this is a long post. Use the contents list to jump to what you care about.
 
-> Update 0.41.0 is in final testing. Everything described here is in the release. Every new visual effect is on by default for everyone, Ranked included, and nearly every one has its own switch in the new graphics menu.
+> Update 0.41.0 is in final testing. Everything described here is in the release. Every new visual effect is on by default for everyone, Ranked included, and nearly every one has its own switch in the new graphics menu. Most of what's new needs DirectX 12: on OpenGL you keep the look of 0.40.0 with simpler particle effects, and DLSS and FSR are DirectX 12 only. The new effects were tuned on the six official maps.
 
 ## The Platinum Engine
 
-TrueCombat: Platinum runs on an engine that began life as ET: Legacy, the open-source continuation of Wolfenstein: Enemy Territory. It is a remarkable foundation: fast, stable and built for exactly the kind of tight, competitive infantry combat this game is about. It was also designed for the hardware of twenty years ago.
+TrueCombat: Platinum runs on an engine that began life as ET: Legacy, the open-source continuation of Wolfenstein: Enemy Territory. It's fast and stable, and it was built for tight, competitive infantry combat, which is exactly what this game is. It was also designed for the hardware of twenty years ago.
 
-Rather than throw that away and start again, we decided to upgrade it step by step, keeping what makes it feel right and replacing what holds it back. We call the result the Platinum Engine. The first phase laid the groundwork inside the DirectX 12 renderer. 0.41.0 completes the second phase, and it is the one you will see.
+Rather than throw that away and start again, we decided to upgrade it step by step, keeping what makes it feel right and replacing what holds it back. We call the result the Platinum Engine. The first phase laid the groundwork inside the DirectX 12 renderer. 0.41.0 completes the second phase, and it's the one you'll see.
 
-You will notice it the moment the game starts: a short new intro card for the Platinum Engine now plays before the Team Terminus logo. It quietly says what we think is the honest description of this engine, an extensively re-engineered evolution of ET: Legacy. If you would rather skip it, one setting removes it.
+You'll notice it the moment the game starts: a short new intro card for the Platinum Engine now plays before the Team Terminus logo. It quietly says what we think is the honest description of this engine, an extensively re-engineered evolution of ET: Legacy. If you would rather skip it, one setting removes it.
 
 ### A modern renderer core
 
 Most of the work in this phase sits where nobody sees it. The DirectX 12 renderer now builds and caches its shader pipelines ahead of time, so the small stutters you could feel the first time an effect appeared on a map are gone after the first load. A render graph plans each frame as a whole, so the GPU spends less time waiting on itself.
 
-The renderer moved to Shader Model 6.6 and gained support for mesh shaders and variable rate shading. In plain terms: dense geometry like grass is generated on the graphics card instead of being fed to it piece by piece, and parts of the screen that do not need full detail, such as fast motion or deep shadow, cost less to draw.
+The renderer moved to Shader Model 6.6 and gained support for mesh shaders and variable rate shading. That means dense geometry like grass is generated on the graphics card instead of being fed to it piece by piece, and parts of the screen that don't need full detail, such as fast motion or deep shadow, cost less to draw.
 
-None of this changes how the game plays. It is what made everything else in this post possible.
+None of this changes how the game plays, but nothing else in this post would run without it.
 
 ## A sky that moves
 
-Since the first release, every map in Platinum has had a painted sky: a picture of clouds that never changed. On DirectX 12 it is now a real sky.
+Since the first release, every map in Platinum has had a painted sky: a picture of clouds that never changed. On DirectX 12 it's now a real sky.
 
 Clouds are volumetric. They have depth and body, the sun lights them from the right side, they drift with the wind and they slowly grow, thin out and change shape over a round. They cast moving shadows across the map, and the light on the ground follows them: a street that was in full sun a minute ago dims as a cloud passes over, then brightens again. Where the clouds break, shafts of sunlight reach down through the gaps. Above it all sits a physically based atmosphere, so a hazy afternoon has the right colour, the horizon has real depth and high, thin cirrus streaks the sky on a clear day.
 
@@ -61,19 +61,17 @@ Real-time sunlight also means the light can change. Passing clouds dim it, light
 
 ## Light that fills a room
 
-Sunlight is only half the story. The other half is how light moves once it arrives.
-
 **Global illumination.** Light now bounces in real time. A sunlit wall throws warm light into the room next to it, a red door colours the floor in front of it and a flash from a grenade fills a corridor instead of lighting one spot. A grid of light probes covers each map and updates as the light changes, so a passing cloud or a lamp being shot out changes the rooms around it too.
 
 **Ambient occlusion.** Corners, creases and the space where a wall meets the floor now darken the way they do in reality, with a modern technique that reads the shape of the scene far more accurately than the old one. Soldiers ground properly where they stand.
 
 **Volumetric light and fog.** The air itself catches light now. Sunbeams through a window, the cone of a street lamp in the rain and the glow of a fire through smoke are all real volumes of light rather than flat sprites. Distance has weight: long sightlines fade into haze, heat shimmers above hot ground on a summer afternoon, and heavy rain swallows a figure at the far end of a street.
 
-**Lamps with shadows.** Every lamp in every official map has been placed, measured and given a real light with real shadows. Up to eight lamps near you cast shadows at the same time on Ultra, four on High, and they keep the cost low by remembering what does not move.
+**Lamps with shadows.** Every lamp in every official map has been placed, measured and given a real light with real shadows. Up to eight lamps near you cast shadows at the same time on Ultra, four on High, and they keep the cost low by remembering what doesn't move.
 
 ## Surfaces, water and rain
 
-Every surface in the game now knows what it is made of. Brick, concrete, wood, metal, glass, tile, asphalt, plaster and earth all have their own physically based material, which decides how rough they are, how they catch the light and what happens when they get wet.
+Every surface in the game now knows what it's made of. Brick, concrete, wood, metal, glass, tile, asphalt, plaster and earth all have their own physically based material, which decides how rough they are, how they catch the light and what happens when they get wet.
 
 **Reflections.** Screen-space reflections are now part of every shiny surface instead of just puddles. Glass, polished floors, wet stone and metal reflect the world around them on High and Ultra.
 
@@ -85,13 +83,11 @@ Every surface in the game now knows what it is made of. Brick, concrete, wood, m
 
 ## When night falls
 
-This is the feature we are most excited about, and the one we spent the longest getting right.
-
 Time of day is now part of every round, the same way weather is. A round can take place in full daylight, at golden hour, in the cold blue light before dawn or at night. The server rolls it, everyone on the server plays in the same light, and it applies to every mode, Ranked included.
 
-And when it is night, it is dark. Not a blue filter over a daytime map: real darkness, where the only light is the light that is actually there. Moonlight, the glow of the sky, street lamps, lit windows, fires and whatever you bring with you. On a night without a moon, the sky fills with stars and the streets get darker still. Under the moon, grass and trees take on the cool colour of the night, while lamps keep their warm glow.
+And when it's night, it's dark. Not a blue filter over a daytime map: real darkness, where the only light is the light that's actually there. Moonlight, the glow of the sky, street lamps, lit windows, fires and whatever you bring with you. On a night without a moon, the sky fills with stars and the streets get darker still. Under the moon, grass and trees take on the cool colour of the night, while lamps keep their warm glow.
 
-We know what you are thinking, because it was our first question too: will it be pitch black? Rarely, and only where it would be in reality. An interior with no windows and the lights out, at night, is dark. A street under lamps is not. Most of the time you will be able to see, and the fun is in what you do about the places you cannot.
+Will it be pitch black? Rarely, and only where it would be in reality. An interior with no windows and the lights out, at night, is dark. A street under lamps isn't. Most of the time you'll be able to see, and the fun is in what you do about the places you can't.
 
 ### Light as a weapon
 
@@ -103,11 +99,11 @@ Darkness only works if light becomes part of the fight, so we gave both teams th
 - **Night vision.** Night vision takes an equipment slot and is limited per team. It turns the dark green and visible, but it has a narrow field of view and little depth, takes a second to flip down and washes out completely when a flare, a lamp, a flashbang or an enemy's weapon light hits it.
 - **Muzzle flashes.** Every shot lights up the world around the shooter for a moment. At night, a firefight can be seen from across the map.
 
-Your eyes adapt, too. Step out of a lit room into the night and it takes a few seconds before you can see properly again. Step from the dark into the light and you are briefly dazzled.
+Your eyes adapt, too. Step out of a lit room into the night and it takes a few seconds before you can see properly again. Step from the dark into the light and you're briefly dazzled.
 
 ### Balance first
 
-When we first showed all of this internally, the first reaction was not "that looks great" but "that needs balance". So balance came first. Every one of these tools has a cost and a counter. Each was tuned with a clear goal: a round at night should be as winnable for both sides as a round in daylight, and there should be several good ways to play it. Bots follow the same rules: they see by the same light you do, they use the same tools and they fall for the same tricks.
+We balanced night rounds before we polished them. Every one of these tools has a cost and a counter. Each was tuned with a clear goal: a round at night should be as winnable for both sides as a round in daylight, and there should be several good ways to play it. Bots follow the same rules: they see by the same light you do, they use the same tools and they fall for the same tricks.
 
 ![A night round on Snow under a street lamp](img/devlog/pe-night.webp "A night round on Snow. Ultra preset, DirectX 12.")
 
@@ -167,7 +163,7 @@ Blast dust is heavier than before and casts a deeper shadow. It looks the way a 
 
 The camera behaves more like a real lens now. Aiming down sights brings a subtle depth of field to the world beyond your sights. Motion blur, tuned to a real camera shutter, smooths fast turns. Bright lights flare in the lens and dirt on the glass catches the sun. Each of these has its own switch.
 
-For screenshots, there is now a **photo mode**. In replays, on your own server or as a full spectator, pause the action, move the camera freely and adjust the lens, focus, aperture and motion blur, then capture. Photo mode is not available during a live match on a server with other players, so it can never be used as an advantage.
+For screenshots, there's now a **photo mode**. In replays, on your own server or as a full spectator, pause the action, move the camera freely and adjust the lens, focus, aperture and motion blur, then capture. Photo mode isn't available during a live match on a server with other players, so it can never be used as an advantage.
 
 ## Image quality and HDR
 
@@ -179,7 +175,7 @@ The final image now goes through a new pipeline. The scene is rendered in true h
 
 ## A new graphics menu
 
-With this many new options, the old graphics menu would have collapsed under the weight. So we rebuilt it.
+The old graphics menu had no room for this many options, so we rebuilt it.
 
 The new Options > Graphics is organised by what a setting does, not where it lives in the engine. Every setting shows a live preview of what it changes, and a meter shows how much video memory and performance your choices cost before you apply them.
 
@@ -187,7 +183,7 @@ The new Options > Graphics is organised by what a setting does, not where it liv
 
 **Benchmark.** A built-in benchmark runs a fixed route through Village, in a quick 20-second version or a full 60-second one, and keeps a history of your results, so you can see exactly what a change did.
 
-OpenGL and the Low preset keep the look you know from 0.40.0, so older machines are not left behind.
+OpenGL and the Low preset keep the look you know from 0.40.0, so older machines aren't left behind.
 
 ## Sound that travels
 
@@ -195,13 +191,13 @@ The audio engine took two big steps in this update.
 
 First, sound now travels through the map the way it does through real buildings. It finds its way through doorways and around corners instead of passing through walls, so a shot two rooms away sounds like it comes from the doorway it reaches you through. Each map is measured the first time you load it and remembered afterwards, community maps included. Reverb now has direction: in a hall, the echo comes back from the far wall.
 
-Second, on top of that, there is ray-traced audio. The game traces sound through the actual geometry of the map, so the size, shape and materials of a room decide how it sounds. Early reflections bounce off nearby walls, a tiled corridor rings while a room full of crates stays dull, and opening a door, breaking a window or blowing a hole in a wall changes how the space around it sounds the moment it happens. It runs on the CPU or, on DirectX 12, on the graphics card, and has its own quality setting.
+Second, on top of that, there's ray-traced audio. The game traces sound through the actual geometry of the map, so the size, shape and materials of a room decide how it sounds. Early reflections bounce off nearby walls, a tiled corridor rings while a room full of crates stays dull, and opening a door, breaking a window or blowing a hole in a wall changes how the space around it sounds the moment it happens. It runs on the CPU or, on DirectX 12, on the graphics card, and has its own quality setting.
 
 Realism has its limits where sound is concerned, and we drew one: the new acoustics never make a sound more than 10 dB quieter than it would be without them, so the sounds you rely on stay audible.
 
 ## Every shot where it should be
 
-Hit registration is the part of a shooter you should never have to think about. We spent this update making sure you do not.
+Hit registration is the part of a shooter you should never have to think about. We spent this update making sure you don't.
 
 **Rewind accuracy.** When you fire, the server rewinds the other players to where they were on your screen. On an unstable connection, the engine's timing could drift so that players were drawn slightly ahead of where the server rewound them. We now measure exactly when each player was drawn on your screen and send that precisely. On a connection with Wi-Fi-like jitter, the worst-case difference between where you saw a player and where the server checked your shot dropped to about a third.
 
@@ -232,15 +228,15 @@ Bots fight more like a team. They take cover and crouch behind it to reload or a
 - **Deployment** shows your weapon and your soldier in 3D, and lets you finish your look: pick a vest in olive, tan, grey or black, and a boonie, baseball cap, patrol cap, watch cap or no headgear at all.
 - **Menus** move with smoother animation and sound, every icon in the game comes from one consistent set, and the whole interface is sharp in 4K and laid out correctly on ultrawide monitors.
 
-On our official servers, the loading screen and scoreboard now carry a Team Terminus official server signature. Community servers are not affected.
+On our official servers, the loading screen and scoreboard now carry a Team Terminus official server signature. Community servers aren't affected.
 
 ## Realism first
 
-During development we made a decision that shaped almost everything in this update. In many games, visual effects are held back so that they never hide a player: grass that thins out around characters, fog that stops short, shadows that are never quite dark. We have decided not to do that.
+During development we made a decision that shaped almost everything in this update. In many games, visual effects are held back so that they never hide a player: grass that thins out around characters, fog that stops short, shadows that are never quite dark. We've decided not to do that.
 
-In 0.41.0, things look the way they would look. Grass hides someone lying in it. Rain makes a distant figure hard to see. A night is dark. Smoke blocks sight. That is not always fair, and neither is the real world. It does reward the players who use it, and it applies to everyone equally, because the weather, the time of day, the smoke and the broken glass are the same for every player on the server.
+In 0.41.0, things look the way they would look. Grass hides someone lying in it. Rain makes a distant figure hard to see. A night is dark. Smoke blocks sight. That isn't always fair, but it rewards players who read the conditions, and it's the same for everyone, because the weather, the time of day, the smoke and the broken glass are the same for every player on the server.
 
-What does not change: hitboxes, collision, the server's authority over every shot and everything that keeps the game fair to play. Every visual effect is on by default, everywhere, and almost every one has its own switch. Weather, time of day and smoke are the exceptions, because they are part of the round rather than a setting.
+What doesn't change: hitboxes, collision, the server's authority over every shot and everything that keeps the game fair to play. Every visual effect is on by default, everywhere, and almost every one has its own switch. Weather, time of day and smoke are the exceptions, because they are part of the round rather than a setting.
 
 ## Fixes
 
@@ -258,6 +254,6 @@ Every piece of 0.41.0 passed through our automated build and test pipeline on it
 
 ## What is next
 
-With 0.41.0, the second phase of the Platinum Engine is complete. There is plenty left to do, and you will hear about it here first.
+With 0.41.0, the second phase of the Platinum Engine is complete. There's plenty left to do, and you'll hear about it here first.
 
-As always, the patch notes on Discord will list every change when the update goes live. Thank you for reading, for playing and for every piece of feedback. See you on the front line, day or night.
+The launcher installs 0.41.0 by itself when it goes live, and the patch notes on Discord list every change. If something looks or sounds wrong, press F12 in the game or tell us on Discord. See you on the front line, day or night.

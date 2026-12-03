@@ -13,13 +13,13 @@ Een week geleden schreven we dat 0.40.0 een mijlpaal was, geen eindpunt. Dat mee
 
 We hadden de keuze. Ze de komende weken één na één uitbrengen, of ze tegenhouden en samen uitbrengen. We kozen voor het tweede. Veel van de nieuwe grafische features steunen op elkaar: de lucht stuurt het zonlicht, het zonlicht stuurt de schaduwen, de schaduwen en het weer sturen het water, en de duisternis 's nachts hangt van allemaal af. Ze in stukken uitbrengen zou betekenen dat we een half beeld afleveren. Daarom is 0.41.0 één update met alles erin.
 
-Het is de grootste update die we ooit gemaakt hebben. Deze post is lang omdat er veel te vertellen is, en omdat we willen dat je weet wat eraan komt voordat je het speelt.
+Het is de grootste update die we ooit gemaakt hebben, dus dit is een lange post. Via de inhoudsopgave spring je meteen naar wat jou interesseert.
 
-> Update 0.41.0 zit in de laatste testfase. Alles wat hier beschreven staat, zit in de release. Elk nieuw visueel effect staat standaard aan voor iedereen, Ranked inbegrepen, en bijna elk effect heeft een eigen schakelaar in het nieuwe grafische menu.
+> Update 0.41.0 zit in de laatste testfase. Alles wat hier beschreven staat, zit in de release. Elk nieuw visueel effect staat standaard aan voor iedereen, Ranked inbegrepen, en bijna elk effect heeft een eigen schakelaar in het nieuwe grafische menu. Het meeste nieuwe vraagt DirectX 12: op OpenGL hou je de look van 0.40.0 met eenvoudigere deeltjeseffecten, en DLSS en FSR werken alleen op DirectX 12. De nieuwe effecten zijn afgesteld op de zes officiële maps.
 
 ## De Platinum Engine
 
-TrueCombat: Platinum draait op een engine die begon als ET: Legacy, de opensource-voortzetting van Wolfenstein: Enemy Territory. Het is een opmerkelijke basis: snel, stabiel en gebouwd voor precies het soort strakke, competitieve infanteriegevechten waar dit spel om draait. Ze werd ook ontworpen voor de hardware van twintig jaar geleden.
+TrueCombat: Platinum draait op een engine die begon als ET: Legacy, de opensource-voortzetting van Wolfenstein: Enemy Territory. Ze is snel en stabiel, en gebouwd voor strakke, competitieve infanteriegevechten, en dat is precies waar dit spel om draait. Ze werd ook ontworpen voor de hardware van twintig jaar geleden.
 
 In plaats van dat weg te gooien en opnieuw te beginnen, besloten we ze stap voor stap te upgraden: behouden wat goed aanvoelt en vervangen wat ons tegenhoudt. Het resultaat noemen we de Platinum Engine. De eerste fase legde de basis in de DirectX 12-renderer. 0.41.0 rondt de tweede fase af, en die ga je zien.
 
@@ -29,9 +29,9 @@ Je merkt het meteen bij het opstarten: voor het Team Terminus-logo speelt nu een
 
 Het meeste werk in deze fase zit waar niemand het ziet. De DirectX 12-renderer bouwt en bewaart zijn shaderpipelines nu op voorhand, zodat de kleine haperingen die je voelde wanneer een effect voor het eerst op een map verscheen na de eerste keer laden verdwenen zijn. Een render graph plant elk frame als geheel, zodat de GPU minder op zichzelf moet wachten.
 
-De renderer stapte over op Shader Model 6.6 en kreeg ondersteuning voor mesh shaders en variable rate shading. Eenvoudig gezegd: dichte geometrie zoals gras wordt op de grafische kaart zelf gemaakt in plaats van er stukje per stukje naartoe gestuurd, en delen van het scherm die geen volle detail nodig hebben, zoals snelle bewegingen of diepe schaduw, kosten minder om te tekenen.
+De renderer stapte over op Shader Model 6.6 en kreeg ondersteuning voor mesh shaders en variable rate shading. Daardoor wordt dichte geometrie zoals gras op de grafische kaart zelf gemaakt in plaats van er stukje per stukje naartoe gestuurd, en delen van het scherm die geen volle detail nodig hebben, zoals snelle bewegingen of diepe schaduw, kosten minder om te tekenen.
 
-Niets hiervan verandert hoe het spel speelt. Het is wat al de rest in deze post mogelijk maakte.
+Niets hiervan verandert hoe het spel speelt, maar zonder dit zou niets anders in deze post draaien.
 
 ## Een lucht die beweegt
 
@@ -61,8 +61,6 @@ Zonlicht in realtime betekent ook dat het licht kan veranderen. Overdrijvende wo
 
 ## Licht dat een kamer vult
 
-Zonlicht is maar de helft van het verhaal. De andere helft is hoe licht zich verplaatst zodra het aankomt.
-
 **Global illumination.** Licht weerkaatst nu in realtime. Een muur in de zon gooit warm licht in de kamer ernaast, een rode deur kleurt de vloer ervoor en de flits van een granaat vult een gang in plaats van één plek te verlichten. Een raster van lichtprobes bedekt elke map en past zich aan als het licht verandert, zodat een overdrijvende wolk of een kapotgeschoten lamp ook de kamers eromheen verandert.
 
 **Ambient occlusion.** Hoeken, naden en de plek waar een muur de vloer raakt worden nu donkerder zoals in het echt, met een moderne techniek die de vorm van de scène veel nauwkeuriger leest dan de oude. Soldaten staan echt op de grond waar ze staan.
@@ -85,13 +83,11 @@ Elk oppervlak in het spel weet nu waaruit het bestaat. Baksteen, beton, hout, me
 
 ## Wanneer de nacht valt
 
-Dit is de feature waar we het meest naar uitkijken, en die waar we het langst aan gewerkt hebben om ze goed te krijgen.
-
 Het tijdstip van de dag hoort nu bij elke ronde, net zoals het weer. Een ronde kan plaatsvinden bij vol daglicht, tijdens het gouden uur, in het koude blauwe licht voor de dageraad of 's nachts. De server bepaalt het, iedereen op de server speelt in hetzelfde licht, en het geldt voor elke modus, Ranked inbegrepen.
 
 En als het nacht is, is het donker. Geen blauwe filter over een map overdag: echte duisternis, waar het enige licht het licht is dat er echt is. Maanlicht, de gloed van de lucht, straatlampen, verlichte ramen, vuur en wat je zelf meebrengt. In een nacht zonder maan staat de hemel vol sterren en worden de straten nog donkerder. Onder de maan krijgen gras en bomen de koele kleur van de nacht, terwijl lampen hun warme gloed houden.
 
-We weten wat je denkt, want het was ook onze eerste vraag: wordt het pikdonker? Zelden, en alleen waar het dat in het echt ook zou zijn. Een interieur zonder ramen met de lichten uit, 's nachts, is donker. Een straat onder lampen niet. Meestal kun je zien, en het plezier zit in wat je doet met de plekken waar dat niet lukt.
+Wordt het pikdonker? Zelden, en alleen waar het dat in het echt ook zou zijn. Een interieur zonder ramen met de lichten uit, 's nachts, is donker. Een straat onder lampen niet. Meestal kun je zien, en het plezier zit in wat je doet met de plekken waar dat niet lukt.
 
 ### Licht als wapen
 
@@ -107,7 +103,7 @@ Ook je ogen passen zich aan. Stap vanuit een verlichte kamer de nacht in en het 
 
 ### Balans eerst
 
-Toen we dit alles intern voor het eerst lieten zien, was de eerste reactie niet "dat ziet er geweldig uit" maar "dat moet in balans". Dus balans kwam eerst. Elk van deze middelen heeft een prijs en een antwoord. Alles werd afgesteld met een duidelijk doel: een ronde 's nachts moet voor beide kanten even goed te winnen zijn als een ronde overdag, en er moeten verschillende goede manieren zijn om ze te spelen. Bots volgen dezelfde regels: ze zien bij hetzelfde licht als jij, ze gebruiken dezelfde middelen en ze trappen in dezelfde trucs.
+We hebben nachtrondes eerst in balans gebracht en pas daarna mooi gemaakt. Elk van deze middelen heeft een prijs en een antwoord. Alles werd afgesteld met een duidelijk doel: een ronde 's nachts moet voor beide kanten even goed te winnen zijn als een ronde overdag, en er moeten verschillende goede manieren zijn om ze te spelen. Bots volgen dezelfde regels: ze zien bij hetzelfde licht als jij, ze gebruiken dezelfde middelen en ze trappen in dezelfde trucs.
 
 ![Een nachtronde op Snow onder een straatlamp](img/devlog/pe-night.webp "Een nachtronde op Snow. Ultra-preset, DirectX 12.")
 
@@ -179,7 +175,7 @@ Het uiteindelijke beeld gaat nu door een nieuwe pipeline. De scène wordt gerend
 
 ## Een nieuw grafisch menu
 
-Met zoveel nieuwe opties zou het oude grafische menu onder het gewicht bezweken zijn. Dus bouwden we het opnieuw.
+Het oude grafische menu had geen plaats voor zoveel opties, dus bouwden we het opnieuw.
 
 Het nieuwe Opties > Graphics is ingedeeld volgens wat een instelling doet, niet volgens waar ze in de engine zit. Elke instelling toont een live voorbeeld van wat ze verandert, en een meter toont hoeveel videogeheugen en prestaties je keuzes kosten voordat je ze toepast.
 
@@ -238,7 +234,7 @@ Op onze officiële servers dragen het laadscherm en het scorebord nu een handtek
 
 Tijdens de ontwikkeling namen we een beslissing die bijna alles in deze update vorm gaf. In veel games worden visuele effecten ingehouden zodat ze nooit een speler verbergen: gras dat rond personages uitdunt, mist die net te vroeg stopt, schaduwen die nooit echt donker zijn. Wij hebben besloten dat niet te doen.
 
-In 0.41.0 zien dingen eruit zoals ze eruit zouden zien. Gras verbergt iemand die erin ligt. Regen maakt een verre gestalte moeilijk te zien. Een nacht is donker. Rook blokkeert het zicht. Dat is niet altijd eerlijk, en de echte wereld is dat ook niet. Het beloont wel de spelers die het gebruiken, en het geldt voor iedereen gelijk, want het weer, het tijdstip, de rook en het gebroken glas zijn voor elke speler op de server hetzelfde.
+In 0.41.0 zien dingen eruit zoals ze eruit zouden zien. Gras verbergt iemand die erin ligt. Regen maakt een verre gestalte moeilijk te zien. Een nacht is donker. Rook blokkeert het zicht. Dat is niet altijd eerlijk, maar het beloont spelers die de omstandigheden lezen, en het is voor iedereen hetzelfde, want het weer, het tijdstip, de rook en het gebroken glas zijn voor elke speler op de server hetzelfde.
 
 Wat niet verandert: hitboxen, collision, het gezag van de server over elk schot en alles wat het spel eerlijk houdt om te spelen. Elk visueel effect staat standaard aan, overal, en bijna elk effect heeft een eigen schakelaar. Weer, tijdstip en rook zijn de uitzonderingen, omdat ze deel zijn van de ronde en geen instelling.
 
@@ -260,4 +256,4 @@ Elk onderdeel van 0.41.0 ging eerst afzonderlijk door onze geautomatiseerde buil
 
 Met 0.41.0 is de tweede fase van de Platinum Engine af. Er blijft genoeg te doen, en je hoort er hier als eerste over.
 
-Zoals altijd staat elke wijziging in de patch notes op Discord wanneer de update live gaat. Bedankt om te lezen, te spelen en voor elk stukje feedback. Tot op het slagveld, dag of nacht.
+De launcher installeert 0.41.0 vanzelf zodra de update live gaat, en de patch notes op Discord bevatten elke wijziging. Ziet of klinkt iets niet goed? Druk in het spel op F12 of laat het ons weten op Discord. Tot op het slagveld, dag of nacht.
