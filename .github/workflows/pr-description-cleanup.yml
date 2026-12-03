@@ -2,12 +2,19 @@ name: PR description cleanup
 
 # Removes tool-generated footer and attribution lines from pull request
 # descriptions. No checkout; edits made with GITHUB_TOKEN never start new runs.
-# The schedule sweeps all open PRs, for PRs whose test merge is stale or
-# conflicted (pull_request does not run for those).
+# Every run also sweeps all other open PRs, because pull_request does not
+# run for PRs whose test merge is stale or conflicted, or whose base branch
+# lacks this file. Sweeps also follow pushes to main and the scheduled
+# Website / Virus scan runs, since high-frequency crons are often skipped.
 
 on:
   pull_request:
     types: [opened, edited, reopened, synchronize, ready_for_review]
+  push:
+    branches: [main]
+  workflow_run:
+    workflows: ["Website", "Virus scan"]
+    types: [completed]
   schedule:
     - cron: "*/10 * * * *"
   workflow_dispatch:
@@ -103,16 +110,17 @@ jobs:
               pr = os.environ.get("PR", "")
               if pr:
                   clean_pr("%s/repos/%s/pulls/%s" % (api, repo, pr), token, 2)
-              else:
-                  failed = 0
-                  for number in open_prs(api, repo, token):
-                      try:
-                          clean_pr("%s/repos/%s/pulls/%d" % (api, repo, number), token, 1)
-                      except Exception as err:
-                          failed += 1
-                          print("%d: %s" % (number, err))
-                  if failed:
-                      raise SystemExit(1)
+              failed = 0
+              for number in open_prs(api, repo, token):
+                  if str(number) == pr:
+                      continue
+                  try:
+                      clean_pr("%s/repos/%s/pulls/%d" % (api, repo, number), token, 1)
+                  except Exception as err:
+                      failed += 1
+                      print("%d: %s" % (number, err))
+              if failed:
+                  raise SystemExit(1)
 
 
           if __name__ == "__main__":
