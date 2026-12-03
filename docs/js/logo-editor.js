@@ -1538,6 +1538,8 @@
       S.server = st;
       els.sendMsg.textContent = t('sent');
       S.dirty = false;
+      store(DRAFT_KEY, null);                   /* sent: nothing left to restore next time */
+      polls = 0;
       renderStatus(); renderHistory();
     }).catch(function (e) {
       els.sendMsg.textContent = e.message || t('err');
@@ -1713,6 +1715,7 @@
       post('/clan/logo/upload', blob, 'image/png').then(function (st) {
         S.server = st;
         els.upMsg.textContent = t('sent');
+        polls = 0;
         renderStatus(); renderHistory();
       }).catch(function (e) { els.upMsg.textContent = e.message || t('err'); })
         .then(function () { sending = false; updateSend(); });
