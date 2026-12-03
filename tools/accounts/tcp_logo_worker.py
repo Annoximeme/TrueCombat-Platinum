@@ -163,8 +163,9 @@ def write_set(img, folder: str) -> dict:
     """512 to 32 px PNGs (no metadata of any kind) and the 512's SHA-256."""
     from PIL import Image
     img = Image.frombytes("RGBA", img.size, img.convert("RGBA").tobytes())    # pixels only: nothing else carried over
+    # No chmod of the folder: under the outbox (setgid, group tcplogo) and UMask=0007 it is already 2770, so the
+    # accounts service can move and later delete it. The unit's RestrictSUIDSGID refuses any chmod that sets setgid.
     os.makedirs(folder)
-    os.chmod(folder, 0o2770)          # the accounts service (group tcplogo) moves and later deletes these files
     for s in SIZES:
         pic = img if s == 512 else img.resize((s, s), Image.LANCZOS)
         path = os.path.join(folder, "%d.png" % s)
@@ -181,8 +182,7 @@ def answer(outbox: str, job_id: str, result: dict, folder: str | None = None) ->
     tmp = folder or os.path.join(outbox, job_id + ".tmp")
     if folder is None:
         shutil.rmtree(tmp, ignore_errors=True)
-        os.makedirs(tmp)
-        os.chmod(tmp, 0o2770)
+        os.makedirs(tmp)                  # 2770 by inheritance, as in write_set
     with open(os.path.join(tmp, "result.json"), "w", encoding="utf-8") as f:
         json.dump(result, f)
     os.chmod(os.path.join(tmp, "result.json"), 0o640)

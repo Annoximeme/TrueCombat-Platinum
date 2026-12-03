@@ -12,6 +12,7 @@ import pathlib
 import shutil
 import struct
 import sys
+import stat
 import tempfile
 import zlib
 from http.server import ThreadingHTTPServer
@@ -27,6 +28,19 @@ from test_clans import Clock, Player, err  # noqa: E402
 from PIL import Image  # noqa: E402
 
 checks = []
+
+# The worker's unit runs with RestrictSUIDSGID=yes: any chmod that sets setuid or setgid fails with EPERM there.
+# Every test runs under the same rule (forked job children inherit it), so a regression fails here, not in production.
+_chmod = os.chmod
+
+
+def _chmod_like_the_unit(path, mode, *a, **k):
+    if mode & (stat.S_ISUID | stat.S_ISGID):
+        raise PermissionError(1, "Operation not permitted (RestrictSUIDSGID)", str(path))
+    return _chmod(path, mode, *a, **k)
+
+
+os.chmod = _chmod_like_the_unit
 
 
 def check(name, ok):
