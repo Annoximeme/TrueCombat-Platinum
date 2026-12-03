@@ -1265,7 +1265,7 @@ var TCP_API = 'https://api.truecombat.eu';
         var rank = { leader: 3, officer: 2, member: 1, recruit: 0 }[me];
         document.title = '[' + c.tag + '] ' + c.name + ' · TrueCombat: Platinum';
         q('[data-cl-back]').hidden = false;
-        q('[data-cl-eyebrow]').innerHTML = clanMark(c, 44) + ' ' + tagHTML(c);
+        q('[data-cl-eyebrow]').innerHTML = clanMark(c, 64) + ' ' + tagHTML(c);
         q('[data-cl-title]').textContent = c.name;
         q('[data-cl-lede]').textContent = c.frozen ? L.clFrozen : '';
         q('[data-cl-lede]').hidden = !c.frozen;
@@ -1294,6 +1294,8 @@ var TCP_API = 'https://api.truecombat.eu';
         q('[data-cl-elig-h]').hidden = !mineC;
         q('[data-cl-tools-h]').hidden = !(rank >= 2);
         var roster = mineC ? mineC.roster : c.roster;
+        /* the header words label each cell when a phone stacks the rows */
+        var heads = [].map.call(document.querySelectorAll('.cl-roster thead th'), function (th) { return esc(th.textContent.trim()); });
         q('[data-cl-roster]').innerHTML = roster.map(function (m) {
           var who = m.pid ? '<a href="player?id=' + esc(m.pid) + '">' + esc(m.name) + '</a>' : '<span class="muted">' + esc(L.clPrivate) + '</span>';
           var tools = '';
@@ -1305,8 +1307,8 @@ var TCP_API = 'https://api.truecombat.eu';
             if (rank === 3 && m.role !== 'leader') tools += '<button type="button" class="btn" data-cl-do="handover" data-cl-member="' + esc(m.pid) + '" data-cl-confirm="' + esc(L.clHandoverAsk.replace('{name}', m.name)) + '">' + L.clHandover + '</button>';
             if (r < rank) tools += '<button type="button" class="btn" data-cl-do="kick" data-cl-member="' + esc(m.pid) + '" data-cl-confirm="' + esc(L.clKickAsk.replace('{name}', m.name)) + '">' + L.clKick + '</button>';
           }
-          return '<tr><td>' + who + '</td><td><span class="cl-role cl-role-' + m.role + '">' + L['clRole_' + m.role] + '</span></td><td>' + fmtDate(new Date(m.joined * 1000).toISOString()) + '</td>' +
-            (mineC ? '<td>' + (m.eligible ? '<span class="pill ok">' + L.clReady + '</span>' : '<span class="muted">' + (m.eligibleIn > 172800 ? L.clReadyInD.replace('{n}', days(m.eligibleIn)) : L.clReadyIn.replace('{n}', Math.ceil(m.eligibleIn / 3600))) + '</span>') + '</td>' : '') +
+          return '<tr><td>' + who + '</td><td><span class="cl-role cl-role-' + m.role + '">' + L['clRole_' + m.role] + '</span></td><td data-l="' + heads[2] + '">' + fmtDate(new Date(m.joined * 1000).toISOString()) + '</td>' +
+            (mineC ? '<td data-l="' + heads[3] + '">' + (m.eligible ? '<span class="pill ok">' + L.clReady + '</span>' : '<span class="muted">' + (m.eligibleIn > 172800 ? L.clReadyInD.replace('{n}', days(m.eligibleIn)) : L.clReadyIn.replace('{n}', Math.ceil(m.eligibleIn / 3600))) + '</span>') + '</td>' : '') +
             (rank >= 2 ? '<td class="cl-tools">' + tools + '</td>' : '') + '</tr>';
         }).join('');
 
