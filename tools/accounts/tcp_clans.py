@@ -792,6 +792,7 @@ class Clans:
             card = self.card(c)
             card["description"] = c["description"]
             card["role"] = me["role"]
+            card["you"] = self.pid(a["id"])
             card["roster"] = self.roster(c, True)
             card["nameChangeIn"] = max(0, CHANGE_DAYS * 86400 - (t - c["name_changed"]))
             card["tagChangeIn"] = max(0, CHANGE_DAYS * 86400 - (t - c["tag_changed"]))
