@@ -1,6 +1,6 @@
 ---
 title: The Platinum Engine
-date: 2026-12-02
+date: 2026-12-03
 summary: A living sky, real-time sunlight, nights that are actually dark, glass that breaks where you shoot it, a rebuilt graphics menu, smarter netcode, parties and much more. Update 0.41.0 brings everything we planned for 0.40.1, 0.41 and 0.42 in one release.
 image: img/devlog/pe-teaser-clean.webp
 tag: Update
