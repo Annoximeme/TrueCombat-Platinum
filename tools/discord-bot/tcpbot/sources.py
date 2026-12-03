@@ -117,6 +117,10 @@ class StatsAPI:
     async def servers(self):
         return await self._get("/servers.json", ttl=20)
 
+    async def clan(self, tag: str):
+        """A clan's record from verified matches (stats 1.8.0, fed by accounts 1.8.0). None when it has none yet."""
+        return await self._get("/clan.json", {"tag": str(tag)[:8].upper()}, ttl=120)
+
     async def leaderboard(self, sort="rating", period="all", limit=10, fresh=False, since="", until=""):
         params = {"sort": sort, "period": period, "limit": limit}
         if since:

@@ -179,3 +179,43 @@ def test_roster_rows_never_end_bare():
     e = clanhub.clan_card(make_cfg(), {"tag": "NRV", "name": "", "roster": [{"name": "", "role": "chief"}]})
     roster = {f.name: f.value for f in e.fields}["Roster"]
     assert e.title == "[NRV] Clan" and roster == "Member · Member"
+
+
+def test_clan_card_shows_the_record_from_verified_matches():
+    cfg = make_cfg()
+    st = {"together": {"all": 24, "d30": 14, "wins": 15}, "rating": {"mean": 1184},
+          "recent": [{"id": "00000000000003e8", "ended": "2026-12-03T20:11:00Z", "map": "obj_village", "mode": "Objective", "won": True,
+                      "members": [{"id": None, "name": None}]},
+                     {"id": "bad id](x)", "ended": "2026-12-02T20:11:00Z", "map": "obj_delta", "mode": "Team *elimination*", "won": False}]}
+    f = {x.name: x.value for x in clanhub.clan_card(cfg, {"tag": "OWL", "name": "Night Owls"}, stats=st).fields}
+    assert f["Record"] == "**24** matches together · **14** in the last 30 days · **63%** won · average member rating **1,184**"
+    rec = f["Recent"].split("\n")
+    assert rec[0] == "🟢 Win [Village · Objective](%s/match?id=00000000000003e8) · <t:1796328660:d>" % cfg.site
+    assert rec[1].startswith("⚫ Loss Delta · ") and "](x)" not in rec[1] and "*elimination*" not in rec[1]
+    few = {x.name: x.value for x in clanhub.clan_card(cfg, {"tag": "OWL", "name": "N"}, stats={"together": {"all": 2}}).fields}
+    assert few["Record"] == "No matches together yet." and "Recent" not in few
+    none = {x.name for x in clanhub.clan_card(cfg, {"tag": "OWL", "name": "N"}, stats=None).fields}
+    assert "Record" not in none and "Recent" not in none
+
+
+def test_clan_record_is_optional_when_stats_are_away():
+    from tcpbot.sources import StatsUnavailable
+
+    class Down:
+        async def clan(self, tag):
+            raise StatsUnavailable()
+
+    class Up:
+        async def clan(self, tag):
+            return {"together": {"all": 5}, "tag": tag}
+
+    class Bot:
+        cfg = make_cfg()
+        stats = Down()
+
+    cog = clanhub.ClanHub(Bot())
+    assert asyncio.run(cog._record("OWL")) is None
+    Bot.stats = Up()
+    assert asyncio.run(cog._record("OWL"))["tag"] == "OWL"
+    Bot.stats = None
+    assert asyncio.run(cog._record("OWL")) is None

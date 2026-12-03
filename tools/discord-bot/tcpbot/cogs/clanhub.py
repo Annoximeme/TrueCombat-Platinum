@@ -8,8 +8,10 @@ names, tags and logos are checked. /clan migrate (staff) moves the bot's old tea
 
 from __future__ import annotations
 
+import calendar
 import logging
 import re
+import time
 
 import discord
 from discord import app_commands
@@ -17,8 +19,8 @@ from discord.ext import commands
 
 from .. import embeds
 from ..bot import UserFacingError, staff_only
-from ..sources import AccountsRefused, AccountsUnavailable
-from ..text import clean, md
+from ..sources import AccountsRefused, AccountsUnavailable, StatsUnavailable
+from ..text import clean, map_label, md
 
 log = logging.getLogger("tcpbot.clanhub")
 TAG = re.compile(r"[A-Za-z0-9]{2,5}")
@@ -48,7 +50,36 @@ def clan_url(cfg, tag: str) -> str:
     return "%s/clans?tag=%s" % (cfg.site, re.sub(r"[^A-Za-z0-9]", "", str(tag))[:5])
 
 
-def clan_card(cfg, c: dict, mine: bool = False) -> discord.Embed:
+def record_lines(cfg, st: dict | None) -> tuple[str, str] | None:
+    """The clan's record from the stats service: one summary line and up to 5 recent results. Private members are
+    counted there but never named, and the bot names nobody here."""
+    if not isinstance(st, dict) or not isinstance(st.get("together"), dict):
+        return None
+    t = st["together"]
+    n = int(t.get("all") or 0)
+    if n < 3:
+        return "No matches together yet.", ""
+    parts = ["**%d** matches together" % n, "**%d** in the last 30 days" % int(t.get("d30") or 0),
+             "**%d%%** won" % int(100 * int(t.get("wins") or 0) / n + 0.5)]      # rounds like the website
+    r = st.get("rating") or {}
+    if isinstance(r.get("mean"), int):
+        parts.append("average member rating **%s**" % format(r["mean"], ","))
+    lines = []
+    for m in (st.get("recent") or [])[:5]:
+        when = m.get("ended") or ""
+        mid = str(m.get("id") or "")
+        place = "%s · %s" % (map_label(m.get("map")), safe(m.get("mode"), 24) or "Match")
+        if re.fullmatch(r"[0-9a-f]{16}", mid):
+            place = "[%s](%s/match?id=%s)" % (place, cfg.site, mid)
+        try:
+            when = " · <t:%d:d>" % calendar.timegm(time.strptime(str(when)[:19], "%Y-%m-%dT%H:%M:%S"))
+        except (ValueError, OverflowError):
+            when = ""
+        lines.append("%s %s%s" % ("🟢 Win" if m.get("won") else "⚫ Loss", place, when))
+    return " · ".join(parts), "\n".join(lines)
+
+
+def clan_card(cfg, c: dict, mine: bool = False, stats: dict | None = None) -> discord.Embed:
     """A clan as the website shows it: logo, tag in the clan colour, region, recruiting, members, roster."""
     colour = c.get("colour") if isinstance(c.get("colour"), int) and 0 <= c.get("colour") < len(COLOURS) else 0
     name = safe(c.get("name"), 24) or "Clan"
@@ -73,6 +104,11 @@ def clan_card(cfg, c: dict, mine: bool = False) -> discord.Embed:
         if members > len(shown):
             lines.append("and %d more on [truecombat.eu](%s)" % (members - len(shown), clan_url(cfg, c.get("tag", ""))))
         e.add_field(name="Roster", value="\n".join(lines)[:1024], inline=False)
+    rec = record_lines(cfg, stats)
+    if rec:
+        e.add_field(name="Record", value=rec[0][:1024], inline=False)
+        if rec[1]:
+            e.add_field(name="Recent", value=rec[1][:1024], inline=False)
     url = logo_url(cfg, c)
     if url:
         e.set_thumbnail(url=url)
@@ -106,6 +142,16 @@ class ClanHub(commands.Cog):
     @property
     def api(self):
         return getattr(self.bot, "accounts", None)
+
+    async def _record(self, tag):
+        """The clan's record, or None when the stats service is away: the card still shows without it."""
+        st = getattr(self.bot, "stats", None)
+        if not st or not tag:
+            return None
+        try:
+            return await st.clan(tag)
+        except StatsUnavailable:
+            return None
 
     def _need(self):
         if not self.cfg["clans"]["enabled"] or self.api is None or not self.api.ready:
@@ -150,7 +196,7 @@ class ClanHub(commands.Cog):
                     text += " You have %d clan invite%s: `/clan join`." % (n, "" if n == 1 else "s")
                 await interaction.followup.send(embed=embeds.notice("Clans", text), ephemeral=True)
                 return
-            await interaction.followup.send(embed=clan_card(self.cfg, c, mine=True), ephemeral=True)
+            await interaction.followup.send(embed=clan_card(self.cfg, c, mine=True, stats=await self._record(c.get("tag"))), ephemeral=True)
             return
         try:
             c = await self.api.clan(tag)
@@ -160,7 +206,7 @@ class ClanHub(commands.Cog):
             raise UserFacingError("The clan service did not answer. Try again in a minute.") from e
         if not c:
             raise UserFacingError("There's no clan with the tag **%s**." % md(tag[:8]))
-        await interaction.followup.send(embed=clan_card(self.cfg, c))
+        await interaction.followup.send(embed=clan_card(self.cfg, c, stats=await self._record(c.get("tag"))))
 
     @group.command(name="list", description="Clans by size, or the ones matching a name or tag")
     @app_commands.describe(search="Part of a clan name or tag")
