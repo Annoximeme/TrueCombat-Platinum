@@ -50,7 +50,7 @@ LANDING = ["download", "faq", "truecombat-elite", "privacy", "banners"]
 PAGES = ["index", "maps", "weapons", "media", "guide", "servers", "leaderboards", "player", "competitive", "news", "devlog", "press", "studio", "support",
          "account", "clans", "clan-logo"]
 # pages that only make sense with a signed-in player or a query (player?u=, account): not in the sitemap or site search
-HIDDEN = ("player", "account", "clans", "clan-logo")      # clans join the sitemap and the menu when they open
+HIDDEN = ("player", "account", "clan-logo")
 
 LABELS = {
     "en": {
@@ -135,7 +135,7 @@ MENU = {
            "f_play": "Free · Windows 10 and 11, 64-bit", "f_game": "{m} maps · {w} weapons", "f_compete": "Ranked play on the official servers", "f_community": "{n} devlog posts so far",
            "d": {"download": "Free Windows installer", "guide": "Controls, modes and tactics", "servers": "Live servers, join in one click", "faq": "Answers to common questions",
                  "truecombat-elite": "Where it all began", "maps": "Every map, with plans in 3D", "weapons": "The full arsenal, compared", "graphics": "Low, High and Ultra side by side",
-                 "gallery": "In-game screenshots", "leaderboards": "Ratings, ranks and stat leaders", "competitive": "Ranked play and its rules", "account": "Your profile, stats and friends",
+                 "gallery": "In-game screenshots", "leaderboards": "Ratings, ranks and stat leaders", "competitive": "Ranked play and its rules", "clans": "Find a clan or start your own", "account": "Your profile, stats and friends",
                  "devlog": "How the game is being built", "news": "Patch notes for every release", "media": "Trailers, screenshots and wallpapers", "discord": "Find a match, talk to the team",
                  "studio": "The team behind the game", "press": "Logos, key art and facts", "banners": "Live player counts for your page"}},
     "nl": {"play": "Spelen", "game": "Het spel", "compete": "Competitie", "community": "Community", "close": "Menu sluiten",
@@ -143,12 +143,12 @@ MENU = {
            "f_play": "Gratis · Windows 10 en 11, 64-bit", "f_game": "{m} maps · {w} wapens", "f_compete": "Ranked spelen op de officiële servers", "f_community": "Al {n} devlogartikelen",
            "d": {"download": "Gratis Windows-installatie", "guide": "Besturing, modi en tactiek", "servers": "Live servers, meedoen in één klik", "faq": "Antwoorden op veelgestelde vragen",
                  "truecombat-elite": "Waar het allemaal begon", "maps": "Elke map, met plattegronden in 3D", "weapons": "Het volledige arsenaal, vergeleken", "graphics": "Low, High en Ultra naast elkaar",
-                 "gallery": "Screenshots uit het spel", "leaderboards": "Ratings, rangen en topspelers", "competitive": "Ranked spelen en de regels", "account": "Je profiel, statistieken en vrienden",
+                 "gallery": "Screenshots uit het spel", "leaderboards": "Ratings, rangen en topspelers", "competitive": "Ranked spelen en de regels", "clans": "Zoek een clan of start je eigen clan", "account": "Je profiel, statistieken en vrienden",
                  "devlog": "Hoe het spel gebouwd wordt", "news": "Patchnotes van elke release", "media": "Trailers, screenshots en wallpapers", "discord": "Zoek een potje, praat met het team",
                  "studio": "Het team achter het spel", "press": "Logo's, key art en feiten", "banners": "Live spelersaantallen voor je pagina"}},
 }
 MENU_GROUPS = [("play", ["download", "guide", "servers", "faq", "truecombat-elite"]), ("game", ["maps", "weapons", "graphics", "gallery"]),
-               ("compete", ["leaderboards", "competitive", "account"]), ("community", ["devlog", "news", "media", "discord", "banners", "studio", "press"])]
+               ("compete", ["leaderboards", "competitive", "clans", "account"]), ("community", ["devlog", "news", "media", "discord", "banners", "studio", "press"])]
 _NI = {
     "download": '<path d="M12 3v12m-5-5 5 5 5-5M4 21h16"/>', "guide": '<path d="M4 4h7a3 3 0 0 1 3 3v14a2 2 0 0 0-2-2H4zM20 4h-6M20 4v15h-6"/>',
     "servers": '<rect x="3" y="4" width="18" height="7"/><rect x="3" y="13" width="18" height="7"/><path d="M7 7.5h.01M7 16.5h.01"/>',
@@ -157,7 +157,8 @@ _NI = {
     "weapons": '<circle cx="12" cy="12" r="8"/><path d="M12 2v5M12 17v5M2 12h5M17 12h5"/>', "graphics": '<path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/>',
     "gallery": '<rect x="3" y="4" width="18" height="16"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5L5 20"/>',
     "leaderboards": '<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/>',
-    "competitive": '<path d="M14.5 17.5 3 6V3h3l11.5 11.5M13 19l6-6M16 16l4 4M19 21l2-2"/>', "account": '<path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>',
+    "competitive": '<path d="M14.5 17.5 3 6V3h3l11.5 11.5M13 19l6-6M16 16l4 4M19 21l2-2"/>', "clans": '<path d="M12 3 4 6v6c0 5 3.4 8 8 9 4.6-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/>',
+    "account": '<path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>',
     "devlog": '<path d="M6 3h9l4 4v14H6z"/><path d="M9 12h7M9 16h7M9 8h3"/>', "news": '<path d="M3 11v2a1 1 0 0 0 1 1h3l6 5V5L7 10H4a1 1 0 0 0-1 1zM17 8a5 5 0 0 1 0 8"/>',
     "media": '<rect x="3" y="5" width="18" height="14"/><path d="m10 9 5 3-5 3z"/>',
     "discord": '<path d="M8 10h.01M16 10h.01M7 16c3 1.5 7 1.5 10 0M6 6c4-1.5 8-1.5 12 0 2 3 3 7 2 11-2 1.5-4 2-4 2l-1-2M6 6c-2 3-3 7-2 11 2 1.5 4 2 4 2l1-2"/>',
@@ -188,7 +189,7 @@ def weapon_count():
 
 def nav_active(current):
     """The page a nav item stands for: sub-pages light up their section."""
-    active = {"player": "leaderboards", "match": "servers", "clans": "account", "clan-logo": "account"}.get(current, current)
+    active = {"player": "leaderboards", "match": "servers", "clan-logo": "clans"}.get(current, current)
     for pre_, page in (("devlog-", "devlog"), ("map-", "maps"), ("weapon-", "weapons"), ("release-", "news")):
         if current.startswith(pre_):
             active = page
@@ -207,7 +208,7 @@ def nav(lang, current):
     post, T = posts[0], DEVREACH[lang]
     version = latest_version()
     download = home + "#download" if current == "index" else href("download")
-    label = dict(L, account=ACCOUNT_T.get(lang, "Account"), discord="Discord")
+    label = dict(L, account=ACCOUNT_T.get(lang, "Account"), clans="Clans", discord="Discord")
 
     def link(k):
         return {"gallery": home + "#gallery", "graphics": home + "#graphics", "discord": DISCORD, "download": download}.get(k) or href(k)
