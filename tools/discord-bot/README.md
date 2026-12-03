@@ -220,6 +220,8 @@ reason) and details hidden by reports. The account service has already applied e
 as one message with one button to the right page. The bot reports back with `POST /internal/clan-events/sent`; a player
 whose DMs are closed gets nothing for a week, and other Discord errors wait 10 minutes. Removals never say who did it.
 
+`/clan` also shows the clan's record from the stats service (needs stats with accounts 1.8.0): matches together, the last 30 days, the win rate, the average member rating and the 5 most recent results with links to the match pages. Without the stats service the card shows as before.
+
 ## Staff portal commands (1.4.0)
 
 `/staff summary | reports | take | close | lookup | warn | mute | kick | ban | duty` run through the staff portal as the
