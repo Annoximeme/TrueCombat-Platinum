@@ -926,7 +926,8 @@ class Clans:
             args.append(state)
         sql += " ORDER BY reports DESC, c.created DESC LIMIT 200"
         return {"clans": [{"id": r["id"], "tag": r["tag"], "name": r["name"], "state": r["state"], "members": r["n"],
-                           "reports": r["reports"], "hidden": r["hidden"], "created": r["created"]}
+                           "reports": r["reports"], "hidden": r["hidden"], "created": r["created"],
+                           "logo": r.get("logo")}
                           for r in self.store.all(sql, args)]}
 
     def staff_clan(self, clan_id) -> dict:
