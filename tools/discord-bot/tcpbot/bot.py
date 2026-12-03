@@ -38,6 +38,7 @@ EXTENSIONS = (
     "tcpbot.cogs.highlights",
     "tcpbot.cogs.alerts",
     "tcpbot.cogs.clans",
+    "tcpbot.cogs.clanhub",
     "tcpbot.cogs.feedback",
     "tcpbot.cogs.mapvote",
     "tcpbot.cogs.chatbridge",

@@ -172,7 +172,13 @@ DEFAULTS: dict = {
     "alerts": {"enabled": True, "max_follows": 10, "player_cooldown_minutes": 120, "map_cooldown_minutes": 180,
                "map_min_players": 2, "rank_cooldown_minutes": 360},
     # Teams, scrims and tournaments. Scrims and tournament matches use the pickup match servers.
-    "teams": {"enabled": True, "max_members": 8, "create_requires_link": False, "challenge_minutes": 30},
+    "teams": {"enabled": True, "max_members": 8, "create_requires_link": False, "challenge_minutes": 30,
+              # 1.6.0: true once the teams moved to account clans (/clan migrate): no new teams or roster changes here;
+              # scrims and tournaments keep using the old teams until clan matches open
+              "closed": False},
+    # 1.6.0: clans live in the player accounts (truecombat.eu/clans). /clan reads and acts through the account service.
+    # Approved clan logos come from the media host by their SHA-256.
+    "clans": {"enabled": True, "media_url": "https://media.truecombat.eu/clan"},
     # Bug reports can also be filed as GitHub issues: "owner/repo" plus a token stored as a systemd
     # credential (install.sh --secret-stdin github-token). Leave empty to keep them in Discord only.
     "feedback": {"github_repo": "", "github_credential": "github-token", "bug_cooldown_minutes": 5},

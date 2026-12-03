@@ -55,7 +55,8 @@ Everything the bot says is written in `tcpbot/embeds.py` and the module that own
 | `/tournament bracket` · `/tournament play` | `/suggestion status` |
 | `/bug` · `/suggest` · `/suggestion top` | `/mapvote start` · `/mapvote close` |
 | `/ask question` · `/appeal` | `/mod raid` · `/mod automod` |
-| `/chat message [server]` (when the bridge allows it) | |
+| `/chat message [server]` (when the bridge allows it) | `/clan migrate [apply]` · move the old teams into clans, once |
+| `/clan info [tag]` · `list` · `invite` · `join` · `apply` · `leave` | |
 
 Staff commands are hidden from members by default. Server owners can fine-tune
 who sees what under Server Settings → Integrations.
@@ -187,6 +188,22 @@ sudo cat /etc/tcp-accounts/internal-token | sudo ./deploy/install.sh --secret-st
 
 An account outranks a `/link` link for roles: its stats id holds every PC the player linked. If the account service
 is down, roles are left as they are. The weekly report needs `week.json` from the stats service (accounts 1.1.0 patch).
+
+## Clans (1.6.0)
+
+Clans belong to TrueCombat accounts (accounts service 1.6.0+, `tools/accounts/tcp_clans.py`), so a clan is the same on
+truecombat.eu/clans, in the launcher and here. `/clan info [tag]` shows a clan's card: its approved logo (from
+`clans.media_url`, by the SHA-256 the account service names; accounts 1.7.0), tag in the clan colour, region,
+recruiting and roster; without a tag it shows your own clan, privately. `/clan list`, `invite`, `join`, `apply` and
+`leave` act as the account your Discord id signs in to (`POST /internal/clans/discord`), with the same rules as the
+website. Starting a clan, its settings and its logo stay on the website, where they are checked.
+
+Moving the old teams, once: `/clan migrate` (staff) is a dry run that lists what would happen to each team;
+`/clan migrate apply:True` makes the clans (`POST /internal/clans/import`): a team whose captain has an account becomes
+a clan with its name and tag when both pass the checks, members with an account join it, its ladder record is kept in
+the clan's log, and members without an account get a DM with 30 days to make one. Then set `teams.closed` to true: the
+old `/team` commands take no new teams or players, while scrims and tournaments keep using the old teams until clan
+matches open. New clan logos waiting for review are announced to staff by the staff portal (1.8.0), not by the bot.
 
 ## Staff portal commands (1.4.0)
 

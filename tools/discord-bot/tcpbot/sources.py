@@ -14,6 +14,7 @@ import html
 import logging
 import re
 import time
+import urllib.parse
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
@@ -153,6 +154,14 @@ class AccountsUnavailable(Exception):
     pass
 
 
+class AccountsRefused(AccountsUnavailable):
+    """The service answered with an error meant for the player (a 4xx with its own message)."""
+
+    def __init__(self, message: str, status: int):
+        super().__init__(message)
+        self.status = status
+
+
 class AccountsAPI:
     """The account service on the VPS (127.0.0.1:8095). /internal/* needs the shared token
     (systemd credential, the same value as the service's internal-token). Without a token the
@@ -175,6 +184,8 @@ class AccountsAPI:
                                             headers={"X-Accounts-Token": self.token},
                                             timeout=aiohttp.ClientTimeout(total=8)) as r:
                 data = await r.json(content_type=None)
+                if 400 <= r.status < 500 and isinstance(data, dict) and data.get("error"):
+                    raise AccountsRefused(str(data["error"])[:300], r.status)
                 if r.status >= 400:
                     raise AccountsUnavailable((data or {}).get("error") or "HTTP %d" % r.status)
                 return data
@@ -217,6 +228,26 @@ class AccountsAPI:
 
     async def bans(self) -> list[dict]:
         return (await self._call("GET", "/internal/bans")).get("bans", [])
+
+    # clans (accounts 1.6.0+): the bot is a window onto the account clans
+    async def clan(self, tag: str) -> dict | None:
+        try:
+            return await self._call("GET", "/api/account/clan.json?tag=%s" % urllib.parse.quote(str(tag)[:8], safe=""))
+        except AccountsRefused as e:
+            if e.status == 404 and "No such clan" in str(e):
+                return None
+            raise
+
+    async def clans(self, q: str = "") -> dict:
+        return await self._call("GET", "/api/account/clans.json?q=%s" % urllib.parse.quote(str(q)[:24], safe=""))
+
+    async def clan_act(self, discord_id: int, action: str, args: dict | None = None) -> dict:
+        """Acts for a Discord user as the account that Discord id signs in to (/internal/clans/discord)."""
+        return await self._call("POST", "/internal/clans/discord", {"discord": str(int(discord_id)), "action": action,
+                                                                     "args": args or {}})
+
+    async def import_teams(self, teams: list[dict], dry_run: bool = True) -> dict:
+        return await self._call("POST", "/internal/clans/import", {"teams": teams, "dry_run": bool(dry_run)})
 
 
 class StatsUnavailable(Exception):

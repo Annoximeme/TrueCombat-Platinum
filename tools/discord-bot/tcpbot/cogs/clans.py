@@ -94,6 +94,11 @@ class Clans(commands.Cog):
             raise UserFacingError("You're not in a team. Create one with `/team create` or ask a captain for an invite.")
         return t
 
+    def open_teams(self) -> None:
+        """1.6.0: after the move to account clans the old teams take no new players and no new teams."""
+        if self.tc.get("closed"):
+            raise UserFacingError("Teams are now clans. Use `/clan` here, or truecombat.eu/clans.")
+
     def my_captaincy(self, uid: int):
         t = self.my_team(uid)
         if t["captain"] != uid:
@@ -186,6 +191,7 @@ class Clans(commands.Cog):
 
     # ------------------------------------------------------------ invites
     async def on_join(self, user, team_id: int) -> str:
+        self.open_teams()
         t = self.store.team(team_id)
         if not t:
             raise UserFacingError("That team no longer exists.")
@@ -338,6 +344,7 @@ class Clans(commands.Cog):
     async def team_create(self, interaction: discord.Interaction, name: str, tag: str):
         if not self.tc["enabled"]:
             raise UserFacingError("Teams are switched off right now.")
+        self.open_teams()
         name, tag = " ".join(name.split()), tag.strip()
         if not NAME.fullmatch(name):
             raise UserFacingError("A team name is 3 to 24 letters, digits and spaces.")
@@ -356,6 +363,7 @@ class Clans(commands.Cog):
 
     @team.command(name="invite", description="Invite a member to your team (captain)")
     async def team_invite(self, interaction: discord.Interaction, member: discord.Member):
+        self.open_teams()
         t = self.my_captaincy(interaction.user.id)
         if member.bot or member.id == interaction.user.id:
             raise UserFacingError("Pick another member.")
