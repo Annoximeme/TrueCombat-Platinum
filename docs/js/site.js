@@ -1263,7 +1263,7 @@ var TCP_API = 'https://api.truecombat.eu';
       return acctFetch('/clan.json?tag=' + encodeURIComponent(tag)).then(function (c) {
         var mineC = view && view.clan && view.clan.tag === c.tag ? view.clan : null, me = mineC ? mineC.role : '';
         var rank = { leader: 3, officer: 2, member: 1, recruit: 0 }[me];
-        document.title = '[' + c.tag + '] ' + c.name + ' · TrueCombat: Platinum';
+        document.title = (c.showTag === false ? '' : '[' + c.tag + '] ') + c.name + ' · TrueCombat: Platinum';   /* a tag under review stays out of the title */
         q('[data-cl-back]').hidden = false;
         q('[data-cl-eyebrow]').innerHTML = clanMark(c, 64) + ' ' + tagHTML(c);
         q('[data-cl-title]').textContent = c.name;
