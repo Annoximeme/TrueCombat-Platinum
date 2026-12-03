@@ -51,7 +51,7 @@ import tcp_comments
 import tcp_friends
 import tcp_webauthn as webauthn
 
-VERSION = "1.7.2"
+VERSION = "1.7.3"
 log = logging.getLogger("tcp-accounts")
 
 LINK_TAG = b"TrueCombat account link v1\n"
