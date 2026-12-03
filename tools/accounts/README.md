@@ -327,6 +327,10 @@ spool folders and refuse such a move like the unit does.
 1.7.3: staff may review the logo of an official clan that staff started (the team's own clan). The rule that
 staff never review their own clan's logo still holds for every player clan.
 
+1.7.4: a public profile's `clan` now carries the clan card the website draws: `tag` (always, for the link to the
+clan page), `showTag` (false while reports hide the tag), `name`, `colour`, `emblem`, `logo` and the player's `role`.
+Before, a hidden tag came back as null and the colour, emblem and logo were missing.
+
 `tcp_logos.py` (submissions, review, files), `tcp_logo_doc.py` (the editor document check and the SVG drawn from it),
 `tcp_logo_worker.py` (the image worker, its own service) and `logo-lib-1.json` (every shape, icon, pattern and font
 outline; built by `tools/logos/build_logo_lib.py`). Off until `logos.enabled` (and `clans.enabled`).

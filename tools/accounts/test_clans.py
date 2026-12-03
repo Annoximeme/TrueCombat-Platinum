@@ -101,8 +101,13 @@ def main():
     check("create works, tag upper-cased", r.get("clan") and r["clan"]["tag"] == "OWL" and r["clan"]["role"] == "leader")
     check("description keeps one line break", r["clan"]["description"] == "We play\nlate.")
     owl = r["clan"]
+    pc = (acc.profile("Alpha") or {}).get("clan") or {}
+    check("profile shows the clan: tag, name, role, colour", pc.get("tag") == "OWL" and pc.get("showTag") is True and
+          pc.get("name") == "Night Owls" and pc.get("role") == "leader" and isinstance(pc.get("colour"), int))
+    check("profile clan carries emblem and logo keys", "emblem" in pc and pc.get("logo") is None)
     check("founder not rated-eligible for 72 h", owl["roster"][0]["eligible"] is False)
     bravo = Player(acc, "Bravo")
+    check("profile of a player with no clan has clan null", "clan" in acc.profile("Bravo") and acc.profile("Bravo")["clan"] is None)
     check("look-alike name refused", err(bravo.do("create", name="NIGHT 0WLS", tag="NO2"), 400))
     check("look-alike tag refused", err(bravo.do("create", name="Day Hawks", tag="0WL"), 400))
     check("one clan per account", err(alpha.do("create", name="Second", tag="SEC"), 409))
@@ -226,9 +231,18 @@ def main():
     check("same reporter counts once", acc.clans.public("HAWK")["name"] == "Day Hawks")
     reporters[2].do("report", clan="HAWK", field="name", reason="offensive")
     check("three reports hide the name", acc.clans.public("HAWK")["name"] == "Clan under review")
+    pc = (acc.profile("Bravo") or {}).get("clan") or {}
+    check("profile hides a reported name too", pc.get("name") == "Clan under review" and pc.get("tag") == "HAWK")
+    check("a hidden member's profile stays private", acc.profile("Echo") is None)
     check("own clan cannot be reported", err(echo.do("report", clan="HAWK", field="name", reason="other"), 409))
     acc.clans.staff_act({"action": "unhide", "clan": acc.clans.clan_by_tag("HAWK")["id"], "field": "name", "by": "mod"})
     check("staff unhide", acc.clans.public("HAWK")["name"] == "Day Hawks")
+    for p in reporters:
+        p.do("report", clan="HAWK", field="tag", reason="offensive")
+    pc = (acc.profile("Bravo") or {}).get("clan") or {}
+    check("hidden tag: profile keeps the tag for the link but says not to show it", pc.get("showTag") is False and pc.get("tag") == "HAWK")
+    acc.clans.staff_act({"action": "unhide", "clan": acc.clans.clan_by_tag("HAWK")["id"], "field": "tag", "by": "mod"})
+    check("tag unhidden on the profile", ((acc.profile("Bravo") or {}).get("clan") or {}).get("showTag") is True)
 
     # ---- staff
     hid = acc.clans.clan_by_tag("HAWK")["id"]
