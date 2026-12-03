@@ -89,7 +89,7 @@ This is the feature we are most excited about, and the one we spent the longest 
 
 Time of day is now part of every round, the same way weather is. A round can take place in full daylight, at golden hour, in the cold blue light before dawn or at night. The server rolls it, everyone on the server plays in the same light, and it applies to every mode, Ranked included.
 
-And when it is night, it is dark. Not a blue filter over a daytime map: real darkness, where the only light is the light that is actually there. Moonlight, the glow of the sky, street lamps, lit windows, fires and whatever you bring with you. On a night without a moon, the sky fills with stars and the streets get darker still.
+And when it is night, it is dark. Not a blue filter over a daytime map: real darkness, where the only light is the light that is actually there. Moonlight, the glow of the sky, street lamps, lit windows, fires and whatever you bring with you. On a night without a moon, the sky fills with stars and the streets get darker still. Under the moon, grass and trees take on the cool colour of the night, while lamps keep their warm glow.
 
 We know what you are thinking, because it was our first question too: will it be pitch black? Rarely, and only where it would be in reality. An interior with no windows and the lights out, at night, is dark. A street under lamps is not. Most of the time you will be able to see, and the fun is in what you do about the places you cannot.
 
@@ -115,9 +115,9 @@ When we first showed all of this internally, the first reaction was not "that lo
 
 ### Glass
 
-Glass in Platinum used to be either decoration or a single breakable panel that disappeared in one piece. In 0.41.0, every real pane of glass in every official map is a pane you can shoot through.
+Glass in Platinum used to be either decoration or a single breakable panel that disappeared in one piece. In 0.41.0, every window you can see through on the official maps is real glass you can shoot through.
 
-A bullet leaves a hole the size of a bullet, surrounded by cracks that spread in rings and lines from where it hit. Keep shooting and pieces cut loose and fall. A grenade leaves a jagged edge in the frame. Make a hole big enough and you can climb through it, and sprinting or vaulting into a weakened pane breaks it open. The server decides every break, so every player sees exactly the same holes in exactly the same places, and a player who joins mid-round sees the window as it is. The glass stays broken until the map restarts.
+Every hit cracks the pane further, with cracks spreading in rings and lines from where each bullet landed. Keep shooting and the pane gives way, shattering into shards that fall to the ground. The server decides every break, so every player sees the same window break at the same moment, and a player who joins mid-round sees the window as it is. The glass stays broken until the map restarts. Painted windows, the ones you could never see through, stay solid and take bullet marks like the wall around them.
 
 ### Walls, debris and the aftermath
 
@@ -247,6 +247,7 @@ What does not change: hitboxes, collision, the server's authority over every sho
 - Settings used by Boot Camp and the benchmark no longer carry over into the games you play afterwards.
 - Fixed a rare problem with the kill card on the death screen.
 - The red dot sight now follows where the rifle actually points, and the dot only shows through the sight glass.
+- Fences no longer shimmer when you move or look around.
 - Many smaller fixes found during testing.
 
 We've tightened and expanded our security measures.

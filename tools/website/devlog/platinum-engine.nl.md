@@ -89,7 +89,7 @@ Dit is de feature waar we het meest naar uitkijken, en die waar we het langst aa
 
 Het tijdstip van de dag hoort nu bij elke ronde, net zoals het weer. Een ronde kan plaatsvinden bij vol daglicht, tijdens het gouden uur, in het koude blauwe licht voor de dageraad of 's nachts. De server bepaalt het, iedereen op de server speelt in hetzelfde licht, en het geldt voor elke modus, Ranked inbegrepen.
 
-En als het nacht is, is het donker. Geen blauwe filter over een map overdag: echte duisternis, waar het enige licht het licht is dat er echt is. Maanlicht, de gloed van de lucht, straatlampen, verlichte ramen, vuur en wat je zelf meebrengt. In een nacht zonder maan staat de hemel vol sterren en worden de straten nog donkerder.
+En als het nacht is, is het donker. Geen blauwe filter over een map overdag: echte duisternis, waar het enige licht het licht is dat er echt is. Maanlicht, de gloed van de lucht, straatlampen, verlichte ramen, vuur en wat je zelf meebrengt. In een nacht zonder maan staat de hemel vol sterren en worden de straten nog donkerder. Onder de maan krijgen gras en bomen de koele kleur van de nacht, terwijl lampen hun warme gloed houden.
 
 We weten wat je denkt, want het was ook onze eerste vraag: wordt het pikdonker? Zelden, en alleen waar het dat in het echt ook zou zijn. Een interieur zonder ramen met de lichten uit, 's nachts, is donker. Een straat onder lampen niet. Meestal kun je zien, en het plezier zit in wat je doet met de plekken waar dat niet lukt.
 
@@ -115,9 +115,9 @@ Toen we dit alles intern voor het eerst lieten zien, was de eerste reactie niet 
 
 ### Glas
 
-Glas in Platinum was vroeger ofwel decoratie, ofwel één breekbaar paneel dat in één stuk verdween. In 0.41.0 is elke echte ruit op elke officiële map een ruit waar je doorheen kunt schieten.
+Glas in Platinum was vroeger ofwel decoratie, ofwel één breekbaar paneel dat in één stuk verdween. In 0.41.0 is elk raam waar je doorheen kunt kijken op de officiële maps echt glas waar je doorheen kunt schieten.
 
-Een kogel laat een gat ter grootte van een kogel achter, omringd door barsten die zich in ringen en lijnen vanaf de inslag verspreiden. Blijf schieten en er komen stukken los die naar beneden vallen. Een granaat laat een gekartelde rand in het kozijn achter. Maak een gat groot genoeg en je kunt erdoor klimmen, en wie tegen een verzwakte ruit sprint of erover springt, breekt ze open. De server beslist over elke breuk, zodat elke speler exact dezelfde gaten op exact dezelfde plekken ziet, en een speler die halverwege de ronde instapt het raam ziet zoals het is. Het glas blijft gebroken tot de map herstart.
+Elke treffer laat de ruit verder barsten, met barsten die zich in ringen en lijnen verspreiden vanaf elke inslag. Blijf schieten en de ruit begeeft het: ze spat uiteen in scherven die naar beneden vallen. De server beslist over elke breuk, zodat elke speler hetzelfde raam op hetzelfde moment ziet breken, en een speler die halverwege de ronde instapt het raam ziet zoals het is. Het glas blijft gebroken tot de map herstart. Geschilderde ramen, waar je nooit doorheen kon kijken, blijven dicht en krijgen kogelsporen zoals de muur eromheen.
 
 ### Muren, puin en de nasleep
 
@@ -247,6 +247,7 @@ Wat niet verandert: hitboxen, collision, het gezag van de server over elk schot 
 - Instellingen die Boot Camp en de benchmark gebruiken, worden niet meer meegenomen naar de matches die je daarna speelt.
 - Een zeldzaam probleem met de killkaart op het doodsscherm is opgelost.
 - Het rode-puntvizier volgt nu waar het geweer echt naartoe wijst, en de stip is alleen nog door het glas van het vizier te zien.
+- Hekken flikkeren niet meer als je beweegt of rondkijkt.
 - Veel kleinere fixes die tijdens het testen gevonden werden.
 
 We hebben onze beveiligingsmaatregelen aangescherpt en uitgebreid.
