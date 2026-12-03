@@ -853,13 +853,15 @@ class Clans:
         return out
 
     def of_account(self, account: str) -> dict | None:
-        """The clan line on a player page: tag, name, role."""
+        """The clan line on a player page: the public card (tag, name, colour, emblem, logo) plus the player's role.
+        "tag" is always there, because the clan page is found by it; "showTag" says whether it may be shown."""
         m = self.membership(account)
         c = m and self.clan(m["clan"])
         if not c:
             return None
         card = self.card(c)
-        return {"tag": card["tag"] if card["showTag"] else None, "name": card["name"], "role": m["role"]}
+        return {"tag": card["tag"], "showTag": card["showTag"], "name": card["name"], "colour": card["colour"],
+                "emblem": card["emblem"], "logo": card["logo"], "role": m["role"]}
 
     # ------------------------------------------------------------ game servers
     def clans_txt(self) -> str:

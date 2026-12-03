@@ -2679,6 +2679,14 @@ h1 .acct-tick { width: .6em; height: .6em; vertical-align: .08em; }
 .le-bullets { margin: 0; padding-left: 1.1em; display: grid; gap: 6px; }
 .le-credits { margin: 0; padding-left: 1.1em; display: grid; gap: 4px; font-size: .88rem; }
 .cl-logo { flex: none; display: inline-block; vertical-align: middle; border-radius: 4px; object-fit: contain; }
+.pf-clan { margin: 10px 0 0; max-width: 100%; min-width: 0; }
+.pf-clan-link { display: flex; width: fit-content; box-sizing: border-box; align-items: center; gap: 10px; max-width: 100%; padding: 6px 12px 6px 6px; color: var(--fg); text-decoration: none; border: 1px solid var(--line); border-left: 3px solid var(--cl, var(--line)); border-radius: 4px; background: rgba(255,255,255,.03); }
+.pf-clan-link:hover, .pf-clan-link:focus-visible { border-color: var(--cl, var(--fg)); }
+.pf-clan-link .cl-role { flex: none; }
+.pf-clan-txt { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pf-clan-txt b { font-weight: 600; }
+.pf-clan .cl-role::before { content: "·"; margin-right: 8px; color: var(--dim); }
+.pf-clan .cl-emb-none { width: 32px; height: 34px; }
 @media (max-width: 1180px) { .le-work { grid-template-columns: 220px minmax(0, 1fr); } .le-props { grid-column: 1 / -1; max-height: none; } .le-below { grid-template-columns: 1fr; } }
 @media (max-width: 760px) { .le-work { grid-template-columns: 1fr; } .le-list { max-height: 240px; } .le-crop { grid-template-columns: 1fr; } .le-canvas { min-width: 0; } }
 .cl-logo-cta { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 0; }

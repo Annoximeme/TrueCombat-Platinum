@@ -187,7 +187,7 @@ var TCP_API = 'https://api.truecombat.eu';
     clNoApps: 'No open applications.', clNoInvites: 'No open invites.', clExpires: 'until {d}',
     clNameIn: 'The name can change again in {n} days.', clNameNow: 'The name can change now.', clTagIn: 'The tag can change again in {n} days.', clTagNow: 'The tag can change now.',
     clColourN: 'Colour {n}', clShapeN: 'Shape {n}', clIconN: 'Icon {n}',
-    clRole_leader: 'Leader', clRole_officer: 'Officer', clRole_member: 'Member', clRole_recruit: 'Recruit',
+    clRole_leader: 'Leader', clRole_officer: 'Officer', clRole_member: 'Member', clRole_recruit: 'Recruit', pfClanTip: 'Open the clan page',
     clRecruit_open: 'Open to join', clRecruit_apply: 'Taking applications', clRecruit_invite: 'Invite only',
     clRegion_EU: 'Europe', clRegion_NA: 'North America', clRegion_SA: 'South America', clRegion_AS: 'Asia', clRegion_OC: 'Oceania', clRegion_AF: 'Africa',
     clLang_en: 'English', clLang_nl: 'Dutch', clLang_de: 'German', clLang_fr: 'French', clLang_pl: 'Polish', clLang_es: 'Spanish', clLang_it: 'Italian', clLang_pt: 'Portuguese', clLang_other: 'Other'
@@ -205,7 +205,7 @@ var TCP_API = 'https://api.truecombat.eu';
     clNoApps: 'Geen open aanmeldingen.', clNoInvites: 'Geen open uitnodigingen.', clExpires: 'tot {d}',
     clNameIn: 'De naam kan over {n} dagen weer veranderen.', clNameNow: 'De naam kan nu veranderen.', clTagIn: 'De tag kan over {n} dagen weer veranderen.', clTagNow: 'De tag kan nu veranderen.',
     clColourN: 'Kleur {n}', clShapeN: 'Vorm {n}', clIconN: 'Symbool {n}',
-    clRole_leader: 'Leider', clRole_officer: 'Officier', clRole_member: 'Lid', clRole_recruit: 'Rekruut',
+    clRole_leader: 'Leider', clRole_officer: 'Officier', clRole_member: 'Lid', clRole_recruit: 'Rekruut', pfClanTip: 'Open de clanpagina',
     clRecruit_open: 'Vrij toegankelijk', clRecruit_apply: 'Aanmelden mogelijk', clRecruit_invite: 'Alleen op uitnodiging',
     clRegion_EU: 'Europa', clRegion_NA: 'Noord-Amerika', clRegion_SA: 'Zuid-Amerika', clRegion_AS: 'Azië', clRegion_OC: 'Oceanië', clRegion_AF: 'Afrika',
     clLang_en: 'Engels', clLang_nl: 'Nederlands', clLang_de: 'Duits', clLang_fr: 'Frans', clLang_pl: 'Pools', clLang_es: 'Spaans', clLang_it: 'Italiaans', clLang_pt: 'Portugees', clLang_other: 'Anders'
@@ -1181,6 +1181,15 @@ var TCP_API = 'https://api.truecombat.eu';
   }
   function tagHTML(c) { return c.showTag === false ? '' : '<span class="cl-tag" style="color:' + clanColour(c.colour) + '">[' + esc(c.tag) + ']</span>'; }
   function clanUrl(tag) { return 'clans?tag=' + encodeURIComponent(tag); }
+  /* the clan line on a player profile (accounts profile "clan": tag, showTag, name, colour, emblem, logo, role);
+     the clan pages are English and Dutch only, like the studio page */
+  function clanLineHTML(c) {
+    if (!c || typeof c.tag !== 'string' || !c.name) return '';
+    var href = (/^(de|fr|pl)$/.test(lang) ? '../' : '') + clanUrl(c.tag), role = L['clRole_' + c.role] || '';
+    return '<p class="pf-clan"><a class="pf-clan-link" href="' + esc(href) + '" title="' + esc(c.name + ' · ' + L.pfClanTip) + '" style="--cl:' + clanColour(c.colour) + '">' +
+      clanMark(c, 32) + '<span class="pf-clan-txt">' + (c.showTag === false ? '' : tagHTML(c) + ' ') + '<b>' + esc(c.name) + '</b></span>' +
+      (role ? '<span class="cl-role cl-role-' + esc(c.role) + '">' + esc(role) + '</span>' : '') + '</a></p>';
+  }
   function membersN(n) { return (n === 1 ? L.clMembers1 : L.clMembersN).replace('{n}', n); }
   function days(sec) { return Math.max(1, Math.ceil(sec / 86400)); }
   function clanAct(action, args) {
@@ -1520,6 +1529,7 @@ var TCP_API = 'https://api.truecombat.eu';
       q('[data-pf-name]').textContent = p.name;
       function extras(a) {      // badge, former names and "looking for a squad" under the name
         var html = teamHTML(a.team) ? '<p class="pf-team">' + teamHTML(a.team) + '</p>' : '';
+        html += clanLineHTML(a.clan);
         var b = badgesHTML(a.badges);
         if (b) html += '<p class="pf-badges">' + b + '</p>';
         if ((a.formerly || []).length) html += '<p class="acct-formerly">' + esc(L.acctFormerly.replace('{names}', a.formerly.join(', '))) + '</p>';
