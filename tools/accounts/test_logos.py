@@ -227,6 +227,7 @@ def flow_tests(tmp, libs_path):
     cfg = {"data_dir": tmp, "clans": {"enabled": True},
            "logos": {"enabled": True, "spool": spool, "store": os.path.join(tmp, "store"), "media": os.path.join(tmp, "media"),
                      "lib_dir": os.path.dirname(libs_path)}}
+    cfg.update({"internal_token": "tok-internal", "comments_token": "tok-portal"})
     acc = A.Accounts(cfg)
     clock = Clock()
     acc.clans.now = clock
@@ -391,6 +392,21 @@ def http_tests(acc, p):
           and r.getheader("X-Content-Type-Options") == "nosniff" and r.getheader("Content-Security-Policy") == "default-src 'none'")
     st, data, _ = req("POST", "/api/account/clan/logo", json.dumps({"doc": sample_doc()}).encode(), {"X-CSRF": csrf})
     check("a second logo while one waits is refused over HTTP", st == 409)
+    # the staff portal links with the comments token: it reaches the logo and clan staff routes, never the bot's
+    st, data, _ = req("GET", "/internal/clans/logos/queue", headers={"X-Accounts-Token": "tok-portal"})
+    check("the portal token reaches the logo queue", st == 200 and "logos" in json.loads(data))
+    st, data, r = req("GET", "/internal/clans/logos/png?id=%s&size=64" % lid, headers={"X-Accounts-Token": "tok-portal"})
+    check("the portal token fetches a logo PNG", st == 200 and data[:8] == b"\x89PNG\r\n\x1a\n")
+    st, data, _ = req("GET", "/internal/clans/list", headers={"X-Accounts-Token": "tok-portal"})
+    check("the portal token reaches the staff clan list", st == 200)
+    st, _, _ = req("POST", "/internal/clans/discord", b'{"discord":"1","action":"me"}', {"X-Accounts-Token": "tok-portal"})
+    check("the portal token cannot act for a Discord user", st == 404)
+    st, _, _ = req("GET", "/internal/lookup?name=Lead", headers={"X-Accounts-Token": "tok-portal"})
+    check("the portal token cannot look up accounts", st == 404)
+    st, _, _ = req("GET", "/internal/clans/logos/queue", headers={"X-Accounts-Token": "wrong"})
+    check("a wrong token gets nothing", st == 404)
+    st, data, _ = req("POST", "/internal/clans/discord", b'{"discord":"1","action":"me"}', {"X-Accounts-Token": "tok-internal"})
+    check("the bot's token still reaches the Discord route", b"Not found." not in data)
     srv.shutdown()
 
 

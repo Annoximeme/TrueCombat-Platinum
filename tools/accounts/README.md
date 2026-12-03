@@ -250,7 +250,8 @@ at the top of `tcp_comments.py`.
 * **Pace:** 1 comment per 20 s, 8 an hour, 30 a day per account; 20 an hour per address (memory only); the same text
   twice in a day is refused; 60 likes an hour.
 * **Reports:** 3 open reports from different accounts hide a comment until staff decide (team comments excepted).
-* **Staff** (portal, loopback, token `comments-token` that reaches `/internal/comments/*` only): publish, hide,
+* **Staff** (portal, loopback, token `comments-token` that reaches `/internal/comments/*` and, from 1.7.0, the clan staff routes `/internal/clans/*`
+  except `discord`): publish, hide,
   restore, remove, dismiss reports, pin one comment per post, pause a player (days or for good), close a post,
   reply as themselves.
 * **Which posts:** with `comments.site_root` set, a slug is open only when `<site_root>/devlog-<slug>.html` exists and

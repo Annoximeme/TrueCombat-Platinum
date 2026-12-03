@@ -1334,6 +1334,14 @@ def _int_arg(v) -> int:
         return 0
 
 
+def _portal_path(path: str) -> bool:
+    """What the staff portal's token reaches: Devlog comments and the clan staff routes (1.7.0: clan logos). Never
+    /internal/clans/discord, which acts for a player, and nothing else under /internal/."""
+    if path.startswith("/internal/comments/"):
+        return True
+    return path.startswith("/internal/clans/") and path != "/internal/clans/discord"
+
+
 def make_handler(acc: Accounts):
     cfg = acc.cfg
     public = cfg.get("public_url", "http://127.0.0.1:%d" % cfg.get("port", 8095)).rstrip("/")
@@ -1343,7 +1351,7 @@ def make_handler(acc: Accounts):
     state_cookie = ("__Host-" if secure_cookie else "") + "tcpacct_state"
     dev_login = bool(cfg.get("dev_login")) and os.environ.get("TCP_ACCOUNTS_DEV") == "1"
     internal_token = credential("internal-token", cfg.get("internal_token", ""))
-    comments_token = credential("comments-token", cfg.get("comments_token", ""))     # the staff portal: comments only
+    comments_token = credential("comments-token", cfg.get("comments_token", ""))     # the staff portal: comments + clan staff routes
     next_cookie = ("__Host-" if secure_cookie else "") + "tcpacct_next"
     oauth = cfg.get("discord", {})
 
@@ -1782,8 +1790,8 @@ def make_handler(acc: Accounts):
         def internal(self, method, path, qs):
             given = self.headers.get("X-Accounts-Token", "")
             ok = bool(internal_token) and hmac.compare_digest(given, internal_token)
-            if not ok and path.startswith("/internal/comments/") and comments_token:
-                ok = hmac.compare_digest(given, comments_token)      # the portal's token reaches comments, nothing else
+            if not ok and comments_token and _portal_path(path):
+                ok = hmac.compare_digest(given, comments_token)      # the portal's token: comments and clan staff routes only
             if not ok or not self.local():
                 raise ApiError(404, "Not found.")
             if path.startswith("/internal/comments/"):
