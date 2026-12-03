@@ -190,6 +190,12 @@ var TCP_API = 'https://api.truecombat.eu';
     clRole_leader: 'Leader', clRole_officer: 'Officer', clRole_member: 'Member', clRole_recruit: 'Recruit', pfClanTip: 'Open the clan page',
     clRecruit_open: 'Open to join', clRecruit_apply: 'Taking applications', clRecruit_invite: 'Invite only',
     clRegion_EU: 'Europe', clRegion_NA: 'North America', clRegion_SA: 'South America', clRegion_AS: 'Asia', clRegion_OC: 'Oceania', clRegion_AF: 'Africa',
+    clKMonth: '{n} in the last 30 days', clMonthN: '{n} matches together in the last 30 days', clMonth1: '1 match together in the last 30 days', clWinsOf: '{w} wins in {n} matches',
+    clTop5: 'Top 5: {n}', clRatedN: '{n} rated members', clNoRating: 'No member has 10 Ranked matches yet',
+    clW: 'W', clL: 'L', clRanked: 'Ranked', clPrivate1: '1 private member', clPrivateN: '{n} private members',
+    clTopKills: 'Most kills', clTopKd: 'Best K/D', clTopObj: 'Most objectives', clTopNone: 'Nobody yet',
+    clWeeksLabel: '{n} matches together over the last 12 weeks', clThisWeek: 'This week', clWeeksAgo: '{n} weeks ago',
+    clOnlineN: '{n} online', clOnlineOn: 'Playing on {s}',
     clLang_en: 'English', clLang_nl: 'Dutch', clLang_de: 'German', clLang_fr: 'French', clLang_pl: 'Polish', clLang_es: 'Spanish', clLang_it: 'Italian', clLang_pt: 'Portuguese', clLang_other: 'Other'
   });
   Object.assign(DICT.nl, {
@@ -208,6 +214,12 @@ var TCP_API = 'https://api.truecombat.eu';
     clRole_leader: 'Leider', clRole_officer: 'Officier', clRole_member: 'Lid', clRole_recruit: 'Rekruut', pfClanTip: 'Open de clanpagina',
     clRecruit_open: 'Vrij toegankelijk', clRecruit_apply: 'Aanmelden mogelijk', clRecruit_invite: 'Alleen op uitnodiging',
     clRegion_EU: 'Europa', clRegion_NA: 'Noord-Amerika', clRegion_SA: 'Zuid-Amerika', clRegion_AS: 'Azië', clRegion_OC: 'Oceanië', clRegion_AF: 'Afrika',
+    clKMonth: '{n} in de laatste 30 dagen', clMonthN: '{n} wedstrijden samen in de laatste 30 dagen', clMonth1: '1 wedstrijd samen in de laatste 30 dagen', clWinsOf: '{w} gewonnen van {n}',
+    clTop5: 'Top 5: {n}', clRatedN: '{n} leden met rating', clNoRating: 'Nog geen lid met 10 Ranked-wedstrijden',
+    clW: 'W', clL: 'V', clRanked: 'Ranked', clPrivate1: '1 besloten lid', clPrivateN: '{n} besloten leden',
+    clTopKills: 'Meeste kills', clTopKd: 'Beste K/D', clTopObj: 'Meeste doelen', clTopNone: 'Nog niemand',
+    clWeeksLabel: '{n} wedstrijden samen in de laatste 12 weken', clThisWeek: 'Deze week', clWeeksAgo: '{n} weken geleden',
+    clOnlineN: '{n} online', clOnlineOn: 'Speelt op {s}',
     clLang_en: 'Engels', clLang_nl: 'Nederlands', clLang_de: 'Duits', clLang_fr: 'Frans', clLang_pl: 'Pools', clLang_es: 'Spaans', clLang_it: 'Italiaans', clLang_pt: 'Portugees', clLang_other: 'Anders'
   });
   /* clan notifications (accounts 1.8.0): the bell on every page, the switches on the account page */
@@ -1293,17 +1305,34 @@ var TCP_API = 'https://api.truecombat.eu';
       });
     }
 
+    /* the directory's match counts and online counts: fetched once per visit, and never in the way of the list */
+    var actP = null;
+    function activity() {
+      if (!actP) actP = Promise.all([api('/clans-activity.json').then(null, function () { return { clans: {} }; }),
+                                     api('/servers.json').then(null, function () { return { servers: [] }; })]).then(function (r) {
+        var on = {};
+        (r[1].servers || []).forEach(function (s) { (s.playerList || []).forEach(function (p) { on[plainName(p.name)] = 1; }); });
+        return { clans: r[0].clans || {}, on: on };
+      });
+      return actP;
+    }
+
     /* the directory */
     function directory(more) {
       var f = q('[data-cl-search]');
       if (!more) dirOffset = 0;
       var qs = '?q=' + encodeURIComponent(f.q.value.trim()) + '&region=' + f.region.value + '&recruit=' + f.recruit.value + '&offset=' + dirOffset;
-      return acctFetch('/clans.json' + qs).then(function (d) {
+      return Promise.all([acctFetch('/clans.json' + qs), activity()]).then(function (both) {
+        var d = both[0], act = both[1];
         q('[data-cl-dir]').hidden = false;
         var html = d.clans.map(function (c) {
+          var a = act.clans[String(c.tag).toUpperCase()], live = a ? (a.names || []).filter(function (n) { return act.on[n.toLowerCase()]; }).length : 0;
           return '<a class="cl-card" href="' + clanUrl(c.tag) + '" style="--cl:' + clanColour(c.colour) + '">' + clanMark(c, 56) +
             '<span class="cl-card-txt"><b>' + tagHTML(c) + ' ' + esc(c.name) + '</b><small>' + esc(L['clRegion_' + c.region] || c.region) + ' · ' +
-            membersN(c.members) + '</small><em class="cl-rec cl-rec-' + c.recruit + '">' + L['clRecruit_' + c.recruit] + '</em></span></a>';
+            membersN(c.members) + '</small>' +
+            (a && a.d30 ? '<small class="cl-card-act">' + (a.d30 === 1 ? L.clMonth1 : L.clMonthN.replace('{n}', num(a.d30))) + (live ? ' · <span class="cl-live">' + L.clOnlineN.replace('{n}', live) + '</span>' : '') + '</small>'
+              : live ? '<small class="cl-card-act"><span class="cl-live">' + L.clOnlineN.replace('{n}', live) + '</span></small>' : '') +
+            '<em class="cl-rec cl-rec-' + c.recruit + '">' + L['clRecruit_' + c.recruit] + '</em></span></a>';
         }).join('');
         var grid = q('[data-cl-grid]');
         grid.innerHTML = more ? grid.innerHTML + html : html;
@@ -1315,7 +1344,10 @@ var TCP_API = 'https://api.truecombat.eu';
 
     /* one clan's page */
     function page() {
-      return acctFetch('/clan.json?tag=' + encodeURIComponent(tag)).then(function (c) {
+      /* the clan's record comes from the stats service; the page still works without it */
+      var stats = api('/clan.json?tag=' + encodeURIComponent(tag)).then(null, function () { return null; });
+      return Promise.all([acctFetch('/clan.json?tag=' + encodeURIComponent(tag)), stats]).then(function (both) {
+        var c = both[0], st = both[1] && both[1].tag === String(c.tag).toUpperCase() ? both[1] : null;
         var mineC = view && view.clan && view.clan.tag === c.tag ? view.clan : null, me = mineC ? mineC.role : '';
         var rank = { leader: 3, officer: 2, member: 1, recruit: 0 }[me];
         document.title = (c.showTag === false ? '' : '[' + c.tag + '] ') + c.name + ' · TrueCombat: Platinum';   /* a tag under review stays out of the title */
@@ -1351,8 +1383,11 @@ var TCP_API = 'https://api.truecombat.eu';
         var roster = mineC ? mineC.roster : c.roster;
         /* the header words label each cell when a phone stacks the rows */
         var heads = [].map.call(document.querySelectorAll('.cl-roster thead th'), function (th) { return esc(th.textContent.trim()); });
+        var by = st ? st.byMember || {} : null;
+        [].forEach.call(document.querySelectorAll('[data-cl-stat-h]'), function (th) { th.hidden = !by; });
         q('[data-cl-roster]').innerHTML = roster.map(function (m) {
-          var who = m.pid ? '<a href="player?id=' + esc(m.pid) + '">' + esc(m.name) + '</a>' : '<span class="muted">' + esc(L.clPrivate) + '</span>';
+          var who = m.pid ? '<span class="cl-dot" data-cl-on="' + esc(String(m.name).toLowerCase()) + '" hidden></span><a href="player?id=' + esc(m.pid) + '">' + esc(m.name) + '</a>' : '<span class="muted">' + esc(L.clPrivate) + '</span>';
+          var mb = by && m.pid ? by[m.pid] : null;
           var tools = '';
           if (rank >= 2 && m.pid && m.pid !== mineC.you) {
             var r = { leader: 3, officer: 2, member: 1, recruit: 0 }[m.role];
@@ -1363,9 +1398,13 @@ var TCP_API = 'https://api.truecombat.eu';
             if (r < rank) tools += '<button type="button" class="btn" data-cl-do="kick" data-cl-member="' + esc(m.pid) + '" data-cl-confirm="' + esc(L.clKickAsk.replace('{name}', m.name)) + '">' + L.clKick + '</button>';
           }
           return '<tr><td>' + who + '</td><td><span class="cl-role cl-role-' + m.role + '">' + L['clRole_' + m.role] + '</span></td><td data-l="' + heads[2] + '">' + fmtDate(new Date(m.joined * 1000).toISOString()) + '</td>' +
-            (mineC ? '<td data-l="' + heads[3] + '">' + (m.eligible ? '<span class="pill ok">' + L.clReady + '</span>' : '<span class="muted">' + (m.eligibleIn > 172800 ? L.clReadyInD.replace('{n}', days(m.eligibleIn)) : L.clReadyIn.replace('{n}', Math.ceil(m.eligibleIn / 3600))) + '</span>') + '</td>' : '') +
+            (by ? '<td data-l="' + heads[3] + '">' + (mb && mb.rating != null ? badge(mb.rank) + ' ' + num(mb.rating) : '<span class="muted">–</span>') + '</td>' +
+                  '<td data-l="' + heads[4] + '">' + (mb ? num(mb.matches30) : '<span class="muted">–</span>') + '</td>' : '') +
+            (mineC ? '<td data-l="' + heads[5] + '">' + (m.eligible ? '<span class="pill ok">' + L.clReady + '</span>' : '<span class="muted">' + (m.eligibleIn > 172800 ? L.clReadyInD.replace('{n}', days(m.eligibleIn)) : L.clReadyIn.replace('{n}', Math.ceil(m.eligibleIn / 3600))) + '</span>') + '</td>' : '') +
             (rank >= 2 ? '<td class="cl-tools">' + tools + '</td>' : '') + '</tr>';
         }).join('');
+
+        clanStats(st);
 
         /* officers: recruiting and settings; the leader: name, tag, disband */
         q('[data-cl-manage]').hidden = !(rank >= 2);
@@ -1401,6 +1440,72 @@ var TCP_API = 'https://api.truecombat.eu';
         q('[data-cl-missing]').hidden = false;
         q('[data-cl-search]').hidden = true;
       });
+    }
+
+    /* the clan's record (stats service, verified matches only) and who is on a server right now */
+    function clanStats(st) {
+      q('[data-cl-stats]').hidden = !st;
+      if (!st) return;
+      var t = st.together, enough = t.all >= 3;
+      q('[data-cl-stats-none]').hidden = enough;
+      q('[data-cl-stats-body]').hidden = !enough;
+      if (enough) {
+        q('[data-cl-k-matches]').textContent = num(t.all);
+        q('[data-cl-k-month]').textContent = L.clKMonth.replace('{n}', num(t.d30));
+        q('[data-cl-k-win]').textContent = Math.round(100 * t.wins / t.all) + '%';
+        q('[data-cl-k-wins]').textContent = L.clWinsOf.replace('{w}', num(t.wins)).replace('{n}', num(t.all));
+        var r = st.rating || {};
+        q('[data-cl-k-rating]').textContent = r.mean != null ? num(r.mean) : '–';
+        q('[data-cl-k-top5]').textContent = r.mean != null ? (r.rated > 5 ? L.clTop5.replace('{n}', num(r.top5)) + ' · ' : '') + L.clRatedN.replace('{n}', r.rated) : L.clNoRating;
+        q('[data-cl-k-spark]').innerHTML = sparkSVG(r.spark);
+        q('[data-cl-results]').innerHTML = (st.recent || []).map(function (m) {
+          var named = m.members.filter(function (w) { return w.name; }), hidden = m.members.length - named.length;
+          var who = named.map(function (w) { return esc(w.name); }).join(', ') + (hidden ? (named.length ? ' + ' : '') + (hidden === 1 ? L.clPrivate1 : L.clPrivateN.replace('{n}', hidden)) : '');
+          return '<li><span class="cl-wl ' + (m.won ? 'w' : 'l') + '" title="' + (m.won ? L.won : L.lost) + '">' + (m.won ? L.clW : L.clL) + '</span>' +
+            '<span class="cl-res-txt"><span><a href="' + matchHref(m.id) + '">' + esc(MAPS[String(m.map || '').toLowerCase()] || m.map) + '</a> · ' + esc(m.mode || '') +
+            (m.ranked ? ' · ' + L.clRanked : '') + '</span><small>' + esc(fmtDate(m.ended)) + ' · ' + who + '</small></span></li>';
+        }).join('');
+        var tops = [['kills', L.clTopKills], ['kd', L.clTopKd], ['objectives', L.clTopObj]];
+        q('[data-cl-tops]').innerHTML = tops.map(function (k) {
+          var b = (st.top || {})[k[0]];
+          var v = !b ? '–' : k[0] === 'kd' ? Number(b.value).toFixed(2) : num(b.value);
+          var who = !b ? '<span class="muted">' + L.clTopNone + '</span>' : b.id ? '<a href="' + profileHref(b.id) + '">' + esc(b.name) + '</a>' : '<span class="muted">' + esc(L.clPrivate) + '</span>';
+          return '<div class="cl-top"><span class="cl-top-l">' + k[1] + '</span><b>' + v + '</b>' + who + '</div>';
+        }).join('');
+        var w = st.weeks || [], top = Math.max.apply(null, w.concat([1]));
+        q('[data-cl-weeks]').innerHTML = '<div class="cl-bars" role="img" aria-label="' + esc(L.clWeeksLabel.replace('{n}', w.reduce(function (a, b) { return a + b; }, 0))) + '">' +
+          w.map(function (n, i) {
+            return '<span title="' + esc((i === w.length - 1 ? L.clThisWeek : L.clWeeksAgo.replace('{n}', w.length - 1 - i)) + ': ' + n) + '"><i style="height:' + Math.max(n ? 6 : 2, Math.round(100 * n / top)) + '%"' + (n ? '' : ' class="z"') + '></i></span>';
+          }).join('') + '</div><div class="cl-bars-x"><span>' + L.clWeeksAgo.replace('{n}', 11) + '</span><span>' + L.clThisWeek + '</span></div>';
+      }
+      online();
+    }
+    function sparkSVG(v) {
+      if (!v || v.length < 2) return '';
+      var lo = Math.min.apply(null, v), hi = Math.max.apply(null, v), span = Math.max(hi - lo, 10);
+      var pts = v.map(function (y, i) { return (i * 120 / (v.length - 1)).toFixed(1) + ',' + (26 - 22 * (y - lo) / span).toFixed(1); }).join(' ');
+      return '<svg viewBox="0 0 120 28" preserveAspectRatio="none"><polyline points="' + pts + '"/></svg>';
+    }
+    /* public members on an official server right now: a dot in the roster and a count in the header */
+    function plainName(n) { return String(n || '').replace(/\^./g, '').replace(/^\s*\[[^\]]{1,8}\]\s*/, '').trim().toLowerCase(); }
+    function online() {
+      var dots = document.querySelectorAll('[data-cl-on]');
+      if (!dots.length) return;
+      api('/servers.json').then(function (d) {
+        var on = {};
+        ((d && d.servers) || []).forEach(function (s) {
+          (s.playerList || []).forEach(function (p) { on[plainName(p.name)] = shortName(s.name); });
+        });
+        var n = 0;
+        [].forEach.call(dots, function (dot) {
+          var where = on[dot.getAttribute('data-cl-on')];
+          dot.hidden = !where;
+          if (where) { n++; dot.title = L.clOnlineOn.replace('{s}', where); dot.setAttribute('aria-label', dot.title); dot.setAttribute('role', 'img'); }
+        });
+        var pill = q('[data-cl-online]');
+        pill.hidden = !n;
+        pill.textContent = L.clOnlineN.replace('{n}', n);
+      }, function () {});
     }
 
     /* tag colour and emblem pickers (settings) */

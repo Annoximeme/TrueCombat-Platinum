@@ -355,6 +355,10 @@ DMs a day and a 1-hour staleness limit; `POST /internal/clan-events/sent {sent, 
 off for a week (switching DMs on again lifts it). Rows go after 90 days; account deletion and export include them.
 The portal's token does not reach the bot routes.
 
+1.8.0: clan records. Every alias push to the stats service also carries `clans`: each live clan's id, tag and members
+(stats id, join time, and the name only for a public profile). The stats service builds the clan page's numbers from it
+(`GET /clan.json?tag=` and `GET /clans-activity.json` on the stats bridge).
+
 `tcp_logos.py` (submissions, review, files), `tcp_logo_doc.py` (the editor document check and the SVG drawn from it),
 `tcp_logo_worker.py` (the image worker, its own service) and `logo-lib-1.json` (every shape, icon, pattern and font
 outline; built by `tools/logos/build_logo_lib.py`). Off until `logos.enabled` (and `clans.enabled`).

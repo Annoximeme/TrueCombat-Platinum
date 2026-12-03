@@ -215,6 +215,18 @@ player also has `rating`, `kd`, `objectives`, `position` and `rank` (`level`, `t
 }
 ```
 
+## `GET /clan.json?tag=` (`tcp-clan/1`) and `GET /clans-activity.json`
+
+A clan's record, from verified matches only. The account service (1.8.0) sends the clan rosters with every alias push
+(`POST /staff/accounts/aliases` with `clans`: id, tag, members with stats id, join time and the name of public profiles),
+stored in `clan_members`. A match counts for a clan when two or more members played on the same side, each after joining.
+`together` (all, last 30 days, wins), `rating` (mean and top-5 mean of members with 10+ rated matches, plus the mean at the
+end of each of the last 30 days; display only), `weeks` (matches together per week, 12 weeks, newest last), `recent` (the
+last 10, with the members who played; private members as `{id: null, name: null}`), `top` (most kills, best K/D with 5+
+matches, most objectives over 30 days) and `byMember` (public members: matches in 30 days, rating once rated, rank).
+Voided players are left out. Unknown tags answer 404. `clans-activity.json` gives every clan's counts and public member
+names for the directory. Both are cached for 2 minutes and dropped on any write.
+
 ## Donation ledger (tcp_kofi.py)
 
 Feeds the live monthly report on `support.html#where`. Ko-fi calls

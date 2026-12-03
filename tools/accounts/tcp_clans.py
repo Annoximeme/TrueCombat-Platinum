@@ -912,6 +912,19 @@ class Clans:
                 lines.append("%s %d %s %d %s" % (self.key_tag(k["kid"]), r["id"], r["tag"], r["colour"], ROLE_CODE[r["role"]]))
         return "\n".join(["TCPCLANS1 %d" % self.now()] + sorted(lines)) + "\n"
 
+    def stats_rosters(self) -> list:
+        """For the stats service (1.8.0, with every alias push): each live clan's members by stats id, when they joined,
+        and their name only when their profile is public. The stats service builds the clan page's numbers from it."""
+        if not self.enabled():
+            return []
+        out = {}
+        for r in self.store.all("SELECT c.id, c.tag, m.account, m.joined, a.name, a.visibility FROM cl_members m "
+                                "JOIN cl_clans c ON c.id=m.clan JOIN accounts a ON a.id=m.account WHERE c.disbanded IS NULL"):
+            c = out.setdefault(r["id"], {"id": r["id"], "tag": r["tag"], "members": []})
+            c["members"].append({"id": self.pid(r["account"]), "joined": r["joined"],
+                                 "name": r["name"] if r["visibility"] == "public" else None})
+        return [out[k] for k in sorted(out)]
+
     # ------------------------------------------------------------ housekeeping, privacy
     def tidy(self) -> dict:
         t = self.now()

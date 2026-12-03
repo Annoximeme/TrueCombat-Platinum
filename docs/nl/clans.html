@@ -34,7 +34,7 @@
 <link rel="alternate" type="application/atom+xml" title="Patchnotes (RSS)" href="https://github.com/Annoximeme/TrueCombat-Platinum/releases.atom">
 <!--/alt-->
 <link rel="icon" type="image/png" href="../img/favicon.png">
-<link rel="stylesheet" href="../style.css?v=a4e1762cd3">
+<link rel="stylesheet" href="../style.css?v=b3aa3490ba">
 </head>
 <body>
 <!--nav-->
@@ -132,6 +132,32 @@
 
 <section class="band cl-page" data-cl-page hidden>
   <div class="wrap cl-page-grid">
+    <div class="server-card full cl-stats" data-cl-stats hidden>
+      <header><h2>In actie</h2><span class="pill ok" data-cl-online hidden></span></header>
+      <div class="acct-body">
+        <p class="muted" data-cl-stats-none hidden>Nog geen wedstrijden samen. Zodra twee of meer leden in geverifieerde wedstrijden aan dezelfde kant spelen, verschijnen de resultaten van de clan hier.</p>
+        <div data-cl-stats-body hidden>
+          <div class="cl-kpis">
+            <div class="cl-kpi"><span>Wedstrijden samen</span><b data-cl-k-matches></b><small data-cl-k-month></small></div>
+            <div class="cl-kpi"><span>Winstpercentage samen</span><b data-cl-k-win></b><small data-cl-k-wins></small></div>
+            <div class="cl-kpi"><span>Gemiddelde rating van de leden</span><b data-cl-k-rating></b><small data-cl-k-top5></small><span class="cl-spark" data-cl-k-spark aria-hidden="true"></span></div>
+          </div>
+          <div class="cl-cols">
+            <div>
+              <h3>Recente resultaten</h3>
+              <ul class="cl-results" data-cl-results></ul>
+            </div>
+            <div>
+              <h3>Uitblinkers, laatste 30 dagen</h3>
+              <div class="cl-tops" data-cl-tops></div>
+              <h3>Wedstrijden samen per week</h3>
+              <div class="cl-weeks" data-cl-weeks></div>
+            </div>
+          </div>
+          <p class="acct-hint">Elk getal hier komt uit geverifieerde wedstrijden. Leden met een besloten profiel tellen mee in de totalen, maar worden nooit bij naam genoemd.</p>
+        </div>
+      </div>
+    </div>
     <div class="server-card full cl-about">
       <header><h2>Over</h2><span class="pill" data-cl-recruit></span></header>
       <div class="acct-body">
@@ -160,7 +186,7 @@
       <header><h2>Ledenlijst</h2><span class="pill" data-cl-roster-count></span></header>
       <div class="table-scroll">
         <table class="srv-table">
-          <thead><tr><th>Speler</th><th>Rol</th><th>Lid sinds</th><th data-cl-elig-h hidden>Clanwedstrijden</th><th data-cl-tools-h hidden><span class="sr-only">Acties</span></th></tr></thead>
+          <thead><tr><th>Speler</th><th>Rol</th><th>Lid sinds</th><th data-cl-stat-h hidden>Rating</th><th data-cl-stat-h hidden>Wedstrijden (30 dagen)</th><th data-cl-elig-h hidden>Clanwedstrijden</th><th data-cl-tools-h hidden><span class="sr-only">Acties</span></th></tr></thead>
           <tbody data-cl-roster></tbody>
         </table>
       </div>
@@ -266,6 +292,6 @@
 </footer>
 <!--/footer-->
 
-<script src="../js/site.js?v=d080567109"></script>
+<script src="../js/site.js?v=60bf6f0238"></script>
 </body>
 </html>
