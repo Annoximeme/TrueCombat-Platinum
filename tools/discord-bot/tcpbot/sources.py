@@ -230,6 +230,13 @@ class AccountsAPI:
     async def bans(self) -> list[dict]:
         return (await self._call("GET", "/internal/bans")).get("bans", [])
 
+    async def health(self) -> dict:
+        """The accounts watchdog (accounts 1.8.0): every check's state and the last week's events."""
+        return await self._call("GET", "/internal/health")
+
+    async def health_events(self, after: int) -> dict:
+        return await self._call("GET", "/internal/health/events?after=%d&limit=50" % max(0, int(after)))
+
     async def clan_of_player(self, pid: str) -> dict | None:
         """The clan on a player's public profile (accounts 1.7.4+): tag, showTag, name, colour, logo, role.
         Found through names.json (public accounts only, cached two minutes). None for a player without a
