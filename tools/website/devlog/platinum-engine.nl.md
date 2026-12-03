@@ -1,7 +1,7 @@
 ---
 title: De Platinum Engine
 date: 2026-12-02
-summary: Een levende lucht, zonlicht in realtime, nachten die echt donker zijn, glas dat breekt waar je schiet, een vernieuwd grafisch menu, slimmere netcode, party's en nog veel meer. Update 0.41.0 bundelt alles wat we voor 0.40.1, 0.41 en 0.42 gepland hadden in één release. Dit is het volledige verhaal.
+summary: Een levende lucht, zonlicht in realtime, nachten die echt donker zijn, glas dat breekt waar je schiet, een vernieuwd grafisch menu, slimmere netcode, party's en nog veel meer. Update 0.41.0 bundelt alles wat we voor 0.40.1, 0.41 en 0.42 gepland hadden in één release.
 image: img/devlog/pe-teaser-clean.webp
 tag: Update
 kicker: Update 0.41.0
