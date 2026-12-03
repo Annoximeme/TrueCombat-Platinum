@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Site check for docs/: broken internal links and anchors, duplicate ids, images without alt,
 links without a name, invalid JSON-LD, hreflang and sitemap targets, and the per-page script
-policy (every inline script must match a hash in the page's own policy).
+policy (every inline script must match a hash in the page's own policy), and images from
+other hosts that the img-src of the security header (deploy/security-headers.caddy) would block.
 
   python tools/website/check_site.py            # exit code 1 when an error is found
 
@@ -88,6 +89,10 @@ def resolve(rel, url):
     for c in cands:
         if os.path.isfile(os.path.join(ROOT,c)): return 'OK'
     return 'MISSING:'+t
+# the img-src list of the Content-Security-Policy header that Caddy sends with every page
+_hdr=open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'deploy','security-headers.caddy'),encoding='utf-8').read()
+_m=re.search(r'Content-Security-Policy "[^"]*?\bimg-src ([^;"]*)',_hdr)
+IMG_SRC=set(_m.group(1).split()) if _m else set()
 issues=collections.defaultdict(list)
 for rel,x in sorted(pages.items()):
     if rel.startswith('go/') : continue
@@ -139,6 +144,12 @@ for rel,x in sorted(pages.items()):
         for m in re.finditer(r'<script(?: type="speculationrules")?>(.*?)</script>',raw,re.S):
             h="'sha256-%s'"%base64.b64encode(hashlib.sha256(m.group(1).encode('utf-8')).digest()).decode()
             if h not in pol.group(1).split(): issues['csp-hash-mismatch'].append(rel)
+    # every image from another host must be allowed by the header policy's img-src, or browsers block it
+    for kind,l in x.links:
+        if not (kind.startswith('img.') or kind in ('srcset','source.srcset','source.data-srcset')): continue
+        u=urlparse(l)
+        if u.scheme in ('http','https') and u.netloc!='truecombat.eu' and '%s://%s'%(u.scheme,u.netloc) not in IMG_SRC:
+            issues['img-blocked-by-csp'].append(f'{rel}: {l}')
 # sitemap targets
 sm=open(os.path.join(ROOT,'sitemap.xml'),encoding='utf-8').read()
 for u in re.findall(r'<loc>([^<]+)</loc>',sm)+re.findall(r'<image:loc>([^<]+)</image:loc>',sm)+re.findall(r'hreflang="[^"]+" href="([^"]+)"',sm):
