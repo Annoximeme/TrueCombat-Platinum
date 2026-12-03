@@ -274,7 +274,8 @@ Deploy: `install.sh install` (copies `tcp_comments.py`, makes `comments-token`),
 until then). Actions and routes are listed at the top of `tcp_clans.py`.
 
 * **A clan belongs to accounts.** One clan per account. Starting one needs a linked PC and 10 verified matches
-  (`clans.min_matches`), one new clan per 30 days. 30 members (`clans.max_members`), up to 5 officers.
+  (`clans.min_matches`), one new clan per 30 days. No limit on members (`clans.max_members` sets one if ever needed); 5 officers, one more per
+  10 members past 50.
 * **Name** 3 to 24 characters, **tag** 2 to 5 letters or digits, both matched by look-alike skeleton against live
   clans, the reserved list (built in plus staff additions) and the name filter. Leaders change each once per 90 days;
   a dropped name or tag stays with its clan for 30 days, a disbanded clan's for 30 days.

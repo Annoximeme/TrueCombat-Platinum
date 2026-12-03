@@ -241,6 +241,24 @@ def main():
     check("staff retag skips the 90-day wait", acc.clans.clan_by_tag("HWK") is not None)
     acc.clans.staff_act({"action": "reserve", "word": "Blocked", "by": "mod"})
     check("staff reserve list", err(delta.do("create", name="Blocked", tag="BLK"), 400))
+    # no limit on clan size; the officer limit grows with the clan
+    check("officer limit: 5 up to 50 members, one more per 10 past that",
+          [C.officer_limit(n) for n in (0, 30, 50, 59, 60, 120, 1000)] == [5, 5, 5, 5, 6, 12, 100])
+    with acc.store.tx() as db:
+        for i in range(40):
+            acc.clans._add_member(db, hid, "acct-bulk-%02d" % i, "member")
+    big = acc.store.one("SELECT COUNT(*) n FROM cl_members WHERE clan=?", (hid,))["n"]
+    check("a clan grows past 30 members", big >= 40)
+    acc.cfg["clans"]["max_members"] = big
+    try:
+        with acc.store.tx() as db:
+            acc.clans._add_member(db, hid, "acct-bulk-over", "member")
+        capped = False
+    except A.ApiError as e:
+        capped = e.status == 409
+    check("clans.max_members still sets a limit when staff want one", capped)
+    del acc.cfg["clans"]["max_members"]
+    acc.store.x("DELETE FROM cl_members WHERE account LIKE 'acct-bulk-%'")
     lst = acc.clans.staff_list()
     check("staff list", {c["tag"] for c in lst["clans"]} >= {"NOWL", "HWK"})
     check("staff clan view has audit", len(acc.clans.staff_clan(hid)["audit"]) > 0)

@@ -4,7 +4,7 @@ A clan belongs to accounts: one account is in at most one clan. Members wear the
 clans.txt, which this module writes for the game servers next to names.txt: one line per linked PC key of every
 member, so a server shows a tag only for a key it has verified (tcp_clans.h).
 
-Roles: leader (one), officer (up to MAX_OFFICERS), member, recruit (the first RECRUIT_DAYS days). Every member can
+Roles: leader (one), officer (officer_limit(): 5, one more per 10 members past 50), member, recruit (the first RECRUIT_DAYS days). Every member can
 play rated matches ELIGIBLE_HOURS after joining, and not within LEFT_DAYS of leaving another clan.
 
 Three ways in, one set of actions (act):
@@ -46,8 +46,8 @@ REPORT_FIELDS = FIELDS + ("conduct",)
 REPORT_REASONS = ("offensive", "impersonation", "cheating", "harassment", "other")
 COLOURS = 22                    # the launcher's name colours, already without the staff orange
 SHAPES, ICONS = 8, 24
-MAX_MEMBERS = 30
-MAX_OFFICERS = 5
+MAX_MEMBERS = 0                 # no limit on clan size; clans.max_members > 0 sets one if ever needed
+MAX_OFFICERS = 5                # the base; officer_limit() grows it with the clan
 MAX_OPEN_INVITES = 20
 MAX_OPEN_APPLICATIONS = 3
 INVITE_DAYS = 7
@@ -65,6 +65,11 @@ REPORTS_TO_HIDE = 3
 AUDIT_DAYS = 365
 DESCRIPTION_MAX = 300
 NOTE_MAX = 140
+def officer_limit(members: int) -> int:
+    """5 officers, and one more for every 10 members past 50 (a clan of 120 has 12)."""
+    return MAX_OFFICERS + max(0, int(members) - 50) // 10
+
+
 RESERVED = ("TT", "TCP", "TERMINUS", "TEAMTERMINUS", "STAFF", "ADMIN", "ADMINS", "MOD", "MODS", "MODERATOR", "DEV",
             "DEVS", "DEVELOPER", "OFFICIAL", "EAC", "ANTICHEAT", "BOT", "BOTS", "TRUECOMBAT", "PLATINUM", "SYSTEM",
             "SERVER", "RAZIC", "RAVOC")
@@ -266,7 +271,8 @@ class Clans:
         if db.db.execute("SELECT 1 FROM cl_members WHERE account=?", (account,)).fetchone():
             raise self.Error(409, "That player is already in a clan.")
         n = db.db.execute("SELECT COUNT(*) FROM cl_members WHERE clan=?", (clan_id,)).fetchone()[0]
-        if n >= int(self.cfg("max_members", MAX_MEMBERS)):
+        cap = int(self.cfg("max_members", MAX_MEMBERS) or 0)
+        if cap > 0 and n >= cap:
             raise self.Error(409, "The clan is full.")
         t = self.now()
         db.db.execute("INSERT INTO cl_members VALUES(?,?,?,?,?)", (account, clan_id, role, t, self._eligible_from(db, account, t)))
@@ -544,8 +550,9 @@ class Clans:
             new = "member"                               # an officer may end the recruit week early
         elif m["role"] == "member" and me["role"] == "leader":
             officers = self.store.one("SELECT COUNT(*) n FROM cl_members WHERE clan=? AND role='officer'", (c["id"],))["n"]
-            if officers >= MAX_OFFICERS:
-                raise self.Error(409, "A clan has at most %d officers." % MAX_OFFICERS)
+            members = self.store.one("SELECT COUNT(*) n FROM cl_members WHERE clan=?", (c["id"],))["n"]
+            if officers >= officer_limit(members):
+                raise self.Error(409, "A clan of %d has at most %d officers." % (members, officer_limit(members)))
             new = "officer"
         else:
             raise self.Error(403, "Only the leader can make officers; hand over leadership to pass the lead.")
