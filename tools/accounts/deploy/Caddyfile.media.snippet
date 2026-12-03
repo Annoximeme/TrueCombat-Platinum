@@ -1,0 +1,22 @@
+# Approved clan logos (accounts 1.7.0). A host of its own, so player images never share an origin with the site's
+# sign-in cookie. Only <sha256>-<size>.png names are served; everything else is a 404. install.sh logos-caddy adds it.
+media.truecombat.eu {
+	@clanlogo path_regexp ^/clan/[0-9a-f]{64}-(512|256|128|64|32)\.png$
+	handle @clanlogo {
+		root * /var/lib/tcp-media
+		header {
+			Content-Type image/png
+			X-Content-Type-Options nosniff
+			Content-Security-Policy "default-src 'none'; sandbox"
+			Cache-Control "public, max-age=31536000, immutable"
+			Access-Control-Allow-Origin *
+			Cross-Origin-Resource-Policy cross-origin
+			Referrer-Policy no-referrer
+			-Server
+		}
+		file_server
+	}
+	handle {
+		respond 404
+	}
+}

@@ -11,21 +11,21 @@ version: 0.39.0
 
 Most updates add things you can point at. 0.39.0 is mostly about the moments between shots: the scrape of someone repositioning behind a wall, light breaking through a doorway on Snow, a defending team that waits for each other before it retakes a site instead of dying one at a time. Those are the moments that made TrueCombat:Elite feel tense twenty years ago, and they are the moments we wanted to deepen.
 
-It is also one of our largest updates so far. Thirteen separate pieces of work went into this release, from the way bots think to the way a fallen soldier comes to rest on a staircase, alongside a launcher rebuilt from the ground up and four community maps that many of you have asked about since Platinum began. This is the long version of the story, with everything we changed and why.
+It's also one of our largest updates so far. Thirteen separate pieces of work went into this release, from the way bots think to the way a fallen soldier comes to rest on a staircase, alongside a launcher rebuilt from the ground up and four community maps that many of you have asked about since Platinum began. This is the long version of the story, with everything we changed and why.
 
 ## Opponents that think
 
-Bots have been part of Platinum since the start, and for a long time their job was simple: find an enemy, shoot it, find the next one. That works for warming up. It does not feel like a match. For 0.39.0 we rebuilt how bots perceive the round, how they decide what to do and how they work as a team.
+Bots have been part of Platinum since the start, and for a long time their job was simple: find an enemy, shoot it, find the next one. That works for warming up. It doesn't feel like a match. For 0.39.0 we rebuilt how bots perceive the round, how they decide what to do and how they work as a team.
 
 ### They listen now
 
-Footsteps and gunfire now carry information. A bot that hears you running on the other side of a wall knows roughly where you are, even without seeing you, and acts on it: it turns to face the sound, holds an angle or moves to cut you off. When a bot loses sight of you, it no longer forgets you exist. It remembers where you were last seen and plays around that position, checking the corner you disappeared behind instead of walking past it.
+Footsteps and gunfire now carry information. A bot that hears you running on the other side of a wall knows roughly where you're, even without seeing you, and acts on it: it turns to face the sound, holds an angle or moves to cut you off. When a bot loses sight of you, it no longer forgets you exist. It remembers where you were last seen and plays around that position, checking the corner you disappeared behind instead of walking past it.
 
 Walking, crouching and choosing when to make noise therefore matter against bots in the same way they matter against people. Sprint across an open courtyard on Village and the defenders will know about it.
 
 ### Bomb rounds that play like a match
 
-Bomb mode got the most attention. At the start of each round the attacking team agrees on a plan: which site to hit, which route to take and who goes first. Attackers move as a group, can cover their way in with smoke and spread out around the charge once it is planted, so a single defender can no longer collect them one by one as they walk through the same doorway.
+Bomb mode got the most attention. At the start of each round the attacking team agrees on a plan: which site to hit, which route to take and who goes first. Attackers move as a group, can cover their way in with smoke and spread out around the charge once it's planted, so a single defender can no longer collect them one by one as they walk through the same doorway.
 
 Defenders hold their sites instead of wandering. When they are outnumbered they fall back, and when the bomb goes down they gather and retake together. That one change made the biggest difference in our test matches. Attacking bots used to win almost three rounds out of four, mostly because defenders arrived one at a time. With defenders that regroup, bomb rounds against bots are now close to even.
 
@@ -37,7 +37,7 @@ Defenders hold their sites instead of wandering. When they are outnumbered they 
 
 In a fight, bots now weigh whether to hold, push or fall back, based on their health, how many teammates are nearby and how the round is going. They vary their peeks instead of swinging out of the same corner at the same height every time, and they will sometimes wait for you to make the first move.
 
-Each team also keeps track of which round plans have worked on each map and adapts over a session. If a route keeps failing on Stadtrand, the bots try something else in the next rounds. Play a long session against them and you will notice they stop falling for the same trick.
+Each team also keeps track of which round plans have worked on each map and adapts over a session. If a route keeps failing on Stadtrand, the bots try something else in the next rounds. Play a long session against them and you'll notice they stop falling for the same trick.
 
 ![A bot rushing through a Village side street](img/devlog/front-lines-bots-village.webp "The final kill of a round on Village, seen in the round replay.")
 
@@ -49,7 +49,7 @@ Some of you noticed a short hitch at the end of rounds on servers with bots. We 
 
 Bots also got a round of navigation fixes. They no longer climb the same ledge over and over, and a bomb carrier sticks to one site instead of switching back and forth. A bot that gets stuck at the start of its route, or ends up somewhere with no route at all, like a roof or the pit by the Railhouse ladder, now finds its way out. One bot keeps the defuse or bomb pickup job instead of two bots swapping it, and bots no longer stand inside you when you stop on the spot they were heading for. Close to a known enemy they walk quietly, and round starts with a full server of bots are smoother.
 
-One fix many of you will feel straight away: bots no longer freeze in front of you while you aim down a scope. If they can't get out of your line of fire, they crouch and keep moving. And bots with sniper rifles now use the scope on every difficulty.
+One fix many of you'll feel straight away: bots no longer freeze in front of you while you aim down a scope. If they can't get out of your line of fire, they crouch and keep moving. And bots with sniper rifles now use the scope on every difficulty.
 
 ## Four classics return
 
@@ -109,7 +109,7 @@ Trees, bushes, grass and canvas tarps now sway gently in the wind, with trunks a
 
 ### Real depth on brick and stone
 
-The depth on brick, cobblestone, gravel and rock deserves its own mention, because we rebuilt it late in testing. The first version guessed how deep a surface should be from how dark its texture was, so a stain on a wall became a hole and long brick walls broke up into a jagged sawtooth when you looked along them. We did not want to ship that. Every one of these surfaces now has a real height map, built from the same normal maps that light it, so the depth agrees with the lighting: mortar joints and chipped edges sink in, brick faces stay up. The effect fades out at grazing angles and on surfaces facing down, plaster and ceilings never get it, and on Ultra it costs well under a millisecond even when a wall fills the screen.
+The depth on brick, cobblestone, gravel and rock deserves its own mention, because we rebuilt it late in testing. The first version guessed how deep a surface should be from how dark its texture was, so a stain on a wall became a hole and long brick walls broke up into a jagged sawtooth when you looked along them. We didn't want to ship that. Every one of these surfaces now has a real height map, built from the same normal maps that light it, so the depth agrees with the lighting: mortar joints and chipped edges sink in, brick faces stay up. The effect fades out at grazing angles and on surfaces facing down, plaster and ceilings never get it, and on Ultra it costs well under a millisecond even when a wall fills the screen.
 
 ![Brick wall with height maps on Railhouse](img/devlog/front-lines-brick-depth.webp "Railhouse, DirectX 12 Ultra: real depth on the brick, with sunken mortar and clean edges along the whole wall.")
 
@@ -117,7 +117,7 @@ The depth on brick, cobblestone, gravel and rock deserves its own mention, becau
 
 ### A mood for every map
 
-Each map also gets its own subtle colour mood. Snow is a little colder, Delta a little warmer. It is deliberately understated: the goal is a sense of place, not a filter.
+Each map also gets its own subtle colour mood. Snow is a little colder, Delta a little warmer. It's deliberately understated: the goal is a sense of place, not a filter.
 
 !compare(img/devlog/front-lines-mood-delta-off.webp | Without | img/devlog/front-lines-mood-delta.webp | Colour mood | Delta: the colour mood adds warmth to the dusty yard without changing what you can see.)
 
@@ -129,7 +129,7 @@ Water now ripples when players wade through it and when rounds hit the surface. 
 
 ### Frost on Snow
 
-On Snow, frost slowly gathers at the edges of your view while you are outside and melts away when you step indoors. It stays at the edges of the screen, never in the middle where you aim.
+On Snow, frost slowly gathers at the edges of your view while you're outside and melts away when you step indoors. It stays at the edges of the screen, never in the middle where you aim.
 
 ![Frost at the edges of the view on Snow](img/devlog/front-lines-lens-frost.webp "Frost gathers at the edges of your view outdoors on Snow.")
 
@@ -137,7 +137,7 @@ On Snow, frost slowly gathers at the edges of your view while you are outside an
 
 ### A level field on Ranked
 
-Atmosphere should never decide a ranked match. On Ranked servers and in clan matches, sun shafts, glare, colour mood, lens frost and lit smoke are switched off, so every player sees the same picture regardless of their settings. Wind, softer light, ripples and the detail improvements stay on everywhere because they do not affect what you can see.
+Atmosphere should never decide a ranked match. On Ranked servers and in clan matches, sun shafts, glare, colour mood, lens frost and lit smoke are switched off, so every player sees the same picture regardless of their settings. Wind, softer light, ripples and the detail improvements stay on everywhere because they don't affect what you can see.
 
 ## Closer to the soldier
 
@@ -145,11 +145,11 @@ The third theme is the soldier you play and the soldiers you see. TrueCombat has
 
 ### Sound you carry
 
-Your gear now makes noise as you move: a quiet rustle with every step, louder when you run, and a magazine rattle when you sprint. The last round in a magazine ends with a dry click, so you know you are empty before you look at the counter. All of these sounds are built from recordings the game already ships, so they sit naturally next to the original weapons.
+Your gear now makes noise as you move: a quiet rustle with every step, louder when you run, and a magazine rattle when you sprint. The last round in a magazine ends with a dry click, so you know you're empty before you look at the counter. All of these sounds are built from recordings the game already ships, so they sit naturally next to the original weapons.
 
 ### Low health and fatigue
 
-Drop below a quarter of your health and a slow heartbeat sets in. It quickens as you get closer to death, sound dulls and the colour drains from the world. After a long sprint you catch your breath for a few seconds. None of this changes your aim or movement: it tells you how you are doing without another number on the screen.
+Drop below a quarter of your health and a slow heartbeat sets in. It quickens as you get closer to death, sound dulls and the colour drains from the world. After a long sprint you catch your breath for a few seconds. None of this changes your aim or movement: it tells you how you're doing without another number on the screen.
 
 ### Gear you can see
 
@@ -169,7 +169,7 @@ This one goes back to the original game. In TrueCombat:Elite's third-person anim
 
 ### How soldiers fall
 
-Fallen soldiers now come to rest naturally. A body that dies against a wall falls away from it instead of through it. A soldier shot while running keeps a little of their momentum and slides a short way before stopping. On slopes and stairs, bodies lie along the ground instead of floating above it, and arms, legs and heads settle onto whatever is beneath them. It is a small thing until you see a body draped down a staircase in Railhouse for the first time.
+Fallen soldiers now come to rest naturally. A body that dies against a wall falls away from it instead of through it. A soldier shot while running keeps a little of their momentum and slides a short way before stopping. On slopes and stairs, bodies lie along the ground instead of floating above it, and arms, legs and heads settle onto whatever is beneath them. It's a small thing until you see a body draped down a staircase in Railhouse for the first time.
 
 ### Watching a teammate
 
@@ -177,7 +177,7 @@ When you spectate a teammate after dying, their weapon now moves the way it does
 
 ## Focus zoom
 
-For riflemen there is a new layer to aiming. While aiming down your sights, hold the right mouse button to steady your view with a slight extra zoom, and release it to return to your normal sight picture. If you use hold-to-aim, the sprint key focuses instead while you are aimed in.
+For riflemen there's a new layer to aiming. While aiming down your sights, hold the right mouse button to steady your view with a slight extra zoom, and release it to return to your normal sight picture. If you use hold-to-aim, the sprint key focuses instead while you're aimed in.
 
 Focus zoom is purely a zoom: weapon sway, spread, recoil and movement are exactly the same as without it. It works on every server running 0.39.0, Ranked included.
 
@@ -191,15 +191,15 @@ Northport's harbour ambience plays again. The map has always asked for it, but t
 
 ## Launcher 3.0
 
-The launcher has been rebuilt from the ground up, and it is the first thing everyone sees, so we took our time.
+The launcher has been rebuilt from the ground up, and it's the first thing everyone sees, so we took our time.
 
-The Play page now shows live server cards with the current map, players and ping, and Play always tells you where it is going to take you. The server browser gains tabs for favourites, recent servers, friends and LAN, a search bar, player bars and a side drawer with the full roster, and it can join a full server the moment a slot opens. News opens as full articles with images.
+The Play page now shows live server cards with the current map, players and ping, and Play always tells you where it's going to take you. The server browser gains tabs for favourites, recent servers, friends and LAN, a search bar, player bars and a side drawer with the full roster, and it can join a full server the moment a slot opens. News opens as full articles with images.
 
 ![The new Play page in Launcher 3.0](img/devlog/front-lines-launcher-play.webp "The new Play page: live servers, news and quick play in one place.")
 
 ### Friends
 
-Friends lets you add each other with a friend code, see who is playing and on which server, invite each other and join in one click. It is entirely optional: it stays off until you turn it on, you choose what others can see, and turning it off removes your friends data.
+Friends lets you add each other with a friend code, see who is playing and on which server, invite each other and join in one click. It's entirely optional: it stays off until you turn it on, you choose what others can see, and turning it off removes your friends data.
 
 ![Friends in Launcher 3.0](img/devlog/front-lines-launcher-friends.webp "Friends: add each other by code, see who is playing, join in one click.")
 
@@ -244,7 +244,7 @@ From this update, Official #2 (Unranked) runs with experimental content on: the 
 - The M4 SOPMOD sight shows a single red dot at 1440p and 4K.
 - Bug reports (F12) at high resolutions no longer say the screenshot is too large to upload.
 - The Deployment menu closes when the match ends.
-- We've tightened and expanded our security measures.
+- The four new community maps are covered by the game's file checks, like the rest of the game.
 
 ## From the front line
 
@@ -268,6 +268,6 @@ Every candidate build of 0.39.0 went through our full regression: nineteen autom
 
 ## What comes next
 
-0.39.0 is the last large update before 0.40, our biggest milestone so far. We have already shown some of what is coming in [Remodelled, on the road to 0.40](devlog-remodelled.html), and there is a lot more we have not shown yet.
+0.39.0 is the last large update before 0.40, our biggest milestone so far. We've already shown some of what is coming in [Remodelled, on the road to 0.40](devlog-remodelled.html), and there's a lot more we have not shown yet.
 
 0.39.0 is out now through the launcher, and the full patch notes are on the [release page](release-0-39-0). Load up Snow and listen. See you on the front line.
