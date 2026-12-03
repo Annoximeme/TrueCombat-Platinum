@@ -10,7 +10,8 @@ Optional accounts for TrueCombat: Platinum. Nobody needs one to play. A player w
 
 `tcp_accounts.py` is the whole service: Python 3.10+ standard library, one SQLite file. Tests: `python3 test_accounts.py`
 (111 checks), `python3 test_accounts_more.py` (102 checks, everything added in 1.1.0), `python3 test_friends.py` and
-`python3 test_comments.py` (102 checks, devlog comments, 1.3.0); both need the `cryptography`
+`python3 test_comments.py` (102 checks, devlog comments, 1.3.0), `python3 test_clans.py` (95 checks, clans, 1.6.0) and
+`python3 test_logos.py` (97 checks, clan logos, 1.7.0; also needs Pillow and `rsvg-convert`); these need the `cryptography`
 package to sign like the launcher, the service itself does not. Passkeys are verified by `tcp_webauthn.py` (standard
 library only: CBOR, P-256 ECDSA and the WebAuthn checks).
 
@@ -249,7 +250,8 @@ at the top of `tcp_comments.py`.
 * **Pace:** 1 comment per 20 s, 8 an hour, 30 a day per account; 20 an hour per address (memory only); the same text
   twice in a day is refused; 60 likes an hour.
 * **Reports:** 3 open reports from different accounts hide a comment until staff decide (team comments excepted).
-* **Staff** (portal, loopback, token `comments-token` that reaches `/internal/comments/*` only): publish, hide,
+* **Staff** (portal, loopback, token `comments-token` that reaches `/internal/comments/*` and, from 1.7.0, the clan staff routes `/internal/clans/*`
+  except `discord`): publish, hide,
   restore, remove, dismiss reports, pin one comment per post, pause a player (days or for good), close a post,
   reply as themselves.
 * **Which posts:** with `comments.site_root` set, a slug is open only when `<site_root>/devlog-<slug>.html` exists and
@@ -265,3 +267,77 @@ at the top of `tcp_comments.py`.
 
 Deploy: `install.sh install` (copies `tcp_comments.py`, makes `comments-token`), then `install.sh comments` (sets
 `site_root`, restarts), then the staff portal's `install.sh accounts-link`.
+
+## Clans (1.6.0)
+
+`tcp_clans.py`, same database and sign-in. Off until config `clans.enabled` is true (every player-facing clan route answers 404
+until then). Actions and routes are listed at the top of `tcp_clans.py`.
+
+* **A clan belongs to accounts.** One clan per account. Starting one needs a linked PC and 10 verified matches
+  (`clans.min_matches`), one new clan per 30 days. No limit on members (`clans.max_members` sets one if ever needed); 5 officers, one more per
+  10 members past 50.
+* **Name** 3 to 24 characters, **tag** 2 to 5 letters or digits, both matched by look-alike skeleton against live
+  clans, the reserved list (built in plus staff additions) and the name filter. Leaders change each once per 90 days;
+  a dropped name or tag stays with its clan for 30 days, a disbanded clan's for 30 days.
+* **Roles:** leader, officer, member, recruit (the first 7 days, or until an officer promotes). Officers invite, take
+  applications, edit settings, promote recruits and remove members and recruits; the leader also makes and demotes
+  officers, renames, retags, hands over and disbands (typing the clan name). A leader who leaves passes the lead to the
+  longest-serving officer, else member; a leader idle 30 days passes it to an active member. An empty clan disbands.
+* **Ways in:** invite by exact name, player id or friend code (7 days, 20 open per clan, 10 sent an hour), application
+  (3 open per player, 14 days, a 140-character note, 7 days before re-applying after a decline), or open join.
+  A player can block a clan: its invites never arrive and the inviter is not told.
+* **Rated play:** a member can play clan matches 72 hours after joining, and not within 7 days of leaving a clan
+  (`eligible`, `eligibleIn` on the roster, members only).
+* **Moderation:** reports on name, tag, description, emblem or conduct (10 a day). Reports from 3 established players
+  (the creation bar) hide that field until staff decide; a hidden tag also leaves `clans.txt`. Staff (portal,
+  `/internal/clans/*`): rename, retag, clear text, freeze (no roster or settings changes, no disband), unfreeze,
+  disband, remove a member, reserve words, unhide, close reports. Every change is in the clan's audit log (1 year).
+* **Game servers:** `clans.txt` next to `names.txt` in every `reserved_dirs` folder: `TCPCLANS1 <time>`, then
+  `<key tag> <clan id> <TAG> <colour 0-21> <role l|o|m|r>` per linked PC of every member. Banned accounts are left out.
+* **Launcher:** `POST /api/account/clans`, signed with the PC key like Friends (`TrueCombat clans v1`, fields `t`,
+  `public`, `action`, `args` as a JSON string up to 2 KB; the stamp must grow per PC; 5 minutes clock skew).
+* **Website:** `GET clans.json` (directory: `q`, `region`, `recruit`, `offset`), `GET clan.json?tag=`, `GET clan/me`,
+  `POST clan/act` (`{action, args}`, CSRF). Public rosters show accounts set to hidden as "Private member".
+* **Discord bot:** `POST /internal/clans/discord` `{discord, action, args}` acts for the account that Discord user
+  signs in with. Once, bot 1.6.0 moves its old teams over with `POST /internal/clans/import {teams, dry_run}` (the bot's
+  token only; a dry run unless `dry_run` is false): a team whose captain has an account becomes a clan with its name and
+  tag when both pass the checks, members with an account join, the ladder record goes to the clan's audit log, and
+  members without an account are named back. A team is imported at most once.
+* **Privacy:** deleting an account takes it out of its clan and removes its invites, applications, blocks and reports;
+  the audit log keeps the action under "deleted". `GET export` has a `clan` section. Closed invites and applications
+  go after 30 days, a disbanded clan's description and emblem after 90.
+
+Deploy: `install.sh install` (now also copies `tcp_clans.py`; tables are added on start), then set
+`"clans": {"enabled": true}` when the website and launcher pages are live. Needs Gianni's typed go.
+
+## Clan logos (1.7.0)
+
+`tcp_logos.py` (submissions, review, files), `tcp_logo_doc.py` (the editor document check and the SVG drawn from it),
+`tcp_logo_worker.py` (the image worker, its own service) and `logo-lib-1.json` (every shape, icon, pattern and font
+outline; built by `tools/logos/build_logo_lib.py`). Off until `logos.enabled` (and `clans.enabled`).
+
+* **Two kinds of logo, one review.** Leaders and officers send a logo made in the website editor (a TCPLOGO1 JSON
+  document, checked key by key against the library; see the top of `tcp_logo_doc.py`) or upload a PNG, JPEG or WebP
+  (2 MB, 128 to 4096 px a side, no animation). Nothing shows publicly until staff approve it; the clan keeps its
+  current logo, or its preset emblem, meanwhile.
+* **Uploads never reach a person or a page as sent.** The service checks the signature bytes and hands the file to the
+  worker's inbox. The worker (no network, its own user, a system-call filter, 256 MB) decodes it with Pillow limited to
+  the three formats, refuses bombs, animation, damage, empty and one-colour images, and draws a brand-new 512 px picture
+  from the pixels; it writes PNGs at 512, 256, 128, 64 and 32 px with no metadata, and the original is deleted. Editor
+  logos are checked again in the worker and drawn from our own SVG with `rsvg-convert`.
+* **Limits:** one logo waiting per clan, 3 a day per clan, 10 uploads a day per address; 3 rejections in 7 days pause
+  the clan for 7 days, staff "reject and lock" for 30.
+* **Staff** (`/internal/clans/logos/*`): `queue` (with the clan, the logo's words, reports, history and a flag when it
+  looks like an earlier rejected logo), `png?id=&size=`, `decide {id, decision: approve|reject|lock, reason, note, by,
+  account}`, `revoke {clan, reason, note, by, account, lock}`, `unlock {clan}`, `stale?hours=` (for the bot), `clan?id=`.
+  Staff cannot decide on their own clan's logo. 3 reports take an approved logo down until staff look again.
+* **Serving:** approved PNGs are copied to `logos.media` as `<sha256>-<size>.png` and served by `media.truecombat.eu`
+  (`deploy/Caddyfile.media.snippet`). Clan cards carry `logo` (the hash) for the website, the launcher and the bot.
+* **Website:** `GET clan/logo` (state, history with the clan's own documents, whether it may send), `POST clan/logo`
+  `{doc}`, `POST clan/logo/upload` (the raw image as the body, CSRF), `POST clan/logo/withdraw`,
+  `GET clan/logo/png?id=&size=` (the clan's own submissions only).
+* **Housekeeping:** files of decided logos go after 30 days, media no clan uses after 30 days; a rejected logo keeps
+  only its 64-bit difference hash.
+
+Deploy: `install.sh install`, then `install.sh logos` (Pillow, librsvg, the worker), the DNS record for
+`media.truecombat.eu`, `install.sh logos-caddy`, and `"logos": {"enabled": true}`. Needs Gianni's typed go.
