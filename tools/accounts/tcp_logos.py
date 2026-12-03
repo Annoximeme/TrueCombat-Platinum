@@ -423,15 +423,21 @@ class Logos:
         old = self.store.one("SELECT COUNT(*) n FROM cl_logos WHERE state='pending' AND created<?", (self.now() - hours * 3600,))
         return {"pending": r["n"], "oldest": r["oldest"], "older": old["n"]}
 
+    def official(self, clan_id: int) -> bool:
+        """An official clan: one that staff started without the player requirements (its create audit says so)."""
+        return bool(self.store.one("SELECT 1 AS x FROM cl_audit WHERE clan=? AND action='create' AND detail LIKE '%\"staff\": true%'",
+                                   (clan_id,)))
+
     def _staff_guard(self, clan_id: int, d: dict) -> None:
-        """Staff never decide on their own clan's logo. The portal names them by Discord id, tests by account id."""
+        """Staff never decide on their own clan's logo, except on an official clan that staff started (the team's
+        own clan, e.g. Team Terminus). The portal names them by Discord id, tests by account id."""
         staff_account = str(d.get("account") or "")
         if not staff_account and str(d.get("discord") or "").isdigit():
             a = self.acc.by_discord(str(d["discord"]))
             staff_account = a["id"] if a else ""
         if staff_account:
             me = self.cl.membership(staff_account)
-            if me and me["clan"] == clan_id:
+            if me and me["clan"] == clan_id and not (self.official(clan_id) and self.cl.is_staff(self.acc.account(staff_account))):
                 raise self.Error(403, "You cannot review your own clan's logo.")
 
     def decide(self, d: dict) -> dict:

@@ -307,6 +307,19 @@ def flow_tests(tmp, libs_path):
     acc.store.x("UPDATE accounts SET discord_id=? WHERE id=?", ("123456789012345678", member.id))
     check("... nor when the portal names them by Discord id", err_of(lambda: lg.decide({"id": pid, "decision": "approve", "discord": "123456789012345678"}), 403))
     check("a rejection needs a reason", err_of(lambda: lg.decide({"id": pid, "decision": "reject"}), 400))
+    # the team's own official clan (started by staff): staff in it may review its logo, its players still may not
+    boss, fan = Player(acc, "Boss", matches=0), Player(acc, "Fann")
+    acc.cfg["team"] = {acc.account(boss.id)["discord_id"]: "Founder"}
+    boss.do("create", name="Team Terminus", tag="TT")
+    tt = acc.clans.clan_by_tag("TT")["id"]
+    acc.store.x("UPDATE cl_clans SET recruit='open' WHERE id=?", (tt,))
+    fan.do("join", clan="TT")
+    check("an official clan is one staff started", lg.official(tt) and not lg.official(acc.clans.clan_by_tag("IRW")["id"]))
+    check("staff may review their official clan's logo", lg._staff_guard(tt, {"account": boss.id}) is None)
+    check("a player in that clan still may not", err_of(lambda: lg._staff_guard(tt, {"account": fan.id}), 403))
+    acc.cfg["team"] = {}
+    check("nor staff who have left the team", err_of(lambda: lg._staff_guard(tt, {"account": boss.id}), 403))
+    check("nor staff in a player clan (unchanged)", err_of(lambda: lg._staff_guard(acc.clans.clan_by_tag("IRW")["id"], {"account": member.id}), 403))
     lg.decide({"id": pid, "decision": "approve", "by": "mod1"})
     card = acc.clans.public("IRW")
     sha = card["logo"]
