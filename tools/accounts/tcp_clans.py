@@ -29,6 +29,7 @@ import re
 import time
 
 import tcp_clan_events
+import tcp_clan_lfc
 import tcp_logos
 from tcp_friends import norm_code
 
@@ -138,6 +139,7 @@ class Clans:
             self.store.db.executescript(DDL)
         self.logos = tcp_logos.Logos(self)
         self.events = tcp_clan_events.ClanEvents(self)       # 1.8.0: notifications
+        self.lfc = tcp_clan_lfc.ClanLFC(self)                # 1.8.0: looking for a clan
 
     # ------------------------------------------------------------ config
     def cfg(self, key: str, default):
@@ -293,6 +295,7 @@ class Clans:
         db.db.execute("INSERT INTO cl_members VALUES(?,?,?,?,?)", (account, clan_id, role, t, self._eligible_from(db, account, t)))
         db.db.execute("UPDATE cl_invites SET state='joined', closed=? WHERE account=? AND state='open'", (t, account))
         db.db.execute("UPDATE cl_applications SET state='joined', closed=? WHERE account=? AND state='open'", (t, account))
+        self.lfc.on_join(db, account)
         self.acc.dirty.set()
 
     def _remove_member(self, db, m: dict, why: str, actor: str) -> None:
@@ -535,6 +538,8 @@ class Clans:
                 raise self.Error(409, "The clan has %d open invites. Wait for answers first." % MAX_OPEN_INVITES)
             was = db.db.execute("SELECT 1 FROM cl_invites WHERE clan=? AND account=? AND state='open' AND expires>?",
                                 (c["id"], target["id"], t)).fetchone()
+            if not was:
+                self.lfc.on_invite(db, c["id"], target["id"])        # listed players: 20 a day per clan
             db.db.execute("INSERT OR REPLACE INTO cl_invites VALUES(?,?,?,?,?,'open',NULL)",
                           (c["id"], target["id"], a["id"], t, t + INVITE_DAYS * 86400))
             self._audit(db, c["id"], a["id"], "invite", {"player": self.pid(target["id"])})
@@ -956,6 +961,7 @@ class Clans:
             out["leaders_passed"] = passed
         out["logos"] = self.logos.tidy()
         out["events"] = self.events.tidy()
+        out.update(self.lfc.tidy())
         if out["recruits"] or passed:
             self.acc.dirty.set()
         return out
@@ -968,6 +974,7 @@ class Clans:
             if m:
                 self._remove_member(db, dict(m), "deleted", "deleted")
             self.events.forget(db, account)
+            self.lfc.forget(db, account)
             for table in ("cl_invites", "cl_applications", "cl_blocks", "cl_reports", "cl_left"):
                 db.db.execute("DELETE FROM %s WHERE account=?" % table, (account,))
             db.db.execute("UPDATE cl_invites SET by_whom='deleted' WHERE by_whom=?", (account,))
@@ -993,6 +1000,7 @@ class Clans:
             "actions": self.store.all("SELECT action, at FROM cl_audit WHERE actor=? ORDER BY at", (account,)),
             "logos": self.logos.export(account),
             "notifications": self.events.export(account),
+            "lookingForClan": self.lfc.export(account),
         }
 
     # ------------------------------------------------------------ staff (portal) and the bot, loopback only

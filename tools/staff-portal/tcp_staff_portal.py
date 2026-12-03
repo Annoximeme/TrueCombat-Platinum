@@ -5756,6 +5756,20 @@ def make_handler(portal: Portal):
                     portal.store.audit(s, "logo.revoke", target=str(d.get("tag", ""))[:8],
                                        detail=" · ".join(x for x in (reason, "paused 30 days" if d.get("lock") else "", note) if x))
                 return self.json(out)
+            # looking-for-clan notes reported by clans (accounts 1.8.0): on the Clan logos page, its own tab
+            if route == "logos/lfc" and G:
+                self.need(s, "logos")
+                return self.json(portal.accounts_api("GET", "clans/lfc-reports", what="Looking-for-clan notes", needs="1.8.0"))
+            if route == "logos/lfc/act" and P:
+                self.need(s, "logos")
+                d = self.body_json()
+                action, player = str(d.get("action", "")), str(d.get("player", ""))
+                if action not in ("clear", "dismiss") or not re.fullmatch(r"[0-9a-f]{16}", player):
+                    raise ApiError(400, "Bad request.")
+                out = portal.accounts_api("POST", "clans/lfc-staff", {"action": action, "player": player}, what="Looking-for-clan notes",
+                                          needs="1.8.0")
+                portal.store.audit(s, "lfc." + action, target=str(d.get("name", ""))[:40] or player)
+                return self.json(out)
             if route == "logos/unlock" and P:
                 self.need(s, "logos.unlock")
                 d = self.body_json()

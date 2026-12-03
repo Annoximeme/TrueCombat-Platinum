@@ -2260,7 +2260,7 @@ function pageLogos(main) {
   const state = { tab: "queue", q: "" };
   main.innerHTML = `<div class="head"><div><p class="eyebrow">Moderation</p><h1>Clan logos</h1></div></div>
     <p class="muted lg-intro">Logos made on truecombat.eu or uploaded by clan leaders and officers. Nothing shows in game, in the launcher or on the website until it is approved here. Uploaded images were redrawn by our servers; what you see is exactly what players would see.</p>
-    <div class="tabs" id="lg-tabs"><button class="btn btn-small on" data-t="queue">Needs a decision</button><button class="btn btn-small" data-t="clans">Live logos</button></div>
+    <div class="tabs" id="lg-tabs"><button class="btn btn-small on" data-t="queue">Needs a decision</button><button class="btn btn-small" data-t="clans">Live logos</button><button class="btn btn-small" data-t="lfc">Looking-for-clan notes</button></div>
     <div class="cm-filter" id="lg-filter" hidden><input id="lg-q" placeholder="Clan name or tag" maxlength="24" autocomplete="off"></div>
     <div id="lg-list"><p class="empty">Loading…</p></div>`;
   $("#lg-tabs").onclick = (e) => {
@@ -2284,6 +2284,17 @@ function pageLogos(main) {
       } });
   }
   $("#lg-list").onclick = async (e) => {
+    const n = e.target.closest("button[data-lfc]");
+    if (n) {
+      const act = n.dataset.lfc, who = n.dataset.name;
+      if (act === "clear") return modal({ title: "Remove the note of " + who, danger: true, ok: "Remove note",
+        sub: "The note goes; the listing stays up. The player can write a new one.",
+        onOk: async () => { await api("logos/lfc/act", { action: "clear", player: n.dataset.pid, name: who }); toast("Note removed."); draw(); } });
+      n.disabled = true;
+      try { await api("logos/lfc/act", { action: "dismiss", player: n.dataset.pid, name: who }); toast("Reports closed. The note shows again."); draw(); }
+      catch (err) { toast(err.message, true); n.disabled = false; }
+      return;
+    }
     const b = e.target.closest("button[data-do]"); if (!b) return;
     const id = b.dataset.lg, act = b.dataset.do, tag = b.dataset.tag, clan = b.dataset.clan;
     if (act === "history") return history(clan, tag);
@@ -2304,6 +2315,16 @@ function pageLogos(main) {
   };
   async function draw() {
     const list = $("#lg-list");
+    if (state.tab === "lfc") {
+      let r;
+      try { r = await api("logos/lfc"); } catch (err) { list.innerHTML = `<p class="error">${esc(err.message)}</p>`; return; }
+      list.innerHTML = (r.notes || []).map((x) => `<div class="panel cm-card"><div class="head"><div><h2 class="cm-who">${esc(x.name)}</h2>
+        <span class="muted">${x.reports} report${x.reports === 1 ? "" : "s"} · ${esc((x.reasons || []).join(", "))} · ${ago(x.last)}${x.hidden ? " · hidden until checked" : ""}</span></div>
+        <div class="actions"><button class="btn btn-small" data-lfc="dismiss" data-pid="${esc(x.pid)}" data-name="${esc(x.name)}">Nothing wrong</button>
+        <button class="btn btn-small btn-danger" data-lfc="clear" data-pid="${esc(x.pid)}" data-name="${esc(x.name)}">Remove note</button></div></div>
+        <p class="cm-text">${esc(x.note || "(note already removed)")}</p></div>`).join("") || '<p class="empty">No reported notes. Good.</p>';
+      return;
+    }
     if (state.tab === "clans") {
       let r;
       try { r = await api("logos/clans?q=" + encodeURIComponent(state.q)); } catch (err) { list.innerHTML = `<p class="error">${esc(err.message)}</p>`; return; }

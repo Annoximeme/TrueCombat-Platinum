@@ -359,6 +359,18 @@ The portal's token does not reach the bot routes.
 (stats id, join time, and the name only for a public profile). The stats service builds the clan page's numbers from it
 (`GET /clan.json?tag=` and `GET /clans-activity.json` on the stats bridge).
 
+1.8.0: looking for a clan (`tcp_clan_lfc.py`). A public account with 5+ verified matches and no clan lists itself
+(`GET`/`POST lfc`: region, up to 3 languages, play times as 6 local blocks stored as UTC hours, modes, a 140-character
+note through the same filter as clan descriptions). A listing lasts 30 days, renews with one click and ends when the
+player joins a clan. Fit score 0-100: region 30, shared language 25, play-time overlap 20, rating within the clan's member
+range +-150 15 (Ranked ratings with 10+ rated matches arrive with the stats push; unknown scores half), modes 10; a clan
+sets its own play times and modes on its Recruit tab (`clan_prefs`), unset scores half. Players see the 10 best
+recruiting clans (frozen clans and names or tags under review are left out), leaders and officers the 10 best listed
+players (`forClan`). At most 20 invites a day per clan go to listed players. "Not for me" (`skip`) hides a clan from a
+player and the player from that clan. `POST lfc/report` by 3 players hides a note until staff clear or dismiss it
+(`/internal/clans/lfc-reports`, `/internal/clans/lfc-staff`, portal token). The public profile carries
+`lookingForClan`. The bot uses `/internal/clans/discord` with action `lfc`. Tidy, export and account deletion cover it.
+
 `tcp_logos.py` (submissions, review, files), `tcp_logo_doc.py` (the editor document check and the SVG drawn from it),
 `tcp_logo_worker.py` (the image worker, its own service) and `logo-lib-1.json` (every shape, icon, pattern and font
 outline; built by `tools/logos/build_logo_lib.py`). Off until `logos.enabled` (and `clans.enabled`).

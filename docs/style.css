@@ -2758,3 +2758,32 @@ h1 .acct-tick { width: .6em; height: .6em; vertical-align: .08em; }
 @media (max-width: 1180px) { .le-work { grid-template-columns: 220px minmax(0, 1fr); } .le-props { grid-column: 1 / -1; max-height: none; } .le-below { grid-template-columns: 1fr; } }
 @media (max-width: 760px) { .le-work { grid-template-columns: 1fr; } .le-list { max-height: 240px; } .le-crop { grid-template-columns: 1fr; } .le-canvas { min-width: 0; } }
 .cl-logo-cta { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 0; }
+
+/* ---- looking for a clan (accounts 1.8.0) ---- */
+.lf-checks { border: 0; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 6px 18px; width: 100%; }
+.lf-checks legend { font: 600 var(--step--1)/1 var(--f-display); text-transform: uppercase; letter-spacing: .12em; color: var(--muted); margin-bottom: 10px; padding: 0; }
+.lf-check { display: inline-flex; gap: 8px; align-items: center; }
+.lf-check input:disabled + span { color: var(--dim); }
+.lf-form { display: grid; gap: 16px; width: 100%; }
+.lf-form input[name=note] { max-width: 520px; }
+.lf-prefs { display: grid; gap: 14px; }
+.lf-prefs .btn { justify-self: start; }
+.lf-pick { display: flex; flex-wrap: wrap; gap: 10px; }
+.lf-grid { width: 100%; }
+.lf-card { flex-wrap: nowrap; }
+.lf-card .cl-card-txt { flex: 1 1 160px; }
+.lf-card .cl-card-txt a { color: inherit; text-decoration: none; }
+.lf-card .cl-card-txt a:hover b, .lf-card .cl-card-txt a:focus-visible b { text-decoration: underline; }
+.lf-fit { display: grid; gap: 8px; justify-items: end; margin-left: auto; }
+.lf-fit b { font: 700 var(--step-0)/1 var(--f-display); color: var(--ok); white-space: nowrap; }
+.lf-skip { padding: 5px 10px; font-size: .78rem; }
+.lf-board .acct-body { justify-items: stretch; }
+.lf-player { align-items: flex-start; }
+.lf-player-txt { display: grid; gap: 3px; min-width: 0; }
+.lf-player-txt small { color: var(--muted); }
+.lf-player-txt q { color: var(--fg); font-style: italic; overflow-wrap: anywhere; }
+.lf-player-txt q::before, .lf-player-txt q::after { content: none; }
+.pf-lfc { margin: 6px 0 0; }
+.pf-lfc a { display: inline-flex; align-items: center; gap: 8px; padding: 5px 12px; border: 1px solid color-mix(in srgb, var(--ok) 55%, transparent); border-radius: 999px; color: var(--ok); font: 600 .78rem/1 var(--f-display); letter-spacing: .1em; text-transform: uppercase; text-decoration: none; }
+.pf-lfc a::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--ok); }
+@media (max-width: 560px) { .lf-card { flex-wrap: wrap; } .lf-fit { justify-items: start; margin-left: 0; grid-auto-flow: column; align-items: center; } .lf-player { flex-wrap: wrap; } }
