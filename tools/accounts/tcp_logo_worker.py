@@ -319,6 +319,18 @@ def load_libs(folder: str) -> dict:
     return libs
 
 
+def heartbeat(outbox: str, started: int, jobs: int) -> None:
+    """outbox/.heartbeat for the accounts watchdog (1.8.0): when this worker started and when it last looked for work.
+    The accounts service only reads folders named by a job id, so it never takes this file for an answer."""
+    part = os.path.join(outbox, ".heartbeat.part")
+    try:
+        with open(part, "w", encoding="utf-8") as f:
+            f.write(json.dumps({"at": int(time.time()), "started": started, "pid": os.getpid(), "jobs": jobs}))
+        os.replace(part, os.path.join(outbox, ".heartbeat"))
+    except OSError as e:                     # never stop working over a heartbeat
+        log.warning("heartbeat: %s", e)
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--spool", default="/var/lib/tcp-logos")
@@ -337,8 +349,14 @@ def main(argv=None) -> int:
     log.info("logo worker: %s, libraries %s", a.spool, sorted(libs))
     stop = []
     signal.signal(signal.SIGTERM, lambda *_: stop.append(1))
+    started, jobs, beat = int(time.time()), 0, 0.0
     while not stop:
-        if not pass_once(inbox, outbox, libs, a.rsvg):
+        if time.monotonic() - beat >= 15:
+            beat = time.monotonic()
+            heartbeat(outbox, started, jobs)
+        done = pass_once(inbox, outbox, libs, a.rsvg)
+        jobs += done or 0
+        if not done:
             time.sleep(1.0)
     return 0
 

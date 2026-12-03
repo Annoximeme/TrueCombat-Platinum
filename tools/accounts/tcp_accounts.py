@@ -49,9 +49,10 @@ import tcp_clans
 import tcp_logos
 import tcp_comments
 import tcp_friends
+import tcp_health
 import tcp_webauthn as webauthn
 
-VERSION = "1.7.4"
+VERSION = "1.8.0"
 log = logging.getLogger("tcp-accounts")
 
 LINK_TAG = b"TrueCombat account link v1\n"
@@ -375,6 +376,7 @@ class Accounts:
         self.comments = tcp_comments.Comments(self, ApiError, note_problem, account_pid, now)
         self.clans = tcp_clans.Clans(self, ApiError, ed25519_verify, key_id, key_tag, skeleton, display_name, note_problem,
                                      account_pid, now)
+        self.health = tcp_health.Health(self, cfg.get("health"))   # 1.8.0: the clan and logo watchdog
 
     # -- small helpers
     def limited(self, key: str, count: int, window: int) -> bool:
@@ -1339,6 +1341,8 @@ def _portal_path(path: str) -> bool:
     /internal/clans/discord, which acts for a player, nor the bot's one-time team import, and nothing else under /internal/."""
     if path.startswith("/internal/comments/"):
         return True
+    if path == "/internal/health" or path.startswith("/internal/health/"):     # 1.8.0: the portal's Health tab
+        return True
     return path.startswith("/internal/clans/") and path not in ("/internal/clans/discord", "/internal/clans/import")
 
 
@@ -1470,11 +1474,14 @@ def make_handler(acc: Accounts):
                     origin = self.headers.get("Origin")
                     if origin and origin.rstrip("/") not in (site, public):
                         raise ApiError(403, "Cross-site request refused.")
-                return fn(qs)
+                fn(qs)
+                acc.health.request(path, 200)
             except ApiError as e:
+                acc.health.request(path, e.status)
                 self.json({"error": e.message}, e.status)
             except Exception:  # noqa: BLE001
                 log.exception("request failed: %s %s", method, path)
+                acc.health.request(path, 500)
                 self.json({"error": "Something went wrong on our side."}, 500)
 
         # -- sign-in
@@ -1798,6 +1805,12 @@ def make_handler(acc: Accounts):
                 return self.internal_comments(method, path[len("/internal/comments/"):], qs)
             if path.startswith("/internal/clans/"):
                 return self.internal_clans(method, path[len("/internal/clans/"):], qs)
+            if method == "GET" and path == "/internal/health":          # 1.8.0: the bot and the portal
+                return self.json(acc.health.snapshot())
+            if method == "POST" and path == "/internal/health/ack":
+                return self.json(acc.health.ack_units(str(self.body_json(1024).get("by", ""))[:64]))
+            if method == "GET" and path == "/internal/health/events":
+                return self.json(acc.health.events(_int_arg(qs.get("after")) or 0, _int_arg(qs.get("limit")) or 50))
             if method == "GET" and path == "/internal/lookup":
                 a = acc.internal_lookup(qs.get("discord", ""), qs.get("name", ""), qs.get("pid", ""))
                 return self.json(a) if a else self.json({"error": "No such account."}, 404)
@@ -1897,6 +1910,7 @@ def main(argv=None) -> int:
         return 0
     host, _, port = (a.listen or "%s:%s" % (cfg.get("host", "127.0.0.1"), cfg.get("port", 8095))).rpartition(":")
     threading.Thread(target=acc.background, daemon=True).start()
+    threading.Thread(target=acc.health.loop, args=(acc.stop,), daemon=True).start()
     ThreadingHTTPServer.request_queue_size = 128   # the default 5 overflows under a burst behind Caddy
     httpd = ThreadingHTTPServer((host, int(port)), make_handler(acc))
     httpd.daemon_threads = True

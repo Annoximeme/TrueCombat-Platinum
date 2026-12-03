@@ -11,6 +11,8 @@
 #                                          spool and media folders, "logos" in config.json (left off until you turn it on)
 #   sudo ./deploy/install.sh logos-caddy   adds the media.truecombat.eu site (approved logos only; backup + validate + reload).
 #                                          The DNS record for media.truecombat.eu (proxied, like the main site) comes first.
+#   sudo ./deploy/install.sh health        1.8.0: failure markers for the watchdog: tcp-alert@.service, /var/lib/tcp-alerts,
+#                                          and OnFailure= on the accounts service, the logo worker and the staff portal
 #   sudo ./deploy/install.sh uninstall     stops and removes the service (keeps data and config)
 #
 # Before install: the Discord OAuth client secret goes in /etc/tcp-accounts/client-secret (one line). It is the
@@ -27,7 +29,7 @@ UNIT=tcp-accounts.service
 PORT=8095
 HOMES="/var/lib/tcpgame/home /var/lib/tcpgame/home-unranked /var/lib/tcpgame/home-pickup1 /var/lib/tcpgame/home-pickup2"
 MODE=${1:-inspect}
-CODE="tcp_accounts.py tcp_webauthn.py tcp_friends.py tcp_comments.py tcp_clans.py tcp_logos.py tcp_logo_doc.py tcp_logo_worker.py"
+CODE="tcp_accounts.py tcp_health.py tcp_webauthn.py tcp_friends.py tcp_comments.py tcp_clans.py tcp_logos.py tcp_logo_doc.py tcp_logo_worker.py"
 DATAFILES="logo-lib-1.json"
 SPOOL=/var/lib/tcp-logos
 MEDIA=/var/lib/tcp-media
@@ -176,6 +178,20 @@ PY
   say "logos installed; turn them on with \"enabled\": true under \"logos\" in $ETC/config.json and restart $UNIT"
 }
 
+health() {
+  need_root
+  install -d -m 0755 -o root -g root /var/lib/tcp-alerts
+  install -m 0644 "$HERE/deploy/tcp-alert@.service" /etc/systemd/system/tcp-alert@.service
+  for u in $UNIT $WORKER tcp-staff-portal.service; do
+    systemctl cat "$u" >/dev/null 2>&1 || { say "skip $u (not installed)"; continue; }
+    install -d -m 0755 "/etc/systemd/system/$u.d"
+    install -m 0644 "$HERE/deploy/80-onfailure.conf" "/etc/systemd/system/$u.d/80-onfailure.conf"
+    say "OnFailure marker on $u"
+  done
+  systemctl daemon-reload
+  say "health: markers go to /var/lib/tcp-alerts (nothing restarted; the watchdog runs inside tcp-accounts)"
+}
+
 logos_caddy() {
   need_root
   F=/etc/caddy/Caddyfile
@@ -225,6 +241,7 @@ case "$MODE" in
   caddy) caddy ;;
   comments) comments ;;
   logos) logos ;;
+  health) health ;;
   logos-caddy) logos_caddy ;;
   uninstall) need_root; systemctl disable --now $UNIT $WORKER 2>/dev/null || true; rm -f /etc/systemd/system/$UNIT /etc/systemd/system/$WORKER; systemctl daemon-reload; say "removed (data in $DATA and $SPOOL, config in $ETC kept)" ;;
   *) say "usage: install.sh inspect|install|stats-link|caddy|comments|logos|logos-caddy|uninstall"; exit 2 ;;

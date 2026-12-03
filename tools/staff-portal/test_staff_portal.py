@@ -1570,6 +1570,75 @@ class PortalTest(unittest.TestCase):
             srv.shutdown()
             srv.server_close()
 
+    def test_health_shows_the_clan_services_watchdog(self):
+        """1.9.0: Health reads the accounts service's watchdog; the banner state is cached; admins acknowledge unit failures."""
+        import os as _os
+        import shutil as _sh
+        import sys as _sys
+        import tempfile as _tf
+        acc_dir = Path(__file__).resolve().parents[1] / "accounts"
+        _sys.path.insert(0, str(acc_dir))
+        try:
+            import tcp_accounts
+        except ImportError:
+            self.skipTest("the accounts service is not in this checkout")
+        from http.server import ThreadingHTTPServer
+        tmp = _tf.mkdtemp()
+        alerts = _os.path.join(tmp, "alerts")
+        _os.makedirs(alerts)
+        acc = tcp_accounts.Accounts({"data_dir": tmp, "comments_token": "ctok", "internal_token": "itok", "clans": {"enabled": True},
+                                     "health": {"alerts_dir": alerts, "media_check": False}})
+        if not hasattr(acc, "health"):
+            self.skipTest("accounts 1.8.0 (tcp_health.py) is not in this checkout")
+        with open(_os.path.join(alerts, "tcp-logo-worker.service.failed"), "w") as f:
+            f.write(str(int(time.time()) - 5))                    # what tcp-alert@.service writes: the failure time
+        acc.health.run()
+        srv = ThreadingHTTPServer(("127.0.0.1", 0), tcp_accounts.make_handler(acc))
+        threading.Thread(target=srv.serve_forever, daemon=True).start()
+        self.sessions["admin"] = self.login("admin")
+        try:
+            self.portal.cfg["accounts_api"] = "http://127.0.0.1:%d" % srv.server_address[1]
+            self.portal.cfg.pop("accounts_token", None)
+            self.assertEqual(self.call("moderator", "GET", "/api/health/clans")[0], 409)          # not linked yet
+            code, body = self.call("moderator", "GET", "/api/health/clans/state")
+            self.assertEqual((code, body["state"]), (200, "unknown"))                              # nothing cached: no banner
+            self.portal.cfg["accounts_token"] = "ctok"
+            self.assertEqual(self.call(None, "GET", "/api/health/clans")[0], 401)
+            code, body = self.call("moderator", "GET", "/api/health/clans")
+            self.assertEqual(code, 200, body)
+            units = next(c for c in body["checks"] if c["name"] == "units")
+            self.assertEqual((body["state"], units["state"]), ("crit", "crit"))
+            self.assertTrue(any(e["name"] == "units" for e in body["events"]))
+            code, st = self.call("moderator", "GET", "/api/health/clans/state")                    # the page refreshed the cache
+            self.assertEqual((st["state"], [b["name"] for b in st["bad"]]), ("crit", ["units"]))
+            self.assertNotIn("events", st)
+            self.assertEqual(self.call("moderator", "POST", "/api/health/clans/ack", {})[0], 403)  # admins only
+            code, body = self.call("admin", "POST", "/api/health/clans/ack", {})
+            self.assertEqual(code, 200, body)
+            self.assertEqual(next(c for c in body["checks"] if c["name"] == "units")["state"], "ok")
+            self.assertEqual(self.call("moderator", "GET", "/api/health/clans/state")[1]["state"], "ok")
+            audit = self.portal.store.one("SELECT * FROM audit WHERE action='health.ack' ORDER BY id DESC LIMIT 1")
+            self.assertIsNotNone(audit)
+            # an old cache never shows a red banner: the loop stopped or the link broke
+            self.portal.meta("clan_health", json.dumps({"state": "crit", "bad": [], "at": int(time.time()) - 600}))
+            self.assertEqual(self.call("moderator", "GET", "/api/health/clans/state")[1]["state"], "unknown")
+            self.portal.meta("clan_health", "not json")
+            self.assertEqual(self.call("moderator", "GET", "/api/health/clans/state")[1]["state"], "unknown")
+            # the service is down: the refresh caches "unknown" with the reason, never a stale state
+            srv.shutdown()
+            srv.server_close()
+            out = self.portal.clan_health_refresh()
+            self.assertEqual(out["state"], "unknown")
+            self.assertTrue(out.get("error"))
+        finally:
+            self.portal.cfg.pop("accounts_token", None)
+            try:
+                srv.shutdown()
+                srv.server_close()
+            except OSError:
+                pass
+            _sh.rmtree(tmp, ignore_errors=True)
+
     def test_logos_page_drives_the_accounts_service(self):
         """1.8.0: Clan logos reads the review queue and decides through the accounts service's /internal/clans/logos/*."""
         import os as _os
