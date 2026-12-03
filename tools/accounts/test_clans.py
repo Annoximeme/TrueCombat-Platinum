@@ -367,6 +367,18 @@ def main():
     check("directory lists live clans", [c["tag"] for c in d["clans"]] == ["HWK"])
     check("directory search", acc.clans.directory(q="hawk")["clans"] and not acc.clans.directory(q="zzz")["clans"])
 
+    # ---- rosters for the stats service (clan page numbers)
+    ro = acc.clans.stats_rosters()
+    live = acc.store.all("SELECT m.account, m.joined, a.name, a.visibility FROM cl_members m JOIN cl_clans c ON c.id=m.clan "
+                         "JOIN accounts a ON a.id=m.account WHERE c.disbanded IS NULL")
+    check("rosters: live clans only", [c["tag"] for c in ro] == ["HWK"])
+    check("rosters: every member by stats id and join time",
+          sorted((m["id"], m["joined"]) for c in ro for m in c["members"]) == sorted((acc.clans.pid(r["account"]), r["joined"]) for r in live))
+    check("rosters: public member named", ro[0]["members"][0]["name"] == "Bravo")
+    acc.store.x("UPDATE accounts SET visibility='hidden' WHERE id=?", (bravo.id,))
+    check("rosters: hidden profile is not named", acc.clans.stats_rosters()[0]["members"][0]["name"] is None)
+    acc.store.x("UPDATE accounts SET visibility='public' WHERE id=?", (bravo.id,))
+
     # ---- Discord
     r = acc.clans.for_discord("d%d" % int(echo.id[4:]), "view", {})
     check("bot acts for a Discord user", "clan" in r)

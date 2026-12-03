@@ -1114,8 +1114,8 @@ PAGES["clans"] = [
      '<button class="btn" type="submit">Melding versturen</button>'),
     ('<header><h2>Roster</h2><span class="pill" data-cl-roster-count></span></header>',
      '<header><h2>Ledenlijst</h2><span class="pill" data-cl-roster-count></span></header>'),
-    ('<thead><tr><th>Player</th><th>Role</th><th>Joined</th><th data-cl-elig-h hidden>Clan matches</th><th data-cl-tools-h hidden><span class="sr-only">Actions</span></th></tr></thead>',
-     '<thead><tr><th>Speler</th><th>Rol</th><th>Lid sinds</th><th data-cl-elig-h hidden>Clanwedstrijden</th><th data-cl-tools-h hidden><span class="sr-only">Acties</span></th></tr></thead>'),
+    ('<thead><tr><th>Player</th><th>Role</th><th>Joined</th><th data-cl-stat-h hidden>Rating</th><th data-cl-stat-h hidden>Matches (30 days)</th><th data-cl-elig-h hidden>Clan matches</th><th data-cl-tools-h hidden><span class="sr-only">Actions</span></th></tr></thead>',
+     '<thead><tr><th>Speler</th><th>Rol</th><th>Lid sinds</th><th data-cl-stat-h hidden>Rating</th><th data-cl-stat-h hidden>Wedstrijden (30 dagen)</th><th data-cl-elig-h hidden>Clanwedstrijden</th><th data-cl-tools-h hidden><span class="sr-only">Acties</span></th></tr></thead>'),
     ('<header><h2>Recruiting</h2></header>',
      '<header><h2>Werving</h2></header>'),
     ('<input name="who" maxlength="40" spellcheck="false" aria-label="Player name or friend code" placeholder="Player name or friend code">',
@@ -1170,6 +1170,19 @@ PAGES["clans"] = [
      '<p class="lede">Clans openen binnenkort. Maak nu je account en je kunt op dag één een clan beginnen.</p>'),
     ('<p><a class="btn btn-play" href="account.html">Your account</a></p>',
      '<p><a class="btn btn-play" href="account.html">Je account</a></p>'),
+    # clan stats (accounts 1.8.0)
+    ('<header><h2>In the field</h2>', '<header><h2>In actie</h2>'),
+    ("<p class=\"muted\" data-cl-stats-none hidden>No matches together yet. Once two or more members play on the same side in verified matches, the clan's record shows here.</p>",
+     '<p class="muted" data-cl-stats-none hidden>Nog geen wedstrijden samen. Zodra twee of meer leden in geverifieerde wedstrijden aan dezelfde kant spelen, verschijnen de resultaten van de clan hier.</p>'),
+    ('<span>Matches together</span>', '<span>Wedstrijden samen</span>'),
+    ('<span>Win rate together</span>', '<span>Winstpercentage samen</span>'),
+    ('<span>Average member rating</span>', '<span>Gemiddelde rating van de leden</span>'),
+    ('<h3>Recent results</h3>', '<h3>Recente resultaten</h3>'),
+    ('<h3>Top performers, last 30 days</h3>', '<h3>Uitblinkers, laatste 30 dagen</h3>'),
+    ('<h3>Matches together per week</h3>', '<h3>Wedstrijden samen per week</h3>'),
+    ('<p class="acct-hint">Every number here comes from verified matches. Members with a private profile count toward the totals but are never named.</p>',
+     '<p class="acct-hint">Elk getal hier komt uit geverifieerde wedstrijden. Leden met een besloten profiel tellen mee in de totalen, maar worden nooit bij naam genoemd.</p>'),
+
 ]
 PAGES["account"] = PAGES["account"] + [
     ('<header><h2>Clan</h2></header>\n      <div class="acct-body" data-acct-clan-body>', '<header><h2>Clan</h2></header>\n      <div class="acct-body" data-acct-clan-body>'),

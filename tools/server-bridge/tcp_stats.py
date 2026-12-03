@@ -29,6 +29,7 @@ key (HMAC-SHA256). Reports from unknown or removed servers are refused.
   python tcp_stats.py --db stats.db recompute                          (rebuild ranks after a rule change)
 """
 import argparse
+import bisect
 import copy
 import datetime as dt
 import hashlib
@@ -552,6 +553,9 @@ CREATE TABLE IF NOT EXISTS guid_keys(old TEXT NOT NULL, new TEXT NOT NULL, at TE
 CREATE TABLE IF NOT EXISTS aliases(pid TEXT NOT NULL, canonical TEXT NOT NULL, since TEXT, until TEXT);
 CREATE INDEX IF NOT EXISTS aliases_pid ON aliases(pid);
 CREATE TABLE IF NOT EXISTS voided(kind TEXT, id TEXT, reason TEXT, created TEXT, PRIMARY KEY(kind, id));
+CREATE TABLE IF NOT EXISTS clan_members(clan INTEGER NOT NULL, tag TEXT NOT NULL, pid TEXT NOT NULL, joined TEXT NOT NULL,
+  name TEXT, PRIMARY KEY(clan, pid));
+CREATE INDEX IF NOT EXISTS clan_members_tag ON clan_members(tag);
 """
 
 
@@ -749,6 +753,171 @@ class StatsStore:
                 self.db.execute("ROLLBACK")
                 raise
             return self.recompute()
+
+    # ------------------------------------------------------------ clans (accounts 1.8.0)
+    CLAN_TTL = 120
+
+    def set_clans(self, clans):
+        """From the account service, with every alias push: [{id, tag, members: [{id, joined, name}]}]. A member's id is
+        their account's stats id, joined is unix seconds, name is null for a private account. Replaces the table."""
+        rows = []
+        for c in clans or []:
+            cid, tag = int(c.get("id")), str(c.get("tag", ""))
+            if not re.fullmatch(r"[A-Z0-9]{2,5}", tag):
+                raise ValueError("bad clan tag")
+            for m in c.get("members") or []:
+                pid = str(m.get("id", ""))
+                if not re.fullmatch(r"[0-9a-f]{16}", pid):
+                    raise ValueError("bad clan member")
+                joined = dt.datetime.fromtimestamp(int(m.get("joined") or 0), dt.timezone.utc).replace(microsecond=0)
+                name = m.get("name")
+                rows.append((cid, tag, pid, joined.isoformat().replace("+00:00", "Z"), clean(name, 36) if name else None))
+        rows.sort()
+        with self.lock:
+            old = sorted(tuple(r) for r in self.db.execute("SELECT clan, tag, pid, joined, name FROM clan_members"))
+            if old == rows:
+                return False
+            self.db.execute("BEGIN")
+            try:
+                self.db.execute("DELETE FROM clan_members")
+                self.db.executemany("INSERT INTO clan_members VALUES(?,?,?,?,?)", rows)
+                self.db.execute("COMMIT")
+            except Exception:
+                self.db.execute("ROLLBACK")
+                raise
+        return True
+
+    def clan(self, tag):
+        """What a clan's page shows, from verified matches only. Cached 2 minutes, and dropped on any write."""
+        tag = str(tag or "").upper()
+        if not re.fullmatch(r"[A-Z0-9]{2,5}", tag):
+            return None
+        now = time.monotonic()
+        with self.lock:
+            changes = self.db.total_changes
+            cache = self.__dict__.setdefault("_clan_cache", {})
+            hit = cache.get(tag)
+            if hit and hit[0] == changes and now - hit[1] < self.CLAN_TTL:
+                return copy.deepcopy(hit[2])
+        out = self._clan(tag)
+        with self.lock:
+            if len(cache) > 512:
+                cache.clear()
+            cache[tag] = (changes, now, out)
+        return copy.deepcopy(out)
+
+    def clans_activity(self):
+        """The directory's line on every clan card: matches together this month and all time (from the cached pages), and the
+        public members' names so the page can count who is on a server right now. Cached like the pages themselves."""
+        with self.lock:
+            changes, hit = self.db.total_changes, self.__dict__.get("_clans_act")
+            if hit and hit[0] == changes and time.monotonic() - hit[1] < self.CLAN_TTL:
+                return copy.deepcopy(hit[2])
+        names = {}
+        with self.lock:
+            for r in self.db.execute("SELECT tag, name FROM clan_members ORDER BY tag, name"):
+                names.setdefault(r["tag"], [])
+                if r["name"]:
+                    names[r["tag"]].append(r["name"])      # public members only: the card's "online" count
+        out = {}
+        for t, who in names.items():
+            c = self.clan(t)
+            if c:
+                out[t] = {"d30": c["together"]["d30"], "all": c["together"]["all"], "names": who}
+        res = {"clans": out, "updated": now_iso()}
+        with self.lock:
+            self._clans_act = (changes, time.monotonic(), res)
+        return copy.deepcopy(res)
+
+    def _clan(self, tag):
+        with self.lock:
+            members = {r["pid"]: dict(r) for r in self.db.execute("SELECT * FROM clan_members WHERE tag=?", (tag,))}
+            if not members:
+                return None
+            void = {r[0] for r in self.db.execute("SELECT id FROM voided WHERE kind='player'")}
+            ids = [p for p in members if p not in void]
+            rows = self.db.execute(
+                "SELECT mp.server, mp.match, mp.pid, mp.team, mp.ended, mp.won, mp.kills, mp.deaths, mp.objectives, "
+                "m.pub, m.map, m.mode, m.ranked FROM match_players mp JOIN matches m ON m.server=mp.server AND m.id=mp.match "
+                "WHERE mp.pid IN (%s) AND mp.team IS NOT NULL AND mp.team!=''" % ",".join("?" * len(ids)), ids).fetchall() if ids else []
+            ratings = {r["pid"]: r for r in self.db.execute(
+                "SELECT pid, rating, rated, xp FROM players WHERE pid IN (%s)" % ",".join("?" * len(ids)), ids)} if ids else {}
+            history = self.db.execute(
+                "SELECT pid, ended, rating_before, rating_after FROM match_players WHERE pid IN (%s) AND rating_after IS NOT NULL "
+                "ORDER BY ended" % ",".join("?" * len(ids)), ids).fetchall() if ids else []
+        # a match counts for the clan when 2+ members played on the same side, each after joining the clan
+        sides = {}
+        for r in rows:
+            if r["ended"] < members[r["pid"]]["joined"]:
+                continue
+            sides.setdefault((r["server"], r["match"], r["team"]), []).append(r)
+        together = sorted((v for v in sides.values() if len(v) >= 2), key=lambda v: v[0]["ended"], reverse=True)
+        now = dt.datetime.now(dt.timezone.utc).replace(microsecond=0)
+        d30 = (now - dt.timedelta(days=30)).isoformat().replace("+00:00", "Z")
+
+        def who(pid):
+            n = members[pid]["name"]
+            return {"id": pid, "name": n} if n else {"id": None, "name": None}      # private: counted, never named
+
+        weeks = [0] * 12
+        for v in together:
+            age = (now - parse_time(v[0]["ended"])).days // 7
+            if 0 <= age < 12:
+                weeks[11 - age] += 1
+        recent = [{"id": v[0]["pub"], "ended": v[0]["ended"], "map": v[0]["map"], "mode": v[0]["mode"], "ranked": bool(v[0]["ranked"]),
+                   "won": bool(v[0]["won"]), "members": sorted((who(r["pid"]) for r in v), key=lambda w: (w["name"] is None, w["name"] or ""))}
+                  for v in together[:10]]
+        qualified = [p for p in ids if p in ratings and (ratings[p]["rated"] or 0) >= 10 and ratings[p]["rating"] is not None]
+        rated = sorted((ratings[p]["rating"] for p in qualified), reverse=True)
+        # the combined rating at the end of each of the last 30 days, for the same members (display only)
+        spark = None
+        if qualified:
+            hist = {}
+            for r in history:
+                hist.setdefault(r["pid"], []).append(r)
+            keys = {p: [r["ended"] for r in h] for p, h in hist.items()}
+            spark = []
+            for back in range(29, -1, -1):
+                end = (now - dt.timedelta(days=back)).isoformat().replace("+00:00", "Z")
+                vals = []
+                for p in qualified:
+                    h = hist.get(p) or []
+                    i = bisect.bisect_right(keys[p], end) if h else 0
+                    vals.append(h[i - 1]["rating_after"] if i else (h[0]["rating_before"] if h and h[0]["rating_before"] is not None
+                                                                    else ratings[p]["rating"]))
+                spark.append(int(round(sum(vals) / len(vals))))
+        # top performers over 30 days, every member's own matches (not only together)
+        per = {}
+        for r in rows:
+            if r["ended"] >= d30 and r["ended"] >= members[r["pid"]]["joined"]:
+                a = per.setdefault(r["pid"], {"matches": 0, "kills": 0, "deaths": 0, "objectives": 0})
+                a["matches"] += 1
+                a["kills"] += r["kills"] or 0
+                a["deaths"] += r["deaths"] or 0
+                a["objectives"] += r["objectives"] or 0
+
+        def best(value, need=1):
+            pool = [(value(a), p) for p, a in per.items() if a["matches"] >= need and value(a) > 0]
+            if not pool:
+                return None
+            v, p = max(pool, key=lambda t: (t[0], -per[t[1]]["matches"], t[1]))
+            return dict(who(p), value=round(v, 2) if isinstance(v, float) else v, matches=per[p]["matches"])
+        top = {"kills": best(lambda a: a["kills"]),
+               "kd": best(lambda a: a["kills"] / a["deaths"] if a["deaths"] else float(a["kills"]), need=5),
+               "objectives": best(lambda a: a["objectives"])}
+        n30 = [v for v in together if v[0]["ended"] >= d30]
+        return {"schema": "tcp-clan/1", "tag": tag, "updated": now_iso(), "members": len(members),
+                "together": {"all": len(together), "d30": len(n30), "wins": sum(1 for v in together if v[0]["won"]),
+                             "wins30": sum(1 for v in n30 if v[0]["won"])},
+                "rating": {"mean": int(round(sum(rated) / len(rated))) if rated else None,
+                           "top5": int(round(sum(rated[:5]) / len(rated[:5]))) if rated else None, "rated": len(rated),
+                           "spark": spark},
+                "weeks": weeks, "recent": recent, "top": top,
+                "byMember": {p: {"matches30": per.get(p, {}).get("matches", 0),
+                                 "rating": int(round(ratings[p]["rating"])) if p in ratings and ratings[p]["rating"] is not None
+                                 and (ratings[p]["rated"] or 0) >= 10 else None,
+                                 "rank": {k: rank_for(ratings[p]["xp"] or 0)[k] for k in ("level", "title", "short")} if p in ratings else None}
+                             for p in ids if members[p]["name"]}}
 
     def _apply(self, m, server, received=None):
         db = self.db
@@ -1640,6 +1809,11 @@ def handle_get(store, path, query):
         return 200, store.ranks()
     if path == "/netstats.json":
         return 200, store.netstats(q.get("days", 30))
+    if path == "/clans-activity.json":                          # accounts 1.8.0: the clan directory's match counts
+        return 200, store.clans_activity()
+    if path == "/clan.json":                                    # accounts 1.8.0: a clan page's numbers
+        c = store.clan(q.get("tag", ""))
+        return (200, c) if c else (404, {"error": "unknown clan"})
     for route, kind in (("/medals.json", "medals"), ("/career.json", "career"), ("/rivals.json", "rivals"),
                         ("/week.json", "week")):
         if path == route:
@@ -1708,6 +1882,8 @@ def handle_staff(store, method, path, headers, client, body, token):
         try:
             d = json.loads(body or b"{}")
             n = store.set_aliases(d.get("aliases"))
+            if "clans" in d:                                     # accounts 1.8.0: clan rosters ride along
+                store.set_clans(d.get("clans"))
         except (ValueError, TypeError, AttributeError) as exc:
             return 400, {"error": str(exc)}
         summary = store.account_summary(d.get("aliases"))

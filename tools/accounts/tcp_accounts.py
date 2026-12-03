@@ -1243,7 +1243,7 @@ class Accounts:
         url = self.cfg.get("stats_url", "")
         token = credential("stats-token", self.cfg.get("stats_token", ""))
         if url and token:
-            body = json.dumps({"aliases": self.aliases()}).encode()
+            body = json.dumps({"aliases": self.aliases(), "clans": self.clans.stats_rosters()}).encode()
             req = urllib.request.Request(url.rstrip("/") + "/staff/accounts/aliases", data=body, method="POST",
                                          headers={"Content-Type": "application/json", "X-Accounts-Token": token})
             with urllib.request.urlopen(req, timeout=60) as r:
