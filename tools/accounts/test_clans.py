@@ -241,6 +241,35 @@ def main():
     check("staff retag skips the 90-day wait", acc.clans.clan_by_tag("HWK") is not None)
     acc.clans.staff_act({"action": "reserve", "word": "Blocked", "by": "mod"})
     check("staff reserve list", err(delta.do("create", name="Blocked", tag="BLK"), 400))
+    # bot 1.6.0: its old Discord teams become clans, once
+    cap1, mate1, mate2, cap2 = Player(acc, "Teamcap"), Player(acc, "Mateone"), Player(acc, "Matetwo"), Player(acc, "Capfree", matches=0)
+    teams = [{"id": 7, "name": "Iron Saints", "tag": "ISN", "captain": cap1.id.replace("acct", "d"),
+              "members": [cap1.id.replace("acct", "d"), mate1.id.replace("acct", "d"), mate2.id.replace("acct", "d"), "99999"],
+              "rating": 1234.5, "wins": 6, "losses": 2},
+             {"id": 8, "name": "No Captain", "tag": "NCP", "captain": "88888", "members": []},
+             {"id": 9, "name": "Night Owls", "tag": "NOW", "captain": cap2.id.replace("acct", "d"), "members": []},
+             {"id": 10, "name": "Free Agents", "tag": "FRA", "captain": cap2.id.replace("acct", "d"), "members": [alpha.id.replace("acct", "d")]}]
+    r = acc.clans.import_teams({"teams": teams})
+    by = {x["team"]: x for x in r["teams"]}
+    check("import: a dry run by default changes nothing", r["dryRun"] and by[7]["result"] == "would create"
+          and acc.clans.clan_by_tag("ISN") is None)
+    check("import: members with accounts listed, the rest named back", by[7]["members"] == ["Mateone", "Matetwo"]
+          and by[7]["noAccount"] == ["99999"])
+    check("import: no captain account, skipped", by[8]["result"] == "skipped" and "account" in by[8]["why"])
+    check("import: a taken name is skipped with the reason", by[9]["result"] == "skipped")
+    check("import: a member already in a clan stays where they are", by[10]["inClan"] == [alpha.id.replace("acct", "d")])
+    r = acc.clans.import_teams({"teams": teams, "dry_run": False})
+    by = {x["team"]: x for x in r["teams"]}
+    isn = acc.clans.clan_by_tag("ISN")
+    roles = {m["account"]: m["role"] for m in acc.store.all("SELECT account, role FROM cl_members WHERE clan=?", (isn["id"],))}
+    check("import: the clan is made with the captain leading and the members in",
+          by[7]["result"] == "created" and roles == {cap1.id: "leader", mate1.id: "member", mate2.id: "member"})
+    check("import: the creation bar does not apply", by[10]["result"] == "created")
+    aud = acc.store.one("SELECT * FROM cl_audit WHERE clan=? AND action='import'", (isn["id"],))
+    check("import: the ladder record is kept in the audit log", aud and '"wins": 6' in aud["detail"] and '"rating": 1234.5' in aud["detail"])
+    check("import: a second run does nothing", acc.clans.import_teams({"teams": teams, "dry_run": False})["teams"][0]["result"] == "done")
+    for t in ("ISN", "FRA"):
+        acc.clans.staff_act({"action": "disband", "clan": acc.clans.clan_by_tag(t)["id"], "by": "mod"})
     # no limit on clan size; the officer limit grows with the clan
     check("officer limit: 5 up to 50 members, one more per 10 past that",
           [C.officer_limit(n) for n in (0, 30, 50, 59, 60, 120, 1000)] == [5, 5, 5, 5, 6, 12, 100])

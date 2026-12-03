@@ -1336,10 +1336,10 @@ def _int_arg(v) -> int:
 
 def _portal_path(path: str) -> bool:
     """What the staff portal's token reaches: Devlog comments and the clan staff routes (1.7.0: clan logos). Never
-    /internal/clans/discord, which acts for a player, and nothing else under /internal/."""
+    /internal/clans/discord, which acts for a player, nor the bot's one-time team import, and nothing else under /internal/."""
     if path.startswith("/internal/comments/"):
         return True
-    return path.startswith("/internal/clans/") and path != "/internal/clans/discord"
+    return path.startswith("/internal/clans/") and path not in ("/internal/clans/discord", "/internal/clans/import")
 
 
 def make_handler(acc: Accounts):
@@ -1841,6 +1841,8 @@ def make_handler(acc: Accounts):
                 return self.json(cl.staff_act(self.body_json()))
             if sub.startswith("logos/"):
                 return self.internal_logos(method, sub[len("logos/"):], qs)
+            if method == "POST" and sub == "import":         # bot 1.6.0, once: its old teams become clans
+                return self.json(cl.import_teams(self.body_json(1 << 20)))
             if method == "POST" and sub == "discord":        # the bot, for a Discord user
                 d = self.body_json(4096)
                 return self.json(cl.for_discord(str(d.get("discord", "")), str(d.get("action", "")), d.get("args") or {}))

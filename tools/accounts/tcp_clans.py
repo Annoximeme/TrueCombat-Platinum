@@ -111,6 +111,7 @@ CREATE INDEX IF NOT EXISTS cl_audit_clan ON cl_audit(clan, at);
 CREATE INDEX IF NOT EXISTS cl_audit_actor ON cl_audit(actor, action, at);
 CREATE TABLE IF NOT EXISTS cl_reserved(skel TEXT PRIMARY KEY, word TEXT NOT NULL, by_whom TEXT, created INTEGER NOT NULL);
 CREATE TABLE IF NOT EXISTS cl_clock(kid TEXT PRIMARY KEY, last_t INTEGER NOT NULL);
+CREATE TABLE IF NOT EXISTS cl_imports(team INTEGER PRIMARY KEY, clan INTEGER, at INTEGER NOT NULL);
 """
 
 
@@ -370,26 +371,30 @@ class Clans:
         recruit = args.get("recruit") if args.get("recruit") in RECRUIT_MODES else "apply"
         region = args.get("region") if args.get("region") in REGIONS else "EU"
         lang = args.get("lang") if args.get("lang") in LANGS else "en"
-        t = self.now()
         with self.store.tx() as db:
             if db.db.execute("SELECT 1 FROM cl_members WHERE account=?", (a["id"],)).fetchone():
                 raise self.Error(409, "Leave your clan before you start a new one.")
-            try:
-                cur = db.db.execute(
-                    "INSERT INTO cl_clans(name, name_skel, tag, tag_skel, colour, emblem, description, region, lang, recruit, "
-                    "hidden, created, name_changed, tag_changed) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
-                    (name, self.skeleton(name), tag, self.skeleton(tag) or tag.lower(), _int(args.get("colour"), 0, COLOURS - 1, 0),
-                     self._emblem(args.get("emblem")), desc, region, lang, recruit, "description" if flagged else "", t, t, t))
-            except Exception as e:  # noqa: BLE001  (a unique index: someone took the name or tag a moment ago)
-                if "UNIQUE" in str(e):
-                    raise self.Error(409, "That clan name or tag was just taken.") from e
-                raise
-            cid = cur.lastrowid
-            db.db.execute("DELETE FROM cl_holds WHERE skel IN (?,?) AND clan IS NULL AND until<=?",
-                          (self.skeleton(name), self.skeleton(tag) or tag.lower(), t))
+            cid = self._insert_clan(db, name, tag, _int(args.get("colour"), 0, COLOURS - 1, 0), self._emblem(args.get("emblem")),
+                                    desc, region, lang, recruit, "description" if flagged else "")
             self._add_member(db, cid, a["id"], "leader")
             # a founder is no new joiner: they may play rated matches once the 72 h lock has passed, like everyone
             self._audit(db, cid, a["id"], "create", {"name": name, "tag": tag})
+
+    def _insert_clan(self, db, name, tag, colour, emblem, desc, region, lang, recruit, hidden) -> int:
+        t = self.now()
+        try:
+            cur = db.db.execute(
+                "INSERT INTO cl_clans(name, name_skel, tag, tag_skel, colour, emblem, description, region, lang, recruit, "
+                "hidden, created, name_changed, tag_changed) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+                (name, self.skeleton(name), tag, self.skeleton(tag) or tag.lower(), colour, emblem, desc, region, lang, recruit,
+                 hidden, t, t, t))
+        except Exception as e:  # noqa: BLE001  (a unique index: someone took the name or tag a moment ago)
+            if "UNIQUE" in str(e):
+                raise self.Error(409, "That clan name or tag was just taken.") from e
+            raise
+        db.db.execute("DELETE FROM cl_holds WHERE skel IN (?,?) AND clan IS NULL AND until<=?",
+                      (self.skeleton(name), self.skeleton(tag) or tag.lower(), t))
+        return cur.lastrowid
 
     def _a_edit(self, a, me, args):
         c = self._need_role(me, "officer")
@@ -1002,6 +1007,73 @@ class Clans:
             self._audit(db, c["id"], by, "staff_" + action, detail)
         self.acc.dirty.set()
         return {"ok": True}
+
+    def import_teams(self, d: dict) -> dict:
+        """Bot 1.6.0, once: the Discord bot's teams become clans. A team whose captain has an account becomes a clan with
+        the same name and tag when both pass the usual checks (the creation bar does not apply: these teams exist
+        already); members with an account and no clan join as members; the team's ladder record is kept in the clan's
+        audit log. Members without an account are named back so the bot can tell them. dry_run (the default) changes
+        nothing and answers what would happen. A team is imported at most once."""
+        teams = d.get("teams") if isinstance(d.get("teams"), list) else []
+        dry = d.get("dry_run", True) is not False
+        out = []
+        for tm in teams[:500]:
+            if not isinstance(tm, dict):
+                continue
+            team_id = _int(tm.get("id"), 1, 2 ** 62, 0)
+            name = re.sub(r"\s+", " ", self.clean(str(tm.get("name", ""))[:40]))
+            tag = str(tm.get("tag", "")).strip().upper()[:8]
+            r = {"team": team_id, "name": name, "tag": tag}
+            out.append(r)
+            if not team_id:
+                r.update(result="skipped", why="No team id.")
+                continue
+            done = self.store.one("SELECT clan FROM cl_imports WHERE team=?", (team_id,))
+            if done:
+                r.update(result="done", why="Imported before.", clan=done["clan"])
+                continue
+            cap = self.acc.by_discord(str(tm.get("captain", "")))
+            if not cap:
+                r.update(result="skipped", why="The captain has no TrueCombat account.")
+                continue
+            if self.store.one("SELECT 1 AS x FROM cl_members WHERE account=?", (cap["id"],)):
+                r.update(result="skipped", why="The captain is in a clan already.")
+                continue
+            why = self.name_problem(name) or self.tag_problem(tag)
+            if why:
+                r.update(result="skipped", why=why)
+                continue
+            joiners, no_account, busy, seen = [], [], [], {cap["id"]}
+            for m in (tm.get("members") or [])[:500]:
+                a = self.acc.by_discord(str(m))
+                if not a:
+                    no_account.append(str(m))
+                elif a["id"] in seen:
+                    continue
+                elif self.store.one("SELECT 1 AS x FROM cl_members WHERE account=?", (a["id"],)):
+                    busy.append(str(m))
+                else:
+                    joiners.append(a)
+                    seen.add(a["id"])
+            r.update(leader=cap["name"], members=[a["name"] for a in joiners], noAccount=no_account, inClan=busy)
+            if dry:
+                r["result"] = "would create"
+                continue
+            record = {"team": team_id, "rating": tm.get("rating"), "wins": tm.get("wins"), "losses": tm.get("losses")}
+            record = {k: v for k, v in record.items() if isinstance(v, (int, float))}
+            try:
+                with self.store.tx() as db:
+                    cid = self._insert_clan(db, name, tag, 0, self._emblem(None), "", "EU", "en", "invite", "")
+                    self._add_member(db, cid, cap["id"], "leader")
+                    for a in joiners:
+                        self._add_member(db, cid, a["id"], "member")
+                    db.db.execute("INSERT INTO cl_imports VALUES(?,?,?)", (team_id, cid, self.now()))
+                    self._audit(db, cid, "staff:import", "import", dict(record, name=name, tag=tag))
+            except self.Error as e:
+                r.update(result="skipped", why=e.message if hasattr(e, "message") else str(e))
+                continue
+            r.update(result="created", clan=cid)
+        return {"dryRun": dry, "teams": out}
 
     def for_discord(self, discord_id: str, action: str, args: dict) -> dict:
         """The bot acts for a Discord user as the account that Discord id signs in to."""

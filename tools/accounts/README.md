@@ -299,7 +299,10 @@ until then). Actions and routes are listed at the top of `tcp_clans.py`.
 * **Website:** `GET clans.json` (directory: `q`, `region`, `recruit`, `offset`), `GET clan.json?tag=`, `GET clan/me`,
   `POST clan/act` (`{action, args}`, CSRF). Public rosters show accounts set to hidden as "Private member".
 * **Discord bot:** `POST /internal/clans/discord` `{discord, action, args}` acts for the account that Discord user
-  signs in with.
+  signs in with. Once, bot 1.6.0 moves its old teams over with `POST /internal/clans/import {teams, dry_run}` (the bot's
+  token only; a dry run unless `dry_run` is false): a team whose captain has an account becomes a clan with its name and
+  tag when both pass the checks, members with an account join, the ladder record goes to the clan's audit log, and
+  members without an account are named back. A team is imported at most once.
 * **Privacy:** deleting an account takes it out of its clan and removes its invites, applications, blocks and reports;
   the audit log keeps the action under "deleted". `GET export` has a `clan` section. Closed invites and applications
   go after 30 days, a disbanded clan's description and emblem after 90.
