@@ -87,7 +87,7 @@ function tplSelect(kind, field) {
 }
 
 /* ------------------------------------------------------------------ modal */
-function modal({ title, sub = "", body = "", ok = "Confirm", danger = false, onOk }) {
+function modal({ title, sub = "", body = "", ok = "Confirm", danger = false, info = false, onOk }) {
   const m = $("#modal");
   $("#modal-title").textContent = title;
   $("#modal-sub").textContent = sub;
@@ -99,6 +99,7 @@ function modal({ title, sub = "", body = "", ok = "Confirm", danger = false, onO
   okBtn.className = "btn " + (danger ? "btn-primary" : "btn-primary");
   okBtn.disabled = false;
   okBtn.hidden = false;
+  $("#modal-cancel").hidden = !!info;          // a dialog that only shows something has one button
   $("#modal-body").onclick = null;
   m.hidden = false;
   for (const sel of $("#modal-body").querySelectorAll("select[data-tpl]")) {
@@ -1624,6 +1625,7 @@ function pageHome(main) {
     if (openAge > 3600) attn.push(["bad", `<a href="#/reports">A report has waited ${esc(ago(r.oldest_open).replace(" ago", ""))}</a>`, `${r.open} open`]);
     else if (r.open) attn.push(["", `<a href="#/reports">${r.open} open report${r.open > 1 ? "s" : ""}</a>`, "take one"]);
     if (d.appeals_open) attn.push(["", `<a href="#/reports">${d.appeals_open} ban appeal${d.appeals_open > 1 ? "s" : ""} waiting</a>`, ""]);
+    if (d.logos_pending) attn.push(["", `<a href="#/logos">${d.logos_pending} clan logo${d.logos_pending > 1 ? "s" : ""} waiting</a>`, "approve or reject"]);
     for (const w of d.watch_online) attn.push(["", `<a href="#/player/${esc(w.pid)}">Watched: <b>${esc(w.name)}</b> is on ${esc(srvName(w.server))}</a>`, esc(w.reason || "")]);
     for (const x of d.suspicion.filter((y) => y.score >= 60)) attn.push(["bad", `<a href="#/player/${esc(x.pid)}"><b>${esc(x.name)}</b> scores ${x.score}</a>`, esc(srvName(x.server))]);
     for (const e of d.events) attn.push(["ok", `<a href="#/server/${esc(e.server)}">Event mode on ${esc(srvName(e.server))}</a>`, esc(e.note || e.by_name)]);
@@ -2191,7 +2193,7 @@ async function refreshCommentCount() {
 /* ------------------------------------------------------------------ clan logos (truecombat.eu, accounts service 1.7.0) */
 const LG_REASON = { offensive: "Offensive or hateful", sexual: "Sexual content", copyright: "Someone else's artwork or brand",
   impersonation: "Looks like staff, TrueCombat or another clan", unreadable: "Does not read at small sizes", other: "Other" };
-const LG_STATE = { pending: "Waiting", approved: "Approved", replaced: "Replaced", rejected: "Rejected", revoked: "Taken down",
+const LG_STATE = { pending: "Waiting", approved: "Live now", replaced: "Replaced", rejected: "Rejected", revoked: "Taken down",
   withdrawn: "Withdrawn", failed: "Could not be used", processing: "Being checked" };
 const LG_REPORT = { name: "Name", tag: "Tag", description: "Description", logo: "Logo", emblem: "Emblem" };
 function lgImg(id, size, cls = "") {
@@ -2248,7 +2250,7 @@ function pageLogos(main) {
       <td>${r.kind === "upload" ? "Upload" : "Editor"}${(() => { try { const t = JSON.parse(r.texts || "[]"); return t.length ? "<br>" + t.map((x) => `<code>${esc(x)}</code>`).join(" ") : ""; } catch (e) { return ""; } })()}</td>
       <td>${ago(r.created)}${r.decided_by ? '<br><span class="muted">' + esc(String(r.decided_by).replace(/^staff:/, "")) + "</span>" : ""}</td></tr>`).join("");
     const lock = h.lock ? `<p class="warn">Sending logos is paused until ${new Date(h.lock.until * 1000).toLocaleString()}${h.lock.reason ? " (" + esc(h.lock.reason) + ")" : ""}.</p>` : "";
-    modal({ title: "Logo history of [" + tag + "]", ok: h.lock && can("logos.unlock") ? "Lift the pause" : "Close",
+    modal({ title: "Logo history of [" + tag + "]", ok: h.lock && can("logos.unlock") ? "Lift the pause" : "Close", info: !(h.lock && can("logos.unlock")),
       body: lock + (rows ? `<div class="lg-table"><table class="srv-table"><tbody>${rows}</tbody></table></div>` : '<p class="empty">No logos yet.</p>'),
       onOk: async () => {
         if (h.lock && can("logos.unlock")) { await api("logos/unlock", { clan: +clan, tag }); toast("[" + tag + "] can send logos again."); }
