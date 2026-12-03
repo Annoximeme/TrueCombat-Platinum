@@ -15,7 +15,7 @@ We had a choice. Ship them one after another over the coming weeks, or hold them
 
 It's the largest update we've ever made, so this is a long post. Use the contents list to jump to what you care about.
 
-> Update 0.41.0 is in final testing. Everything described here is in the release. Every new visual effect is on by default for everyone, Ranked included, and nearly every one has its own switch in the new graphics menu. Most of what's new needs DirectX 12: on OpenGL you keep the look of 0.40.0 with simpler particle effects, and DLSS and FSR are DirectX 12 only. The new effects were tuned on the six official maps.
+> Update 0.41.0 is in final testing. Everything described here is in the release. Every new visual effect is on by default for everyone, Ranked included, and nearly every one has its own switch in the new graphics menu. Most of what's new needs DirectX 12: on OpenGL you keep the look of 0.40.0 with simpler particle effects, and DLSS and FSR are DirectX 12 only. The new effects were tuned on the six official maps. Updating from 0.40.0 through the launcher downloads about 181 MB, or about 376 MB with Remastered content on; the HD texture packs haven't changed. A fresh install is a 1.4 GB download and takes 1.2 GB on disk, or about 3.7 GB with Remastered and HD content.
 
 ## The Platinum Engine
 

@@ -15,7 +15,7 @@ We hadden de keuze. Ze de komende weken één na één uitbrengen, of ze tegenho
 
 Het is de grootste update die we ooit gemaakt hebben, dus dit is een lange post. Via de inhoudsopgave spring je meteen naar wat jou interesseert.
 
-> Update 0.41.0 zit in de laatste testfase. Alles wat hier beschreven staat, zit in de release. Elk nieuw visueel effect staat standaard aan voor iedereen, Ranked inbegrepen, en bijna elk effect heeft een eigen schakelaar in het nieuwe grafische menu. Het meeste nieuwe vraagt DirectX 12: op OpenGL hou je de look van 0.40.0 met eenvoudigere deeltjeseffecten, en DLSS en FSR werken alleen op DirectX 12. De nieuwe effecten zijn afgesteld op de zes officiële maps.
+> Update 0.41.0 zit in de laatste testfase. Alles wat hier beschreven staat, zit in de release. Elk nieuw visueel effect staat standaard aan voor iedereen, Ranked inbegrepen, en bijna elk effect heeft een eigen schakelaar in het nieuwe grafische menu. Het meeste nieuwe vraagt DirectX 12: op OpenGL hou je de look van 0.40.0 met eenvoudigere deeltjeseffecten, en DLSS en FSR werken alleen op DirectX 12. De nieuwe effecten zijn afgesteld op de zes officiële maps. Bijwerken vanaf 0.40.0 via de launcher downloadt ongeveer 181 MB, of ongeveer 376 MB met Remastered-content aan; de HD-texturepakketten zijn niet veranderd. Een nieuwe installatie is een download van 1,4 GB en neemt 1,2 GB in beslag, of ongeveer 3,7 GB met Remastered- en HD-content.
 
 ## De Platinum Engine
 
