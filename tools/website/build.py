@@ -299,7 +299,7 @@ def footer(lang, page=""):
     up = upp(lang)
     cols = [
         (L["col_game"], [(href(p), L[p]) for p in ("download", "maps", "weapons", "guide", "media", "faq", "truecombat-elite")]),
-        (L["col_play"], [(href(p), L[p]) for p in ("servers", "leaderboards", "competitive")] + [(href("account"), ACCOUNT_T.get(lang, "Account"))]),
+        (L["col_play"], [(href(p), L[p]) for p in ("servers", "leaderboards", "competitive")] + [(href("clans"), "Clans"), (href("account"), ACCOUNT_T.get(lang, "Account"))]),
         (L["col_studio"], [(href(p), L[p]) for p in ("news", "devlog", "studio", "press", "support", "privacy")]),
         (L["col_community"], [(DISCORD, "Discord"), (href("banners"), L["banners"]), (GITHUB, "GitHub"), (GITHUB + "/releases", L["releases"]), (FEED, L["rss"])]),
     ]
