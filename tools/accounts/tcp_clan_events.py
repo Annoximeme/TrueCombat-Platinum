@@ -109,13 +109,13 @@ class ClanEvents:
             out["data"] = {}
         c = self.store.one("SELECT * FROM cl_clans WHERE id=?", (r["clan"],)) if r["clan"] else None   # disbanded ones too
         if c:
-            hidden = self.cl._hidden(c)
-            out["clan"] = {"tag": c["tag"], "showTag": "tag" not in hidden,
-                           "name": "Clan under review" if "name" in hidden else c["name"],
-                           "gone": bool(c["disbanded"])}
+            card = self.cl.card(c, 0)                    # the public card: whatever reports hide stays hidden here too
+            out["clan"] = {k: card[k] for k in ("tag", "showTag", "name", "colour", "emblem", "logo")}
+            out["clan"]["gone"] = bool(c["disbanded"])
         if r["subject"]:
             a = self.acc.account(r["subject"])
-            out["who"] = {"name": a["name"], "pid": self.cl.pid(a["id"]) if a["visibility"] == "public" else None} if a else None
+            out["who"] = {"name": a["name"], "pid": self.cl.pid(a["id"]) if a["visibility"] == "public" else None,
+                          "you": a["id"] == r["account"]} if a else None
         return out
 
     def feed(self, account: str) -> dict:

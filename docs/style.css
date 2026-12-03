@@ -2252,12 +2252,41 @@ h1 .acct-tick { width: .6em; height: .6em; vertical-align: .08em; }
 .tb-burger.has-new::after { content: ""; position: absolute; top: -3px; right: -3px; width: 8px; height: 8px; border-radius: 50%; background: var(--red-hi); box-shadow: 0 0 0 3px #0b0d12; }
 .ms { display: none; }
 
+/* clan notifications: the bell (site.js, accounts 1.8.0) */
+.nb { position: relative; flex: none; display: flex; }
+.nb[hidden] { display: none; }
+.nb-btn { position: relative; display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 38px; padding: 0; border: 1px solid rgba(232, 234, 239, .14); border-radius: 10px; background: rgba(255, 255, 255, .03); color: #9aa3b2; cursor: pointer; }
+.nb-btn:hover, .nb.open .nb-btn { color: #fff; background: rgba(255, 255, 255, .06); }
+.nb-btn:focus-visible { outline: 2px solid var(--red-hi); outline-offset: 2px; }
+.nb-n { position: absolute; top: -6px; right: -6px; min-width: 18px; height: 18px; padding: 0 5px; border-radius: 9px; background: var(--red-hi); color: #fff; font: 700 .66rem/18px var(--f-display); letter-spacing: 0; text-align: center; box-shadow: 0 0 0 2px #0b0d12; }
+.nb-n[hidden] { display: none; }
+.nb-pop { display: none; position: absolute; right: 0; top: calc(100% + 14px); z-index: 90; width: 380px; max-height: min(70vh, 560px); padding: 14px; border-radius: 14px; background: #0f1218; border: 1px solid rgba(232, 234, 239, .12); box-shadow: 0 40px 80px -20px rgba(0, 0, 0, .95); }
+.nb.open .nb-pop { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; gap: 8px; animation: tp-in .25s both; }
+.nb-h { font: 700 .74rem/1 var(--f-display); letter-spacing: .16em; text-transform: uppercase; color: #8b93a3; padding: 2px 4px 6px; }
+.nb-list { list-style: none; margin: 0; padding: 0; overflow: auto; overscroll-behavior: contain; }
+.nb-list li + li { border-top: 1px solid rgba(232, 234, 239, .06); }
+.nb-list a { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 10px; align-items: start; padding: 10px 6px; border-radius: 8px; color: #c4cad4; text-decoration: none; font-size: .9rem; line-height: 1.4; }
+.nb-list a:hover, .nb-list a:focus-visible { background: rgba(232, 234, 239, .06); color: #fff; }
+.nb-list .new a { color: #fff; }
+.nb-list .new .nb-t::before { content: ""; display: inline-block; width: 7px; height: 7px; margin-right: 7px; border-radius: 50%; background: var(--red-hi); vertical-align: 1px; }
+.nb-list b { color: #fff; font-weight: 600; overflow-wrap: anywhere; }
+.nb-list small { display: block; margin-top: 3px; color: #7d8595; font-size: .78rem; }
+.nb-list .cl-logo, .nb-list svg { width: 28px; height: 28px; }
+.nb-empty { padding: 14px 6px; color: #8b93a3; font-size: .9rem; }
+.nb-all { justify-self: start; padding: 8px 6px 2px; color: #c4cad4; font: 600 .74rem/1 var(--f-display); letter-spacing: .12em; text-transform: uppercase; text-decoration: none; }
+.nb-all:hover { color: #fff; }
+.nf-check { flex-wrap: nowrap; }
+.nf-kinds { margin: 4px 0 0; padding: 0 0 0 26px; border: 0; display: grid; gap: 6px; }
+.nf-kinds[disabled] { opacity: .5; }
 @media (max-width: 1499px) { .tu kbd { display: none; } }
 @media (max-width: 1399px) { .tl-btn b { display: none; } .tl-btn { padding: 0 10px 0 12px; } .tg > button { padding: 0 12px; letter-spacing: .13em; } .tg > button::after { left: 12px; right: 12px; } .tp > .wrap { grid-template-columns: 300px minmax(0, 1fr); column-gap: 32px; } }
 @media (max-width: 1279px) { .tb-dl small { display: none; } .tb-dl { padding: 0 14px; } .tb-wm, .tb-shine { height: 34px; } .tb-brand { padding-right: 16px; } }
 @media (max-width: 1179px) {
   .tg-row, .tl, .tu { display: none; }
   .tb-dl { margin-left: auto; }
+  .nb { margin-left: auto; } .nb:not([hidden]) + .tb-dl { margin-left: 0; }
+  .nb-btn { width: 42px; height: 42px; border-color: rgba(232, 234, 239, .16); }
+  .nb-pop { position: fixed; left: 12px; right: 12px; top: 70px; width: auto; max-height: calc(100vh - 90px); }
   .tb-burger { display: flex; }
   .ms:not([hidden]) { display: block; position: fixed; inset: 0; z-index: 90; overflow: auto; overscroll-behavior: contain; padding: 0 16px 110px; background: radial-gradient(600px 300px at 0 0, rgba(214, 59, 59, .12), transparent 70%), #0b0d12; animation: tp-fade .2s both; }
   html.ms-open { overflow: hidden; }

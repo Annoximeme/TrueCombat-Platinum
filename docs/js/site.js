@@ -210,6 +210,51 @@ var TCP_API = 'https://api.truecombat.eu';
     clRegion_EU: 'Europa', clRegion_NA: 'Noord-Amerika', clRegion_SA: 'Zuid-Amerika', clRegion_AS: 'Azië', clRegion_OC: 'Oceanië', clRegion_AF: 'Afrika',
     clLang_en: 'Engels', clLang_nl: 'Nederlands', clLang_de: 'Duits', clLang_fr: 'Frans', clLang_pl: 'Pools', clLang_es: 'Spaans', clLang_it: 'Italiaans', clLang_pt: 'Portugees', clLang_other: 'Anders'
   });
+  /* clan notifications (accounts 1.8.0): the bell on every page, the switches on the account page */
+  Object.assign(DICT.en, {
+    nbTitle: 'Clan notifications', nbUnread: '{n} unread', nbEmpty: 'Nothing yet. Clan invites, applications and clan news show up here.',
+    nbSettings: 'Notification settings', nbSomeone: 'A former member', nbFailed: 'Notifications could not load. Try again in a moment.',
+    nb_invite: '{clan} invited you to join.', nb_invite_accepted: '{who} accepted the invite to {clan}.', nb_invite_declined: '{who} declined the invite to {clan}.',
+    nb_application: '{who} applied to join {clan}.', nb_app_accepted: '{clan} accepted your application. Welcome aboard.', nb_app_declined: '{clan} declined your application.',
+    nb_joined: '{who} joined {clan}.', nb_left: '{who} left {clan}.', nb_removed_other: '{who} was removed from {clan}.',
+    nb_officer: 'You\'re now an officer of {clan}.', nb_member: 'Your recruit week in {clan} ended early. You\'re now a full member.',
+    nb_demoted: 'You\'re no longer an officer of {clan}.', nb_removed: 'You were removed from {clan}.',
+    nb_leader: '{who} is now the leader of {clan}.', nb_leader_you: 'You\'re now the leader of {clan}.', nb_disbanded: '{clan} was disbanded.',
+    nb_logo_approved: 'The logo of {clan} was approved and is now live.', nb_logo_rejected: 'The logo of {clan} wasn\'t approved. The logo page says why.',
+    nb_logo_removed: 'The logo of {clan} was taken down. The logo page says why.',
+    nb_hidden: 'Reports hid the {field} of {clan} until our team reviews it.', nb_shown: 'Our team reviewed {clan}. Its {field} shows again.',
+    nb_recruit_done: 'Your recruit week in {clan} is over. You\'re now a full member.',
+    nbField_name: 'name', nbField_tag: 'tag', nbField_description: 'description', nbField_emblem: 'emblem', nbField_logo: 'logo',
+    nfTitle: 'Clan notifications', nfDm: 'Also send clan news to me as a Discord message',
+    nfHint: 'The bell at the top of every page always lists everything. These switches only decide what our bot also sends you on Discord.',
+    nfClosed: 'Discord didn\'t let our bot message you, so Discord messages are paused until {d}. Allow direct messages from server members, then switch this on again.',
+    nfSaved: 'Saved.',
+    nfKind_invite: 'Invites to a clan', nfKind_invite_answer: 'Answers to invites your clan sent', nfKind_application: 'New applications to your clan',
+    nfKind_application_answer: 'Answers to your applications', nfKind_role: 'Changes to your role', nfKind_leader: 'A new clan leader',
+    nfKind_disbanded: 'Your clan disbanding', nfKind_logo: 'Decisions on your clan logo', nfKind_hidden: 'Clan details hidden by reports'
+  });
+  Object.assign(DICT.nl, {
+    nbTitle: 'Clanmeldingen', nbUnread: '{n} ongelezen', nbEmpty: 'Nog niets. Clanuitnodigingen, aanmeldingen en clannieuws verschijnen hier.',
+    nbSettings: 'Instellingen voor meldingen', nbSomeone: 'Een oud-lid', nbFailed: 'De meldingen konden niet laden. Probeer het zo opnieuw.',
+    nb_invite: '{clan} nodigt je uit om lid te worden.', nb_invite_accepted: '{who} heeft de uitnodiging van {clan} aangenomen.', nb_invite_declined: '{who} heeft de uitnodiging van {clan} afgeslagen.',
+    nb_application: '{who} wil lid worden van {clan}.', nb_app_accepted: '{clan} heeft je aanmelding aangenomen. Welkom!', nb_app_declined: '{clan} heeft je aanmelding afgewezen.',
+    nb_joined: '{who} is lid geworden van {clan}.', nb_left: '{who} heeft {clan} verlaten.', nb_removed_other: '{who} is uit {clan} verwijderd.',
+    nb_officer: 'Je bent nu officier van {clan}.', nb_member: 'Je rekrutenweek bij {clan} is eerder afgelopen. Je bent nu volwaardig lid.',
+    nb_demoted: 'Je bent geen officier van {clan} meer.', nb_removed: 'Je bent uit {clan} verwijderd.',
+    nb_leader: '{who} is nu de leider van {clan}.', nb_leader_you: 'Je bent nu de leider van {clan}.', nb_disbanded: '{clan} is opgeheven.',
+    nb_logo_approved: 'Het logo van {clan} is goedgekeurd en staat nu online.', nb_logo_rejected: 'Het logo van {clan} is niet goedgekeurd. Op de logopagina staat waarom.',
+    nb_logo_removed: 'Het logo van {clan} is offline gehaald. Op de logopagina staat waarom.',
+    nb_hidden: 'Door meldingen is de {field} van {clan} verborgen tot ons team ernaar kijkt.', nb_shown: 'Ons team heeft {clan} bekeken. De {field} is weer zichtbaar.',
+    nb_recruit_done: 'Je rekrutenweek bij {clan} zit erop. Je bent nu volwaardig lid.',
+    nbField_name: 'naam', nbField_tag: 'tag', nbField_description: 'beschrijving', nbField_emblem: 'embleem', nbField_logo: 'logo',
+    nfTitle: 'Clanmeldingen', nfDm: 'Stuur clannieuws ook als Discord-bericht',
+    nfHint: 'De bel bovenaan elke pagina toont altijd alles. Met deze schakelaars kies je wat onze bot je daarnaast op Discord stuurt.',
+    nfClosed: 'Discord liet onze bot je geen bericht sturen, dus Discord-berichten staan stil tot {d}. Sta directe berichten van serverleden toe en zet dit daarna weer aan.',
+    nfSaved: 'Opgeslagen.',
+    nfKind_invite: 'Uitnodigingen van een clan', nfKind_invite_answer: 'Antwoorden op uitnodigingen van je clan', nfKind_application: 'Nieuwe aanmeldingen bij je clan',
+    nfKind_application_answer: 'Antwoorden op je aanmeldingen', nfKind_role: 'Wijzigingen in je rol', nfKind_leader: 'Een nieuwe clanleider',
+    nfKind_disbanded: 'Je clan wordt opgeheven', nfKind_logo: 'Beslissingen over je clanlogo', nfKind_hidden: 'Clangegevens verborgen door meldingen'
+  });
   /* German, French and Polish strings arrive in js/lang-<code>.js (window.TCP_L); English fills any gap */
   var L = Object.assign({}, DICT.en, DICT[lang] || window.TCP_L || {});
 
@@ -990,6 +1035,7 @@ var TCP_API = 'https://api.truecombat.eu';
         return;
       }
       if (d.needsSignup) { show('signup'); q('[data-acct-as]').textContent = (d.discord && d.discord.name) || ''; return; }
+      try { sessionStorage.removeItem('tcp-nb-off'); } catch (x) { /* fine */ }       // signed in: the bell may ask again
       var a = d.account;
       show('in');
       q('[data-acct-title]').innerHTML = esc(a.name) + ' ' + TICK;
@@ -1448,6 +1494,152 @@ var TCP_API = 'https://api.truecombat.eu';
       else body.innerHTML = '<p class="acct-hint">' + (v.invites.length ? (v.invites.length === 1 ? L.clInvites1 : L.clInvitesN.replace('{n}', v.invites.length)) : L.clNone) + '</p><p><a class="btn" href="clans">' + L.clFind + '</a></p>';
       card.hidden = false;
     }, function () { card.hidden = true; });
+  });
+
+  /* ---------- clan notifications (accounts 1.8.0) ----------
+     The bell sits in the top bar of every page for a signed-in player with an account. It asks once per page view and
+     then every minute while the page is in view. A visitor who is not signed in is asked once per browser session. */
+  var NB_OFF = 'tcp-nb-off';
+  var ROOT_CL = /^(de|fr|pl)$/.test(lang) ? '../' : '';          // the clan pages are English and Dutch only
+  var csrfP = null;
+  function acctCsrf() {
+    if (!csrfP) csrfP = acctFetch('/me').then(function (d) { return d.csrf || ''; }, function (e) { csrfP = null; throw e; });
+    return csrfP;
+  }
+  function nbClan(c) { return c ? (c.showTag === false ? '' : '[' + c.tag + '] ') + c.name : ''; }
+  function nbText(e) {
+    var d = e.data || {}, k = e.kind, key = 'nb_' + k;
+    if (k === 'invite_answer') key = d.answer === 'accepted' ? 'nb_invite_accepted' : 'nb_invite_declined';
+    else if (k === 'application_answer') key = d.answer === 'accepted' ? 'nb_app_accepted' : 'nb_app_declined';
+    else if (k === 'member_joined') key = 'nb_joined';
+    else if (k === 'member_left') key = d.why === 'removed' ? 'nb_removed_other' : 'nb_left';
+    else if (k === 'role') key = d.change === 'removed' ? 'nb_removed' : d.change === 'demoted' ? 'nb_demoted' : d.role === 'officer' ? 'nb_officer' : 'nb_member';
+    else if (k === 'leader' && e.who && e.who.you) key = 'nb_leader_you';
+    else if (k === 'logo') key = 'nb_logo_' + (d.decision === 'approved' ? 'approved' : d.decision === 'removed' ? 'removed' : 'rejected');
+    else if (k === 'hidden') key = d.hidden ? 'nb_hidden' : 'nb_shown';
+    var t = L[key];
+    if (!t) return '';
+    var who = e.who ? e.who.name : L.nbSomeone;
+    return esc(t).replace('{clan}', '<b>' + esc(nbClan(e.clan)) + '</b>').replace('{who}', '<b>' + esc(who) + '</b>')
+      .replace('{field}', esc(L['nbField_' + d.field] || d.field || ''));
+  }
+  function nbLink(e) {
+    var c = e.clan;
+    if (e.kind === 'logo') return 'clan-logo';                   // the logo page exists in every language
+    if (e.kind === 'invite' || e.kind === 'disbanded' || !c || c.gone) return ROOT_CL + 'clans';   // invites wait on the clans page
+    return ROOT_CL + clanUrl(c.tag);
+  }
+  function nbAgo(t) {
+    var s = Math.max(0, Math.floor(Date.now() / 1000) - t);
+    try {
+      var rtf = new Intl.RelativeTimeFormat(document.documentElement.lang || 'en', { numeric: 'auto' });
+      if (s < 60) return rtf.format(0, 'second');
+      if (s < 3600) return rtf.format(-Math.floor(s / 60), 'minute');
+      if (s < 86400) return rtf.format(-Math.floor(s / 3600), 'hour');
+      return rtf.format(-Math.floor(s / 86400), 'day');
+    } catch (x) { return new Date(t * 1000).toLocaleDateString(); }
+  }
+  (function bell() {
+    var bar = document.querySelector('.nav.tb > .wrap'), dl = bar && bar.querySelector('.tb-dl');
+    if (!bar || !dl || !window.fetch) return;
+    try { if (sessionStorage.getItem(NB_OFF)) return; } catch (x) { /* storage blocked: ask anyway */ }
+    var box = null, feed = null, timer = null;
+    function build() {
+      box = document.createElement('div');
+      box.className = 'nb';
+      box.innerHTML = '<button class="nb-btn" type="button" aria-expanded="false" aria-controls="nb-pop" aria-label="' + esc(L.nbTitle) + '" title="' + esc(L.nbTitle) + '">' +
+        '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>' +
+        '<b class="nb-n" hidden></b></button>' +
+        '<div class="nb-pop" id="nb-pop" role="region" aria-label="' + esc(L.nbTitle) + '"><b class="nb-h">' + esc(L.nbTitle) + '</b><ul class="nb-list"></ul>' +
+        '<a class="nb-all" href="' + ROOT_CL + 'account#notify">' + esc(L.nbSettings) + '</a></div>';
+      bar.insertBefore(box, dl);
+      var btn = box.querySelector('.nb-btn');
+      btn.addEventListener('click', function () { box.classList.contains('open') ? close() : open(); });
+      document.addEventListener('click', function (ev) { if (box.classList.contains('open') && !box.contains(ev.target)) close(); });
+      document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape' && box.classList.contains('open')) { close(); btn.focus(); } });
+    }
+    function badge() {
+      var n = feed.unread, b = box.querySelector('.nb-n');
+      b.textContent = n > 9 ? '9+' : String(n);
+      b.hidden = !n;
+      box.querySelector('.nb-btn').setAttribute('aria-label', L.nbTitle + (n ? ' · ' + L.nbUnread.replace('{n}', n) : ''));
+    }
+    function draw() {
+      badge();
+      box.querySelector('.nb-list').innerHTML = feed.events.length ? feed.events.map(function (e) {
+        var text = nbText(e);
+        if (!text) return '';
+        return '<li' + (e.read ? '' : ' class="new"') + '><a href="' + esc(nbLink(e)) + '">' + (e.clan ? clanMark(e.clan, 28) : '<i></i>') +
+          '<span><span class="nb-t">' + text + '</span><small>' + esc(nbAgo(e.at)) + '</small></span></a></li>';
+      }).join('') : '<li class="nb-empty">' + esc(L.nbEmpty) + '</li>';
+    }
+    function load() {
+      return acctFetch('/clan/events').then(function (d) {
+        feed = d;
+        if (!box) build();
+        box.hidden = false;
+        draw();
+      }, function (e) {
+        if (e.status === 401 || e.status === 404 || e.status === 409) {
+          try { sessionStorage.setItem(NB_OFF, '1'); } catch (x) { /* fine */ }
+          if (box) box.hidden = true;
+          clearInterval(timer);
+        }
+      });
+    }
+    function open() {
+      box.classList.add('open');
+      box.querySelector('.nb-btn').setAttribute('aria-expanded', 'true');
+      var top = feed && feed.events[0];
+      if (!top || !feed.unread) return;
+      acctCsrf().then(function (csrf) {
+        return acctFetch('/clan/events/read', { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-CSRF': csrf }, body: JSON.stringify({ upto: top.id }) });
+      }).then(function (r) {
+        feed.unread = r.unread;
+        feed.events.forEach(function (e) { if (e.id <= top.id) e.read = true; });
+        badge();                                                  // the list keeps its highlights until it closes
+      }, function () {});
+    }
+    function close() {
+      box.classList.remove('open');
+      box.querySelector('.nb-btn').setAttribute('aria-expanded', 'false');
+      draw();
+    }
+    load();
+    timer = setInterval(function () { if (!document.hidden && !(box && box.classList.contains('open'))) load(); }, 60000);
+  })();
+
+  /* the account page: which clan notifications also arrive on Discord */
+  $all('[data-acct-clan]').forEach(function (card) {
+    var holder = document.createElement('div');
+    holder.className = 'server-card full acct-card';
+    holder.id = 'notify';
+    holder.hidden = true;
+    card.parentNode.insertBefore(holder, card.nextSibling);
+    var prefs = null;
+    function draw(msg) {
+      var closed = prefs.closedUntil ? '<p class="acct-error">' + esc(L.nfClosed.replace('{d}', fmtDate(new Date(prefs.closedUntil * 1000).toISOString()))) + '</p>' : '';
+      holder.innerHTML = '<header><h2>' + esc(L.nfTitle) + '</h2></header><div class="acct-body">' +
+        '<label class="acct-check nf-check"><input type="checkbox" data-nf-dm' + (prefs.dm ? ' checked' : '') + '> <span>' + esc(L.nfDm) + '</span></label>' + closed +
+        '<fieldset class="nf-kinds"' + (prefs.dm ? '' : ' disabled') + '><legend class="sr-only">' + esc(L.nfTitle) + '</legend>' +
+        Object.keys(prefs.kinds).map(function (k) {
+          return '<label class="acct-check nf-check"><input type="checkbox" data-nf-kind="' + esc(k) + '"' + (prefs.kinds[k] ? ' checked' : '') + '> <span>' + esc(L['nfKind_' + k] || k) + '</span></label>';
+        }).join('') + '</fieldset><p class="acct-hint">' + esc(L.nfHint) + '</p><p class="acct-hint" data-nf-msg role="status">' + esc(msg || '') + '</p></div>';
+    }
+    function save(body) {
+      return acctCsrf().then(function (csrf) {
+        return acctFetch('/clan/notify', { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-CSRF': csrf }, body: JSON.stringify(body) });
+      }).then(function (p) { prefs = p; draw(L.nfSaved); }, function (e) { draw(e.message || String(e)); });
+    }
+    holder.addEventListener('change', function (ev) {
+      var t = ev.target;
+      if (t.hasAttribute('data-nf-dm')) save({ dm: t.checked });
+      else if (t.hasAttribute('data-nf-kind')) { var k = {}; k[t.getAttribute('data-nf-kind')] = t.checked; save({ kinds: k }); }
+    });
+    acctFetch('/clan/notify').then(function (p) {
+      prefs = p; draw(); holder.hidden = false;
+      if (location.hash === '#notify') holder.scrollIntoView();
+    }, function () {});
   });
 
   /* ---------- servers page: who is looking for a squad right now ---------- */
