@@ -23,6 +23,8 @@ TrueCombat: Platinum draait op een engine die begon als ET: Legacy, de opensourc
 
 In plaats van dat weg te gooien en opnieuw te beginnen, besloten we ze stap voor stap te upgraden: behouden wat goed aanvoelt en vervangen wat ons tegenhoudt. Het resultaat noemen we de Platinum Engine. De eerste fase legde de basis in de DirectX 12-renderer. 0.41.0 rondt de tweede fase af, en die ga je zien.
 
+![Het logo van de Platinum Engine naast het logo van ET: Legacy](img/devlog/pe-engine-logos.webp "De Platinum Engine is gebouwd op ET: Legacy. Onze dank gaat naar het ET: Legacy-team, op wiens werk deze engine steunt.")
+
 Je merkt het meteen bij het opstarten: voor het Team Terminus-logo speelt nu een korte introkaart van de Platinum Engine. Ze zegt in stilte wat volgens ons de eerlijke omschrijving van deze engine is: een grondig herontworpen evolutie van ET: Legacy. Wil je ze liever overslaan, dan zet één instelling ze uit.
 
 ### Een moderne renderer-kern
