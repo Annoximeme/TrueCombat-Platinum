@@ -9,17 +9,17 @@ kicker: Road to 0.40
 ---
 ![The Road to 0.40: Remodelled](img/devlog/models-teaser.webp "The new P19 sidearm, one of the first models rebuilt from scratch.")
 
-Most of what you see in Platinum today still comes from 2006. The maps, the weapons and the player models were made for the hardware of their time, and for a long time our job was to keep them working on modern Windows. With the new renderer, HD textures and the Ultra preset in place, the limit is no longer the engine. It is the models themselves.
+Most of what you see in Platinum today still comes from 2006. The maps, the weapons and the player models were made for the hardware of their time, and for a long time our job was to keep them working on modern Windows. With the new renderer, HD textures and the Ultra preset in place, the limit is no longer the engine. It's the models themselves.
 
-So we have started remodelling the game. Slowly, carefully, and one piece at a time.
+So we've started remodelling the game, one piece at a time.
 
-This is the long version of where that work stands. It covers three things heading towards update 0.40: new 3D models, a redesigned interface, and a set of lighting and rendering upgrades. It has more pictures than anything we have posted before, and most of them are early.
+Here's where that work stands. It covers three things heading towards update 0.40: new 3D models, a redesigned interface, and a set of lighting and rendering upgrades. It has more pictures than anything we've posted before, and most of them are early.
 
 > Everything in this post is **work in progress**. The model renders come from our studio scene, not from the game. The interface and lighting images are **concept art**: they show the direction, not final in-game output. 0.40 is currently planned for early February 2027, and that date is provisional.
 
 ## New models, built from the ground up
 
-TC:E's weapons were good for their day, but many of the first-person guns are still built from somewhere between 500 and 1,600 triangles. Our HD textures made them sharper. They could not make them rounder. A trigger guard drawn with eight edges stays an octagon however good the texture is.
+TC:E's weapons were good for their day, but many of the first-person guns are still built from somewhere between 500 and 1,600 triangles. Our HD textures made them sharper. They couldn't make them rounder. A trigger guard drawn with eight edges stays an octagon however good the texture is.
 
 We went through every model the game loads, more than 600 files, and sorted them by how much a new version would improve what you actually look at. Fourteen first-person guns are still on their original meshes. Hands, grenades, the knife, the bomb and the objective items are next to them on the list.
 
@@ -29,7 +29,7 @@ Then we built three samples to prove the method: a sidearm, a fragmentation gren
 
 !compare(img/devlog/models-pistol-today.webp | In the game today | img/devlog/models-pistol-new.webp | New model | The current sidearm (698 triangles) against the new P19. Drag to compare.)
 
-The current pistol uses 698 triangles. The new P19 is built at full detail and brought into the game at around 9,000 triangles with a 2048 pixel material set: colour, surface normals, roughness and metal. That is what lets the slide serrations, the grip texture and the worn edges catch the light the way metal and polymer really do.
+The current pistol uses 698 triangles. The new P19 is built at full detail and brought into the game at around 9,000 triangles with a 2048 pixel material set: colour, surface normals, roughness and metal. That's what lets the slide serrations, the grip texture and the worn edges catch the light the way metal and polymer really do.
 
 The markings are our own. Every new weapon carries fictional names and serial numbers.
 
@@ -53,7 +53,7 @@ The order of work follows the list: small items and the older guns first, then t
 
 ## Every gun, in the studio
 
-While the new models are being built, the interface needs pictures of the guns we have today. We rendered all 41 weapons and throwables from the game's own models, placed exactly where the game holds them, and lit in one studio setup. They will appear on the loadout screen, the end-of-round MVP card and a new weapon turntable.
+While the new models are being built, the interface needs pictures of the guns we've today. We rendered all 41 weapons and throwables from the game's own models, placed exactly where the game holds them, and lit in one studio setup. They will appear on the loadout screen, the end-of-round MVP card and a new weapon turntable.
 
 ![All 41 weapon renders](img/devlog/render-arsenal.webp "All 41 weapons and throwables, rendered from the game's own models.")
 
@@ -135,7 +135,7 @@ The installer gets the same treatment, so the first thing a new player sees alre
 
 The third part of the work is the renderer. TC:E's maps were lit once, years ago, and much of that light is baked into the textures. The upgrades below make the light behave: explosions that light the walls, lamps that cast shadows, haze that has depth.
 
-Every image in this section is a painted impression over a real Ultra capture from today's build. The final result will look different in places, and we will show real in-game captures as each piece is finished.
+Every image in this section is a painted impression over a real Ultra capture from today's build. The final result will look different in places, and we'll show real in-game captures as each piece is finished.
 
 > None of these upgrades changes what you can see in Ranked. Fog, haze and lighting keep the same visibility, so nobody gains an edge from a graphics setting.
 
@@ -167,7 +167,7 @@ New high-resolution textures with full material maps for the world. They will be
 
 !compare(img/devlog/engine-m2-lightmaps-now.webp | Today | img/devlog/engine-m2-lightmaps-concept.webp | Concept | Railhouse with re-baked lighting: bounce light, soft shadows and contact shadows.)
 
-The core maps get their lighting calculated again, with light that bounces off surfaces and shadows that soften with distance. If a map cannot be matched closely to how it plays today, it keeps its current lighting.
+The core maps get their lighting calculated again, with light that bounces off surfaces and shadows that soften with distance. If a map can't be matched closely to how it plays today, it keeps its current lighting.
 
 ### Bounce light
 
@@ -187,10 +187,10 @@ The DirectX 12 renderer gets all of these. The OpenGL renderer gets the HD textu
 
 Nothing here ships because it looks good in a picture. Every new model is checked in the game next to the one it replaces. Every interface screen is captured at 1080p, 1440p, 4K and ultrawide and compared with its concept. Every lighting feature has a performance budget it must stay within, and the full regression run covers both renderers, the server and the launcher before a release is packaged.
 
-If something misses the bar, it waits for the next update. We would rather ship a smaller 0.40 that works than a bigger one that does not.
+If something misses the bar, it waits for the next update. We would rather ship a smaller 0.40 that works than a bigger one that doesn't.
 
 ## What to expect
 
-0.40 is planned as the biggest update Platinum has had: the new interface, the lighting work, and the first wave of new models. It is currently planned for early February 2027. That date is provisional, and we will confirm it here once the final test run is behind us.
+0.40 is planned as the biggest update Platinum has had: the new interface, the lighting work, and the first wave of new models. It's currently planned for early February 2027. That date is provisional, and we'll confirm it here once the final test run is behind us.
 
-The remodelling does not stop at 0.40. It is a long project, and we will keep posting before and after shots as each new model reaches the game. Tell us what you think in the comments below, or on [Discord](https://discord.gg/7Dg4yhhvGF). Which model should we rebuild next?
+The remodelling doesn't stop at 0.40. It's a long project, and we'll keep posting before and after shots as each new model reaches the game. Tell us what you think in the comments below, or on [Discord](https://discord.gg/7Dg4yhhvGF). Which model should we rebuild next?

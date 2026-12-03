@@ -10,19 +10,19 @@ updated: 2026-12-02
 ---
 ![Update 0.40.0 key art: Ground Up](img/devlog/ground-up-teaser.webp "Update 0.40.0: Ground Up. Village, Ultra preset, DirectX 12.")
 
-When we started planning 0.40.0, the brief was short: make it a milestone. Not a patch with a long list attached, but an update that changes how TrueCombat: Platinum looks, sounds and feels from the moment you open the launcher to the moment the last round ends.
+When we started planning 0.40.0, the brief was short: make it a milestone, an update that changes how TrueCombat: Platinum looks, sounds and feels from the moment you open the launcher to the moment the last round ends.
 
 That meant touching almost everything. Every menu has been redesigned. The lighting has a new generation of effects behind it. The soldiers, the maps and the sounds have been remastered, and for the first time you decide whether you play with that new layer or with the game exactly as it looked twenty years ago. Season 1 is on its way, so every match will have something to play towards. Location pings give every team a voice, even without a microphone. And close quarters combat, which spent two updates behind an experimental switch, graduates into the core game.
 
-Late in development we also read through a round of community feedback about aiming, recoil and sniping, and decided those fixes could not wait for another release. They are in 0.40.0 too.
+Late in development we also read through a round of community feedback about aiming, recoil and sniping, and decided those fixes couldn't wait for another release. They are in 0.40.0 too.
 
-0.40.0 is in final testing now and arrives soon. This is the long version, with everything we changed and why, so you can read up before you play.
+0.40.0 is in final testing now and arrives soon. Here's everything we changed and why, so you can read up before you play.
 
 ## An interface built for this game
 
 The menus Platinum inherited were built for a different era: small fixed screens, dense text and layouts that assumed a 4:3 monitor. They worked, but they never felt like part of a modern tactical shooter. For 0.40.0 we rebuilt all of them.
 
-The main menu, Options, Deployment, the server browser, the loading screen and the match screens all share one design language now: clean panels, clear type and a consistent way of telling you where you are and what a setting does. Options is grouped the way you think about it rather than the way the engine stores it. Graphics presets set a sensible starting point in one click, and every individual setting is still there underneath if you want it.
+The main menu, Options, Deployment, the server browser, the loading screen and the match screens all share one design language now: clean panels, clear type and a consistent way of telling you where you're and what a setting does. Options is grouped the way you think about it rather than the way the engine stores it. Graphics presets set a sensible starting point in one click, and every individual setting is still there underneath if you want it.
 
 ![The new main menu](img/devlog/ground-up-menu.webp "The new main menu.")
 
@@ -42,7 +42,7 @@ Map callouts now appear on screen as you move through a map, and they are the sa
 
 ## A new generation of light
 
-The engine work in 0.40.0 is the largest single step in Platinum's renderer since DirectX 12 arrived. The goal was not to make the maps look like a different game. It was to make light behave the way your eye expects it to, so that a corridor, a courtyard or a muzzle flash reads correctly in a split second.
+The engine work in 0.40.0 is the largest single step in Platinum's renderer since DirectX 12 arrived. The goal wasn't to make the maps look like a different game. It was to make light behave the way your eye expects it to, so that a corridor, a courtyard or a muzzle flash reads correctly in a split second.
 
 ### Light that moves
 
@@ -66,19 +66,19 @@ The kill cam, which got its cinematic camera in 0.39.6, now adds depth of field 
 
 ### Faster, on more machines
 
-New effects mean nothing if they make the game harder to run. A shader cache means maps load faster after the first time, and a smarter texture budget keeps cards with less video memory running smoothly instead of stuttering when a map's textures do not fit. A change of map no longer leaves the previous map's shadows and lighting behind, which some of you saw as dark rectangles floating on walls.
+New effects mean nothing if they make the game harder to run. A shader cache means maps load faster after the first time, and a smarter texture budget keeps cards with less video memory running smoothly instead of stuttering when a map's textures don't fit. A change of map no longer leaves the previous map's shadows and lighting behind, which some of you saw as dark rectangles floating on walls.
 
 ## Remastered or Classic: your choice
 
 TrueCombat:Elite has a look that many of you remember exactly. We wanted to bring the game forward without taking that away from anyone, so 0.40.0 adds a single switch in Options: Remastered or Classic.
 
-Remastered gives you the new layer we have been building for months. The maps get remastered materials and props, faithful to the originals: the same layouts, the same silhouettes and the same spots you know, with surfaces that hold up on a modern display. The Special Forces and Terrorist soldiers have been remastered with new vests and gear, your first-person hands are rounder and better formed, and the items you carry have been remastered too. For players on high-end machines, the launcher offers an optional HD texture pack of about 1 GB when you play on Ultra.
+Remastered gives you the new layer we've been building for months. The maps get remastered materials and props, faithful to the originals: the same layouts, the same silhouettes and the same spots you know, with surfaces that hold up on a modern display. The Special Forces and Terrorist soldiers have been remastered with new vests and gear, your first-person hands are rounder and better formed, and the items you carry have been remastered too. For players on high-end machines, the launcher offers an optional HD texture pack of about 1 GB when you play on Ultra.
 
 Classic gives you the original look of TrueCombat, as it was.
 
 !compare(img/devlog/ground-up-classic.webp | Classic | img/devlog/ground-up-remastered.webp | Remastered | The same spot in Classic and Remastered, Ultra preset, DirectX 12.)
 
-The switch only changes what you see. Hitboxes, sightlines, movement and sound are identical in both modes, so there is no advantage in either choice. Each team now also fields one soldier model, so every player reads the same in a firefight: an enemy is an enemy at a glance, whatever you picked.
+The switch only changes what you see. Hitboxes, sightlines, movement and sound are identical in both modes, so there's no advantage in either choice. Each team now also fields one soldier model, so every player reads the same in a firefight: an enemy is an enemy at a glance, whatever you picked.
 
 In Deployment you can make your soldier your own with five camos per team, and Terrorists can choose a cap, a headscarf or a balaclava.
 
@@ -92,7 +92,7 @@ For the times you want to play alone, two solo challenges get their own leaderbo
 
 ## Location pings
 
-Not everyone plays with a microphone, and in a fast round there is rarely time to type. The new ping wheel gives every player a voice: Go, Enemy, Danger, Watch, Help, Bomb, Acknowledge and Clear.
+Not everyone plays with a microphone, and in a fast round there's rarely time to type. The new ping wheel gives every player a voice: Go, Enemy, Danger, Watch, Help, Bomb, Acknowledge and Clear.
 
 Pings use the map's own callout names and show up as dots on the minimap, so "Enemy, Pump hall" is a complete sentence your team understands instantly. Bots respond to your pings as well: mark a place to go and your bot teammates will move with you.
 
@@ -110,9 +110,9 @@ Shortly before this update was finished, a round of feedback from the community 
 
 ### Aiming down sights
 
-When you aimed down sights, the weapon sat too far from your eye. The iron sight was small, and on some rifles it was hard to pick out against a busy background. Every weapon now sits closer when you aim, tuned per weapon, so the sight is larger and easier to read while it stays centred on the point of aim. The AK-47 moves in a little less than the others, so its dust cover does not crowd the sight.
+When you aimed down sights, the weapon sat too far from your eye. The iron sight was small, and on some rifles it was hard to pick out against a busy background. Every weapon now sits closer when you aim, tuned per weapon, so the sight is larger and easier to read while it stays centred on the point of aim. The AK-47 moves in a little less than the others, so its dust cover doesn't crowd the sight.
 
-We also cleaned up what happens on screen when bullets land. When you are hit, your own blood effect now stays away from the centre of the screen instead of washing over your sights. Blood on a target is smaller and clears faster, and the hit marker is slimmer, so you can see whether your target is still standing.
+We also cleaned up what happens on screen when bullets land. When you're hit, your own blood effect now stays away from the centre of the screen instead of washing over your sights. Blood on a target is smaller and clears faster, and the hit marker is slimmer, so you can see whether your target is still standing.
 
 !compare(img/devlog/ground-up-ads-before.webp | 0.39 | img/devlog/ground-up-ads-after.webp | 0.40.0 | Aiming down sights before and after, Ultra preset.)
 
@@ -120,7 +120,7 @@ We also cleaned up what happens on screen when bullets land. When you are hit, y
 
 Ten rifles and submachine guns can now carry an M68 red dot: the M4, M16, SIG 552, SG 552, SCAR, REC7, MP5, MP5SD, UMP45 and MP9. You switch it on per weapon in Deployment, and other players see it on your gun in third person.
 
-The red dot changes what you see, not how the weapon behaves. Field of view, spread and recoil stay exactly the same as with iron sights, so it is a matter of taste rather than an advantage. On the M4, M16 and REC7 the dot sits on a small riser, so the iron sight's front post still lines up just below it.
+The red dot changes what you see, not how the weapon behaves. Field of view, spread and recoil stay exactly the same as with iron sights, so it's a matter of taste rather than an advantage. On the M4, M16 and REC7 the dot sits on a small riser, so the iron sight's front post still lines up just below it.
 
 ![The M68 red dot](img/devlog/ground-up-reddot.webp "The optional M68 red dot on the M4, Ultra preset, DirectX 12.")
 
@@ -152,7 +152,7 @@ When a team's spawn points were crowded, the game could place a player in the en
 
 ## A new map: Lockgate
 
-> **Update, 2 December 2026:** Lockgate is out of the official server rotation while we rework it. It is not yet at the standard we hold every Platinum map to, so we are taking the time to get it right. It returns once it is ready.
+> **Update, 2 December 2026:** Lockgate is out of the official server rotation while we rework it. It isn't yet at the standard we hold every Platinum map to, so we're taking the time to get it right. It returns once it's ready.
 
 0.40.0 brings a map built from the ground up for Platinum. Lockgate is a drained canal lock in an old industrial quarter: a pump house on the west side, the lock chamber and its gate catwalks in the middle and a rail swing bridge to the east. The Terrorists start in a brick brewery quarter to the north, the Special Forces in the concrete customs buildings to the south.
 
@@ -174,7 +174,7 @@ Under the hood, the audio library has been updated for clean, stable sound at hi
 
 If you play with the 3D headphone mode, sounds should now come from much more convincing directions. The new profile is based on measurements of a professional binaural dummy head, the kind used to make recordings that sound as if you were in the room, which gives clearer front and back and a better sense of height. Footsteps above you sound above you.
 
-The profile comes from the SADIE project at the University of York, whose data we are glad to credit in the game. This product includes data developed at The Audio Lab, University of York, UK (Cal Armstrong, Lewis Thresh, Gavin Kearney) as part of the SADIE Project.
+The profile comes from the SADIE project at the University of York, whose data we're glad to credit in the game. This product includes data developed at The Audio Lab, University of York, UK (Cal Armstrong, Lewis Thresh, Gavin Kearney) as part of the SADIE Project.
 
 ## Bots
 
@@ -204,4 +204,4 @@ Every new file in this update, Remastered and Classic packs included, is covered
 
 0.40.0 is a milestone, not a finish line. With the new interface, the new renderer features and the remaster switch in place, the next updates can build on a much stronger base. As always, the patch notes on Discord list every change, and we read every report.
 
-Thank you for playing, for every bug report and for every piece of feedback that shaped this update. See you on the front line.
+Thanks for every bug report and every piece of feedback that shaped this update. See you on the front line.
