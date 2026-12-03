@@ -486,6 +486,11 @@ class Logos:
                     self._maybe_lock(db, c["id"], decision == "lock", t)
                 self.cl._audit(db, c["id"], by, "logo_" + decision + ("_recheck" if recheck else ""),
                                {"logo": row["id"], "reason": reason if decision != "approve" else None})
+                ev = self.cl.events
+                ev.note(db, "logo", c["id"], ev.heads(db, c["id"]),
+                        data={"decision": "approved" if decision == "approve" else ("removed" if recheck else "rejected"),
+                              "reason": None if decision == "approve" else REJECT_REASONS.get(reason, REJECT_REASONS["other"]),
+                              "reasonId": None if decision == "approve" else reason, "paused": decision == "lock"})
         self.acc.dirty.set()
         return {"ok": True}
 
@@ -509,6 +514,10 @@ class Logos:
                 self._unhide(db, c)
                 self._maybe_lock(db, c["id"], bool(d.get("lock")), t)
                 self.cl._audit(db, c["id"], by, "logo_revoke", {"logo": c["logo"], "reason": reason})
+                ev = self.cl.events
+                ev.note(db, "logo", c["id"], ev.heads(db, c["id"]),
+                        data={"decision": "removed", "reason": REJECT_REASONS.get(reason, REJECT_REASONS["other"]),
+                              "reasonId": reason, "paused": bool(d.get("lock"))})
         self.acc.dirty.set()
         return {"ok": True}
 

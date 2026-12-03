@@ -328,6 +328,9 @@ def flow_tests(tmp, libs_path):
           all(os.path.isfile(os.path.join(tmp, "media", "%s-%d.png" % (sha, s))) for s in LG.SIZES))
     check("approved: the hash is the 512 PNG's SHA-256", LG.sha256_file(os.path.join(tmp, "media", sha + "-512.png")) == sha)
     check("the launcher view carries the logo", leader.signed("view")["clan"]["logo"] == sha)
+    fe = acc.clans.events.feed(leader.id)["events"]
+    check("approved: the leader is told (1.8.0 notifications)", fe and fe[0]["kind"] == "logo" and fe[0]["data"]["decision"] == "approved"
+          and fe[0]["data"]["reason"] is None)
     check("a decided logo cannot be decided again", err_of(lambda: lg.decide({"id": pid, "decision": "reject", "reason": "other"}), 409))
     # rejections, the lock and the similar-logo flag
     up = png_bytes(logo_image())
@@ -343,6 +346,9 @@ def flow_tests(tmp, libs_path):
         lg.decide({"id": last["id"], "decision": "reject", "reason": "copyright", "note": "That is a sports team's logo."})
     s = lg.state(officer.id)
     check("the clan sees the reason and note", s["history"][0]["reason"].startswith("It uses artwork") and "sports" in s["history"][0]["note"])
+    fe = acc.clans.events.feed(leader.id)["events"][0]
+    check("rejected: told with the reason, never the reviewer", fe["data"]["decision"] == "rejected" and fe["data"]["reasonId"] == "copyright"
+          and fe["data"]["reason"].startswith("It uses artwork") and "mod" not in json.dumps(fe))
     check("3 rejections in a week pause submissions", s["lockedUntil"] and not s["canSubmit"])
     check("the paused clan cannot send", err(submit(officer), 409))
     check("the approved logo stays while others are rejected", acc.clans.public("IRW")["logo"] == sha)
@@ -372,6 +378,9 @@ def flow_tests(tmp, libs_path):
     lg.revoke({"clan": clan["id"], "reason": "impersonation", "by": "mod3"})
     check("revoked: the card has no logo", acc.clans.public("IRW")["logo"] is None)
     check("revoked: the clan sees why", any(h["state"] == "revoked" and h["reason"].startswith("It looks like") for h in lg.state(leader.id)["history"]))
+    fe = acc.clans.events.feed(leader.id)["events"][0]
+    check("revoked: told it was taken down, with the reason", fe["kind"] == "logo" and fe["data"]["decision"] == "removed"
+          and fe["data"]["reasonId"] == "impersonation")
     # housekeeping
     clock.t += 40 * 86400
     acc.clans.tidy()

@@ -341,6 +341,20 @@ acknowledge systemd failures with `POST /internal/health/ack`. The watchdog also
 they reach the review queue without anyone opening a page. Config: `"health": {"enabled", "alerts_dir", "media_check",
 "media_url"}`, all optional.
 
+1.8.0: clan notifications (`tcp_clan_events.py`). Clan and logo changes write one row per person to tell into
+`cl_events`, in the same transaction as the change, never to the person who acted. Kinds: `invite` (the invitee),
+`invite_answer`, `application`, `member_joined`, `member_left` (leader and officers), `application_answer` (the applicant),
+`role` (promoted, demoted, removed; a removal never says by whom), `leader` and `disbanded` (the whole clan), `logo`
+(approved, rejected or taken down, with the reason; leader and officers), `hidden` (a field hidden by reports or shown
+again; the leader) and `recruit_done`. Rows hold the person's account, not a name, so the feed shows the current name and
+a deleted account shows nobody. Website: `GET clan/events` (the last 30, unread count), `POST clan/events/read {upto}`,
+`GET`/`POST clan/notify` (Discord DM switches: a master switch and one per kind; on by default for invites,
+applications, answers, roles, leader, disbanded, logo and hidden). The bot: `GET /internal/clan-events/dm` hands out the
+rows to send now, grouped per player, after the preferences, a 2-minute cooldown per player (bursts merge), a cap of 10
+DMs a day and a 1-hour staleness limit; `POST /internal/clan-events/sent {sent, closed}` marks them, and a closed DM backs
+off for a week (switching DMs on again lifts it). Rows go after 90 days; account deletion and export include them.
+The portal's token does not reach the bot routes.
+
 `tcp_logos.py` (submissions, review, files), `tcp_logo_doc.py` (the editor document check and the SVG drawn from it),
 `tcp_logo_worker.py` (the image worker, its own service) and `logo-lib-1.json` (every shape, icon, pattern and font
 outline; built by `tools/logos/build_logo_lib.py`). Off until `logos.enabled` (and `clans.enabled`).

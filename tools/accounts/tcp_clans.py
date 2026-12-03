@@ -28,6 +28,7 @@ import json
 import re
 import time
 
+import tcp_clan_events
 import tcp_logos
 from tcp_friends import norm_code
 
@@ -136,6 +137,7 @@ class Clans:
         with self.store.lock:
             self.store.db.executescript(DDL)
         self.logos = tcp_logos.Logos(self)
+        self.events = tcp_clan_events.ClanEvents(self)       # 1.8.0: notifications
 
     # ------------------------------------------------------------ config
     def cfg(self, key: str, default):
@@ -302,6 +304,11 @@ class Clans:
         self._audit(db, m["clan"], actor, why, {"member": self.pid(m["account"])})
         if m["role"] == "leader":
             self._succeed(db, m["clan"], actor)
+        if why != "deleted":                             # a deleted account is not named, and has nobody to tell
+            if why != "leave":                           # removed: told without who did it
+                self.events.note(db, "role", m["clan"], [m["account"]], data={"change": "removed"})
+            self.events.note(db, "member_left", m["clan"], self.events.heads(db, m["clan"]), subject=m["account"],
+                             data={"why": "left" if why == "leave" else "removed"}, actor=actor)
         if not db.db.execute("SELECT 1 FROM cl_members WHERE clan=?", (m["clan"],)).fetchone():
             self._disband(db, m["clan"], actor, "empty")
         self.acc.dirty.set()
@@ -317,6 +324,8 @@ class Clans:
         db.db.execute("UPDATE cl_members SET role='member' WHERE clan=? AND role='leader'", (clan_id,))
         db.db.execute("UPDATE cl_members SET role='leader' WHERE account=?", (row["account"],))
         self._audit(db, clan_id, actor, "leader_passed", {"to": self.pid(row["account"])})
+        self.events.note(db, "leader", clan_id, self.events.everyone(db, clan_id), subject=row["account"],
+                         data={"why": "idle" if active_since else "left"})
         return row["account"]
 
     def _disband(self, db, clan_id: int, actor: str, why: str) -> None:
@@ -324,6 +333,7 @@ class Clans:
         if not c or c["disbanded"]:
             return
         t = self.now()
+        self.events.note(db, "disbanded", clan_id, self.events.everyone(db, clan_id), data={"why": why}, actor=actor)
         for skel, kind in ((c["name_skel"], "name"), (c["tag_skel"], "tag")):
             db.db.execute("INSERT OR REPLACE INTO cl_holds VALUES(?,?,NULL,?)", (skel, kind, t + HOLD_DAYS * 86400))
         for m in db.db.execute("SELECT account FROM cl_members WHERE clan=?", (clan_id,)).fetchall():
@@ -493,6 +503,8 @@ class Clans:
             db.db.execute("UPDATE cl_members SET role='officer' WHERE account=?", (a["id"],))
             db.db.execute("UPDATE cl_members SET role='leader' WHERE account=?", (m["account"],))
             self._audit(db, c["id"], a["id"], "handover", {"to": self.pid(m["account"])})
+            self.events.note(db, "leader", c["id"], self.events.everyone(db, c["id"]), subject=m["account"],
+                             data={"why": "handover"}, actor=a["id"])
         self.acc.dirty.set()
 
     def _a_disband(self, a, me, args):
@@ -521,9 +533,13 @@ class Clans:
                               (c["id"], t)).fetchone()[0]
             if n >= MAX_OPEN_INVITES:
                 raise self.Error(409, "The clan has %d open invites. Wait for answers first." % MAX_OPEN_INVITES)
+            was = db.db.execute("SELECT 1 FROM cl_invites WHERE clan=? AND account=? AND state='open' AND expires>?",
+                                (c["id"], target["id"], t)).fetchone()
             db.db.execute("INSERT OR REPLACE INTO cl_invites VALUES(?,?,?,?,?,'open',NULL)",
                           (c["id"], target["id"], a["id"], t, t + INVITE_DAYS * 86400))
             self._audit(db, c["id"], a["id"], "invite", {"player": self.pid(target["id"])})
+            if not was:                                  # inviting again only renews the invite: no second ping
+                self.events.note(db, "invite", c["id"], [target["id"]])
 
     def _a_uninvite(self, a, me, args):
         c = self._need_role(me, "officer")
@@ -546,14 +562,19 @@ class Clans:
         with self.store.tx() as db:
             self._add_member(db, c["id"], target["id"], "recruit")
             self._audit(db, c["id"], a["id"], "accept_app", {"player": self.pid(target["id"])})
+            self.events.note(db, "application_answer", c["id"], [target["id"]], data={"answer": "accepted"})
+            self.events.note(db, "member_joined", c["id"], self.events.heads(db, c["id"]), subject=target["id"],
+                             data={"via": "application"}, actor=a["id"])
 
     def _a_decline_app(self, a, me, args):
         c = self._need_role(me, "officer")
         target = self._account_by_who(args.get("member"))
         if target:
             with self.store.tx() as db:
-                db.db.execute("UPDATE cl_applications SET state='declined', closed=? WHERE clan=? AND account=? AND state='open'",
-                              (self.now(), c["id"], target["id"]))
+                n = db.db.execute("UPDATE cl_applications SET state='declined', closed=? WHERE clan=? AND account=? AND state='open'",
+                                  (self.now(), c["id"], target["id"])).rowcount
+                if n:
+                    self.events.note(db, "application_answer", c["id"], [target["id"]], data={"answer": "declined"})
 
     def _target_member(self, c: dict, me: dict, args: dict) -> dict:
         m = self.member_by_pid(c["id"], args.get("member"))
@@ -578,6 +599,7 @@ class Clans:
         with self.store.tx() as db:
             db.db.execute("UPDATE cl_members SET role=? WHERE account=?", (new, m["account"]))
             self._audit(db, c["id"], a["id"], "promote", {"member": self.pid(m["account"]), "role": new})
+            self.events.note(db, "role", c["id"], [m["account"]], data={"change": "promoted", "role": new})
         self.acc.dirty.set()
 
     def _a_demote(self, a, me, args):
@@ -589,6 +611,7 @@ class Clans:
         with self.store.tx() as db:
             db.db.execute("UPDATE cl_members SET role='member' WHERE account=?", (m["account"],))
             self._audit(db, c["id"], a["id"], "demote", {"member": self.pid(m["account"])})
+            self.events.note(db, "role", c["id"], [m["account"]], data={"change": "demoted", "role": "member"})
         self.acc.dirty.set()
 
     def _a_kick(self, a, me, args):
@@ -616,12 +639,16 @@ class Clans:
         with self.store.tx() as db:
             self._add_member(db, c["id"], a["id"], "recruit")
             self._audit(db, c["id"], a["id"], "join", {"via": "invite"})
+            self.events.note(db, "invite_answer", c["id"], self.events.heads(db, c["id"]), subject=a["id"],
+                             data={"answer": "accepted"}, actor=a["id"])
 
     def _a_decline_invite(self, a, me, args):
         c = self._invite_for(a["id"], args)
         with self.store.tx() as db:
             db.db.execute("UPDATE cl_invites SET state='declined', closed=? WHERE clan=? AND account=?",
                           (self.now(), c["id"], a["id"]))
+            self.events.note(db, "invite_answer", c["id"], self.events.heads(db, c["id"]), subject=a["id"],
+                             data={"answer": "declined"}, actor=a["id"])
 
     def _a_apply(self, a, me, args):
         if me:
@@ -644,7 +671,11 @@ class Clans:
                               (a["id"], t - APPLICATION_DAYS * 86400)).fetchone()[0]
             if n >= MAX_OPEN_APPLICATIONS:
                 raise self.Error(409, "You have %d open applications. Withdraw one first." % MAX_OPEN_APPLICATIONS)
+            was = db.db.execute("SELECT 1 FROM cl_applications WHERE clan=? AND account=? AND state='open' AND created>?",
+                                (c["id"], a["id"], t - APPLICATION_DAYS * 86400)).fetchone()
             db.db.execute("INSERT OR REPLACE INTO cl_applications VALUES(?,?,?,?,'open',NULL)", (c["id"], a["id"], note, t))
+            if not was:                                  # editing the note of an open application pings nobody
+                self.events.note(db, "application", c["id"], self.events.heads(db, c["id"]), subject=a["id"])
 
     def _a_withdraw(self, a, me, args):
         c = self.clan_by_tag(args.get("clan"))
@@ -665,6 +696,8 @@ class Clans:
         with self.store.tx() as db:
             self._add_member(db, c["id"], a["id"], "recruit")
             self._audit(db, c["id"], a["id"], "join", {"via": "open"})
+            self.events.note(db, "member_joined", c["id"], self.events.heads(db, c["id"]), subject=a["id"],
+                             data={"via": "open"}, actor=a["id"])
 
     def _a_leave(self, a, me, args):
         if not me:
@@ -692,6 +725,8 @@ class Clans:
                                   (c["id"], field, int(self.cfg("min_matches", 10)))).fetchone()[0]
                 if n >= REPORTS_TO_HIDE:
                     hidden = {h for h in c["hidden"].split(",") if h} | {field, field + ":report"}
+                    if field not in self._hidden(c):     # the first hide is news; more reports on a hidden field are not
+                        self.events.note(db, "hidden", c["id"], self.events.leader(db, c["id"]), data={"field": field, "hidden": True})
                     db.db.execute("UPDATE cl_clans SET hidden=? WHERE id=?", (",".join(sorted(hidden)), c["id"]))
                     self._audit(db, c["id"], "system", "hide", {"field": field, "reports": n})
                     self.acc.dirty.set()
@@ -882,6 +917,9 @@ class Clans:
         t = self.now()
         out = {}
         with self.store.tx() as db:
+            for r in db.db.execute("SELECT account, clan FROM cl_members WHERE role='recruit' AND joined<?",
+                                   (t - RECRUIT_DAYS * 86400,)).fetchall():
+                self.events.note(db, "recruit_done", r["clan"], [r["account"]])
             out["recruits"] = db.db.execute("UPDATE cl_members SET role='member' WHERE role='recruit' AND joined<?",
                                             (t - RECRUIT_DAYS * 86400,)).rowcount
             db.db.execute("UPDATE cl_invites SET state='expired', closed=? WHERE state='open' AND expires<=?", (t, t))
@@ -904,6 +942,7 @@ class Clans:
                     passed += 1
             out["leaders_passed"] = passed
         out["logos"] = self.logos.tidy()
+        out["events"] = self.events.tidy()
         if out["recruits"] or passed:
             self.acc.dirty.set()
         return out
@@ -915,6 +954,7 @@ class Clans:
             m = db.db.execute("SELECT * FROM cl_members WHERE account=?", (account,)).fetchone()
             if m:
                 self._remove_member(db, dict(m), "deleted", "deleted")
+            self.events.forget(db, account)
             for table in ("cl_invites", "cl_applications", "cl_blocks", "cl_reports", "cl_left"):
                 db.db.execute("DELETE FROM %s WHERE account=?" % table, (account,))
             db.db.execute("UPDATE cl_invites SET by_whom='deleted' WHERE by_whom=?", (account,))
@@ -939,6 +979,7 @@ class Clans:
                                       "ON c.id=r.clan WHERE r.account=?", (account,)),
             "actions": self.store.all("SELECT action, at FROM cl_audit WHERE actor=? ORDER BY at", (account,)),
             "logos": self.logos.export(account),
+            "notifications": self.events.export(account),
         }
 
     # ------------------------------------------------------------ staff (portal) and the bot, loopback only
@@ -1011,6 +1052,8 @@ class Clans:
                 self._remove_member(db, dict(m), "staff_remove", by)
             elif action == "unhide":
                 field = d.get("field")
+                if field in self._hidden(c):
+                    self.events.note(db, "hidden", c["id"], self.events.leader(db, c["id"]), data={"field": field, "hidden": False})
                 hidden = {h for h in c["hidden"].split(",") if h} - {field, str(field) + ":report"}
                 db.db.execute("UPDATE cl_clans SET hidden=? WHERE id=?", (",".join(sorted(hidden)), c["id"]))
                 db.db.execute("UPDATE cl_reports SET state='dismissed' WHERE clan=? AND field=? AND state='open'",
