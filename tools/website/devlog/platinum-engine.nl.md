@@ -250,7 +250,7 @@ Wat niet verandert: hitboxen, collision, het gezag van de server over elk schot 
 - Hekken flikkeren niet meer als je beweegt of rondkijkt.
 - Veel kleinere fixes die tijdens het testen gevonden werden.
 
-We hebben onze beveiligingsmaatregelen aangescherpt en uitgebreid.
+Elk nieuw bestand in deze update valt onder de bestandscontroles van het spel, zodat aangepaste graphics- of effectbestanden geen voordeel opleveren, en de nieuwe cameratools werken alleen in replays, als toeschouwer en op je eigen server.
 
 ## Hoe we het getest hebben
 

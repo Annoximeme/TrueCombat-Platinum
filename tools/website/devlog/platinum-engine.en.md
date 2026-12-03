@@ -250,7 +250,7 @@ What does not change: hitboxes, collision, the server's authority over every sho
 - Fences no longer shimmer when you move or look around.
 - Many smaller fixes found during testing.
 
-We've tightened and expanded our security measures.
+Every new file in this update is covered by the game's file checks, so altered graphics or effect files can't be used for an edge, and the new camera tools only work in replays, as a spectator and on your own server.
 
 ## How we tested it
 
