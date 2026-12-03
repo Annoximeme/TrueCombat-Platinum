@@ -273,6 +273,8 @@ def flow_tests(tmp, libs_path):
     check("staff see it in the queue with its words", q["logos"][0]["id"] == pid and q["logos"][0]["texts"] == ["WOLFPACK"])
     check("staff see the clan's leader", q["logos"][0]["clan"]["leader"] == "Lead")
     check("staff cannot review their own clan's logo", err_of(lambda: lg.decide({"id": pid, "decision": "approve", "account": member.id}), 403))
+    acc.store.x("UPDATE accounts SET discord_id=? WHERE id=?", ("123456789012345678", member.id))
+    check("... nor when the portal names them by Discord id", err_of(lambda: lg.decide({"id": pid, "decision": "approve", "discord": "123456789012345678"}), 403))
     check("a rejection needs a reason", err_of(lambda: lg.decide({"id": pid, "decision": "reject"}), 400))
     lg.decide({"id": pid, "decision": "approve", "by": "mod1"})
     card = acc.clans.public("IRW")

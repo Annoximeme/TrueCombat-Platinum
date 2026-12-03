@@ -400,7 +400,12 @@ class Logos:
         old = self.store.one("SELECT COUNT(*) n FROM cl_logos WHERE state='pending' AND created<?", (self.now() - hours * 3600,))
         return {"pending": r["n"], "oldest": r["oldest"], "older": old["n"]}
 
-    def _staff_guard(self, clan_id: int, staff_account: str) -> None:
+    def _staff_guard(self, clan_id: int, d: dict) -> None:
+        """Staff never decide on their own clan's logo. The portal names them by Discord id, tests by account id."""
+        staff_account = str(d.get("account") or "")
+        if not staff_account and str(d.get("discord") or "").isdigit():
+            a = self.acc.by_discord(str(d["discord"]))
+            staff_account = a["id"] if a else ""
         if staff_account:
             me = self.cl.membership(staff_account)
             if me and me["clan"] == clan_id:
@@ -423,7 +428,7 @@ class Logos:
             c = self.store.one("SELECT * FROM cl_clans WHERE id=?", (row["clan"],))
             if not c or c["disbanded"]:
                 raise self.Error(409, "That clan no longer exists.")
-            self._staff_guard(c["id"], str(d.get("account") or ""))
+            self._staff_guard(c["id"], d)
             # an approved logo comes back only when reports took it down
             recheck = row["state"] == "approved" and c["logo"] == row["id"] and "logo:report" in c["hidden"].split(",")
             if row["state"] != "pending" and not recheck:
@@ -465,7 +470,7 @@ class Logos:
             c = self.store.one("SELECT * FROM cl_clans WHERE id=? AND disbanded IS NULL", (d.get("clan"),))
             if not c or not c["logo"]:
                 raise self.Error(404, "That clan has no logo.")
-            self._staff_guard(c["id"], str(d.get("account") or ""))
+            self._staff_guard(c["id"], d)
             t = self.now()
             with self.store.tx() as db:
                 db.db.execute("UPDATE cl_logos SET state='revoked', decided=?, decided_by=?, reason=?, note=? WHERE id=?",
