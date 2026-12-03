@@ -158,6 +158,7 @@ async function boot() {
   every(refreshCaseCount, 60000);
   every(refreshAcCount, 60000);
   every(refreshCommentCount, 60000);
+  every(refreshLogoCount, 60000);
   every(refreshDuty, 60000);
   liveSetup();
   await loadServers().catch(() => {});
@@ -324,7 +325,7 @@ function route() {
     player: pagePlayer, bans: pageBans, audit: pageAudit, staff: pageStaff, health: pageHealth, alerts: pageAlerts,
     watchlist: pageWatchlist, review: pageReview, schedule: pageSchedule, filter: pageFilter, replies: pageReplies,
     weekly: pageWeekly, settings: pageSettings, insights: pageInsights, cases: pageCases, case: pageCase,
-    history: pageHistory, quality: pageQuality, anticheat: pageAnticheat, comments: pageComments };
+    history: pageHistory, quality: pageQuality, anticheat: pageAnticheat, comments: pageComments, logos: pageLogos };
   let arg = "";
   try { arg = decodeURIComponent(parts[1] || ""); } catch (e) { arg = ""; }      // a broken link opens the page, not a blank screen
   (pages[page] || pageHome)(main, arg);
@@ -2184,5 +2185,119 @@ async function refreshCommentCount() {
     const s = await api("comments/stats");
     $("#nav-comments").textContent = s.needs;
     $("#nav-comments").hidden = !s.needs;
+  } catch (e) { /* not linked yet */ }
+}
+
+/* ------------------------------------------------------------------ clan logos (truecombat.eu, accounts service 1.7.0) */
+const LG_REASON = { offensive: "Offensive or hateful", sexual: "Sexual content", copyright: "Someone else's artwork or brand",
+  impersonation: "Looks like staff, TrueCombat or another clan", unreadable: "Does not read at small sizes", other: "Other" };
+const LG_STATE = { pending: "Waiting", approved: "Approved", replaced: "Replaced", rejected: "Rejected", revoked: "Taken down",
+  withdrawn: "Withdrawn", failed: "Could not be used", processing: "Being checked" };
+const LG_REPORT = { name: "Name", tag: "Tag", description: "Description", logo: "Logo", emblem: "Emblem" };
+function lgImg(id, size, cls = "") {
+  return /^[0-9a-f]{32}$/.test(id || "") ? `<img class="lg-img ${cls}" src="/api/logos/png?id=${id}&size=${size}" width="${size}" height="${size}" alt="" loading="lazy">` : "";
+}
+function lgReasonField(extra = "") {
+  return `<label>Reason (the clan sees it)</label><select name="reason" required>${Object.entries(LG_REASON).map(([k, v]) => `<option value="${k}">${esc(v)}</option>`).join("")}</select>
+    <label>Note to the clan (optional)</label><input name="note" maxlength="300" placeholder="The skull is fine; the slogan is not.">${extra}`;
+}
+function lgCard(l) {
+  const c = l.clan || {};
+  const tags = [];
+  tags.push(l.recheck ? '<span class="tag warn">Reported, hidden until checked</span>' : '<span class="tag warn">Waiting</span>');
+  tags.push(`<span class="tag">${l.kind === "upload" ? "Uploaded image" : "Made in the editor"}</span>`);
+  if (l.similarTo) tags.push('<span class="tag bad">Looks like a rejected logo</span>');
+  if (c.frozen) tags.push('<span class="tag bad">Clan frozen</span>');
+  const texts = (l.texts || []).length ? `<p class="lg-texts"><span class="muted">Words in the logo:</span> ${(l.texts || []).map((t) => `<code>${esc(t)}</code>`).join(" ")}</p>` : "";
+  const reports = (l.reports || []).length ? `<p class="muted">${l.reports.length} open report${l.reports.length > 1 ? "s" : ""}: ${l.reports.map((r) => esc(r.reason || "no reason")).join(", ")}</p>` : "";
+  const similar = l.similarTo ? `<div class="lg-similar"><span class="muted">Rejected earlier:</span>${lgImg(l.similarTo, 64)}</div>` : "";
+  const past = (l.history || []).slice(0, 8).map((h) => `<span class="lg-past" title="${esc((LG_STATE[h.state] || h.state) + (h.reason ? " · " + (LG_REASON[h.reason] || h.reason) : "") + " · " + ago(h.created))}">${lgImg(h.id, 32) || '<i class="lg-gone"></i>'}<small class="lg-st-${esc(h.state)}">${esc(LG_STATE[h.state] || h.state)}</small></span>`).join("");
+  const facts = [c.members + " member" + (c.members === 1 ? "" : "s"), c.leader ? "leader " + esc(c.leader) : "", c.created ? "clan made " + ago(c.created) : "",
+    l.by ? "sent by " + esc(l.by) : "", ago(l.created)].filter(Boolean).join(" · ");
+  const b = (label, act, cls = "") => `<button class="btn btn-small ${cls}" data-lg="${esc(l.id)}" data-do="${act}" data-tag="${esc(c.tag || "")}" data-clan="${+c.id || 0}">${label}</button>`;
+  const btns = l.recheck ? [b("Keep it", "approve"), b("Take it down", "reject", "btn-danger"), b("Take down and pause 30 days", "lock", "btn-danger")]
+    : [b("Approve", "approve", "btn-primary"), b("Reject", "reject", "btn-danger"), b("Reject and pause 30 days", "lock", "btn-danger")];
+  btns.push(b("Clan history", "history"));
+  return `<div class="panel lg-card"><div class="lg-pics">
+      <div class="lg-big">${lgImg(l.id, 256, "lg-dark")}${lgImg(l.id, 256, "lg-light")}</div>
+      <div class="lg-small">${lgImg(l.id, 64, "lg-dark")}${lgImg(l.id, 32, "lg-dark")}${lgImg(l.id, 64, "lg-light")}${lgImg(l.id, 32, "lg-light")}<span class="muted">64 and 32 px, as in the launcher and scoreboard</span></div>
+    </div><div class="lg-info"><div class="tags">${tags.join("")}</div>
+      <h2 class="cm-who"><span class="lg-tag">[${esc(c.tag || "?")}]</span> ${esc(c.name || "")}</h2>
+      <span class="muted">${facts}</span>${texts}${reports}${similar}
+      ${past ? `<div class="lg-history"><span class="muted">Earlier logos</span><div>${past}</div></div>` : ""}
+      <div class="actions">${btns.join("")}</div></div></div>`;
+}
+function pageLogos(main) {
+  const state = { tab: "queue", q: "" };
+  main.innerHTML = `<div class="head"><div><p class="eyebrow">Moderation</p><h1>Clan logos</h1></div></div>
+    <p class="muted lg-intro">Logos made on truecombat.eu or uploaded by clan leaders and officers. Nothing shows in game, in the launcher or on the website until it is approved here. Uploaded images were redrawn by our servers; what you see is exactly what players would see.</p>
+    <div class="tabs" id="lg-tabs"><button class="btn btn-small on" data-t="queue">Needs a decision</button><button class="btn btn-small" data-t="clans">Live logos</button></div>
+    <div class="cm-filter" id="lg-filter" hidden><input id="lg-q" placeholder="Clan name or tag" maxlength="24" autocomplete="off"></div>
+    <div id="lg-list"><p class="empty">Loading…</p></div>`;
+  $("#lg-tabs").onclick = (e) => {
+    const b = e.target.closest("button"); if (!b) return;
+    for (const x of $("#lg-tabs").children) x.classList.toggle("on", x === b);
+    state.tab = b.dataset.t; $("#lg-filter").hidden = state.tab !== "clans"; draw();
+  };
+  let timer = 0;
+  $("#lg-q").oninput = () => { clearTimeout(timer); timer = setTimeout(() => { state.q = $("#lg-q").value.trim(); draw(); }, 250); };
+  async function history(clan, tag) {
+    let h;
+    try { h = await api("logos/clan?id=" + encodeURIComponent(clan)); } catch (err) { toast(err.message, true); return; }
+    const rows = (h.logos || []).map((r) => `<tr><td>${lgImg(r.id, 64) || '<i class="lg-gone"></i>'}</td><td>${esc(LG_STATE[r.state] || r.state)}${r.reason ? '<br><span class="muted">' + esc(LG_REASON[r.reason] || r.reason) + "</span>" : ""}${r.note ? '<br><span class="muted">' + esc(r.note) + "</span>" : ""}</td>
+      <td>${r.kind === "upload" ? "Upload" : "Editor"}${(() => { try { const t = JSON.parse(r.texts || "[]"); return t.length ? "<br>" + t.map((x) => `<code>${esc(x)}</code>`).join(" ") : ""; } catch (e) { return ""; } })()}</td>
+      <td>${ago(r.created)}${r.decided_by ? '<br><span class="muted">' + esc(String(r.decided_by).replace(/^staff:/, "")) + "</span>" : ""}</td></tr>`).join("");
+    const lock = h.lock ? `<p class="warn">Sending logos is paused until ${new Date(h.lock.until * 1000).toLocaleString()}${h.lock.reason ? " (" + esc(h.lock.reason) + ")" : ""}.</p>` : "";
+    modal({ title: "Logo history of [" + tag + "]", ok: h.lock && can("logos.unlock") ? "Lift the pause" : "Close",
+      body: lock + (rows ? `<div class="lg-table"><table class="srv-table"><tbody>${rows}</tbody></table></div>` : '<p class="empty">No logos yet.</p>'),
+      onOk: async () => {
+        if (h.lock && can("logos.unlock")) { await api("logos/unlock", { clan: +clan, tag }); toast("[" + tag + "] can send logos again."); }
+      } });
+  }
+  $("#lg-list").onclick = async (e) => {
+    const b = e.target.closest("button[data-do]"); if (!b) return;
+    const id = b.dataset.lg, act = b.dataset.do, tag = b.dataset.tag, clan = b.dataset.clan;
+    if (act === "history") return history(clan, tag);
+    if (act === "takedown") return modal({ title: "Take down the logo of [" + tag + "]", danger: true, ok: "Take it down",
+      sub: "The clan goes back to its emblem straight away and sees your reason.",
+      body: lgReasonField('<label><input type="checkbox" name="lock"> Also pause sending logos for 30 days</label>'),
+      onOk: async (f) => { await api("logos/revoke", { clan: +clan, tag, reason: f.reason, note: f.note, lock: !!f.lock }); toast("Logo of [" + tag + "] taken down."); draw(); } });
+    if (act === "approve") {
+      b.disabled = true;
+      try { await api("logos/decide", { id, tag, decision: "approve" }); toast(b.textContent === "Keep it" ? "Logo of [" + tag + "] is back." : "Approved. [" + tag + "] shows it within a few minutes."); draw(); refreshLogoCount(); }
+      catch (err) { toast(err.message, true); b.disabled = false; }
+      return;
+    }
+    modal({ title: (act === "lock" ? "Reject and pause [" : "Reject the logo of [") + tag + "]", danger: true, ok: act === "lock" ? "Reject and pause" : "Reject",
+      sub: act === "lock" ? "For clear abuse. The clan cannot send another logo for 30 days." : "The clan sees the reason and your note. Three rejections in a week pause them for 7 days on their own.",
+      body: lgReasonField(),
+      onOk: async (f) => { await api("logos/decide", { id, tag, decision: act, reason: f.reason, note: f.note }); toast("Rejected."); draw(); refreshLogoCount(); } });
+  };
+  async function draw() {
+    const list = $("#lg-list");
+    if (state.tab === "clans") {
+      let r;
+      try { r = await api("logos/clans?q=" + encodeURIComponent(state.q)); } catch (err) { list.innerHTML = `<p class="error">${esc(err.message)}</p>`; return; }
+      const rows = (r.clans || []).filter((c) => c.logo);
+      list.innerHTML = rows.map((c) => `<div class="panel lg-row">${lgImg(c.logo, 64, "lg-dark")}<div><h2 class="cm-who"><span class="lg-tag">[${esc(c.tag)}]</span> ${esc(c.name)}</h2>
+        <span class="muted">${c.members} member${c.members === 1 ? "" : "s"}${c.reports ? " · " + c.reports + " open report" + (c.reports > 1 ? "s" : "") : ""}${c.state === "frozen" ? " · frozen" : ""}</span></div>
+        <div class="actions"><button class="btn btn-small" data-do="history" data-tag="${esc(c.tag)}" data-clan="${c.id}">History</button>
+        <button class="btn btn-small btn-danger" data-do="takedown" data-tag="${esc(c.tag)}" data-clan="${c.id}">Take down</button></div></div>`).join("")
+        || `<p class="empty">${state.q ? "No clan with a logo matches." : "No clan has an approved logo yet."}</p>`;
+      return;
+    }
+    let r;
+    try { r = await api("logos"); } catch (err) { list.innerHTML = `<p class="error">${esc(err.message)}</p>`; return; }
+    list.innerHTML = (r.logos || []).map(lgCard).join("") || '<p class="empty">Nothing waiting. Good.</p>';
+    const n = $("#nav-logos"); if (n) { n.textContent = (r.logos || []).length; n.hidden = !(r.logos || []).length; }
+  }
+  every(draw, 30000, "logos");
+}
+async function refreshLogoCount() {
+  if (!can("logos")) return;
+  try {
+    const s = await api("logos/stats");
+    $("#nav-logos").textContent = s.pending;
+    $("#nav-logos").hidden = !s.pending;
   } catch (e) { /* not linked yet */ }
 }
