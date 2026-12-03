@@ -13,8 +13,10 @@ Folders (config "logos"):
 
 States: processing -> pending -> approved | rejected | withdrawn;  processing -> failed;
         approved -> replaced (a newer one was approved) | revoked (staff)."""
+import errno
 import hashlib
 import json
+import logging
 import os
 import re
 import secrets
@@ -23,6 +25,8 @@ import threading
 import time
 
 import tcp_logo_doc as D
+
+log = logging.getLogger("tcp-accounts")
 
 SIZES = (512, 256, 128, 64, 32)
 UPLOAD_MAX = 2 * 1024 * 1024
@@ -303,7 +307,7 @@ class Logos:
                 if result.get("ok"):
                     dst = self.path("store", name)
                     shutil.rmtree(dst, ignore_errors=True)
-                    shutil.move(src, dst)
+                    self._take(src, dst)
                     self._pending(row, result)
                 else:
                     shutil.rmtree(src, ignore_errors=True)
@@ -314,11 +318,30 @@ class Logos:
             self.store.x("UPDATE cl_logos SET state='failed', decided=?, note=? WHERE state='processing' AND created<?",
                          (self.now(), "The image took too long to process. Try a smaller or simpler image.",
                           self.now() - PROCESS_TIMEOUT))
-        except OSError:
-            pass
+        except OSError as e:                                  # logged: a clan only sees its logo time out
+            log.warning("logo collect failed: %s", e)
         finally:
             self.collect_lock.release()
         return done
+
+    @staticmethod
+    def _take(src: str, dst: str) -> None:
+        """Moves a worker answer into the store. Under systemd the outbox and the store are separate mounts
+        (ReadWritePaths), so a rename fails with EXDEV; then the files are copied one by one. shutil.move would copy
+        the folder's setgid mode as well, which the unit's RestrictSUIDSGID refuses."""
+        try:
+            os.rename(src, dst)
+            return
+        except OSError as e:
+            if e.errno != errno.EXDEV:
+                raise
+        part = dst + ".part"
+        shutil.rmtree(part, ignore_errors=True)
+        os.makedirs(part)
+        for name in os.listdir(src):
+            shutil.copyfile(os.path.join(src, name), os.path.join(part, name))     # bytes only, no modes
+        os.replace(part, dst)
+        shutil.rmtree(src, ignore_errors=True)
 
     @staticmethod
     def _result(folder: str) -> dict:
