@@ -189,6 +189,16 @@ class Clans:
         return self.acc.by_name(who)
 
     # ------------------------------------------------------------ checks
+    def is_staff(self, account: dict | None) -> bool:
+        """Team Terminus staff: the accounts in config "team" (the studio's own list, Discord id -> role) or in
+        "clans": {"staff": [Discord ids]}. Staff start clans without the player requirements and may use the reserved
+        words (TT, Terminus, Staff ...) for an official clan. A banned account is never staff."""
+        if not account or self.acc.ban_of(account=account["id"]):
+            return False
+        raw = self.cfg("staff", []) or []
+        ids = {str(x).strip() for x in ([raw] if isinstance(raw, (str, int)) else raw) if str(x).strip()}
+        return str(account.get("discord_id") or "") in ids or bool(self.acc.team_role(account))
+
     def _reserved(self, sk: str) -> bool:
         if sk in {self.skeleton(w) for w in RESERVED}:
             return True
@@ -198,26 +208,26 @@ class Clans:
         row = self.store.one("SELECT clan, until FROM cl_holds WHERE skel=? AND kind=?", (sk, kind))
         return bool(row and row["until"] > self.now() and (row["clan"] is None or row["clan"] != clan_id))
 
-    def name_problem(self, name: str, clan_id=None) -> str | None:
+    def name_problem(self, name: str, clan_id=None, staff: bool = False) -> str | None:
         name = re.sub(r"\s+", " ", self.clean(name))
         if not NAME_RE.fullmatch(name):
             return "Use 3 to 24 characters: letters, digits, spaces and . _ ' - (start and end with a letter or digit)."
         sk = self.skeleton(name)
         if len(sk) < 3:
             return "The clan name needs at least 3 letters or digits."
-        if self.abusive(name) or self._reserved(sk) or any(self.skeleton(w) in sk for w in ("terminus", "truecombat")):
+        if self.abusive(name) or (not staff and (self._reserved(sk) or any(self.skeleton(w) in sk for w in ("terminus", "truecombat")))):
             return "That clan name is not allowed."
         row = self.store.one("SELECT id FROM cl_clans WHERE name_skel=? AND disbanded IS NULL", (sk,))
         if (row and row["id"] != clan_id) or self._held(sk, "name", clan_id):
             return "That clan name, or one that looks like it, is taken."
         return None
 
-    def tag_problem(self, tag: str, clan_id=None) -> str | None:
+    def tag_problem(self, tag: str, clan_id=None, staff: bool = False) -> str | None:
         tag = str(tag or "").strip().upper()
         if not TAG_RE.fullmatch(tag):
             return "A tag is 2 to 5 letters or digits."
         sk = self.skeleton(tag) or tag.lower()
-        if self.abusive(tag) or self._reserved(sk) or self._reserved(tag.lower()):
+        if self.abusive(tag) or (not staff and (self._reserved(sk) or self._reserved(tag.lower()))):
             return "That tag is not allowed."
         row = self.store.one("SELECT id FROM cl_clans WHERE tag_skel=? AND disbanded IS NULL", (sk,))
         if (row and row["id"] != clan_id) or self._held(sk, "tag", clan_id):
@@ -229,6 +239,8 @@ class Clans:
             return "Leave your clan before you start a new one."
         if self.acc.ban_of(account=account["id"]):
             return "Clans are not available for this account."
+        if self.is_staff(account):
+            return None                     # staff: no linked PC, match count or 30-day wait (an official clan)
         if not self.acc.keys_of(account["id"], active_only=True):
             return "Link a PC to your account first."
         need = int(self.cfg("min_matches", 10))
@@ -364,7 +376,8 @@ class Clans:
             raise self.Error(409, why)
         name = re.sub(r"\s+", " ", self.clean(args.get("name", "")))
         tag = str(args.get("tag", "")).strip().upper()
-        why = self.name_problem(name) or self.tag_problem(tag)
+        staff = self.is_staff(a)
+        why = self.name_problem(name, staff=staff) or self.tag_problem(tag, staff=staff)
         if why:
             raise self.Error(400, why)
         desc, flagged = self._description(args.get("description", ""))
@@ -378,7 +391,7 @@ class Clans:
                                     desc, region, lang, recruit, "description" if flagged else "")
             self._add_member(db, cid, a["id"], "leader")
             # a founder is no new joiner: they may play rated matches once the 72 h lock has passed, like everyone
-            self._audit(db, cid, a["id"], "create", {"name": name, "tag": tag})
+            self._audit(db, cid, a["id"], "create", dict({"name": name, "tag": tag}, **({"staff": True} if staff else {})))
 
     def _insert_clan(self, db, name, tag, colour, emblem, desc, region, lang, recruit, hidden) -> int:
         t = self.now()
@@ -450,10 +463,11 @@ class Clans:
         if not staff and t - c[kind + "_changed"] < CHANGE_DAYS * 86400:
             days = (CHANGE_DAYS * 86400 - (t - c[kind + "_changed"])) // 86400 + 1
             raise self.Error(409, "The clan %s can change again in %d days." % (kind, days))
+        official = staff or self.is_staff(self.acc.account(actor) if actor else None)
         if kind == "name":
-            why, sk = self.name_problem(value, c["id"]), self.skeleton(value)
+            why, sk = self.name_problem(value, c["id"], official), self.skeleton(value)
         else:
-            why, sk = self.tag_problem(value, c["id"]), self.skeleton(value) or value.lower()
+            why, sk = self.tag_problem(value, c["id"], official), self.skeleton(value) or value.lower()
         if why:
             raise self.Error(400, why)
         old_sk = c[kind + "_skel"]

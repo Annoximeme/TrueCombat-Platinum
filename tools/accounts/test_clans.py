@@ -362,6 +362,30 @@ def main():
     except A.ApiError as e:
         check("bot: no account", e.status == 409)
 
+    # ---- staff: an official clan without the player requirements (Gianni, 3 Dec)
+    boss = Player(acc, "Boss", matches=0)
+    acc.store.x("UPDATE keys SET retired=1 WHERE account=?", (boss.id,))                # no linked PC, no matches
+    joe = Player(acc, "Joe", matches=0)
+    check("not staff: requirements apply", err(joe.do("create", name="Joe Squad", tag="JOE"), 409))
+    acc.cfg["team"] = {boss.acc.account(boss.id)["discord_id"]: "Founder"}
+    check("staff are told they may start one", boss.do("view").get("canCreate") is True)
+    r = boss.do("create", name="Team Terminus", tag="TT", recruit="invite")
+    check("staff start a clan with no PC, no matches and a reserved name and tag", "error" not in r and boss.do("view")["clan"]["tag"] == "TT")
+    tt = acc.store.one("SELECT id FROM cl_clans WHERE tag='TT'")["id"]
+    check("the staff creation is in the audit log",
+          json.loads(acc.store.one("SELECT detail FROM cl_audit WHERE clan=? AND action='create'", (tt,))["detail"]).get("staff") is True)
+    boss.do("leave")
+    clock.t += 1
+    check("abusive names are still refused for staff", err(boss.do("create", name="Hitler Youth", tag="HY"), 400))
+    check("no 30-day wait for staff", "error" not in boss.do("create", name="Terminus Staff", tag="TTS"))
+    check("a player who is not staff cannot use the reserved words", err(Player(acc, "Boss2").do("create", name="Terminus Two", tag="TT2"), 400))
+    acc.cfg["team"] = {}
+    acc.cfg["clans"]["staff"] = [acc.account(joe.id)["discord_id"]]
+    check("clans.staff in the config also counts", "error" not in joe.do("create", name="TT Officials", tag="TTO"))
+    acc.cfg["clans"]["staff"] = []
+    other = Player(acc, "Other")
+    check("players still cannot take the reserved words", err(other.do("create", name="Terminus Fans", tag="TTF"), 400))
+
     # ---- HTTP
     srv = ThreadingHTTPServer(("127.0.0.1", 0), A.make_handler(acc))
     threading.Thread(target=srv.serve_forever, daemon=True).start()
