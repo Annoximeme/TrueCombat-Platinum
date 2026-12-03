@@ -21,7 +21,7 @@
 <meta name="twitter:image" content="https://truecombat.eu/img/og-devlog-the-road-ahead.jpg">
 <meta property="article:published_time" content="2026-11-11">
 <meta property="article:section" content="Roadmap">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"The road ahead, in full","description":"The next two updates are planned, and so is the work behind them. A rebuilt movement core, a match record that powers replays and coaching, bots that have to look and listen like you do, pickup games on Discord and more. This is the long version, with how each piece works and why we are building it this way.","datePublished":"2026-11-11","dateModified":"2026-11-11","inLanguage":"en","articleSection":"Roadmap","timeRequired":"PT17M","image":"https://truecombat.eu/img/og-devlog-the-road-ahead.jpg","mainEntityOfPage":"https://truecombat.eu/devlog-the-road-ahead","author":{"@type":"Organization","name":"Team Terminus","url":"https://truecombat.eu/studio"},"publisher":{"@type":"Organization","name":"Team Terminus","logo":{"@type":"ImageObject","url":"https://truecombat.eu/img/team-terminus.webp"}}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"The road ahead, in full","description":"The next two updates are planned, and so is the work behind them. A rebuilt movement core, a match record that powers replays and coaching, bots that have to look and listen like you do, pickup games on Discord and more. Here's how each piece works and why we are building it this way.","datePublished":"2026-11-11","dateModified":"2026-11-11","inLanguage":"en","articleSection":"Roadmap","timeRequired":"PT17M","image":"https://truecombat.eu/img/og-devlog-the-road-ahead.jpg","mainEntityOfPage":"https://truecombat.eu/devlog-the-road-ahead","author":{"@type":"Organization","name":"Team Terminus","url":"https://truecombat.eu/studio"},"publisher":{"@type":"Organization","name":"Team Terminus","logo":{"@type":"ImageObject","url":"https://truecombat.eu/img/team-terminus.webp"}}}</script>
 <!--alt-->
 <link rel="preload" href="fonts/ibm-plex-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/saira-condensed-700-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -87,7 +87,7 @@
       <a class="back" href="devlog">All devlog posts</a>
       <p class="post-meta"><span class="tag">Roadmap</span><time datetime="2026-11-11">11 Nov 2026</time><span>17 min read</span><span>Team Terminus</span><span class="post-stat" data-post-stat="the-road-ahead" hidden></span><span class="post-cmts" data-post-cmts="the-road-ahead" hidden></span></p>
       <h1>The road ahead, in full</h1>
-      <p class="lede">The next two updates are planned, and so is the work behind them. A rebuilt movement core, a match record that powers replays and coaching, bots that have to look and listen like you do, pickup games on Discord and more. This is the long version, with how each piece works and why we are building it this way.</p>
+      <p class="lede">The next two updates are planned, and so is the work behind them. A rebuilt movement core, a match record that powers replays and coaching, bots that have to look and listen like you do, pickup games on Discord and more. Here&#x27;s how each piece works and why we are building it this way.</p>
     </div>
   </header>
   <div class="band">
@@ -109,31 +109,31 @@
         </ol>
       </nav>
       <div class="prose">
-<p>Two days ago we published <a href="devlog-whats-next">What we are working on next</a> and <a href="devlog-playtest-fixes">What the playtests told us</a>. Since then the plan has gone from a list to an order of work: we know what goes into the next update, what goes into the one after it, and what the larger projects behind them look like.</p>
-<p>This post is the long version. It does not repeat the two earlier lists. It explains how the main pieces work, because several of them are things a game of this age was never designed to do, and a bullet point does not do them justice. It is a long read, so use the contents list to jump to what interests you.</p>
+<p>Two days ago we published <a href="devlog-whats-next">What we're working on next</a> and <a href="devlog-playtest-fixes">What the playtests told us</a>. Since then the plan has gone from a list to an order of work: we know what goes into the next update, what goes into the one after it, and what the larger projects behind them look like.</p>
+<p>This post doesn't repeat those lists. It explains how the main pieces work, because several of them are things a game of this age was never built to do. Use the contents list to jump to what interests you.</p>
 <div class="callout"><p>Nothing in this post has a date. An update ships when every part of it passes the full test run on the game, the server, both renderers and the launcher. Where something depends on a party outside our team, we say so.</p></div>
 <h2 id="how-the-work-is-organised">How the work is organised</h2>
 <p>There are two updates in the plan, and they are deliberately different in character.</p>
-<p><strong>Update 0.35</strong> is about how the game plays. It carries the core fixes from the playtests, and the first of the new features that do not need any collected data to work.</p>
+<p><strong>Update 0.35</strong> is about how the game plays. It carries the core fixes from the playtests, and the first of the new features that don't need any collected data to work.</p>
 <p><strong>Update 0.36</strong> is about bots, maps and the warm-up, plus the features that read from recorded matches. Those features need real matches to exist first, which is why they come second: the recording starts with 0.35, and 0.36 builds on what it has gathered.</p>
-<p>Inside 0.35 the fixes are built first. If the update has to be cut smaller to get the fixes out sooner, it is the new features that move, never the fixes.</p>
+<p>Inside 0.35 the fixes are built first. If the update has to be cut smaller to get the fixes out sooner, it's the new features that move, never the fixes.</p>
 <h2 id="update-0-35-what-the-investigation-found">Update 0.35: what the investigation found</h2>
 <p>When we went through the playtest reports line by line in the source, one finding explained more than any other.</p>
-<p>Platinum's game code is not the original TC:E code with changes on top. It is a new, native implementation, written to behave like the original. That is what makes the DirectX 12 renderer, the lag compensation and the bots possible at all. It also means that some things players reported as bugs are not broken features. They are features that have not been rebuilt yet, or that were rebuilt as a first approximation and never replaced.</p>
+<p>Platinum's game code isn't the original TC:E code with changes on top. It's a new, native implementation, written to behave like the original. That's what makes the DirectX 12 renderer, the lag compensation and the bots possible at all. It also means that some things players reported as bugs aren't broken features. They are features that have not been rebuilt yet, or that were rebuilt as a first approximation and never replaced.</p>
 <h3>Movement has one root cause</h3>
 <p>Jump distance, crouch speed, ladder speed, footsteps and head bob were reported as separate problems. They are one problem. The part of the code that moves a player through the world each frame, applying friction, acceleration, steps and slopes, is still the provisional version from early development. Everything that depends on your speed inherits its small errors: when a footstep plays, how much the view bobs, how far a jump carries.</p>
 <p>We also found a specific fault in the jump itself. A jump taken while moving loses a large part of its height compared with a standing jump, which is the reason the container jump on Delta is currently impossible.</p>
-<p>So we are not going to tune these numbers one by one. The provisional movement core is being replaced with a faithful one, and then each value is measured against the original game: jump height, jump length while running and sprinting, crouch and crouch-walk speeds, ladder speed, how high a ledge you can climb. We have a test rig that runs the same inputs through the original and through Platinum and compares the results, so "feels right" becomes a number we can check after every change.</p>
+<p>So we aren't going to tune these numbers one by one. The provisional movement core is being replaced with a faithful one, and then each value is measured against the original game: jump height, jump length while running and sprinting, crouch and crouch-walk speeds, ladder speed, how high a ledge you can climb. We've a test rig that runs the same inputs through the original and through Platinum and compares the results, so "feels right" becomes a number we can check after every change.</p>
 <p>Weapon accuracy depends on this too. The accuracy penalty for moving is calculated from your speed, so every weapon gets re-checked once the new movement is in.</p>
 <h3>Gunplay, measured</h3>
-<p>For hits at range and shots landing off the aim point, we are building a firing range that runs by itself: fixed targets at 10, 25, 50 and 100 metres, every weapon in the roster, aimed and from the hip, on a perfect connection and on a delayed one. It records where each round lands relative to the crosshair and compares it with the original. Whatever that data shows is what gets fixed, across the whole roster and not only the weapons that were named in reports.</p>
+<p>For hits at range and shots landing off the aim point, we're building a firing range that runs by itself: fixed targets at 10, 25, 50 and 100 metres, every weapon in the roster, aimed and from the hip, on a perfect connection and on a delayed one. It records where each round lands relative to the crosshair and compares it with the original. Whatever that data shows is what gets fixed, across the whole roster and not only the weapons that were named in reports.</p>
 <p>The same pass covers damage per body region for every weapon, the pace of the bolt-action rifle, and weapon sounds, including the sounds you hear while spectating.</p>
-<h3>Causes we have already confirmed</h3>
+<h3>Causes we've already confirmed</h3>
 <ul>
   <li><strong>A grenade throw firing your gun.</strong> After your last grenade the game switched straight back to your weapon without the normal switch delay, so a mouse button that was still held down fired immediately. The fix adds the delay and requires a fresh trigger pull.</li>
   <li><strong>Suppressors.</strong> A suppressor can be selected in the Deployment Menu, but nothing in the firing or sound code reads it yet. It will get a suppressed sound, no muzzle flash, and a shorter distance at which bots can hear it.</li>
   <li><strong>Grenade cooking.</strong> Grenades are currently thrown the moment you press the button. The original behaviour returns: hold to prime, release to throw, with the fuse running while you hold.</li>
-  <li><strong>Your team between maps.</strong> The game did not remember which team you were on when the map changed. It will, and it will also keep your team and score if you drop out and rejoin within a few minutes.</li>
+  <li><strong>Your team between maps.</strong> The game didn't remember which team you were on when the map changed. It will, and it will also keep your team and score if you drop out and rejoin within a few minutes.</li>
 </ul>
 <h3>Everything else in the 0.35 fix batch</h3>
 <ul>
@@ -144,7 +144,7 @@
   <li>Coloured player names that survive a restart and display the same everywhere.</li>
   <li>Key binding for extra mouse buttons, and toggle options for walk and sprint.</li>
   <li>An Options page in the Esc menu: mouse and aim sensitivity with typed values, field of view, audio volumes and HUD options, all applied live.</li>
-  <li>A hit marker setting. It is a player choice on Unranked and always off on Ranked.</li>
+  <li>A hit marker setting. It's a player choice on Unranked and always off on Ranked.</li>
   <li>A longer, adjustable kill feed with names in team colour.</li>
   <li>Doors that follow each map's own settings as in the original, with an on-screen prompt.</li>
   <li>Flashbangs that blind and deafen bots for as long as they would a player.</li>
@@ -155,14 +155,14 @@
 <p>Press F12, or pick "Report a bug" in the Esc menu, and a text box opens. No console, no command to remember. The report is sent with what we need to reproduce it: the map, your position, the server, the build, the renderer, a screenshot and the last lines of the game log. Details about your hardware are included only if you leave the tick box on, and you can see exactly what is sent.</p>
 <p>We want this in 0.35 for a selfish reason: the next round of playtest feedback should arrive through it, with a position and a screenshot attached to every report.</p>
 <h2 id="the-match-record">The match record</h2>
-<p>This is the piece most of the new features stand on, so it is worth explaining properly.</p>
-<p>From 0.35, the official servers write down what happens in each match: every kill, every point of damage, every objective, the start and end of each round, and where each player is, sampled several times a second. It is a compact log of gameplay, a few hundred kilobytes per match, kept for a limited time and then deleted. It records what happens in the match and nothing about you outside it.</p>
-<p>Older games treated a match as something that is over when the scoreboard closes. With a record like this, a match becomes something you can study afterwards. One recording feeds many features:</p>
+<p>This is the piece most of the new features stand on, so it's worth explaining properly.</p>
+<p>From 0.35, the official servers write down what happens in each match: every kill, every point of damage, every objective, the start and end of each round, and where each player is, sampled several times a second. It's a compact log of gameplay, a few hundred kilobytes per match, kept for a limited time and then deleted. It records what happens in the match and nothing about you outside it.</p>
+<p>Older games treated a match as something that's over when the scoreboard closes. With a record like this, a match becomes something you can study afterwards. One recording feeds many features:</p>
 <ul>
   <li><strong>2D replays.</strong> Watch any match from above on the map layout, round by round, with a timeline and the kill feed.</li>
   <li><strong>Automatic highlights.</strong> The server recognises an ace, a clutch, several kills within seconds or a defuse with almost no time left, and picks out the best moments.</li>
   <li><strong>Heatmaps.</strong> Where fights happen and where players die on each map, per team and mode.</li>
-  <li><strong>A public balance view.</strong> How each weapon performs over time: time to kill, headshot rate, how often it is picked. Balance changes can then be argued from data everyone can see.</li>
+  <li><strong>A public balance view.</strong> How each weapon performs over time: time to kill, headshot rate, how often it's picked. Balance changes can then be argued from data everyone can see.</li>
   <li><strong>A post-match coach.</strong> A few numbers from your last match and one practical tip, such as the area where you died most and whether it was from the front or the flank. The tips are written by us, one by one. No generated text.</li>
   <li><strong>Weekly contracts and seasons.</strong> Small weekly challenges and an eight-week season with its own leaderboard. Nothing to buy and nothing that affects gameplay.</li>
   <li><strong>Bots that learn.</strong> More on that below.</li>
@@ -174,11 +174,11 @@
 <p>Aim at something, press the ping key, and your team sees a marker in the world and a line in chat with the area name, such as "[Market] Enemy spotted". A double tap means "enemy here", and a small wheel offers the rest: need help, going here, defending, bomb or flag.</p>
 <p>Two details matter. First, the server checks that you can actually see an enemy before it accepts an enemy ping, so pings can never be used to reveal someone through a wall, on Ranked or anywhere else. Second, most of the original maps carry no area names at all, so we work them out from the map's layout and name them by hand, starting with Village.</p>
 <h3>Bots that adapt to the server</h3>
-<p>On Unranked, the server compares every minute how the human players are doing against the bots, and nudges the bots' aim and reaction time slightly up or down. The steps are small and smoothed, so you should never notice it happening. You should only notice that a server of newcomers is not being farmed and a server of veterans is not bored. Ranked has no bots, so none of this applies there.</p>
+<p>On Unranked, the server compares every minute how the human players are doing against the bots, and nudges the bots' aim and reaction time slightly up or down. The steps are small and smoothed, so you should never notice it happening. You should only notice that a server of newcomers isn't being farmed and a server of veterans isn't bored. Ranked has no bots, so none of this applies there.</p>
 <h3>When people play</h3>
 <p>The servers already know how many players are online. They will start keeping that history and turn it into a "busiest times" chart on the website. The launcher and Discord get an optional notification: tell it a number, and it lets you know when that many players are on. For a small community, knowing when to show up is half of having a full server.</p>
 <h2 id="bots-rebuilt-from-the-senses-up">Bots, rebuilt from the senses up</h2>
-<p>Platinum's bots can move, shoot, play the objective and work in pairs. The playtests were clear about what they cannot do: they take the same routes, they rarely aim down sights, they lean at the wrong moments, and their reactions swing between slow and instant. We could patch those four things. Instead we have designed a new bot brain in four layers, and the first layer is being built now for 0.36.</p>
+<p>Platinum's bots can move, shoot, play the objective and work in pairs. The playtests were clear about what they can't do: they take the same routes, they rarely aim down sights, they lean at the wrong moments, and their reactions swing between slow and instant. We could patch those four things. Instead we've designed a new bot brain in four layers, and the first layer is being built now for 0.36.</p>
 <h3>1. A bot that understands the map</h3>
 <p>The original maps contain no information for bots. Platinum already works out where a bot can walk. The next step is working out what a place <em>means</em>.</p>
 <p>When a map loads, the game divides it into a few hundred small areas and calculates which areas can see which. From that one table a great deal follows without anyone marking up a map by hand:</p>
@@ -186,24 +186,24 @@
   <li><strong>Exposure.</strong> An area that many others can see is dangerous to stand in. An area few can see is a place to hold.</li>
   <li><strong>Cover.</strong> For each spot, which directions are protected, and whether you have to crouch for it.</li>
   <li><strong>Chokepoints.</strong> The areas every route between a spawn and an objective has to pass through.</li>
-  <li><strong>Corners.</strong> The places where one step sideways suddenly reveals a lot of the map. These are where a player slows down, raises the sights and leans, so that is where bots will do it too: aiming at head height at the edge before they come round it, and leaning out toward the open side when they hold it.</li>
+  <li><strong>Corners.</strong> The places where one step sideways suddenly reveals a lot of the map. These are where a player slows down, raises the sights and leans, so that's where bots will do it too: aiming at head height at the edge before they come round it, and leaning out toward the open side when they hold it.</li>
   <li><strong>Lanes.</strong> Up to four clearly different routes between each spawn and each objective. Bots are spread over the lanes at the start of a round, with a limit per lane, so they stop arriving at the same door in one group. Narrow doorways get a queue instead of a traffic jam.</li>
 </ul>
-<p>Because it is calculated from the geometry, it works on every map, including community maps we have never seen.</p>
+<p>Because it's calculated from the geometry, it works on every map, including community maps we've never seen.</p>
 <h3>2. A bot that has to look and listen</h3>
 <p>This is the layer that changes how bots feel most.</p>
-<p>Today, a bot becomes aware of you the moment nothing stands between you. That is why their reactions feel unfair one moment and blind the next. In the new design a bot perceives the world roughly the way you do:</p>
+<p>Today, a bot becomes aware of you the moment nothing stands between you. That's why their reactions feel unfair one moment and blind the next. In the new design a bot perceives the world roughly the way you do:</p>
 <ul>
-  <li><strong>Noticing takes time.</strong> Awareness builds up. Fast if you are close, in front of the bot and in the open. Slowly if you are far away, at the edge of its view, standing still or in shadow. A bot can fail to notice you, and you can see it happen.</li>
-  <li><strong>Hearing.</strong> Footsteps, reloads and doors tell a bot roughly where something is, not exactly where. Walking quietly becomes a real tactic against bots, as it is against people.</li>
+  <li><strong>Noticing takes time.</strong> Awareness builds up. Fast if you're close, in front of the bot and in the open. Slowly if you're far away, at the edge of its view, standing still or in shadow. A bot can fail to notice you, and you can see it happen.</li>
+  <li><strong>Hearing.</strong> Footsteps, reloads and doors tell a bot roughly where something is, not exactly where. Walking quietly becomes a real tactic against bots, as it's against people.</li>
   <li><strong>Belief, not knowledge.</strong> Each team of bots keeps a shared picture of where the enemy <em>might</em> be, built only from what its members have seen and heard. It fades and spreads with time. A bot checks the corner where it last saw you, not the corner where you really are.</li>
-  <li><strong>Decisions by weighing options.</strong> Instead of a fixed script, a bot scores a small set of actions, such as push, hold, flank, fall back, support a teammate or go for the objective, against the situation it believes it is in.</li>
+  <li><strong>Decisions by weighing options.</strong> Instead of a fixed script, a bot scores a small set of actions, such as push, hold, flank, fall back, support a teammate or go for the objective, against the situation it believes it's in.</li>
   <li><strong>Personalities.</strong> Each bot name gets its own temperament: patient or aggressive, a preferred range, how readily it takes a risk. The same name will play recognisably the same way from match to match.</li>
   <li><strong>Nerves.</strong> A bot left alone against three plays differently from a bot on a winning team, and bots make the occasional believable mistake.</li>
 </ul>
 <h3>3. A team that makes a plan</h3>
-<p>At the start of a round a team of bots picks a plan from a small playbook: which lanes to take, who holds and who pushes. The team keeps track of which plans have worked on this map against these opponents and gradually favours them, while still trying the others now and then so it does not become predictable.</p>
-<p>Bots will call out what they see through the same voice commands and pings players use, with area names, and react to calls from teammates. That works in both directions: you will be able to give a bot a simple order, such as follow me or hold here.</p>
+<p>At the start of a round a team of bots picks a plan from a small playbook: which lanes to take, who holds and who pushes. The team keeps track of which plans have worked on this map against these opponents and gradually favours them, while still trying the others now and then so it doesn't become predictable.</p>
+<p>Bots will call out what they see through the same voice commands and pings players use, with area names, and react to calls from teammates. That works in both directions: you'll be able to give a bot a simple order, such as follow me or hold here.</p>
 <h3>4. Bots that learn from real matches</h3>
 <p>This is where the match record comes back in. Once enough matches have been recorded on a map, bots can start to use them:</p>
 <ul>
@@ -211,11 +211,11 @@
   <li><strong>Positions and timing.</strong> Where players tend to hold, and how long after the start of a round fights usually break out in each area.</li>
   <li><strong>Aim.</strong> How a human hand really moves a crosshair onto a target: the speed, the overshoot, the settling. Bot aim is shaped to follow those curves instead of an invented formula.</li>
 </ul>
-<p>We are also designing an optional mode for later in which a bot can play in the style of a specific player who has agreed to it.</p>
-<p>There is no chatbot inside any of this. A bot's decisions are made by game logic that runs on the server and can be tested and measured, not by a language model.</p>
-<h3>How we will know it worked</h3>
-<p>Every bot change is already tested by running full matches on all six maps, old version against new, and comparing the numbers. For this work we are adding a measure of how human the bots look: how often they use the sights, how many different routes a team takes per round, how their reaction times are distributed.</p>
-<p>And once the later layers are in, we want to run an announced test night on the official servers where players guess who in the match was a bot. If you cannot tell, we are done.</p>
+<p>We're also designing an optional mode for later in which a bot can play in the style of a specific player who has agreed to it.</p>
+<p>There's no chatbot inside any of this. A bot's decisions are made by game logic that runs on the server and can be tested and measured, not by a language model.</p>
+<h3>How we'll know it worked</h3>
+<p>Every bot change is already tested by running full matches on all six maps, old version against new, and comparing the numbers. For this work we're adding a measure of how human the bots look: how often they use the sights, how many different routes a team takes per round, how their reaction times are distributed.</p>
+<p>And once the later layers are in, we want to run an announced test night on the official servers where players guess who in the match was a bot. If you can't tell, we're done.</p>
 <p>The first layer, map understanding with corners and lanes, is in development for 0.36. The other three follow one at a time, each after the one before it has proven itself.</p>
 <h2 id="online-play-and-launcher-1-5-0">Online play and launcher 1.5.0</h2>
 <p>This work is built and has been brought up to date with the current version. What it still needs is its test with real players on real connections, and it joins an update once it has passed.</p>
@@ -225,10 +225,10 @@
   <li><strong>IPv6.</strong> The launcher, the game, the server list and the dedicated server all handle IPv6 addresses. For players whose provider no longer gives them a full IPv4 address, that can be the difference between being able to host and not.</li>
   <li><strong>A Verified tag.</strong> Community servers that run the official build are marked in the server browser and on the website.</li>
   <li><strong>Hover tips.</strong> The launcher explains its own options: hold the pointer over a graphics setting and it tells you what it does and what it costs.</li>
-  <li><strong>Fairer Ranked.</strong> A ping limit on Official #1, timed bans that apply across the official servers, and a full rating loss for quitting a team match you are losing.</li>
+  <li><strong>Fairer Ranked.</strong> A ping limit on Official #1, timed bans that apply across the official servers, and a full rating loss for quitting a team match you're losing.</li>
 </ul>
 <h2 id="discord-pickup-games-and-reports">Discord: pickup games and reports</h2>
-<p>Our own Discord bot is built and tested. It is not switched on yet, because that step involves the live servers and waits for its own go-ahead.</p>
+<p>Our own Discord bot is built and tested. It isn't switched on yet, because that step involves the live servers and waits for its own go-ahead.</p>
 <ul>
   <li><strong>Pickup games.</strong> Press Join queue. When two full teams are waiting, everyone gets a 60-second ready check. The bot then balances the teams on skill rating by trying every possible split, claims a free match server, sets a fresh password, turns on competitive match mode and sends each player a join link that lands them on the right team. When the match ends it posts the result with each player's rating change and starts the next group. For a community our size, this is matchmaking that works with twelve people online.</li>
   <li><strong>Reports with evidence.</strong> An in-game <code>/report</code> reaches the staff channel with the reported player's stats for that map and a pointer to the exact minute in the server's own recording of the match. A person always makes the decision.</li>
@@ -236,18 +236,18 @@
   <li><strong>Live server cards, events and playtests.</strong> A card per official server that updates every minute, and event sign-ups with reminders in your own time zone.</li>
 </ul>
 <h2 id="easy-anti-cheat">Easy Anti-Cheat</h2>
-<p>The Easy Anti-Cheat integration is in the engine and switched off. One check remains: a real client confirmed as protected when it is started through the real anti-cheat launcher. We will not announce it on the strength of a build that only looks right. It ships when that check passes, and it will get its own post explaining what it does and does not see on your PC.</p>
+<p>The Easy Anti-Cheat integration is in the engine and switched off. One check remains: a real client confirmed as protected when it's started through the real anti-cheat launcher. We will not announce it on the strength of a build that only looks right. It ships when that check passes, and it will get its own post explaining what it does and doesn't see on your PC.</p>
 <h2 id="dlss-5">DLSS 5</h2>
 <p>We get asked about this, so here is the honest state of it.</p>
-<p>Platinum already supports DLSS upscaling, DLAA, Frame Generation and Reflex. DLSS 5 is a different kind of technology: instead of sharpening or adding frames, it re-lights and refines the finished image. On a game with lighting from this era, that is potentially the largest visual step available.</p>
+<p>Platinum already supports DLSS upscaling, DLAA, Frame Generation and Reflex. DLSS 5 is a different kind of technology: instead of sharpening or adding frames, it re-lights and refines the finished image. On a game with lighting from this era, that's potentially the largest visual step available.</p>
 <p>Our plan is to build it into the DirectX 12 renderer as a proper, native feature. The renderer already produces the motion and depth information this kind of technique needs, so nothing has to be bolted on from outside the game.</p>
 <p>Three things are decided:</p>
 <ul>
   <li>It will be <strong>optional and off by default</strong>.</li>
   <li>It will be <strong>off on Ranked</strong>, and enemy players are excluded from the effect everywhere. A technique that repaints the image must never change how visible an opponent is.</li>
-  <li>It will only ship with <strong>software NVIDIA has released for developers to distribute</strong>. That is not yet available for a project like ours, and the timing is not in our hands.</li>
+  <li>It will only ship with <strong>software NVIDIA has released for developers to distribute</strong>. That isn't yet available for a project like ours, and the timing isn't in our hands.</li>
 </ul>
-<p>So: planned, researched, and not available. It also needs a graphics card that supports it. We will not put a date on something that depends on a release we do not control.</p>
+<p>So: planned, researched, and not available. It also needs a graphics card that supports it. We will not put a date on something that depends on a release we don't control.</p>
 <h2 id="after-that">After that</h2>
 <p>Further out, each with its own decision still to be made: more maps from TC:E's history, additional weapons and player skins from other TrueCombat releases, custom maps on community servers with a safe way to download them, and friends and parties in the launcher.</p>
 <h2 id="what-you-can-do">What you can do</h2>

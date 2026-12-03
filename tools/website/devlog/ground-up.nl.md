@@ -10,13 +10,13 @@ updated: 2026-12-02
 ---
 ![Key art voor update 0.40.0: Ground Up](img/devlog/ground-up-teaser.webp "Update 0.40.0: Ground Up. Village, Ultra-preset, DirectX 12.")
 
-Toen we 0.40.0 begonnen te plannen, was de opdracht kort: maak er een mijlpaal van. Geen patch met een lange lijst eraan, maar een update die verandert hoe TrueCombat: Platinum eruitziet, klinkt en aanvoelt, van het moment dat je de launcher opent tot de laatste ronde van een match.
+Toen we 0.40.0 begonnen te plannen, was de opdracht kort: maak er een mijlpaal van, een update die verandert hoe TrueCombat: Platinum eruitziet, klinkt en aanvoelt, van het moment dat je de launcher opent tot de laatste ronde van een match.
 
 Dat betekende dat we bijna alles moesten aanpakken. Elk menu is opnieuw ontworpen. Achter de belichting zit een nieuwe generatie effecten. De soldaten, de maps en de geluiden zijn geremasterd, en voor het eerst kies je zelf of je met die nieuwe laag speelt of met het spel zoals het er twintig jaar geleden uitzag. Season 1 komt eraan, zodat elke match iets krijgt om naartoe te spelen. Locatiepings geven elk team een stem, ook zonder microfoon. En close quarters combat, dat twee updates lang achter een experimentele schakelaar zat, wordt een vast onderdeel van het spel.
 
 Laat in de ontwikkeling lazen we ook een ronde feedback van de community over richten, terugslag en sniperen, en besloten we dat die verbeteringen niet tot een volgende release konden wachten. Ook die zitten in 0.40.0.
 
-0.40.0 zit nu in de laatste testfase en komt binnenkort. Dit is de lange versie, met alles wat we veranderd hebben en waarom, zodat je alles kunt lezen voor je speelt.
+0.40.0 zit nu in de laatste testfase en komt binnenkort. Hier lees je alles wat we veranderd hebben en waarom, zodat je weet wat je te wachten staat voor je speelt.
 
 ## Een interface gemaakt voor dit spel
 
@@ -198,10 +198,10 @@ Het spellogo is het originele logo van TrueCombat: Platinum, nu in hoge resoluti
 
 Officiële servers gebruiken nu aan het einde van elke match een mapstemming van 20 seconden, zodat de volgende map snel gekozen wordt, door de spelers op de server.
 
-We hebben onze beveiligingsmaatregelen aangescherpt en uitgebreid.
+Elk nieuw bestand in deze update, ook de Remastered- en Classic-pakketten, valt onder de bestandscontroles van het spel.
 
 ## Wat volgt
 
 0.40.0 is een mijlpaal, geen eindstreep. Met de nieuwe interface, de nieuwe renderer en de remaster-schakelaar op hun plaats kunnen de volgende updates voortbouwen op een veel sterkere basis. Zoals altijd staan in de patch notes op Discord alle wijzigingen, en we lezen elke melding.
 
-Bedankt om te spelen, voor elke bugmelding en voor alle feedback die deze update mee vormgaf. Tot op het front.
+Bedankt voor elke bugmelding en alle feedback die deze update mee vormgaf. Tot op het front.

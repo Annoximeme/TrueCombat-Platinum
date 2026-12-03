@@ -1,0 +1,53 @@
+name: Release copy
+
+# One-off: copies every published release, byte for byte, into the new releases-only
+# repository (tools/release/copy_releases.py). Safe to run again: finished releases are
+# skipped. Needs the repository secret RELEASES_TOKEN (fine-grained token with
+# Contents read and write on the destination only). Never changes this repository's releases.
+on:
+  workflow_dispatch:
+    inputs:
+      dst:
+        description: "Destination repository"
+        required: true
+        default: "Annoximeme/TrueCombat-Platinum-Releases"
+      tags:
+        description: "Only these tags, space separated (empty = all published)"
+        required: false
+        default: ""
+      check_only:
+        description: "Compare only, change nothing"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-copy
+  cancel-in-progress: false
+
+jobs:
+  copy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: tools/release
+      - name: Copy releases
+        env:
+          SRC_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          DST_TOKEN: ${{ secrets.RELEASES_TOKEN }}
+          DST: ${{ inputs.dst }}
+          TAGS: ${{ inputs.tags }}
+          CHECK: ${{ inputs.check_only && '--check-only' || '' }}
+        run: |
+          set -euo pipefail
+          [[ "$DST" =~ ^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$ ]] || { echo "::error::bad destination"; exit 1; }
+          args=()
+          for t in $TAGS; do
+            [[ "$t" =~ ^v[0-9A-Za-z._-]+$ ]] || { echo "::error::bad tag $t"; exit 1; }
+            args+=(--tag "$t")
+          done
+          python3 tools/release/copy_releases.py --src "$GITHUB_REPOSITORY" --dst "$DST" $CHECK "${args[@]}"
