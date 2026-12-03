@@ -11,7 +11,7 @@ Optional accounts for TrueCombat: Platinum. Nobody needs one to play. A player w
 `tcp_accounts.py` is the whole service: Python 3.10+ standard library, one SQLite file. Tests: `python3 test_accounts.py`
 (111 checks), `python3 test_accounts_more.py` (102 checks, everything added in 1.1.0), `python3 test_friends.py` and
 `python3 test_comments.py` (102 checks, devlog comments, 1.3.0), `python3 test_clans.py` (95 checks, clans, 1.6.0) and
-`python3 test_logos.py` (97 checks, clan logos, 1.7.0; also needs Pillow and `rsvg-convert`); these need the `cryptography`
+`python3 test_logos.py` (108 checks, clan logos, 1.7.0+; also needs Pillow and `rsvg-convert`); these need the `cryptography`
 package to sign like the launcher, the service itself does not. Passkeys are verified by `tcp_webauthn.py` (standard
 library only: CBOR, P-256 ECDSA and the WebAuthn checks).
 
@@ -314,6 +314,10 @@ Deploy: `install.sh install` (now also copies `tcp_clans.py`; tables are added o
 `"clans": {"enabled": true}` when the website and launcher pages are live. Needs Gianni's typed go.
 
 ## Clan logos (1.7.0)
+
+1.7.1: the image worker no longer sets the setgid bit on its answer folders. The worker unit's `RestrictSUIDSGID=yes`
+refused that call, so every job crashed the worker. The folders inherit setgid and group `tcplogo` from the outbox, and
+`test_logos.py` now runs under the same rule.
 
 `tcp_logos.py` (submissions, review, files), `tcp_logo_doc.py` (the editor document check and the SVG drawn from it),
 `tcp_logo_worker.py` (the image worker, its own service) and `logo-lib-1.json` (every shape, icon, pattern and font
