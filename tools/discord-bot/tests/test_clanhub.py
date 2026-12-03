@@ -33,7 +33,7 @@ def test_clan_card_logo_roster_and_escaping():
     for bad in ("AB" * 32, H[:-1], "../x", None, 7):
         assert clanhub.logo_url(cfg, {"logo": bad}) is None
     hidden = clanhub.clan_card(cfg, {"tag": "NRV", "name": "Clan under review", "showTag": False, "colour": 99})
-    assert hidden.title.startswith("[under review]") and hidden.colour.value == clanhub.COLOURS[0] and not hidden.thumbnail.url
+    assert hidden.title == "Clan under review" and hidden.colour.value == clanhub.COLOURS[0] and not hidden.thumbnail.url
 
 
 def test_closed_teams_take_no_new_players():
@@ -173,3 +173,9 @@ def test_clan_commands_and_migration_against_the_account_service():
     assert out["member_invite"] and "officer" in out["member_invite"].lower()
     assert out["missing"] and "ZZZ" in out["missing"]
     assert "Iron Saints" in out["list"]
+
+
+def test_roster_rows_never_end_bare():
+    e = clanhub.clan_card(make_cfg(), {"tag": "NRV", "name": "", "roster": [{"name": "", "role": "chief"}]})
+    roster = {f.name: f.value for f in e.fields}["Roster"]
+    assert e.title == "[NRV] Clan" and roster == "Member · Member"

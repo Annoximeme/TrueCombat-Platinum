@@ -51,8 +51,9 @@ def clan_url(cfg, tag: str) -> str:
 def clan_card(cfg, c: dict, mine: bool = False) -> discord.Embed:
     """A clan as the website shows it: logo, tag in the clan colour, region, recruiting, members, roster."""
     colour = c.get("colour") if isinstance(c.get("colour"), int) and 0 <= c.get("colour") < len(COLOURS) else 0
-    tag = safe(c.get("tag"), 5) if c.get("showTag", True) else "under review"
-    e = discord.Embed(title="[%s] %s" % (tag, safe(c.get("name"), 24)), colour=COLOURS[colour], url=clan_url(cfg, c.get("tag", "")))
+    name = safe(c.get("name"), 24) or "Clan"
+    title = "[%s] %s" % (safe(c.get("tag"), 5), name) if c.get("showTag", True) else name   # a tag under review is not shown
+    e = discord.Embed(title=title, colour=COLOURS[colour], url=clan_url(cfg, c.get("tag", "")))
     if c.get("description"):
         e.description = safe(c["description"], 300)
     roster = c.get("roster") or []
@@ -68,7 +69,7 @@ def clan_card(cfg, c: dict, mine: bool = False) -> discord.Embed:
         e.add_field(name="Status", value="Under review by our team")
     if roster:
         shown = roster[:20]
-        lines = ["%s · %s" % (safe(m.get("name")), ROLES.get(m.get("role"), "")) for m in shown]
+        lines = ["%s · %s" % (safe(m.get("name")) or "Member", ROLES.get(m.get("role"), "Member")) for m in shown]
         if members > len(shown):
             lines.append("and %d more on [truecombat.eu](%s)" % (members - len(shown), clan_url(cfg, c.get("tag", ""))))
         e.add_field(name="Roster", value="\n".join(lines)[:1024], inline=False)
@@ -216,7 +217,7 @@ class ClanHub(commands.Cog):
         await interaction.response.defer(ephemeral=True)
         tag = self._tag(tag)
         await self._act(interaction.user.id, "apply", {"clan": tag, "note": note})
-        text = "The officers of **[%s]** see it on the website and in the launcher." % md(tag)
+        text = "Your application to **[%s]** is with its officers. They answer on the website or in the launcher." % md(tag)
         await interaction.followup.send(embed=embeds.notice("Application sent", text, embeds.GREEN), ephemeral=True)
 
     @group.command(name="leave", description="Leave your clan")

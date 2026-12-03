@@ -6,6 +6,7 @@ objects, which the tests and the preview command render without Discord.
 from __future__ import annotations
 
 import datetime as dt
+import re
 
 import discord
 
@@ -192,9 +193,29 @@ def match_on(cfg, server: dict, status: dict, humans: int) -> discord.Embed:
 
 
 # ================================================================ stats
+CLAN_ROLES = {"leader": "Leader", "officer": "Officer", "member": "Member", "recruit": "Recruit"}
+
+
+def clan_line(site: str, c: dict | None) -> str:
+    """The clan under a profile's rank: "Clan · TAG Name · Role", linked to the clan page. A tag under
+    review is left out of the text but still finds the page."""
+    if not c or not c.get("name") or not c.get("tag"):
+        return ""
+    tag = re.sub(r"[^A-Za-z0-9]", "", str(c["tag"]))[:5]
+    if not tag:
+        return ""
+    label = T.clean(c["name"], 32)
+    if c.get("showTag") is not False:
+        label = "%s %s" % (tag, label)
+    label = re.sub(r"[\[\]()<>*_`~|\\]", "", label).strip() or tag
+    role = CLAN_ROLES.get(c.get("role") or "", "")
+    return "Clan · [%s](%s/clans?tag=%s)%s" % (label, site, tag, " · " + role if role else "")
+
+
 def profile(cfg, p: dict, member: discord.abc.User | None = None, unlocked: dict | None = None,
-            card: str | None = None) -> discord.Embed:
-    """`card` is the attachment name of the drawn profile card; the stat fields then move into the image."""
+            card: str | None = None, clan: dict | None = None) -> discord.Embed:
+    """`card` is the attachment name of the drawn profile card; the stat fields then move into the image.
+    `clan` is the player's clan from their public account profile, if any."""
     site = cfg.site
     rank = p["rank"]
     tier_colour = next((c for k, _n, _f, c in T.RANK_TIERS if k == T.tier_for_level(rank["level"])), RED)
@@ -209,6 +230,9 @@ def profile(cfg, p: dict, member: discord.abc.User | None = None, unlocked: dict
                                            T.num(rank["xp"]), T.num(rank["xpNext"])))
     else:
         lines.append("`%s`  %s XP · highest rank" % (T.progress_bar(1, 0, 1), T.num(rank["xp"])))
+    cl = clan_line(site, clan)
+    if cl:
+        lines.append(cl)
     e.description = "\n".join(lines)
     if card:
         e.set_image(url="attachment://" + card)

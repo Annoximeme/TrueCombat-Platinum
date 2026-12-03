@@ -236,3 +236,10 @@ def test_release_links_point_to_the_website(cfg, tmp_path):
     no_installer = dict(RELEASE, assets=[])
     d = check(embeds.release_announcement(cfg, no_installer))
     assert "github.com" not in str(d) and cfg.site + "/download" in d["fields"][-1]["value"]
+
+
+def test_profile_embed_carries_the_clan(cfg, stats):
+    p = stats.player(stats.leaderboard()["players"][0]["id"])
+    with_clan = embeds.profile(cfg, p, clan={"tag": "TT", "showTag": True, "name": "Team Terminus", "role": "leader"})
+    assert "Clan · [TT Team Terminus](" in with_clan.description and "· Leader" in with_clan.description
+    assert "Clan ·" not in embeds.profile(cfg, p).description
