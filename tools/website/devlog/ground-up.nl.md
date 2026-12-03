@@ -198,7 +198,7 @@ Het spellogo is het originele logo van TrueCombat: Platinum, nu in hoge resoluti
 
 Officiële servers gebruiken nu aan het einde van elke match een mapstemming van 20 seconden, zodat de volgende map snel gekozen wordt, door de spelers op de server.
 
-We hebben onze beveiligingsmaatregelen aangescherpt en uitgebreid.
+Elk nieuw bestand in deze update, ook de Remastered- en Classic-pakketten, valt onder de bestandscontroles van het spel.
 
 ## Wat volgt
 

@@ -198,7 +198,7 @@ The game logo is the original TrueCombat: Platinum logo, now in high resolution 
 
 Official servers now use a 20-second map vote at the end of each match, so the next map is chosen quickly and by the players on the server.
 
-We've tightened and expanded our security measures.
+Every new file in this update, Remastered and Classic packs included, is covered by the game's file checks.
 
 ## What is next
 

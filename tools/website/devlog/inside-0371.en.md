@@ -60,7 +60,7 @@ More world textures now have specular detail on the Ultra preset for a richer, m
 
 Orange is now available to everyone in the name colour picker. Account holders whose account took a moment to verify sometimes joined as "Player####". That no longer happens: your name is restored as soon as the check completes. Bug reports sent with **F12** now keep your draft until it has actually been sent, so a lost connection no longer costs you what you wrote.
 
-We have also tightened and expanded our security measures.
+The optional HD texture packs are also covered by the game's file checks now: you can play without them, and if you have them, they have to be the official ones.
 
 ## Launcher 2.5
 

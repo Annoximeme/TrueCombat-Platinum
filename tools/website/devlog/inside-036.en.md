@@ -107,7 +107,7 @@ This is the single most useful thing you can do for the game. A report sent at t
 
 ## Security
 
-We've tightened and expanded our security measures in this update. As always, we do not go into detail about how.
+The launcher now strictly checks join links and update files before it uses them, and voice chat only accepts well-formed voice data.
 
 ## Fixes
 
