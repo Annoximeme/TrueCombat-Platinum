@@ -219,3 +219,68 @@ def test_clan_record_is_optional_when_stats_are_away():
     assert asyncio.run(cog._record("OWL"))["tag"] == "OWL"
     Bot.stats = None
     assert asyncio.run(cog._record("OWL")) is None
+
+
+def test_lfc_cards():
+    cfg = make_cfg()
+    e = clanhub.lfc_card(cfg, {"problem": "Make your profile public to list yourself."})
+    assert e.description == "Make your profile public to list yourself." and not e.fields
+    e = clanhub.lfc_card(cfg, {"listing": None, "problem": "", "clans": [{"tag": "OWL", "name": "Night Owls", "score": 91, "recruit": "apply"}]})
+    assert "not listed" in e.description and "account#lfc" in e.description
+    assert {f.name: f.value for f in e.fields}["Clans for you"].startswith("**91%** [[OWL] Night Owls](")
+    li = {"active": True, "expires": 1800000000, "region": "EU", "langs": ["nl", "en"], "slots": ["wd_evening", "we_afternoon", "bogus"],
+          "note": "Calm *player*", "noteHidden": False}
+    e = clanhub.lfc_card(cfg, {"listing": li, "problem": "", "clans": []})
+    f = {x.name: x.value for x in e.fields}
+    assert "<t:1800000000:D>" in e.description and f["Region"] == "Europe" and f["Languages"] == "Dutch, English"
+    assert f["Plays"] == "Weekday evenings, weekend afternoons" and "*player*" not in f["Note"]
+    e = clanhub.lfc_card(cfg, {"listing": dict(li, active=False, noteHidden=True), "problem": ""})
+    assert "/lfc renew" in e.description and "Note" not in {x.name for x in e.fields}
+    b = clanhub.lfc_browse_card(cfg, {"listing": None})
+    assert "leader and officers" in b.description
+    fc = {"tag": "OWL", "invitesLeft": 18, "players": [{"name": "Scout One", "score": 95, "region": "EU", "langs": ["en"], "rating": 1210,
+                                                         "note": "Evenings", "invited": True}]}
+    b = clanhub.lfc_browse_card(cfg, {"forClan": fc})
+    assert b.title == "Suggested players for [OWL]" and "**95%** [Scout One](" in b.description and "player?u=Scout%20One" in b.description
+    assert "rating 1,210" in b.description and "invited" in b.description and "> Evenings" in b.description and "18 invites" in b.footer.text
+    assert "Nobody" in clanhub.lfc_browse_card(cfg, {"forClan": dict(fc, players=[])}).description
+
+
+def test_lfc_commands_call_the_account_service():
+    calls = []
+
+    class Api:
+        ready = True
+
+        async def clan_act(self, uid, action, args):
+            calls.append((uid, action, args))
+            return {"listing": {"active": True, "expires": 1800000000, "region": "EU"}, "problem": ""}
+
+    class Bot:
+        cfg = make_cfg()
+        accounts = Api()
+
+    Bot.cfg["clans"]["enabled"] = True
+    cog = clanhub.ClanHub(Bot())
+
+    class Resp:
+        async def defer(self, **k):
+            pass
+
+    class Follow:
+        def __init__(self):
+            self.sent = []
+
+        async def send(self, **k):
+            self.sent.append(k)
+
+    class Inter:
+        def __init__(self):
+            self.user = types.SimpleNamespace(id=42)
+            self.response = Resp()
+            self.followup = Follow()
+
+    for cmd, want in ((cog.lfc_status, {}), (cog.lfc_renew, {"action": "renew"}), (cog.lfc_end, {"action": "end"}), (cog.lfc_browse, {})):
+        it = Inter()
+        asyncio.run(cmd.callback(cog, it))
+        assert calls[-1] == (42, "lfc", want) and it.followup.sent[0]["ephemeral"] is True

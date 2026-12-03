@@ -12,6 +12,7 @@ import calendar
 import logging
 import re
 import time
+import urllib.parse
 
 import discord
 from discord import app_commands
@@ -134,6 +135,68 @@ def directory_card(cfg, data: dict, q: str = "") -> discord.Embed:
     return e
 
 
+SLOTS = {"wd_afternoon": "weekday afternoons", "wd_evening": "weekday evenings", "wd_late": "weekday late nights",
+         "we_morning": "weekend mornings", "we_afternoon": "weekend afternoons", "we_evening": "weekend evenings"}
+LANGS = {"en": "English", "nl": "Dutch", "de": "German", "fr": "French", "pl": "Polish", "es": "Spanish", "it": "Italian",
+         "pt": "Portuguese", "other": "Other"}
+
+
+def lfc_card(cfg, v: dict) -> discord.Embed:
+    """/lfc: the player's own listing and the 3 best-fitting recruiting clans (accounts 1.8.0)."""
+    li = v.get("listing") if isinstance(v.get("listing"), dict) else None
+    e = discord.Embed(title="Looking for a clan", colour=embeds.RED, url=cfg.site + "/account#lfc")
+    why = safe(v.get("problem"), 120)
+    if why:
+        e.description = why
+        return e
+    if not li:
+        e.description = ("You're not listed. Set up your listing on [truecombat.eu/account](%s/account#lfc): region, languages, "
+                         "when you play (in your own time zone) and a short note. Recruiting clans then see you." % cfg.site)
+    else:
+        until = li.get("expires") if isinstance(li.get("expires"), int) else 0
+        state = ("Listed until <t:%d:D>." % until) if li.get("active") else ("Your listing ran out <t:%d:R>. `/lfc renew` brings it back." % until)
+        e.description = state + " `/lfc end` takes you off the list."
+        e.add_field(name="Region", value=REGIONS.get(li.get("region"), "-"))
+        e.add_field(name="Languages", value=", ".join(LANGS.get(x, "-") for x in (li.get("langs") or [])[:3]) or "-")
+        e.add_field(name="Plays", value=(", ".join(SLOTS.get(x, "") for x in (li.get("slots") or []) if x in SLOTS) or "-").capitalize(), inline=False)
+        if li.get("note") and not li.get("noteHidden"):
+            e.add_field(name="Note", value=safe(li["note"], 140), inline=False)
+    clans = [c for c in (v.get("clans") or []) if isinstance(c, dict)][:3]
+    if clans:
+        e.add_field(name="Clans for you", value="\n".join(
+            "**%d%%** [%s%s](%s) · %s" % (int(c.get("score") or 0), ("[%s] " % safe(c.get("tag"), 5)) if c.get("showTag", True) else "",
+                                         safe(c.get("name"), 24), clan_url(cfg, c.get("tag", "")), RECRUIT.get(c.get("recruit"), ""))
+            for c in clans), inline=False)
+    return e
+
+
+def lfc_browse_card(cfg, v: dict) -> discord.Embed:
+    """/lfc browse: the 10 best listed players for the officer's clan."""
+    fc = v.get("forClan") if isinstance(v.get("forClan"), dict) else None
+    if not fc:
+        return embeds.notice("Suggested players", "Only a clan's leader and officers see suggested players.")
+    tag = safe(fc.get("tag"), 5)
+    e = discord.Embed(title="Suggested players for [%s]" % tag, colour=embeds.RED, url=clan_url(cfg, fc.get("tag", "")))
+    rows = [p for p in (fc.get("players") or []) if isinstance(p, dict)][:10]
+    if not rows:
+        e.description = "Nobody who fits is looking right now."
+        return e
+    lines = []
+    for p in rows:
+        bits = [REGIONS.get(p.get("region"), "-"), ", ".join(LANGS.get(x, "-") for x in (p.get("langs") or [])[:3])]
+        if isinstance(p.get("rating"), int):
+            bits.append("rating %s" % format(p["rating"], ","))
+        line = "**%d%%** [%s](%s/player?u=%s) · %s%s" % (int(p.get("score") or 0), safe(p.get("name"), 24), cfg.site,
+                                                     urllib.parse.quote(str(p.get("name") or "")), " · ".join(bits),
+                                                     " · invited" if p.get("invited") else "")
+        if p.get("note"):
+            line += "\n> " + safe(p["note"], 140)
+        lines.append(line)
+    e.description = "\n".join(lines)[:4000]
+    e.set_footer(text="Invite from the clan page's Recruit tab. %d invites to listed players left today." % int(fc.get("invitesLeft") or 0))
+    return e
+
+
 class ClanHub(commands.Cog):
     def __init__(self, bot):
         self.bot = bot
@@ -178,6 +241,38 @@ class ClanHub(commands.Cog):
         return tag
 
     group = app_commands.Group(name="clan", description="Clans: find one, join one, see yours")
+    lfc = app_commands.Group(name="lfc", description="Looking for a clan: your listing, and suggested players for officers")
+
+    async def _lfc(self, user_id: int, args: dict) -> dict:
+        self._need()
+        try:
+            return await self.api.clan_act(user_id, "lfc", args)
+        except AccountsRefused as e:
+            raise UserFacingError(str(e)) from e
+        except AccountsUnavailable as e:
+            raise UserFacingError("The clan service did not answer. Try again in a minute.") from e
+
+    @lfc.command(name="status", description="Your looking-for-clan listing and the clans that fit you best")
+    async def lfc_status(self, interaction: discord.Interaction):
+        await interaction.response.defer(ephemeral=True)
+        await interaction.followup.send(embed=lfc_card(self.cfg, await self._lfc(interaction.user.id, {})), ephemeral=True)
+
+    @lfc.command(name="renew", description="Keep your listing up for another 30 days")
+    async def lfc_renew(self, interaction: discord.Interaction):
+        await interaction.response.defer(ephemeral=True)
+        await interaction.followup.send(embed=lfc_card(self.cfg, await self._lfc(interaction.user.id, {"action": "renew"})), ephemeral=True)
+
+    @lfc.command(name="end", description="Take yourself off the looking-for-clan list")
+    async def lfc_end(self, interaction: discord.Interaction):
+        await interaction.response.defer(ephemeral=True)
+        await self._lfc(interaction.user.id, {"action": "end"})
+        await interaction.followup.send(embed=embeds.notice("Looking for a clan", "You're off the list. Set it up again any time on "
+                                                            "[truecombat.eu/account](%s/account#lfc)." % self.cfg.site), ephemeral=True)
+
+    @lfc.command(name="browse", description="Suggested players for your clan (leader and officers)")
+    async def lfc_browse(self, interaction: discord.Interaction):
+        await interaction.response.defer(ephemeral=True)
+        await interaction.followup.send(embed=lfc_browse_card(self.cfg, await self._lfc(interaction.user.id, {})), ephemeral=True)
 
     @group.command(name="info", description="A clan's card: logo, roster and how it recruits (yours without a tag)")
     @app_commands.describe(tag="The clan's tag, for example NRV")

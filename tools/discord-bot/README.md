@@ -57,6 +57,7 @@ Everything the bot says is written in `tcpbot/embeds.py` and the module that own
 | `/ask question` · `/appeal` | `/mod raid` · `/mod automod` |
 | `/chat message [server]` (when the bridge allows it) | `/clan migrate [apply]` · move the old teams into clans, once |
 | `/clan info [tag]` · `list` · `invite` · `join` · `apply` · `leave` | |
+| `/lfc status` · `renew` · `end` · `browse` | Looking for a clan (1.7.0, accounts 1.8.0): your listing and the clans that fit; `browse` shows officers the best listed players |
 
 Staff commands are hidden from members by default. Server owners can fine-tune
 who sees what under Server Settings → Integrations.
@@ -221,6 +222,8 @@ as one message with one button to the right page. The bot reports back with `POS
 whose DMs are closed gets nothing for a week, and other Discord errors wait 10 minutes. Removals never say who did it.
 
 `/clan` also shows the clan's record from the stats service (needs stats with accounts 1.8.0): matches together, the last 30 days, the win rate, the average member rating and the 5 most recent results with links to the match pages. Without the stats service the card shows as before.
+
+`/lfc` (looking for a clan): `status` shows your listing and the 3 recruiting clans that fit you best, `renew` keeps it up for another 30 days, `end` takes you off the list, and `browse` shows a clan's leader and officers the 10 best listed players with their fit, region, languages, rating and note. A listing is set up on truecombat.eu/account, because play times need the player's own time zone. Everything is private to the person who asked.
 
 ## Staff portal commands (1.4.0)
 
