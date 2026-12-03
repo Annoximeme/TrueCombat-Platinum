@@ -7,7 +7,7 @@
   "discord": { "client_id": "1569008112407683072" },
   "stats_url": "http://127.0.0.1:8090",
   "comments": { "site_root": "/var/www/truecombat", "words": [] },
-  "clans": { "enabled": false, "min_matches": 10, "max_members": 30 },
+  "clans": { "enabled": false, "min_matches": 10, "max_members": 0 },
   "logos": { "enabled": false, "spool": "/var/lib/tcp-logos", "store": "/var/lib/tcp-accounts/logos",
              "media": "/var/lib/tcp-media/clan", "media_url": "https://media.truecombat.eu/clan/", "lib_dir": "/opt/tcp/accounts" },
   "reserved_dirs": [
