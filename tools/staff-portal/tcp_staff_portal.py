@@ -45,7 +45,7 @@ import urllib.request
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
-VERSION = "1.8.0"
+VERSION = "1.8.1"
 STAFF_KEY_LINK_SECONDS = 600
 HERE = Path(__file__).resolve().parent
 STATIC = HERE / "static"
@@ -2898,6 +2898,8 @@ class Overview:
         out["bans_24h"] = self.store.one("SELECT COUNT(*) n FROM bans WHERE created>?", (t - 86400,))["n"]
         out["bans_active"] = self.store.one("SELECT COUNT(*) n FROM bans WHERE active=1")["n"]
         out["appeals_open"] = self.store.one("SELECT COUNT(*) n FROM appeals WHERE status='open'")["n"]
+        # clan logos waiting on a decision, as the logos loop last counted them (refreshed every minute)
+        out["logos_pending"] = int(self.meta("logos_pending") or 0) if allowed(who, "logos") and self.accounts_token() else 0
         out["schedule"] = self.store.q("SELECT id, server, action, arg, next_at, every_min FROM schedule WHERE active=1 "
                                        "ORDER BY next_at LIMIT 4")
         out["events"] = self.store.q("SELECT server, started, by_name, note FROM events")

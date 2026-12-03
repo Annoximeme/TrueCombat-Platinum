@@ -247,6 +247,8 @@ sends shows anywhere until it is approved here.
 * **Alerts:** a `logos` alert when the number waiting grows, and one reminder per 12 hours while any has waited over
   12 hours; counts only, no pictures or logo words. `"clan_logos": false` in the config turns the check off.
 * **Audit log:** `logo.approve`, `logo.reject`, `logo.lock`, `logo.revoke`, `logo.unlock`, with the clan tag.
+* **1.8.1:** Home lists waiting clan logos under Needs attention; the clan's current logo reads "Live now"; the history
+  dialog has a single Close button.
 
 ## Server settings (1.6.0)
 
