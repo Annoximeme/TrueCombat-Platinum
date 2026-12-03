@@ -331,6 +331,16 @@ staff never review their own clan's logo still holds for every player clan.
 clan page), `showTag` (false while reports hide the tag), `name`, `colour`, `emblem`, `logo` and the player's `role`.
 Before, a hidden tag came back as null and the colour, emblem and logo were missing.
 
+1.8.0: a watchdog for clans and logos (`tcp_health.py`). Every minute it checks the logo worker's heartbeat
+(`outbox/.heartbeat`, and a crash loop: 3 starts in 10 minutes), systemd failure markers (`/var/lib/tcp-alerts`, written by
+`tcp-alert@.service` through `OnFailure=`; `install.sh health`), logos stuck in the inbox or timed out, failures handing
+logos to the review queue, the share of clan requests that end in a 500, the media host, disk space, and logos waiting for
+review over a day. A change of state becomes an event (30 minutes quiet after an alert, a reminder every 6 hours while it
+lasts, one "recovered"). The bot and the staff portal read `GET /internal/health`, `GET /internal/health/events?after=` and
+acknowledge systemd failures with `POST /internal/health/ack`. The watchdog also moves finished logos on every minute, so
+they reach the review queue without anyone opening a page. Config: `"health": {"enabled", "alerts_dir", "media_check",
+"media_url"}`, all optional.
+
 `tcp_logos.py` (submissions, review, files), `tcp_logo_doc.py` (the editor document check and the SVG drawn from it),
 `tcp_logo_worker.py` (the image worker, its own service) and `logo-lib-1.json` (every shape, icon, pattern and font
 outline; built by `tools/logos/build_logo_lib.py`). Off until `logos.enabled` (and `clans.enabled`).

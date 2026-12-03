@@ -320,6 +320,7 @@ class Logos:
                           self.now() - PROCESS_TIMEOUT))
         except OSError as e:                                  # logged: a clan only sees its logo time out
             log.warning("logo collect failed: %s", e)
+            self.collect_errors = getattr(self, "collect_errors", 0) + 1     # 1.8.0: the watchdog counts these
         finally:
             self.collect_lock.release()
         return done
