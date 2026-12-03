@@ -276,6 +276,9 @@ until then). Actions and routes are listed at the top of `tcp_clans.py`.
 * **A clan belongs to accounts.** One clan per account. Starting one needs a linked PC and 10 verified matches
   (`clans.min_matches`), one new clan per 30 days. No limit on members (`clans.max_members` sets one if ever needed); 5 officers, one more per
   10 members past 50.
+* **Staff clans:** Team Terminus (config `team`, or Discord ids in `clans.staff`) start a clan without a linked PC, the
+  match count or the 30-day wait, and may use the reserved words (TT, Terminus, Staff ...) for an official clan. The
+  name filter still applies; the clan's audit log marks the creation as staff.
 * **Name** 3 to 24 characters, **tag** 2 to 5 letters or digits, both matched by look-alike skeleton against live
   clans, the reserved list (built in plus staff additions) and the name filter. Leaders change each once per 90 days;
   a dropped name or tag stays with its clan for 30 days, a disbanded clan's for 30 days.
