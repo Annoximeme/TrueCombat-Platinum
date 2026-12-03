@@ -48,9 +48,9 @@ MAPLIST = ["delta", "northport", "railhouse", "snow", "stadtrand", "village"]
 # written out in full by this script from landing.py (the other pages are hand-edited)
 LANDING = ["download", "faq", "truecombat-elite", "privacy", "banners"]
 PAGES = ["index", "maps", "weapons", "media", "guide", "servers", "leaderboards", "player", "competitive", "news", "devlog", "press", "studio", "support",
-         "account", "clans"]
+         "account", "clans", "clan-logo"]
 # pages that only make sense with a signed-in player or a query (player?u=, account): not in the sitemap or site search
-HIDDEN = ("player", "account", "clans")      # clans join the sitemap and the menu when they open
+HIDDEN = ("player", "account", "clans", "clan-logo")      # clans join the sitemap and the menu when they open
 
 LABELS = {
     "en": {
@@ -188,7 +188,7 @@ def weapon_count():
 
 def nav_active(current):
     """The page a nav item stands for: sub-pages light up their section."""
-    active = {"player": "leaderboards", "match": "servers", "clans": "account"}.get(current, current)
+    active = {"player": "leaderboards", "match": "servers", "clans": "account", "clan-logo": "account"}.get(current, current)
     for pre_, page in (("devlog-", "devlog"), ("map-", "maps"), ("weapon-", "weapons"), ("release-", "news")):
         if current.startswith(pre_):
             active = page
@@ -1776,9 +1776,9 @@ def extend_tables():
 
 
 # ---------------------------------------------------------------- cache busting
-# style.css and site.js get ?v=<content hash>, so a deploy never pairs new HTML with a cached old
+# style.css, site.js and the logo editor's scripts get ?v=<content hash>, so a deploy never pairs new HTML with a cached old
 # stylesheet or script. Sources are read back without the suffix, so the rest of the build is unchanged.
-VERSIONED = re.compile(r'((?:href|src)="(?:\.\./)?(?:style\.css|js/site\.js))\?v=[0-9a-f]+"')
+VERSIONED = re.compile(r'((?:href|src)="(?:\.\./)?(?:style\.css|js/site\.js|js/logo-core\.js|js/logo-editor\.js))\?v=[0-9a-f]+"')
 
 
 def unbust(html):
@@ -1835,7 +1835,7 @@ def unclean(html):
 def bust(html):
     html = clean(html)
     import hashlib
-    for name, attr in (("style.css", "href"), ("js/site.js", "src")):
+    for name, attr in (("style.css", "href"), ("js/site.js", "src"), ("js/logo-core.js", "src"), ("js/logo-editor.js", "src")):
         v = hashlib.sha1((DOCS / name).read_bytes()).hexdigest()[:10]
         html = re.sub(r'(%s="(?:\.\./)?%s)"' % (attr, re.escape(name)), r'\1?v=%s"' % v, html)
     return script_policy(html)

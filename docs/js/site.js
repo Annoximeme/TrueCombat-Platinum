@@ -1170,6 +1170,15 @@ var TCP_API = 'https://api.truecombat.eu';
     return '<svg class="cl-emb" width="' + size + '" height="' + Math.round(size * 68 / 64) + '" viewBox="0 0 64 68" aria-hidden="true">' +
       '<path d="' + shape + '" fill="' + clanColour(e.c1) + '" stroke="rgba(255,255,255,.28)" stroke-width="1.5"/><path d="' + icon + '"' + stroke + '/></svg>';
   }
+  /* an approved clan logo (accounts 1.7.0) where the clan has one, else its emblem */
+  var CLAN_MEDIA = 'https://media.truecombat.eu/clan/';
+  function clanMark(c, size) {
+    if (c && typeof c.logo === 'string' && /^[0-9a-f]{64}$/.test(c.logo)) {
+      return '<img class="cl-logo" src="' + CLAN_MEDIA + c.logo + '-' + (size <= 32 ? 64 : size <= 64 ? 128 : 256) + '.png" width="' + size + '" height="' + size +
+        '" alt="" loading="lazy" decoding="async">';
+    }
+    return emblemSVG(c && c.emblem, size);
+  }
   function tagHTML(c) { return c.showTag === false ? '' : '<span class="cl-tag" style="color:' + clanColour(c.colour) + '">[' + esc(c.tag) + ']</span>'; }
   function clanUrl(tag) { return 'clans?tag=' + encodeURIComponent(tag); }
   function membersN(n) { return (n === 1 ? L.clMembers1 : L.clMembersN).replace('{n}', n); }
@@ -1199,20 +1208,20 @@ var TCP_API = 'https://api.truecombat.eu';
         q('[data-cl-my-clan]').hidden = !c;
         if (c) {
           q('[data-cl-my-role]').textContent = L['clRole_' + c.role];
-          q('[data-cl-my-emblem]').innerHTML = emblemSVG(c.emblem, 36);
+          q('[data-cl-my-emblem]').innerHTML = clanMark(c, 36);
           q('[data-cl-my-name]').innerHTML = tagHTML(c) + ' ' + esc(c.name);
           q('[data-cl-my-open]').href = clanUrl(c.tag);
         }
         q('[data-cl-invites]').hidden = !v.invites.length;
         q('[data-cl-invite-list]').innerHTML = v.invites.map(function (i) {
-          return '<li>' + emblemSVG(i.emblem, 28) + ' <a href="' + clanUrl(i.tag) + '">' + tagHTML(i) + ' ' + esc(i.name) + '</a> <span class="muted">' + membersN(i.members) + '</span>' +
+          return '<li>' + clanMark(i, 28) + ' <a href="' + clanUrl(i.tag) + '">' + tagHTML(i) + ' ' + esc(i.name) + '</a> <span class="muted">' + membersN(i.members) + '</span>' +
             '<span class="cl-btns"><button type="button" class="btn btn-play" data-cl-do="accept_invite" data-cl-clan="' + esc(i.tag) + '">' + L.clAccept + '</button>' +
             '<button type="button" class="btn" data-cl-do="decline_invite" data-cl-clan="' + esc(i.tag) + '">' + L.clDecline + '</button>' +
             '<button type="button" class="btn" data-cl-do="block" data-cl-clan="' + esc(i.tag) + '" data-cl-confirm="' + esc(L.clBlockAsk) + '">' + L.clBlock + '</button></span></li>';
         }).join('');
         q('[data-cl-applied]').hidden = !v.applications.length;
         q('[data-cl-applied-list]').innerHTML = v.applications.map(function (i) {
-          return '<li>' + emblemSVG(i.emblem, 28) + ' <a href="' + clanUrl(i.tag) + '">' + tagHTML(i) + ' ' + esc(i.name) + '</a>' +
+          return '<li>' + clanMark(i, 28) + ' <a href="' + clanUrl(i.tag) + '">' + tagHTML(i) + ' ' + esc(i.name) + '</a>' +
             '<span class="cl-btns"><button type="button" class="btn" data-cl-do="withdraw" data-cl-clan="' + esc(i.tag) + '">' + L.clWithdraw + '</button></span></li>';
         }).join('');
         var create = q('[data-cl-create]'), why = v.canCreate === true ? '' : (v.canCreate || '');
@@ -1237,7 +1246,7 @@ var TCP_API = 'https://api.truecombat.eu';
       return acctFetch('/clans.json' + qs).then(function (d) {
         q('[data-cl-dir]').hidden = false;
         var html = d.clans.map(function (c) {
-          return '<a class="cl-card" href="' + clanUrl(c.tag) + '" style="--cl:' + clanColour(c.colour) + '">' + emblemSVG(c.emblem, 56) +
+          return '<a class="cl-card" href="' + clanUrl(c.tag) + '" style="--cl:' + clanColour(c.colour) + '">' + clanMark(c, 56) +
             '<span class="cl-card-txt"><b>' + tagHTML(c) + ' ' + esc(c.name) + '</b><small>' + esc(L['clRegion_' + c.region] || c.region) + ' · ' +
             membersN(c.members) + '</small><em class="cl-rec cl-rec-' + c.recruit + '">' + L['clRecruit_' + c.recruit] + '</em></span></a>';
         }).join('');
@@ -1256,7 +1265,7 @@ var TCP_API = 'https://api.truecombat.eu';
         var rank = { leader: 3, officer: 2, member: 1, recruit: 0 }[me];
         document.title = '[' + c.tag + '] ' + c.name + ' · TrueCombat: Platinum';
         q('[data-cl-back]').hidden = false;
-        q('[data-cl-eyebrow]').innerHTML = emblemSVG(c.emblem, 44) + ' ' + tagHTML(c);
+        q('[data-cl-eyebrow]').innerHTML = clanMark(c, 44) + ' ' + tagHTML(c);
         q('[data-cl-title]').textContent = c.name;
         q('[data-cl-lede]').textContent = c.frozen ? L.clFrozen : '';
         q('[data-cl-lede]').hidden = !c.frozen;
@@ -1424,7 +1433,7 @@ var TCP_API = 'https://api.truecombat.eu';
   $all('[data-acct-clan]').forEach(function (card) {
     acctFetch('/clan/me').then(function (v) {
       var body = card.querySelector('[data-acct-clan-body]');
-      if (v.clan) body.innerHTML = '<p class="cl-mine-row">' + emblemSVG(v.clan.emblem, 36) + ' <a href="' + clanUrl(v.clan.tag) + '">' + tagHTML(v.clan) + ' ' + esc(v.clan.name) + '</a> <span class="pill">' + L['clRole_' + v.clan.role] + '</span></p>';
+      if (v.clan) body.innerHTML = '<p class="cl-mine-row">' + clanMark(v.clan, 36) + ' <a href="' + clanUrl(v.clan.tag) + '">' + tagHTML(v.clan) + ' ' + esc(v.clan.name) + '</a> <span class="pill">' + L['clRole_' + v.clan.role] + '</span></p>';
       else body.innerHTML = '<p class="acct-hint">' + (v.invites.length ? (v.invites.length === 1 ? L.clInvites1 : L.clInvitesN.replace('{n}', v.invites.length)) : L.clNone) + '</p><p><a class="btn" href="clans">' + L.clFind + '</a></p>';
       card.hidden = false;
     }, function () { card.hidden = true; });
