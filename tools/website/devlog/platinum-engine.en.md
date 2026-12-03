@@ -251,6 +251,19 @@ What doesn't change: hitboxes, collision, the server's authority over every shot
 
 Every new file in this update is covered by the game's file checks, so altered graphics or effect files can't be used for an edge, and the new camera tools only work in replays, as a spectator and on your own server.
 
+## Known issues
+
+Already fixed for the next update:
+
+- With OpenGL, sparks from bullet impacts look thicker than with DirectX 12.
+- With DirectX 12 and GPU physics on, sparks from bullet impacts don't leave their short streaks of light.
+- On Snow, the chain-link fence wires look paler than the rest of the fence in the distance.
+
+Being worked on:
+
+- Some tree trunks on Stadtrand can flicker slightly while you move.
+- The M4 can show its iron sights instead of the red dot sight after you respawn.
+
 ## The hard part
 
 This update fought back more than any before it. In early December the release was ready to go, and I put it on hold, because on a real PC it wasn't right yet. These are the problems that cost us the most time:

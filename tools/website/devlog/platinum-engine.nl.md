@@ -251,6 +251,19 @@ Wat niet verandert: hitboxen, collision, het gezag van de server over elk schot 
 
 Elk nieuw bestand in deze update valt onder de bestandscontroles van het spel, zodat aangepaste graphics- of effectbestanden geen voordeel opleveren, en de nieuwe cameratools werken alleen in replays, als toeschouwer en op je eigen server.
 
+## Bekende problemen
+
+Al opgelost voor de volgende update:
+
+- Met OpenGL zien vonken van kogelinslagen er dikker uit dan met DirectX 12.
+- Met DirectX 12 en GPU-fysica aan laten vonken van kogelinslagen hun korte lichtstrepen niet achter.
+- Op Snow zien de draden van het gaashek er in de verte bleker uit dan de rest van het hek.
+
+Wordt aan gewerkt:
+
+- Sommige boomstammen op Stadtrand kunnen licht flikkeren terwijl je beweegt.
+- De M4 kan na het respawnen zijn vaste vizier tonen in plaats van het rode-puntvizier.
+
 ## Het moeilijkste deel
 
 Geen enkele update verzette zich zo hard als deze. Begin december was de release klaar om te verschijnen, en ik heb ze tegengehouden, omdat ze op een echte pc nog niet goed was. Dit zijn de problemen die ons de meeste tijd kostten:
