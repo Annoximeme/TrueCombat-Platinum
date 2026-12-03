@@ -171,6 +171,7 @@ class AccountsAPI:
         self.session = session
         self.base = base.rstrip("/")
         self.token = token or ""
+        self._names: tuple[float, dict] = (0.0, {})
 
     @property
     def ready(self) -> bool:
@@ -228,6 +229,24 @@ class AccountsAPI:
 
     async def bans(self) -> list[dict]:
         return (await self._call("GET", "/internal/bans")).get("bans", [])
+
+    async def clan_of_player(self, pid: str) -> dict | None:
+        """The clan on a player's public profile (accounts 1.7.4+): tag, showTag, name, colour, logo, role.
+        Found through names.json (public accounts only, cached two minutes). None for a player without a
+        public account or without a clan."""
+        t = time.monotonic()
+        if t - self._names[0] > 120:
+            names = await self._call("GET", "/api/account/names.json")
+            self._names = (t, names if isinstance(names, dict) else {})
+        name = self._names[1].get(str(pid))
+        if not name:
+            return None
+        try:
+            prof = await self._call("GET", "/api/account/profile?u=%s" % urllib.parse.quote(str(name), safe=""))
+        except AccountsRefused:
+            return None
+        c = (prof or {}).get("clan") if isinstance(prof, dict) else None
+        return c if isinstance(c, dict) and c.get("name") and c.get("tag") else None
 
     # clans (accounts 1.6.0+): the bot is a window onto the account clans
     async def clan(self, tag: str) -> dict | None:

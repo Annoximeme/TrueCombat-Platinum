@@ -10,6 +10,7 @@ from discord.ext import commands
 
 from .. import cards, embeds
 from ..bot import UserFacingError
+from ..sources import AccountsUnavailable
 from ..text import SORT_LABELS, clean
 
 PID = re.compile(r"[0-9a-f]{16}")
@@ -84,8 +85,15 @@ class Stats(commands.Cog):
         who = None
         if link and interaction.guild:
             who = interaction.guild.get_member(link["discord_id"])
+        clan = None
+        if self.bot.accounts and self.bot.accounts.ready:
+            try:
+                clan = await self.bot.accounts.clan_of_player(p["id"])
+            except AccountsUnavailable:
+                clan = None             # the profile still shows without it
         f = await self.bot.draw("profile.png", cards.profile_card, p, self.cfg["devlog"]["site_root"])
-        e = embeds.profile(self.cfg, p, who, self.bot.store.achievements(p["id"]), card=f.filename if f else None)
+        e = embeds.profile(self.cfg, p, who, self.bot.store.achievements(p["id"]), card=f.filename if f else None,
+                           clan=clan)
         await interaction.followup.send(embed=e, view=profile_buttons(self.cfg, p["id"]),
                                         **({"file": f} if f else {}))
 
