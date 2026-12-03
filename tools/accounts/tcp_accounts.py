@@ -1721,6 +1721,23 @@ def make_handler(acc: Accounts):
             s = self.need_account(False)
             self.json(acc.clans.act(s["account"]["id"], "view", {}), extra={"Cache-Control": "no-store"})
 
+        # -- clan notifications (1.8.0): the bell and the Discord DM preferences
+        def get_clan_events(self, qs):
+            s = self.need_account(False)
+            self.json(acc.clans.events.feed(s["account"]["id"]), extra={"Cache-Control": "no-store"})
+
+        def post_clan_events_read(self, qs):
+            s = self.need_account(True)
+            self.json(acc.clans.events.read(s["account"]["id"], self.body_json(256).get("upto")))
+
+        def get_clan_notify(self, qs):
+            s = self.need_account(False)
+            self.json(acc.clans.events.prefs(s["account"]["id"]), extra={"Cache-Control": "no-store"})
+
+        def post_clan_notify(self, qs):
+            s = self.need_account(True)
+            self.json(acc.clans.events.set_prefs(s["account"]["id"], self.body_json(2048)))
+
         # -- clan logos (1.7.0): the website editor and uploads; staff decide on the portal
         def get_clan_logo(self, qs):
             s = self.need_account(False)
@@ -1803,6 +1820,12 @@ def make_handler(acc: Accounts):
                 raise ApiError(404, "Not found.")
             if path.startswith("/internal/comments/"):
                 return self.internal_comments(method, path[len("/internal/comments/"):], qs)
+            if method == "GET" and path == "/internal/clan-events/dm":     # 1.8.0: the bot's DM loop
+                acc.clans.need_on()
+                return self.json(acc.clans.events.dm_batch(_int_arg(qs.get("limit")) or 50))
+            if method == "POST" and path == "/internal/clan-events/sent":
+                acc.clans.need_on()
+                return self.json(acc.clans.events.dm_sent(self.body_json(65536)))
             if path.startswith("/internal/clans/"):
                 return self.internal_clans(method, path[len("/internal/clans/"):], qs)
             if method == "GET" and path == "/internal/health":          # 1.8.0: the bot and the portal
