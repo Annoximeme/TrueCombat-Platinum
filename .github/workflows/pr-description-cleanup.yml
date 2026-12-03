@@ -2,25 +2,33 @@ name: PR description cleanup
 
 # Removes tool-generated footer and attribution lines from pull request
 # descriptions. No checkout; edits made with GITHUB_TOKEN never start new runs.
+# The schedule sweeps all open PRs, for PRs whose test merge is stale or
+# conflicted (pull_request does not run for those).
 
 on:
   pull_request:
     types: [opened, edited, reopened, synchronize, ready_for_review]
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
 
 permissions:
   pull-requests: write
 
 concurrency:
-  group: pr-description-cleanup-${{ github.event.pull_request.number }}
+  group: pr-description-cleanup-${{ github.event.pull_request.number || 'sweep' }}
   cancel-in-progress: false
 
 jobs:
   clean:
-    if: contains(github.event.pull_request.body, 'claude') || contains(github.event.pull_request.body, 'anthropic')
+    if: >-
+      github.event_name != 'pull_request' ||
+      contains(github.event.pull_request.body, 'claude') ||
+      contains(github.event.pull_request.body, 'anthropic')
     runs-on: ubuntu-latest
-    timeout-minutes: 2
+    timeout-minutes: 3
     steps:
-      - name: Clean description
+      - name: Clean descriptions
         env:
           GH_TOKEN: ${{ github.token }}
           REPO: ${{ github.repository }}
@@ -64,20 +72,47 @@ jobs:
                   return json.load(resp)
 
 
-          def main():
-              url = "%s/repos/%s/pulls/%s" % (os.environ["GITHUB_API_URL"],
-                                              os.environ["REPO"], os.environ["PR"])
-              token = os.environ["GH_TOKEN"]
-              for attempt in range(2):
+          def open_prs(api, repo, token):
+              numbers, page = [], 1
+              while True:
+                  batch = call("GET", "%s/repos/%s/pulls?state=open&per_page=100&page=%d"
+                               % (api, repo, page), token)
+                  numbers += [p["number"] for p in batch
+                              if re.search("claude|anthropic", p.get("body") or "", re.I)]
+                  if len(batch) < 100:
+                      return numbers
+                  page += 1
+
+
+          def clean_pr(url, token, checks):
+              for attempt in range(checks):
                   if attempt:
                       time.sleep(15)
                   body = call("GET", url, token).get("body") or ""
                   new = clean(body)
                   if new != body:
                       call("PATCH", url, token, {"body": new})
-                      print("Description cleaned.")
+                      print("%s: description cleaned." % url.rsplit("/", 1)[1])
                   else:
-                      print("Description already clean.")
+                      print("%s: description already clean." % url.rsplit("/", 1)[1])
+
+
+          def main():
+              api, repo = os.environ["GITHUB_API_URL"], os.environ["REPO"]
+              token = os.environ["GH_TOKEN"]
+              pr = os.environ.get("PR", "")
+              if pr:
+                  clean_pr("%s/repos/%s/pulls/%s" % (api, repo, pr), token, 2)
+              else:
+                  failed = 0
+                  for number in open_prs(api, repo, token):
+                      try:
+                          clean_pr("%s/repos/%s/pulls/%d" % (api, repo, number), token, 1)
+                      except Exception as err:
+                          failed += 1
+                          print("%d: %s" % (number, err))
+                  if failed:
+                      raise SystemExit(1)
 
 
           if __name__ == "__main__":
