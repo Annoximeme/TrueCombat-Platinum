@@ -246,6 +246,7 @@ Wat niet verandert: hitboxen, collision, het gezag van de server over elk schot 
 - Een zeldzaam probleem met de killkaart op het doodsscherm is opgelost.
 - Het rode-puntvizier volgt nu waar het geweer echt naartoe wijst, en de stip is alleen nog door het glas van het vizier te zien.
 - Hekken flikkeren niet meer als je beweegt of rondkijkt.
+- Wie op een onstabiele verbinding een server joint of opnieuw verbindt, blijft niet meer vastzitten op het laadscherm.
 - Veel kleinere fixes die tijdens het testen gevonden werden.
 
 Elk nieuw bestand in deze update valt onder de bestandscontroles van het spel, zodat aangepaste graphics- of effectbestanden geen voordeel opleveren, en de nieuwe cameratools werken alleen in replays, als toeschouwer en op je eigen server.

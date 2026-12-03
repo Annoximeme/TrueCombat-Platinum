@@ -246,6 +246,7 @@ What doesn't change: hitboxes, collision, the server's authority over every shot
 - Fixed a rare problem with the kill card on the death screen.
 - The red dot sight now follows where the rifle actually points, and the dot only shows through the sight glass.
 - Fences no longer shimmer when you move or look around.
+- Joining or reconnecting on an unstable connection no longer leaves you stuck on the loading screen.
 - Many smaller fixes found during testing.
 
 Every new file in this update is covered by the game's file checks, so altered graphics or effect files can't be used for an edge, and the new camera tools only work in replays, as a spectator and on your own server.
