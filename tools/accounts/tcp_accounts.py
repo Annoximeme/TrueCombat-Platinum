@@ -19,8 +19,9 @@ Routes (all under /api/account, behind Caddy on the main site so the session coo
   POST logout, signup, name, settings, link/start, claim (from the launcher), unlink, delete
   GET  /internal/... loopback-only, shared token: account lookup for the Discord bot and the staff portal
   comments*: devlog comments, see tcp_comments.py (1.3.0)
+  clan*, clans*: clans, see tcp_clans.py (1.6.0); clan/logo*: clan logos, see tcp_logos.py (1.7.0)
 
-Python 3.10+ standard library only. State in one SQLite file.
+Python 3.10+ standard library only (the logo image worker, a separate service, uses Pillow). State in one SQLite file.
 
   python3 tcp_accounts.py --config /etc/tcp-accounts/config.json
 """
@@ -45,11 +46,12 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
 import tcp_clans
+import tcp_logos
 import tcp_comments
 import tcp_friends
 import tcp_webauthn as webauthn
 
-VERSION = "1.6.0"
+VERSION = "1.7.0"
 log = logging.getLogger("tcp-accounts")
 
 LINK_TAG = b"TrueCombat account link v1\n"
@@ -1704,6 +1706,47 @@ def make_handler(acc: Accounts):
             s = self.need_account(False)
             self.json(acc.clans.act(s["account"]["id"], "view", {}), extra={"Cache-Control": "no-store"})
 
+        # -- clan logos (1.7.0): the website editor and uploads; staff decide on the portal
+        def get_clan_logo(self, qs):
+            s = self.need_account(False)
+            self.json(acc.clans.logos.state(s["account"]["id"]), extra={"Cache-Control": "no-store"})
+
+        def post_clan_logo(self, qs):
+            s = self.need_account(True)
+            try:
+                n = int(self.headers.get("Content-Length") or 0)
+            except ValueError as e:
+                raise ApiError(400, "Bad request.") from e
+            d = self.body_json(tcp_logos.DOC_BODY_MAX)
+            self.json(acc.clans.logos.submit_doc(s["account"]["id"], d.get("doc"), n))
+
+        def post_clan_logo_upload(self, qs):
+            s = self.need_account(True)
+            try:
+                n = int(self.headers.get("Content-Length") or 0)
+            except ValueError as e:
+                raise ApiError(400, "Bad request.") from e
+            if n <= 0:
+                raise ApiError(400, "Choose an image first.")
+            if n > tcp_logos.UPLOAD_MAX:
+                raise ApiError(413, "The image is larger than 2 MB.")      # refused before a byte is read
+            self._body_read = True
+            data = self.rfile.read(n)
+            self.json(acc.clans.logos.submit_upload(s["account"]["id"], data, self.client_ip()))
+
+        def post_clan_logo_withdraw(self, qs):
+            s = self.need_account(True)
+            self.json(acc.clans.logos.withdraw(s["account"]["id"]))
+
+        def get_clan_logo_png(self, qs):
+            s = self.need_account(False)
+            self.png(acc.clans.logos.own_png(s["account"]["id"], qs.get("id", ""), qs.get("size", "128")))
+
+        def png(self, data: bytes) -> None:
+            """A redrawn logo: only ever our own PNG, and the browser is told to treat it as nothing else."""
+            self.send(200, data, "image/png", {"Cache-Control": "private, no-store", "Content-Security-Policy": "default-src 'none'",
+                                               "Content-Disposition": "inline"})
+
         def get_clans_json(self, qs):
             self.json(acc.clans.directory(qs.get("q", ""), qs.get("region", ""), qs.get("recruit", ""),
                                           _int_arg(qs.get("offset"))),
@@ -1788,9 +1831,30 @@ def make_handler(acc: Accounts):
                 return self.send(200, cl.clans_txt().encode(), "text/plain; charset=utf-8")
             if method == "POST" and sub == "staff":
                 return self.json(cl.staff_act(self.body_json()))
+            if sub.startswith("logos/"):
+                return self.internal_logos(method, sub[len("logos/"):], qs)
             if method == "POST" and sub == "discord":        # the bot, for a Discord user
                 d = self.body_json(4096)
                 return self.json(cl.for_discord(str(d.get("discord", "")), str(d.get("action", "")), d.get("args") or {}))
+            raise ApiError(404, "Not found.")
+
+        def internal_logos(self, method, sub, qs):
+            lg = acc.clans.logos
+            lg.need_on()
+            if method == "GET" and sub == "queue":
+                return self.json(lg.queue())
+            if method == "GET" and sub == "png":
+                return self.png(lg.png(qs.get("id", ""), qs.get("size", "128")))
+            if method == "GET" and sub == "stale":
+                return self.json(lg.stale(_int_arg(qs.get("hours")) or 12))
+            if method == "GET" and sub == "clan":
+                return self.json(lg.clan_history(qs.get("id", "")))
+            if method == "POST" and sub == "decide":
+                return self.json(lg.decide(self.body_json()))
+            if method == "POST" and sub == "revoke":
+                return self.json(lg.revoke(self.body_json()))
+            if method == "POST" and sub == "unlock":
+                return self.json(lg.unlock(self.body_json()))
             raise ApiError(404, "Not found.")
 
         def internal_comments(self, method, sub, qs):

@@ -28,6 +28,7 @@ import json
 import re
 import time
 
+import tcp_logos
 from tcp_friends import norm_code
 
 CLANS_TAG = b"TrueCombat clans v1\n"
@@ -40,7 +41,7 @@ ROLE_CODE = {"leader": "l", "officer": "o", "member": "m", "recruit": "r"}
 RECRUIT_MODES = ("open", "apply", "invite")
 REGIONS = ("EU", "NA", "SA", "AS", "OC", "AF")
 LANGS = ("en", "nl", "de", "fr", "pl", "es", "it", "pt", "other")
-FIELDS = ("name", "tag", "description", "emblem")
+FIELDS = ("name", "tag", "description", "emblem", "logo")
 REPORT_FIELDS = FIELDS + ("conduct",)
 REPORT_REASONS = ("offensive", "impersonation", "cheating", "harassment", "other")
 COLOURS = 22                    # the launcher's name colours, already without the staff orange
@@ -128,6 +129,7 @@ class Clans:
         self.store = acc.store
         with self.store.lock:
             self.store.db.executescript(DDL)
+        self.logos = tcp_logos.Logos(self)
 
     # ------------------------------------------------------------ config
     def cfg(self, key: str, default):
@@ -733,6 +735,7 @@ class Clans:
         return {"tag": c["tag"], "showTag": "tag" not in hidden,
                 "name": "Clan under review" if "name" in hidden else c["name"], "colour": c["colour"],
                 "emblem": json.loads(self._emblem(c["emblem"])) if "emblem" not in hidden else None,
+                "logo": self.logos.public_logo(c) if self.logos.enabled() else None,
                 "region": c["region"], "lang": c["lang"], "recruit": c["recruit"], "members": count,
                 "created": c["created"], "frozen": c["state"] == "frozen"}
 
@@ -797,6 +800,10 @@ class Clans:
             card["nameChangeIn"] = max(0, CHANGE_DAYS * 86400 - (t - c["name_changed"]))
             card["tagChangeIn"] = max(0, CHANGE_DAYS * 86400 - (t - c["tag_changed"]))
             card["underReview"] = sorted(self._hidden(c))
+            if self.logos.enabled():
+                self.logos.collect()
+                last = self.store.one("SELECT * FROM cl_logos WHERE clan=? ORDER BY created DESC LIMIT 1", (c["id"],))
+                card["logoReview"] = self.logos._row(last, False) if last and last["state"] != "replaced" else None
             if RANK[me["role"]] >= RANK["officer"]:
                 card["applications"] = [
                     {"pid": self.pid(r["account"]), "name": r["name"], "note": r["note"], "at": r["created"]}
@@ -868,6 +875,7 @@ class Clans:
                 if self._succeed(db, row["clan"], "system", t - LEADER_IDLE_DAYS * 86400):
                     passed += 1
             out["leaders_passed"] = passed
+        out["logos"] = self.logos.tidy()
         if out["recruits"] or passed:
             self.acc.dirty.set()
         return out
@@ -886,6 +894,7 @@ class Clans:
             pid = self.pid(account)
             for r in db.db.execute("SELECT id, detail FROM cl_audit WHERE detail LIKE ?", ("%" + pid + "%",)).fetchall():
                 db.db.execute("UPDATE cl_audit SET detail=? WHERE id=?", (r["detail"].replace(pid, "deleted"), r["id"]))
+        self.logos.forget(account)
 
     def export(self, account: str) -> dict:
         m = self.membership(account)
@@ -901,6 +910,7 @@ class Clans:
             "reports": self.store.all("SELECT c.tag, r.field, r.reason, r.created FROM cl_reports r JOIN cl_clans c "
                                       "ON c.id=r.clan WHERE r.account=?", (account,)),
             "actions": self.store.all("SELECT action, at FROM cl_audit WHERE actor=? ORDER BY at", (account,)),
+            "logos": self.logos.export(account),
         }
 
     # ------------------------------------------------------------ staff (portal) and the bot, loopback only
@@ -927,7 +937,8 @@ class Clans:
                                        "role": m["role"], "joined": m["joined"]} for m in self.members(c["id"])],
                 "reports": self.store.all("SELECT r.*, a.name reporter FROM cl_reports r LEFT JOIN accounts a ON a.id=r.account "
                                           "WHERE r.clan=? ORDER BY r.created DESC LIMIT 200", (c["id"],)),
-                "audit": self.store.all("SELECT * FROM cl_audit WHERE clan=? ORDER BY at DESC LIMIT 300", (c["id"],))}
+                "audit": self.store.all("SELECT * FROM cl_audit WHERE clan=? ORDER BY at DESC LIMIT 300", (c["id"],)),
+                "logos": self.logos.clan_history(c["id"])}
 
     def staff_act(self, d: dict) -> dict:
         with self.store.lock:

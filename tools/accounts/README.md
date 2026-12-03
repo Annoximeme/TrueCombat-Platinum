@@ -10,7 +10,8 @@ Optional accounts for TrueCombat: Platinum. Nobody needs one to play. A player w
 
 `tcp_accounts.py` is the whole service: Python 3.10+ standard library, one SQLite file. Tests: `python3 test_accounts.py`
 (111 checks), `python3 test_accounts_more.py` (102 checks, everything added in 1.1.0), `python3 test_friends.py` and
-`python3 test_comments.py` (102 checks, devlog comments, 1.3.0) and `python3 test_clans.py` (95 checks, clans, 1.6.0); these need the `cryptography`
+`python3 test_comments.py` (102 checks, devlog comments, 1.3.0), `python3 test_clans.py` (95 checks, clans, 1.6.0) and
+`python3 test_logos.py` (97 checks, clan logos, 1.7.0; also needs Pillow and `rsvg-convert`); these need the `cryptography`
 package to sign like the launcher, the service itself does not. Passkeys are verified by `tcp_webauthn.py` (standard
 library only: CBOR, P-256 ECDSA and the WebAuthn checks).
 
@@ -303,3 +304,35 @@ until then). Actions and routes are listed at the top of `tcp_clans.py`.
 
 Deploy: `install.sh install` (now also copies `tcp_clans.py`; tables are added on start), then set
 `"clans": {"enabled": true}` when the website and launcher pages are live. Needs Gianni's typed go.
+
+## Clan logos (1.7.0)
+
+`tcp_logos.py` (submissions, review, files), `tcp_logo_doc.py` (the editor document check and the SVG drawn from it),
+`tcp_logo_worker.py` (the image worker, its own service) and `logo-lib-1.json` (every shape, icon, pattern and font
+outline; built by `tools/logos/build_logo_lib.py`). Off until `logos.enabled` (and `clans.enabled`).
+
+* **Two kinds of logo, one review.** Leaders and officers send a logo made in the website editor (a TCPLOGO1 JSON
+  document, checked key by key against the library; see the top of `tcp_logo_doc.py`) or upload a PNG, JPEG or WebP
+  (2 MB, 128 to 4096 px a side, no animation). Nothing shows publicly until staff approve it; the clan keeps its
+  current logo, or its preset emblem, meanwhile.
+* **Uploads never reach a person or a page as sent.** The service checks the signature bytes and hands the file to the
+  worker's inbox. The worker (no network, its own user, a system-call filter, 256 MB) decodes it with Pillow limited to
+  the three formats, refuses bombs, animation, damage, empty and one-colour images, and draws a brand-new 512 px picture
+  from the pixels; it writes PNGs at 512, 256, 128, 64 and 32 px with no metadata, and the original is deleted. Editor
+  logos are checked again in the worker and drawn from our own SVG with `rsvg-convert`.
+* **Limits:** one logo waiting per clan, 3 a day per clan, 10 uploads a day per address; 3 rejections in 7 days pause
+  the clan for 7 days, staff "reject and lock" for 30.
+* **Staff** (`/internal/clans/logos/*`): `queue` (with the clan, the logo's words, reports, history and a flag when it
+  looks like an earlier rejected logo), `png?id=&size=`, `decide {id, decision: approve|reject|lock, reason, note, by,
+  account}`, `revoke {clan, reason, note, by, account, lock}`, `unlock {clan}`, `stale?hours=` (for the bot), `clan?id=`.
+  Staff cannot decide on their own clan's logo. 3 reports take an approved logo down until staff look again.
+* **Serving:** approved PNGs are copied to `logos.media` as `<sha256>-<size>.png` and served by `media.truecombat.eu`
+  (`deploy/Caddyfile.media.snippet`). Clan cards carry `logo` (the hash) for the website, the launcher and the bot.
+* **Website:** `GET clan/logo` (state, history with the clan's own documents, whether it may send), `POST clan/logo`
+  `{doc}`, `POST clan/logo/upload` (the raw image as the body, CSRF), `POST clan/logo/withdraw`,
+  `GET clan/logo/png?id=&size=` (the clan's own submissions only).
+* **Housekeeping:** files of decided logos go after 30 days, media no clan uses after 30 days; a rejected logo keeps
+  only its 64-bit difference hash.
+
+Deploy: `install.sh install`, then `install.sh logos` (Pillow, librsvg, the worker), the DNS record for
+`media.truecombat.eu`, `install.sh logos-caddy`, and `"logos": {"enabled": true}`. Needs Gianni's typed go.
