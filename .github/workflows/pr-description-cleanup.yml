@@ -1,0 +1,128 @@
+name: PR description cleanup
+
+# Removes tool-generated footer and attribution lines from pull request
+# descriptions. No checkout; edits made with GITHUB_TOKEN never start new runs.
+# Every run also sweeps all other open PRs, because pull_request does not
+# run for PRs whose test merge is stale or conflicted, or whose base branch
+# lacks this file. Sweeps also follow pushes to main and the scheduled
+# Website / Virus scan runs, since high-frequency crons are often skipped.
+
+on:
+  pull_request:
+    types: [opened, edited, reopened, synchronize, ready_for_review]
+  push:
+    branches: [main]
+  workflow_run:
+    workflows: ["Website", "Virus scan"]
+    types: [completed]
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+
+permissions:
+  pull-requests: write
+
+concurrency:
+  group: pr-description-cleanup-${{ github.event.pull_request.number || 'sweep' }}
+  cancel-in-progress: false
+
+jobs:
+  clean:
+    if: >-
+      github.event_name != 'pull_request' ||
+      contains(github.event.pull_request.body, 'claude') ||
+      contains(github.event.pull_request.body, 'anthropic')
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Clean descriptions
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          PR: ${{ github.event.pull_request.number }}
+        run: |
+          python3 - <<'PY'
+          import json, os, re, time, urllib.request
+
+          PATTERNS = [re.compile(p, re.I) for p in (
+              r"generated\s+(?:with|by)\W*claude",
+              r"claude\.(?:ai|com)/",
+              r"claude-projects-attribution",
+              r"^\W*co-authored-by:.*(?:claude|anthropic)",
+              r"^\W*claude-session:",
+              r"noreply@anthropic\.com",
+          )]
+          RULE = re.compile(r"^\s*(?:-{3,}|\*{3,}|_{3,})\s*$")
+
+
+          def clean(body):
+              lines = body.splitlines()
+              kept = [l for l in lines if not any(p.search(l) for p in PATTERNS)]
+              if len(kept) == len(lines):
+                  return body
+              while kept and (not kept[-1].strip() or RULE.match(kept[-1])):
+                  kept.pop()
+              while kept and not kept[0].strip():
+                  kept.pop(0)
+              return ("\r\n" if "\r\n" in body else "\n").join(kept)
+
+
+          def call(method, url, token, data=None):
+              req = urllib.request.Request(
+                  url, method=method,
+                  data=None if data is None else json.dumps(data).encode(),
+                  headers={"Authorization": "Bearer " + token,
+                           "Accept": "application/vnd.github+json",
+                           "X-GitHub-Api-Version": "2022-11-28",
+                           "Content-Type": "application/json"})
+              with urllib.request.urlopen(req, timeout=30) as resp:
+                  return json.load(resp)
+
+
+          def open_prs(api, repo, token):
+              numbers, page = [], 1
+              while True:
+                  batch = call("GET", "%s/repos/%s/pulls?state=open&per_page=100&page=%d"
+                               % (api, repo, page), token)
+                  numbers += [p["number"] for p in batch
+                              if re.search("claude|anthropic", p.get("body") or "", re.I)]
+                  if len(batch) < 100:
+                      return numbers
+                  page += 1
+
+
+          def clean_pr(url, token, checks):
+              for attempt in range(checks):
+                  if attempt:
+                      time.sleep(15)
+                  body = call("GET", url, token).get("body") or ""
+                  new = clean(body)
+                  if new != body:
+                      call("PATCH", url, token, {"body": new})
+                      print("%s: description cleaned." % url.rsplit("/", 1)[1])
+                  else:
+                      print("%s: description already clean." % url.rsplit("/", 1)[1])
+
+
+          def main():
+              api, repo = os.environ["GITHUB_API_URL"], os.environ["REPO"]
+              token = os.environ["GH_TOKEN"]
+              pr = os.environ.get("PR", "")
+              if pr:
+                  clean_pr("%s/repos/%s/pulls/%s" % (api, repo, pr), token, 2)
+              failed = 0
+              for number in open_prs(api, repo, token):
+                  if str(number) == pr:
+                      continue
+                  try:
+                      clean_pr("%s/repos/%s/pulls/%d" % (api, repo, number), token, 1)
+                  except Exception as err:
+                      failed += 1
+                      print("%d: %s" % (number, err))
+              if failed:
+                  raise SystemExit(1)
+
+
+          if __name__ == "__main__":
+              main()
+          PY

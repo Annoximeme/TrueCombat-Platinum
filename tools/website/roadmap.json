@@ -555,6 +555,11 @@
    "en": "Optional red dot sight for rifles and SMGs",
    "nl": "Optioneel red dot-vizier voor geweren en SMG's",
    "version": "0.40"
+  },
+  {
+   "en": "Lockgate returns to rotation, reworked",
+   "nl": "Lockgate keert herwerkt terug in de rotatie",
+   "version": null
   }
  ]
 }

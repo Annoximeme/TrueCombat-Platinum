@@ -244,7 +244,7 @@ Vanaf deze update draait Official #2 (Unranked) met experimentele content aan: d
 - Het vizier van de M4 SOPMOD toont in 1440p en 4K één rode stip.
 - Bugmeldingen (F12) in hoge resoluties zeggen niet meer dat de screenshot te groot is om te uploaden.
 - Het Deployment-menu sluit wanneer de wedstrijd afloopt.
-- We hebben onze beveiligingsmaatregelen aangescherpt en uitgebreid.
+- De vier nieuwe communitymaps vallen onder de bestandscontroles van het spel, net als de rest van het spel.
 
 ## Van het front
 

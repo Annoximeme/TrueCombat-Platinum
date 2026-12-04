@@ -6,21 +6,11 @@
   <id>https://truecombat.eu/devlog</id>
   <updated>2026-12-02T12:00:00Z</updated>
   <entry>
-    <title>The Platinum Engine</title>
-    <link href="https://truecombat.eu/devlog-platinum-engine"/>
-    <id>https://truecombat.eu/devlog-platinum-engine</id>
-    <published>2026-12-02T12:00:00Z</published>
-    <updated>2026-12-02T12:00:00Z</updated>
-    <category term="Update"/>
-    <summary>A living sky, real-time sunlight, nights that are truly dark, glass that breaks where you shoot it, a rebuilt graphics menu, smarter netcode, parties and much more. Update 0.41.0 brings everything we planned for 0.40.1, 0.41 and 0.42 in one release. This is the full story.</summary>
-    <author><name>Team Terminus</name></author>
-  </entry>
-  <entry>
     <title>Ground up</title>
     <link href="https://truecombat.eu/devlog-ground-up"/>
     <id>https://truecombat.eu/devlog-ground-up</id>
     <published>2026-11-25T12:00:00Z</published>
-    <updated>2026-11-25T12:00:00Z</updated>
+    <updated>2026-12-02T12:00:00Z</updated>
     <category term="Update"/>
     <summary>A rebuilt interface, a new generation of light and effects, the choice between Remastered and Classic, Season 1, location pings, CQB in the core game, a brand-new map called Lockgate and a long list of changes shaped by your feedback. The full story of update 0.40.0, our biggest yet.</summary>
     <author><name>Team Terminus</name></author>
@@ -122,7 +112,7 @@
     <published>2026-11-13T12:00:00Z</published>
     <updated>2026-11-13T12:00:00Z</updated>
     <category term="Release"/>
-    <summary>Voice chat, team pings, bots that read the map, a full audio overhaul and an optional 128 updates per second. This is the long version: what changed, why we built it the way we did, how it was tested, and what is still to come.</summary>
+    <summary>Voice chat, team pings, bots that read the map, a full audio overhaul and an optional 128 updates per second. What changed, why we built it the way we did, how it was tested, and what is still to come.</summary>
     <author><name>Team Terminus</name></author>
   </entry>
   <entry>
@@ -162,7 +152,7 @@
     <published>2026-11-12T12:00:00Z</published>
     <updated>2026-11-12T12:00:00Z</updated>
     <category term="Release"/>
-    <summary>Easy Anti-Cheat with no sign-up, a launcher rebuilt from scratch, player stats from every verified match and the bulk of the playtest fixes. This is the long version: what changed, why we built it the way we did, how it was tested, and what did not make it.</summary>
+    <summary>Easy Anti-Cheat with no sign-up, a launcher rebuilt from scratch, player stats from every verified match and the bulk of the playtest fixes. What changed, why we built it the way we did, how it was tested, and what did not make it.</summary>
     <author><name>Team Terminus</name></author>
   </entry>
   <entry>
@@ -182,7 +172,7 @@
     <published>2026-11-11T12:00:00Z</published>
     <updated>2026-11-11T12:00:00Z</updated>
     <category term="Roadmap"/>
-    <summary>The next two updates are planned, and so is the work behind them. A rebuilt movement core, a match record that powers replays and coaching, bots that have to look and listen like you do, pickup games on Discord and more. This is the long version, with how each piece works and why we are building it this way.</summary>
+    <summary>The next two updates are planned, and so is the work behind them. A rebuilt movement core, a match record that powers replays and coaching, bots that have to look and listen like you do, pickup games on Discord and more. Here's how each piece works and why we are building it this way.</summary>
     <author><name>Team Terminus</name></author>
   </entry>
   <entry>

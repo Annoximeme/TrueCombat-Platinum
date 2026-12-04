@@ -6,21 +6,11 @@
   <id>https://truecombat.eu/nl/devlog</id>
   <updated>2026-12-02T12:00:00Z</updated>
   <entry>
-    <title>De Platinum Engine</title>
-    <link href="https://truecombat.eu/nl/devlog-platinum-engine"/>
-    <id>https://truecombat.eu/nl/devlog-platinum-engine</id>
-    <published>2026-12-02T12:00:00Z</published>
-    <updated>2026-12-02T12:00:00Z</updated>
-    <category term="Update"/>
-    <summary>Een levende lucht, zonlicht in realtime, nachten die echt donker zijn, glas dat breekt waar je schiet, een vernieuwd grafisch menu, slimmere netcode, party's en nog veel meer. Update 0.41.0 bundelt alles wat we voor 0.40.1, 0.41 en 0.42 gepland hadden in één release. Dit is het volledige verhaal.</summary>
-    <author><name>Team Terminus</name></author>
-  </entry>
-  <entry>
     <title>Van de grond af</title>
     <link href="https://truecombat.eu/nl/devlog-ground-up"/>
     <id>https://truecombat.eu/nl/devlog-ground-up</id>
     <published>2026-11-25T12:00:00Z</published>
-    <updated>2026-11-25T12:00:00Z</updated>
+    <updated>2026-12-02T12:00:00Z</updated>
     <category term="Update"/>
     <summary>Een volledig nieuwe interface, een nieuwe generatie licht en effecten, de keuze tussen Remastered en Classic, Season 1, locatiepings, CQB in de kern van het spel, een gloednieuwe map genaamd Lockgate en een lange lijst wijzigingen op basis van jullie feedback. Het volledige verhaal van update 0.40.0, onze grootste tot nu toe.</summary>
     <author><name>Team Terminus</name></author>
@@ -122,7 +112,7 @@
     <published>2026-11-13T12:00:00Z</published>
     <updated>2026-11-13T12:00:00Z</updated>
     <category term="Release"/>
-    <summary>Voicechat, teampings, bots die de map lezen, een volledig vernieuwde audio en optioneel 128 updates per seconde. Dit is de lange versie: wat er veranderde, waarom we het zo bouwden, hoe we het testten en wat er nog komt.</summary>
+    <summary>Voicechat, teampings, bots die de map lezen, een volledig vernieuwde audio en optioneel 128 updates per seconde. Wat er veranderde, waarom we het zo bouwden, hoe we het testten en wat er nog komt.</summary>
     <author><name>Team Terminus</name></author>
   </entry>
   <entry>
@@ -162,7 +152,7 @@
     <published>2026-11-12T12:00:00Z</published>
     <updated>2026-11-12T12:00:00Z</updated>
     <category term="Release"/>
-    <summary>Easy Anti-Cheat zonder account, een launcher die van nul af is herbouwd, spelersstatistieken uit elk geverifieerd potje en het grootste deel van de playtestfixes. Dit is de lange versie: wat er veranderde, waarom we het zo bouwden, hoe we het testten en wat de update niet haalde.</summary>
+    <summary>Easy Anti-Cheat zonder account, een launcher die van nul af is herbouwd, spelersstatistieken uit elk geverifieerd potje en het grootste deel van de playtestfixes. Wat er veranderde, waarom we het zo bouwden, hoe we het testten en wat de update niet haalde.</summary>
     <author><name>Team Terminus</name></author>
   </entry>
   <entry>
@@ -182,7 +172,7 @@
     <published>2026-11-11T12:00:00Z</published>
     <updated>2026-11-11T12:00:00Z</updated>
     <category term="Roadmap"/>
-    <summary>De volgende twee updates zijn gepland, en het werk erachter ook. Een herbouwde bewegingskern, een matchverslag dat replays en coaching mogelijk maakt, bots die moeten kijken en luisteren zoals jij, pick-ups op Discord en meer. Dit is de lange versie, met hoe elk onderdeel werkt en waarom we het zo bouwen.</summary>
+    <summary>De volgende twee updates zijn gepland, en het werk erachter ook. Een herbouwde bewegingskern, een matchverslag dat replays en coaching mogelijk maakt, bots die moeten kijken en luisteren zoals jij, pick-ups op Discord en meer. Hier lees je hoe elk onderdeel werkt en waarom we het zo bouwen.</summary>
     <author><name>Team Terminus</name></author>
   </entry>
   <entry>

@@ -11,6 +11,7 @@
      [data-compare] [data-post-filter] [data-copy-link]   devlog sliders, topic filter and copy-link button
      [data-post] [data-rate] [data-post-stat]             devlog reads and star ratings (tools/server-bridge/tcp_devlog.py, no cookies)
      [data-cmt] [data-post-cmts]                          devlog comments and comment counts (tools/accounts/tcp_comments.py)
+     [data-clans] [data-acct-clan]                       clan directory and pages, the account page's clan card (tools/accounts/tcp_clans.py)
      [data-search-open]           opens the site search (also Ctrl+K and /), index in js/search-<lang>.json
    Every page also sends one cookie-free page view, and download clicks, to tools/server-bridge/tcp_insights.py
    (no cookies, nothing stored in the browser; skipped for Global Privacy Control and Do Not Track).
@@ -172,6 +173,132 @@ var TCP_API = 'https://api.truecombat.eu';
       cmErr400: 'Controleer je reactie: minstens 2 en hoogstens 1.000 tekens.', cmErr403: 'Dat kan nu niet met jouw account.', cmErr409: 'Dat kan niet meer. Vernieuw de pagina en probeer opnieuw.', cmErr429: 'Even rustig aan. Probeer het zo meteen opnieuw.'
     }
   };
+  /* clan pages (clans.html, the clan card on the account page) */
+  Object.assign(DICT.en, {
+    clAccept: 'Accept', clDecline: 'Decline', clBlock: 'Block clan', clBlockAsk: 'Block this clan? Its invites will no longer reach you.',
+    clWithdraw: 'Withdraw', clApply: 'Apply', clApplied: 'Application sent. The clan officers will see it on their clan page.',
+    clJoin: 'Join the clan', clLeave: 'Leave the clan', clLeaveAsk: 'Leave this clan? You can join another one, but clan matches stay locked for 7 days.',
+    clSignIn: 'Sign in to join', clReport: 'Report', clReported: 'Thanks. Our team will take a look.',
+    clMembersN: '{n} members', clMembers1: '1 member', clInvitesN: 'You have {n} clan invites waiting.', clInvites1: 'You have a clan invite waiting.', clReadyInD: 'Ready in {n} days', clNone: 'You are not in a clan yet.', clFind: 'Find a clan',
+    clCreateReady: 'Ready', clCreateLocked: 'Not yet', clFrozen: 'This clan is under review by our team. Its roster and settings are locked for now.',
+    clNoDesc: 'This clan has not written a description yet.', clPrivate: 'Private member', clReady: 'Ready', clReadyIn: 'Ready in {n} h',
+    clMakeMember: 'Make member', clMakeOfficer: 'Make officer', clDemote: 'Demote', clHandover: 'Make leader',
+    clHandoverAsk: 'Make {name} the clan leader? You become an officer.', clKick: 'Remove', clKickAsk: 'Remove {name} from the clan?',
+    clNoApps: 'No open applications.', clNoInvites: 'No open invites.', clExpires: 'until {d}',
+    clNameIn: 'The name can change again in {n} days.', clNameNow: 'The name can change now.', clTagIn: 'The tag can change again in {n} days.', clTagNow: 'The tag can change now.',
+    clColourN: 'Colour {n}', clShapeN: 'Shape {n}', clIconN: 'Icon {n}',
+    clRole_leader: 'Leader', clRole_officer: 'Officer', clRole_member: 'Member', clRole_recruit: 'Recruit', pfClanTip: 'Open the clan page',
+    clRecruit_open: 'Open to join', clRecruit_apply: 'Taking applications', clRecruit_invite: 'Invite only',
+    clRegion_EU: 'Europe', clRegion_NA: 'North America', clRegion_SA: 'South America', clRegion_AS: 'Asia', clRegion_OC: 'Oceania', clRegion_AF: 'Africa',
+    lfTitle: 'Looking for a clan', lfIntro: 'List yourself and recruiting clans see you on their Recruit tab. A listing lasts 30 days and ends when you join a clan.',
+    lfRegion: 'Region', lfLangs: 'Languages (up to 3)', lfTimes: 'When you usually play (your time)', lfModes: 'What you like to play',
+    lfNote: 'Note for clans', lfNotePh: 'What you bring and what you look for', lfList: 'List me', lfUpdate: 'Save changes',
+    lfRenew: 'Renew for 30 days', lfEnd: 'End listing', lfUntil: 'Listed until {d}.', lfExpired: 'Your listing ran out on {d}. Renew it to show up again.',
+    lfNoteHidden: 'Your note is hidden while our team looks at reports about it.', lfSaved: 'Saved.', lfSave: 'Save', lfEnded: 'Listing ended.',
+    lfListedPill: 'Listed', lfExpiredPill: 'Expired', lfListMe: 'List yourself', lfSeeClans: 'See clans for you',
+    lfNeedMatches: 'Play {n} verified matches to list yourself. You have {m} so far.', lfNeedPublic: 'Make your profile public to list yourself.',
+    lfInClan: 'You are already in a clan.', lfBanned: 'Clans are not available for this account.',
+    lfSlot_wd_afternoon: 'Weekday afternoons', lfSlot_wd_evening: 'Weekday evenings', lfSlot_wd_late: 'Weekday late nights',
+    lfSlot_we_morning: 'Weekend mornings', lfSlot_we_afternoon: 'Weekend afternoons', lfSlot_we_evening: 'Weekend evenings',
+    lfMode_ranked: 'Ranked', lfMode_casual: 'Casual', lfMode_objective: 'Objective', lfMode_elimination: 'Elimination', lfMode_clanmatch: 'Clan matches',
+    lfBoardListed: 'Recruiting clans, best fit for your listing first.', lfBoardPick: 'Pick a region and a language, or list yourself on your account page so clans can find you too.',
+    lfBoardEmpty: 'No recruiting clan fits yet. Check back soon.', lfFit: '{n}% fit', lfSkip: 'Not for me',
+    lfSugHint: 'Players looking for a clan, best fit first. Your clan can invite {n} more of them today.', lfInvite: 'Invite', lfInvited: 'Invited',
+    lfNone: 'Nobody who fits is looking right now.', lfReport: 'Report note', lfReportAsk: 'Report this note to our team?',
+    lfRatingN: 'Rating {n}', lfMatchesN: '{n} matches', pfLfc: 'Looking for a clan',
+    clKMonth: '{n} in the last 30 days', clMonthN: '{n} matches together in the last 30 days', clMonth1: '1 match together in the last 30 days', clWinsOf: '{w} wins in {n} matches',
+    clTop5: 'Top 5: {n}', clRatedN: '{n} rated members', clNoRating: 'No member has 10 Ranked matches yet',
+    clW: 'W', clL: 'L', clRanked: 'Ranked', clPrivate1: '1 private member', clPrivateN: '{n} private members',
+    clTopKills: 'Most kills', clTopKd: 'Best K/D', clTopObj: 'Most objectives', clTopNone: 'Nobody yet',
+    clWeeksLabel: '{n} matches together over the last 12 weeks', clThisWeek: 'This week', clWeeksAgo: '{n} weeks ago',
+    clOnlineN: '{n} online', clOnlineOn: 'Playing on {s}',
+    clLang_en: 'English', clLang_nl: 'Dutch', clLang_de: 'German', clLang_fr: 'French', clLang_pl: 'Polish', clLang_es: 'Spanish', clLang_it: 'Italian', clLang_pt: 'Portuguese', clLang_other: 'Other'
+  });
+  Object.assign(DICT.nl, {
+    clAccept: 'Accepteren', clDecline: 'Weigeren', clBlock: 'Clan blokkeren', clBlockAsk: 'Deze clan blokkeren? Zijn uitnodigingen bereiken je dan niet meer.',
+    clWithdraw: 'Intrekken', clApply: 'Aanmelden', clApplied: 'Aanmelding verstuurd. De officieren van de clan zien ze op hun clanpagina.',
+    clJoin: 'Word lid', clLeave: 'Clan verlaten', clLeaveAsk: 'Deze clan verlaten? Je kunt bij een andere clan, maar clanwedstrijden blijven 7 dagen op slot.',
+    clSignIn: 'Meld je aan om mee te doen', clReport: 'Melden', clReported: 'Bedankt. Ons team kijkt ernaar.',
+    clMembersN: '{n} leden', clMembers1: '1 lid', clInvitesN: 'Er wachten {n} clanuitnodigingen op je.', clInvites1: 'Er wacht een clanuitnodiging op je.', clReadyInD: 'Klaar over {n} dagen', clNone: 'Je zit nog niet in een clan.', clFind: 'Zoek een clan',
+    clCreateReady: 'Klaar', clCreateLocked: 'Nog niet', clFrozen: 'Ons team bekijkt deze clan. De ledenlijst en instellingen liggen voorlopig vast.',
+    clNoDesc: 'Deze clan heeft nog geen beschrijving.', clPrivate: 'Besloten lid', clReady: 'Klaar', clReadyIn: 'Klaar over {n} u',
+    clMakeMember: 'Maak lid', clMakeOfficer: 'Maak officier', clDemote: 'Degraderen', clHandover: 'Maak leider',
+    clHandoverAsk: '{name} clanleider maken? Jij wordt officier.', clKick: 'Verwijderen', clKickAsk: '{name} uit de clan verwijderen?',
+    clNoApps: 'Geen open aanmeldingen.', clNoInvites: 'Geen open uitnodigingen.', clExpires: 'tot {d}',
+    clNameIn: 'De naam kan over {n} dagen weer veranderen.', clNameNow: 'De naam kan nu veranderen.', clTagIn: 'De tag kan over {n} dagen weer veranderen.', clTagNow: 'De tag kan nu veranderen.',
+    clColourN: 'Kleur {n}', clShapeN: 'Vorm {n}', clIconN: 'Symbool {n}',
+    clRole_leader: 'Leider', clRole_officer: 'Officier', clRole_member: 'Lid', clRole_recruit: 'Rekruut', pfClanTip: 'Open de clanpagina',
+    clRecruit_open: 'Vrij toegankelijk', clRecruit_apply: 'Aanmelden mogelijk', clRecruit_invite: 'Alleen op uitnodiging',
+    clRegion_EU: 'Europa', clRegion_NA: 'Noord-Amerika', clRegion_SA: 'Zuid-Amerika', clRegion_AS: 'Azië', clRegion_OC: 'Oceanië', clRegion_AF: 'Afrika',
+    lfTitle: 'Op zoek naar een clan', lfIntro: 'Zet jezelf op de lijst en clans die werven zien je op hun wervingstab. Een vermelding loopt 30 dagen en stopt zodra je bij een clan gaat.',
+    lfRegion: 'Regio', lfLangs: 'Talen (maximaal 3)', lfTimes: 'Wanneer je meestal speelt (jouw tijd)', lfModes: 'Wat je graag speelt',
+    lfNote: 'Bericht voor clans', lfNotePh: 'Wat je meebrengt en wat je zoekt', lfList: 'Zet me op de lijst', lfUpdate: 'Wijzigingen opslaan',
+    lfRenew: 'Verlengen met 30 dagen', lfEnd: 'Vermelding stoppen', lfUntil: 'Op de lijst tot {d}.', lfExpired: 'Je vermelding liep af op {d}. Verleng ze om weer zichtbaar te zijn.',
+    lfNoteHidden: 'Je bericht is verborgen terwijl ons team meldingen erover bekijkt.', lfSaved: 'Opgeslagen.', lfSave: 'Opslaan', lfEnded: 'Vermelding gestopt.',
+    lfListedPill: 'Op de lijst', lfExpiredPill: 'Verlopen', lfListMe: 'Zet jezelf op de lijst', lfSeeClans: 'Bekijk clans voor jou',
+    lfNeedMatches: 'Speel {n} geverifieerde wedstrijden om jezelf op de lijst te zetten. Je hebt er nu {m}.', lfNeedPublic: 'Maak je profiel openbaar om jezelf op de lijst te zetten.',
+    lfInClan: 'Je zit al in een clan.', lfBanned: 'Clans zijn niet beschikbaar voor dit account.',
+    lfSlot_wd_afternoon: 'Doordeweekse middagen', lfSlot_wd_evening: 'Doordeweekse avonden', lfSlot_wd_late: 'Doordeweekse late avonden',
+    lfSlot_we_morning: 'Weekendochtenden', lfSlot_we_afternoon: 'Weekendmiddagen', lfSlot_we_evening: 'Weekendavonden',
+    lfMode_ranked: 'Ranked', lfMode_casual: 'Casual', lfMode_objective: 'Objective', lfMode_elimination: 'Elimination', lfMode_clanmatch: 'Clanwedstrijden',
+    lfBoardListed: 'Clans die werven, best passend bij je vermelding eerst.', lfBoardPick: 'Kies een regio en een taal, of zet jezelf op de lijst op je accountpagina zodat clans jou ook vinden.',
+    lfBoardEmpty: 'Nog geen wervende clan die past. Kijk binnenkort opnieuw.', lfFit: '{n}% match', lfSkip: 'Niet voor mij',
+    lfSugHint: 'Spelers die een clan zoeken, best passend eerst. Jullie clan kan er vandaag nog {n} uitnodigen.', lfInvite: 'Uitnodigen', lfInvited: 'Uitgenodigd',
+    lfNone: 'Er zoekt nu niemand die past.', lfReport: 'Bericht melden', lfReportAsk: 'Dit bericht melden bij ons team?',
+    lfRatingN: 'Rating {n}', lfMatchesN: '{n} wedstrijden', pfLfc: 'Op zoek naar een clan',
+    clKMonth: '{n} in de laatste 30 dagen', clMonthN: '{n} wedstrijden samen in de laatste 30 dagen', clMonth1: '1 wedstrijd samen in de laatste 30 dagen', clWinsOf: '{w} gewonnen van {n}',
+    clTop5: 'Top 5: {n}', clRatedN: '{n} leden met rating', clNoRating: 'Nog geen lid met 10 Ranked-wedstrijden',
+    clW: 'W', clL: 'V', clRanked: 'Ranked', clPrivate1: '1 besloten lid', clPrivateN: '{n} besloten leden',
+    clTopKills: 'Meeste kills', clTopKd: 'Beste K/D', clTopObj: 'Meeste doelen', clTopNone: 'Nog niemand',
+    clWeeksLabel: '{n} wedstrijden samen in de laatste 12 weken', clThisWeek: 'Deze week', clWeeksAgo: '{n} weken geleden',
+    clOnlineN: '{n} online', clOnlineOn: 'Speelt op {s}',
+    clLang_en: 'Engels', clLang_nl: 'Nederlands', clLang_de: 'Duits', clLang_fr: 'Frans', clLang_pl: 'Pools', clLang_es: 'Spaans', clLang_it: 'Italiaans', clLang_pt: 'Portugees', clLang_other: 'Anders'
+  });
+  /* clan notifications (accounts 1.8.0): the bell on every page, the switches on the account page */
+  Object.assign(DICT.en, {
+    nbTitle: 'Clan notifications', nbUnread: '{n} unread', nbEmpty: 'Nothing yet. Clan invites, applications and clan news show up here.',
+    nbSettings: 'Notification settings', nbSomeone: 'A former member', nbFailed: 'Notifications could not load. Try again in a moment.',
+    nb_invite: '{clan} invited you to join.', nb_invite_accepted: '{who} accepted the invite to {clan}.', nb_invite_declined: '{who} declined the invite to {clan}.',
+    nb_application: '{who} applied to join {clan}.', nb_app_accepted: '{clan} accepted your application. Welcome aboard.', nb_app_declined: '{clan} declined your application.',
+    nb_joined: '{who} joined {clan}.', nb_left: '{who} left {clan}.', nb_removed_other: '{who} was removed from {clan}.',
+    nb_officer: 'You\'re now an officer of {clan}.', nb_member: 'Your recruit week in {clan} ended early. You\'re now a full member.',
+    nb_demoted: 'You\'re no longer an officer of {clan}.', nb_removed: 'You were removed from {clan}.',
+    nb_leader: '{who} is now the leader of {clan}.', nb_leader_you: 'You\'re now the leader of {clan}.', nb_disbanded: '{clan} was disbanded.',
+    nb_logo_approved: 'The logo of {clan} was approved and is now live.', nb_logo_rejected: 'The logo of {clan} wasn\'t approved. The logo page says why.',
+    nb_logo_removed: 'The logo of {clan} was taken down. The logo page says why.',
+    nb_hidden: 'Reports hid the {field} of {clan} until our team reviews it.', nb_shown: 'Our team reviewed {clan}. Its {field} shows again.',
+    nb_recruit_done: 'Your recruit week in {clan} is over. You\'re now a full member.',
+    nbField_name: 'name', nbField_tag: 'tag', nbField_description: 'description', nbField_emblem: 'emblem', nbField_logo: 'logo',
+    nfTitle: 'Clan notifications', nfDm: 'Also send clan news to me as a Discord message',
+    nfHint: 'The bell at the top of every page always lists everything. These switches only decide what our bot also sends you on Discord.',
+    nfClosed: 'Discord didn\'t let our bot message you, so Discord messages are paused until {d}. Allow direct messages from server members, then switch this on again.',
+    nfSaved: 'Saved.',
+    nfKind_invite: 'Invites to a clan', nfKind_invite_answer: 'Answers to invites your clan sent', nfKind_application: 'New applications to your clan',
+    nfKind_application_answer: 'Answers to your applications', nfKind_role: 'Changes to your role', nfKind_leader: 'A new clan leader',
+    nfKind_disbanded: 'Your clan disbanding', nfKind_logo: 'Decisions on your clan logo', nfKind_hidden: 'Clan details hidden by reports'
+  });
+  Object.assign(DICT.nl, {
+    nbTitle: 'Clanmeldingen', nbUnread: '{n} ongelezen', nbEmpty: 'Nog niets. Clanuitnodigingen, aanmeldingen en clannieuws verschijnen hier.',
+    nbSettings: 'Instellingen voor meldingen', nbSomeone: 'Een oud-lid', nbFailed: 'De meldingen konden niet laden. Probeer het zo opnieuw.',
+    nb_invite: '{clan} nodigt je uit om lid te worden.', nb_invite_accepted: '{who} heeft de uitnodiging van {clan} aangenomen.', nb_invite_declined: '{who} heeft de uitnodiging van {clan} afgeslagen.',
+    nb_application: '{who} wil lid worden van {clan}.', nb_app_accepted: '{clan} heeft je aanmelding aangenomen. Welkom!', nb_app_declined: '{clan} heeft je aanmelding afgewezen.',
+    nb_joined: '{who} is lid geworden van {clan}.', nb_left: '{who} heeft {clan} verlaten.', nb_removed_other: '{who} is uit {clan} verwijderd.',
+    nb_officer: 'Je bent nu officier van {clan}.', nb_member: 'Je rekrutenweek bij {clan} is eerder afgelopen. Je bent nu volwaardig lid.',
+    nb_demoted: 'Je bent geen officier van {clan} meer.', nb_removed: 'Je bent uit {clan} verwijderd.',
+    nb_leader: '{who} is nu de leider van {clan}.', nb_leader_you: 'Je bent nu de leider van {clan}.', nb_disbanded: '{clan} is opgeheven.',
+    nb_logo_approved: 'Het logo van {clan} is goedgekeurd en staat nu online.', nb_logo_rejected: 'Het logo van {clan} is niet goedgekeurd. Op de logopagina staat waarom.',
+    nb_logo_removed: 'Het logo van {clan} is offline gehaald. Op de logopagina staat waarom.',
+    nb_hidden: 'Door meldingen is de {field} van {clan} verborgen tot ons team ernaar kijkt.', nb_shown: 'Ons team heeft {clan} bekeken. De {field} is weer zichtbaar.',
+    nb_recruit_done: 'Je rekrutenweek bij {clan} zit erop. Je bent nu volwaardig lid.',
+    nbField_name: 'naam', nbField_tag: 'tag', nbField_description: 'beschrijving', nbField_emblem: 'embleem', nbField_logo: 'logo',
+    nfTitle: 'Clanmeldingen', nfDm: 'Stuur clannieuws ook als Discord-bericht',
+    nfHint: 'De bel bovenaan elke pagina toont altijd alles. Met deze schakelaars kies je wat onze bot je daarnaast op Discord stuurt.',
+    nfClosed: 'Discord liet onze bot je geen bericht sturen, dus Discord-berichten staan stil tot {d}. Sta directe berichten van serverleden toe en zet dit daarna weer aan.',
+    nfSaved: 'Opgeslagen.',
+    nfKind_invite: 'Uitnodigingen van een clan', nfKind_invite_answer: 'Antwoorden op uitnodigingen van je clan', nfKind_application: 'Nieuwe aanmeldingen bij je clan',
+    nfKind_application_answer: 'Antwoorden op je aanmeldingen', nfKind_role: 'Wijzigingen in je rol', nfKind_leader: 'Een nieuwe clanleider',
+    nfKind_disbanded: 'Je clan wordt opgeheven', nfKind_logo: 'Beslissingen over je clanlogo', nfKind_hidden: 'Clangegevens verborgen door meldingen'
+  });
   /* German, French and Polish strings arrive in js/lang-<code>.js (window.TCP_L); English fills any gap */
   var L = Object.assign({}, DICT.en, DICT[lang] || window.TCP_L || {});
 
@@ -952,6 +1079,7 @@ var TCP_API = 'https://api.truecombat.eu';
         return;
       }
       if (d.needsSignup) { show('signup'); q('[data-acct-as]').textContent = (d.discord && d.discord.name) || ''; return; }
+      try { sessionStorage.removeItem('tcp-nb-off'); } catch (x) { /* fine */ }       // signed in: the bell may ask again
       var a = d.account;
       show('in');
       q('[data-acct-title]').innerHTML = esc(a.name) + ' ' + TICK;
@@ -1108,6 +1236,720 @@ var TCP_API = 'https://api.truecombat.eu';
     });
   });
 
+  /* ---------- clans: directory, clan pages, your clan (tools/accounts/tcp_clans.py) ---------- */
+  /* The clan palette and emblem parts. The game (tcp_clans.h) and the launcher draw the same 22 colours by index. */
+  var CLAN_COLOURS = ['#e8ecf1', '#f05f5f', '#7bd680', '#f4d05c', '#73a3fa', '#61d1f2', '#db80eb', '#b9c0ca', '#ff9e2e', '#9aa3ad', '#59c08f',
+    '#c9a76a', '#4f8ad8', '#e0607e', '#9b7be8', '#3fb8b0', '#d9e36a', '#ff7aa8', '#8fd1ff', '#c47b4f', '#5fd6c3', '#ffd9a0'];
+  var EMB_SHAPES = ['M8 4H56L60 8V40Q60 58 32 66Q4 58 4 40V8Z', 'M32 3A31 31 0 1 1 31.9 3Z', 'M32 2L60 18V50L32 66L4 50V18Z', 'M32 2L62 34L32 66L2 34Z',
+    'M6 6H58V62H6Z', 'M4 6H60V44L32 66L4 44Z', 'M32 2L41 12H56V27L62 34L56 41V56H41L32 66L23 56H8V41L2 34L8 27V12H23Z', 'M20 3H44L61 20V48L44 65H20L3 48V20Z'];
+  var EMB_ICONS = [
+    'M36 14L22 36H31L27 54L43 30H34L38 14Z', 'M32 16L37 29H51L40 38L44 51L32 43L20 51L24 38L13 29H27Z',
+    'M32 18L48 50H16Z', 'M32 16A18 18 0 1 0 32.1 16ZM32 25A9 9 0 1 1 31.9 25Z', 'M28 16H36V30H50V38H36V52H28V38H14V30H28Z',
+    'M18 18L32 30L46 18V28L32 40L18 28ZM18 32L32 44L46 32V42L32 54L18 42Z', 'M32 14L50 34L32 54L14 34Z', 'M20 18H44V26H36V50H28V26H20Z',
+    'M32 14C42 24 48 30 48 38A16 16 0 0 1 16 38C16 30 22 24 32 14Z', 'M18 46L32 16L46 46L32 38Z', 'M16 30H48V38H16ZM28 18H36V50H28Z',
+    'M24 16H40L46 30L32 54L18 30Z', 'M32 15L35 31L50 34L35 37L32 53L29 37L14 34L29 31Z', 'M16 20H48L40 34L48 48H16L24 34Z',
+    'M40 18A18 18 0 1 0 40 50A14 14 0 0 1 40 18Z', 'M18 50L30 18H34L46 50H38L32 32L26 50Z', 'M20 16H44V24L28 44H44V52H20V44L36 24H20Z',
+    'M32 16L36 26H46L38 33L41 44L32 37L23 44L26 33L18 26H28ZM24 48H40V54H24Z', 'M17 24L32 14L47 24V44L32 54L17 44Z',
+    'M22 16H42V22H35V46H42V52H22V46H29V22H22Z', 'M18 34A14 14 0 0 1 46 34H40A8 8 0 0 0 24 34ZM29 34H35V52H29Z',
+    'M16 40L26 18L32 30L38 18L48 40Z', 'M32 16L46 30H38V52H26V30H18Z', 'M20 20L44 44M44 20L20 44'];
+  function clanColour(i) { return CLAN_COLOURS[i] || CLAN_COLOURS[0]; }
+  function emblemSVG(e, size) {
+    if (!e) return '<span class="cl-emb cl-emb-none" aria-hidden="true"></span>';
+    var shape = EMB_SHAPES[e.shape] || EMB_SHAPES[0], icon = EMB_ICONS[e.icon] || EMB_ICONS[0], c2 = clanColour(e.c2);
+    var stroke = e.icon === 23 ? ' fill="none" stroke="' + c2 + '" stroke-width="6" stroke-linecap="square"' : ' fill="' + c2 + '" fill-rule="evenodd"';
+    return '<svg class="cl-emb" width="' + size + '" height="' + Math.round(size * 68 / 64) + '" viewBox="0 0 64 68" aria-hidden="true">' +
+      '<path d="' + shape + '" fill="' + clanColour(e.c1) + '" stroke="rgba(255,255,255,.28)" stroke-width="1.5"/><path d="' + icon + '"' + stroke + '/></svg>';
+  }
+  /* an approved clan logo (accounts 1.7.0) where the clan has one, else its emblem */
+  var CLAN_MEDIA = 'https://media.truecombat.eu/clan/';
+  function clanMark(c, size) {
+    if (c && typeof c.logo === 'string' && /^[0-9a-f]{64}$/.test(c.logo)) {
+      return '<img class="cl-logo" src="' + CLAN_MEDIA + c.logo + '-' + (size <= 32 ? 64 : size <= 64 ? 128 : 256) + '.png" width="' + size + '" height="' + size +
+        '" alt="" loading="lazy" decoding="async">';
+    }
+    return emblemSVG(c && c.emblem, size);
+  }
+  function tagHTML(c) { return c.showTag === false ? '' : '<span class="cl-tag" style="color:' + clanColour(c.colour) + '">[' + esc(c.tag) + ']</span>'; }
+  function clanUrl(tag) { return 'clans?tag=' + encodeURIComponent(tag); }
+  /* the clan line on a player profile (accounts profile "clan": tag, showTag, name, colour, emblem, logo, role);
+     the clan pages are English and Dutch only, like the studio page */
+  function clanLineHTML(c) {
+    if (!c || typeof c.tag !== 'string' || !c.name) return '';
+    var href = (/^(de|fr|pl)$/.test(lang) ? '../' : '') + clanUrl(c.tag), role = L['clRole_' + c.role] || '';
+    return '<p class="pf-clan"><a class="pf-clan-link" href="' + esc(href) + '" title="' + esc(c.name + ' · ' + L.pfClanTip) + '" style="--cl:' + clanColour(c.colour) + '">' +
+      clanMark(c, 32) + '<span class="pf-clan-txt">' + (c.showTag === false ? '' : tagHTML(c) + ' ') + '<b>' + esc(c.name) + '</b></span>' +
+      (role ? '<span class="cl-role cl-role-' + esc(c.role) + '">' + esc(role) + '</span>' : '') + '</a></p>';
+  }
+  function membersN(n) { return (n === 1 ? L.clMembers1 : L.clMembersN).replace('{n}', n); }
+  function days(sec) { return Math.max(1, Math.ceil(sec / 86400)); }
+  function clanAct(action, args) {
+    return acctFetch('/me').then(function (me) {
+      return acctFetch('/clan/act', { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-CSRF': me.csrf || '' },
+        body: JSON.stringify({ action: action, args: args || {} }) });
+    });
+  }
+
+  /* looking for a clan (accounts 1.8.0) */
+  var LF_REGIONS = ['EU', 'NA', 'SA', 'AS', 'OC', 'AF'], LF_LANGS = ['en', 'nl', 'de', 'fr', 'pl', 'es', 'it', 'pt', 'other'];
+  function lfPost(path, body) {
+    return acctCsrf().then(function (csrf) {
+      return acctFetch(path, { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-CSRF': csrf }, body: JSON.stringify(body) });
+    });
+  }
+  function lfTz() { return -new Date().getTimezoneOffset(); }
+  function lfWhy(d) {
+    return { matches: L.lfNeedMatches.replace('{n}', d.minMatches).replace('{m}', d.matches), 'private': L.lfNeedPublic,
+             clan: L.lfInClan, banned: L.lfBanned }[d.problemCode] || '';
+  }
+  function lfChecks(name, keys, on, label, max) {
+    return keys.map(function (k) {
+      return '<label class="acct-check lf-check"><input type="checkbox" name="' + name + '" value="' + esc(k) + '"' + (on.indexOf(k) >= 0 ? ' checked' : '') +
+        (max ? ' data-lf-max="' + max + '"' : '') + '> <span>' + esc(label(k)) + '</span></label>';
+    }).join('');
+  }
+  function lfPicked(form, name) { return [].filter.call(form.querySelectorAll('input[name="' + name + '"]'), function (i) { return i.checked; }).map(function (i) { return i.value; }); }
+  function lfList(keys, prefix) { return keys.map(function (k) { return L[prefix + k] || k; }).join(', '); }
+  /* at most N boxes of a group: the rest are disabled once N are ticked */
+  document.addEventListener('change', function (e) {
+    var t = e.target, max = t && t.getAttribute && +t.getAttribute('data-lf-max');
+    if (!max) return;
+    var all = t.form.querySelectorAll('input[name="' + t.name + '"]'), n = [].filter.call(all, function (i) { return i.checked; }).length;
+    [].forEach.call(all, function (i) { i.disabled = !i.checked && n >= max; });
+  });
+
+  $all('[data-clans]').forEach(function (root) {
+    function q(sel) { return root.querySelector(sel); }
+    function err(sel, e) { var el = q(sel); if (!el) return; el.textContent = e ? (e.message || String(e)) : ''; el.hidden = !e; }
+    var params = new URLSearchParams(location.search), tag = (params.get('tag') || '').toUpperCase();
+    var view = null, signedIn = false, dirOffset = 0;
+
+    function off() { ['[data-cl-dir]', '[data-cl-page]', '[data-cl-mine]', '[data-cl-search]', '[data-cl-missing]'].forEach(function (s) { q(s).hidden = true; }); q('[data-cl-off]').hidden = false; }
+
+    /* the signed-in player's own clan, invites, applications and the create form */
+    function mine() {
+      return acctFetch('/clan/me').then(function (v) {
+        view = v; signedIn = true;
+        var box = q('[data-cl-mine]');
+        box.hidden = !!tag && !v.invites.length && !(v.clan && v.clan.tag !== tag);
+        var c = v.clan;
+        q('[data-cl-my-clan]').hidden = !c;
+        if (c) {
+          q('[data-cl-my-role]').textContent = L['clRole_' + c.role];
+          q('[data-cl-my-emblem]').innerHTML = clanMark(c, 36);
+          q('[data-cl-my-name]').innerHTML = tagHTML(c) + ' ' + esc(c.name);
+          q('[data-cl-my-open]').href = clanUrl(c.tag);
+        }
+        q('[data-cl-invites]').hidden = !v.invites.length;
+        q('[data-cl-invite-list]').innerHTML = v.invites.map(function (i) {
+          return '<li>' + clanMark(i, 28) + ' <a href="' + clanUrl(i.tag) + '">' + tagHTML(i) + ' ' + esc(i.name) + '</a> <span class="muted">' + membersN(i.members) + '</span>' +
+            '<span class="cl-btns"><button type="button" class="btn btn-play" data-cl-do="accept_invite" data-cl-clan="' + esc(i.tag) + '">' + L.clAccept + '</button>' +
+            '<button type="button" class="btn" data-cl-do="decline_invite" data-cl-clan="' + esc(i.tag) + '">' + L.clDecline + '</button>' +
+            '<button type="button" class="btn" data-cl-do="block" data-cl-clan="' + esc(i.tag) + '" data-cl-confirm="' + esc(L.clBlockAsk) + '">' + L.clBlock + '</button></span></li>';
+        }).join('');
+        q('[data-cl-applied]').hidden = !v.applications.length;
+        q('[data-cl-applied-list]').innerHTML = v.applications.map(function (i) {
+          return '<li>' + clanMark(i, 28) + ' <a href="' + clanUrl(i.tag) + '">' + tagHTML(i) + ' ' + esc(i.name) + '</a>' +
+            '<span class="cl-btns"><button type="button" class="btn" data-cl-do="withdraw" data-cl-clan="' + esc(i.tag) + '">' + L.clWithdraw + '</button></span></li>';
+        }).join('');
+        var create = q('[data-cl-create]'), why = v.canCreate === true ? '' : (v.canCreate || '');
+        create.hidden = !!c || !!tag;
+        q('[data-cl-create-state]').textContent = why ? L.clCreateLocked : L.clCreateReady;
+        q('[data-cl-create-why]').textContent = why;
+        q('[data-cl-create-why]').hidden = !why;
+        q('[data-cl-create-form] button[type=submit]').disabled = !!why;
+        if (!tag && !c) lfBoard(); else q('[data-lf-board]').hidden = true;
+        return v;
+      }, function (e) {
+        if (e.status === 404) throw e;                       /* clans are not open yet */
+        signedIn = false; view = null;                       /* signed out, or no account: the directory still works */
+        return null;
+      });
+    }
+
+    /* "Clans for you": from the player's listing, or from a region and language picked here */
+    function lfBoard() {
+      var pick = q('[data-lf-pick]');
+      var qs = pick.hidden ? '' : '?region=' + pick.region.value + '&lang=' + pick.lang.value;
+      return acctFetch('/lfc' + qs).then(function (d) {
+        var box = q('[data-lf-board]'), listed = d.listing && d.listing.active;
+        if (d.problemCode && d.problemCode !== 'matches' && d.problemCode !== 'private') { box.hidden = true; return; }
+        box.hidden = false;
+        var st = q('[data-lf-board-state]');
+        st.textContent = listed ? L.lfListedPill : L.lfListMe;
+        st.classList.toggle('ok', !!listed);
+        if (!pick.region.options.length) {
+          pick.region.innerHTML = LF_REGIONS.map(function (r) { return '<option value="' + r + '">' + esc(L['clRegion_' + r]) + '</option>'; }).join('');
+          pick.lang.innerHTML = LF_LANGS.map(function (k) { return '<option value="' + k + '"' + (k === lang ? ' selected' : '') + '>' + esc(L['clLang_' + k]) + '</option>'; }).join('');
+        }
+        var blocked = d.problemCode === 'matches' || d.problemCode === 'private';
+        pick.hidden = listed || blocked;
+        q('[data-lf-board-hint]').textContent = blocked ? lfWhy(d) : listed ? L.lfBoardListed : L.lfBoardPick;
+        if (!listed && !blocked && !qs) return lfBoard();       /* first visit: rank by the picked defaults */
+        q('[data-lf-grid]').innerHTML = (d.clans || []).map(function (c) {
+          return '<div class="cl-card lf-card" style="--cl:' + clanColour(c.colour) + '">' + clanMark(c, 48) +
+            '<span class="cl-card-txt"><a href="' + clanUrl(c.tag) + '"><b>' + tagHTML(c) + ' ' + esc(c.name) + '</b></a><small>' + esc(L['clRegion_' + c.region] || c.region) + ' · ' +
+            esc(L['clLang_' + c.lang] || c.lang) + ' · ' + membersN(c.members) + '</small><em class="cl-rec cl-rec-' + c.recruit + '">' + L['clRecruit_' + c.recruit] + '</em></span>' +
+            '<span class="lf-fit"><b>' + L.lfFit.replace('{n}', c.score) + '</b>' + (listed ? '<button type="button" class="btn lf-skip" data-lf-skip="' + esc(c.tag) + '">' + L.lfSkip + '</button>' : '') + '</span></div>';
+        }).join('') || (blocked ? '' : '<p class="srv-empty">' + L.lfBoardEmpty + '</p>');
+      }, function () { q('[data-lf-board]').hidden = true; });
+    }
+    q('[data-lf-pick]').addEventListener('change', function () { lfBoard(); });
+    q('[data-lf-board]').addEventListener('click', function (e) {
+      var b = e.target.closest('[data-lf-skip]');
+      if (!b) return;
+      b.disabled = true;
+      lfPost('/lfc', { action: 'skip', clan: b.getAttribute('data-lf-skip') }).then(function () { lfBoard(); }, function (x) { b.disabled = false; err('[data-cl-mine-error]', x); });
+    });
+
+    /* the Recruit tab: suggested players and what the clan plays */
+    function lfRecruit(on) {
+      var box = q('[data-lf-recruit]');
+      if (!on) { box.hidden = true; return; }
+      acctFetch('/lfc').then(function (d) {
+        var fc = d.forClan;
+        if (!fc || fc.tag !== tag) { box.hidden = true; return; }
+        box.hidden = false;
+        q('[data-lf-sug-hint]').textContent = L.lfSugHint.replace('{n}', fc.invitesLeft);
+        q('[data-lf-sug]').innerHTML = fc.players.map(function (p) {
+          var bits = [esc(L['clRegion_' + p.region] || p.region), esc(lfList(p.langs, 'clLang_'))];
+          if (p.rating != null) bits.push(L.lfRatingN.replace('{n}', num(p.rating)));
+          bits.push(L.lfMatchesN.replace('{n}', num(p.matches)));
+          return '<li class="lf-player"><span class="lf-player-txt"><span><a href="' + esc(profileUrl(p.name)) + '">' + esc(p.name) + '</a> <span class="pill ok">' + L.lfFit.replace('{n}', p.score) + '</span></span>' +
+            '<small>' + bits.join(' · ') + '</small><small>' + esc(lfList(p.slots, 'lfSlot_')) + (p.modes.length ? ' · ' + esc(lfList(p.modes, 'lfMode_')) : '') + '</small>' +
+            (p.note ? '<q>' + esc(p.note) + '</q>' : '') + '</span><span class="cl-btns">' +
+            (p.invited ? '<span class="muted">' + L.lfInvited + '</span>' : '<button type="button" class="btn btn-play" data-cl-do="invite" data-cl-who="' + esc(p.pid) + '"' + (fc.invitesLeft ? '' : ' disabled') + '>' + L.lfInvite + '</button>') +
+            (p.note ? '<button type="button" class="btn" data-lf-report="' + esc(p.pid) + '">' + L.lfReport + '</button>' : '') + '</span></li>';
+        }).join('') || '<li class="muted">' + L.lfNone + '</li>';
+        var f = q('[data-lf-prefs-form]'), pr = fc.prefs;
+        if (!f.dataset.loaded) {
+          f.dataset.loaded = '1';
+          /* the clan's blocks were saved in the setter's time zone: shown as saved, the hint says so */
+          q('[data-lf-prefs-slots]').insertAdjacentHTML('beforeend', lfChecks('slots', d.slots, pr.slots, function (k) { return L['lfSlot_' + k]; }));
+          q('[data-lf-prefs-modes]').insertAdjacentHTML('beforeend', lfChecks('modes', d.modes, pr.modes, function (k) { return L['lfMode_' + k]; }));
+        }
+      }, function () { box.hidden = true; });
+    }
+    q('[data-lf-prefs-form]').addEventListener('submit', function (e) {
+      e.preventDefault();
+      var f = e.target, btn = f.querySelector('button[type=submit]');
+      btn.disabled = true;
+      lfPost('/lfc', { action: 'clan_prefs', slots: lfPicked(f, 'slots'), modes: lfPicked(f, 'modes'), tz: lfTz() }).then(function () {
+        btn.disabled = false; err('[data-cl-manage-error]', null); btn.textContent = L.lfSaved; setTimeout(function () { btn.textContent = L.lfSave; }, 1600); lfRecruit(true);
+      }, function (x) { btn.disabled = false; err('[data-cl-manage-error]', x); });
+    });
+    q('[data-lf-sug]').addEventListener('click', function (e) {
+      var b = e.target.closest('[data-lf-report]');
+      if (!b || !window.confirm(L.lfReportAsk)) return;
+      b.disabled = true;
+      lfPost('/lfc/report', { player: b.getAttribute('data-lf-report'), reason: 'other' }).then(function () { b.textContent = L.clReported; }, function (x) { b.disabled = false; err('[data-cl-manage-error]', x); });
+    });
+
+    /* the directory's match counts and online counts: fetched once per visit, and never in the way of the list */
+    var actP = null;
+    function activity() {
+      if (!actP) actP = Promise.all([api('/clans-activity.json').then(null, function () { return { clans: {} }; }),
+                                     api('/servers.json').then(null, function () { return { servers: [] }; })]).then(function (r) {
+        var on = {};
+        (r[1].servers || []).forEach(function (s) { (s.playerList || []).forEach(function (p) { on[plainName(p.name)] = 1; }); });
+        return { clans: r[0].clans || {}, on: on };
+      });
+      return actP;
+    }
+
+    /* the directory */
+    function directory(more) {
+      var f = q('[data-cl-search]');
+      if (!more) dirOffset = 0;
+      var qs = '?q=' + encodeURIComponent(f.q.value.trim()) + '&region=' + f.region.value + '&recruit=' + f.recruit.value + '&offset=' + dirOffset;
+      return Promise.all([acctFetch('/clans.json' + qs), activity()]).then(function (both) {
+        var d = both[0], act = both[1];
+        q('[data-cl-dir]').hidden = false;
+        var html = d.clans.map(function (c) {
+          var a = act.clans[String(c.tag).toUpperCase()], live = a ? (a.names || []).filter(function (n) { return act.on[n.toLowerCase()]; }).length : 0;
+          return '<a class="cl-card" href="' + clanUrl(c.tag) + '" style="--cl:' + clanColour(c.colour) + '">' + clanMark(c, 56) +
+            '<span class="cl-card-txt"><b>' + tagHTML(c) + ' ' + esc(c.name) + '</b><small>' + esc(L['clRegion_' + c.region] || c.region) + ' · ' +
+            membersN(c.members) + '</small>' +
+            (a && a.d30 ? '<small class="cl-card-act">' + (a.d30 === 1 ? L.clMonth1 : L.clMonthN.replace('{n}', num(a.d30))) + (live ? ' · <span class="cl-live">' + L.clOnlineN.replace('{n}', live) + '</span>' : '') + '</small>'
+              : live ? '<small class="cl-card-act"><span class="cl-live">' + L.clOnlineN.replace('{n}', live) + '</span></small>' : '') +
+            '<em class="cl-rec cl-rec-' + c.recruit + '">' + L['clRecruit_' + c.recruit] + '</em></span></a>';
+        }).join('');
+        var grid = q('[data-cl-grid]');
+        grid.innerHTML = more ? grid.innerHTML + html : html;
+        q('[data-cl-empty]').hidden = !!grid.innerHTML;
+        q('[data-cl-more]').hidden = !d.more;
+        dirOffset += d.clans.length;
+      });
+    }
+
+    /* one clan's page */
+    function page() {
+      /* the clan's record comes from the stats service; the page still works without it */
+      var stats = api('/clan.json?tag=' + encodeURIComponent(tag)).then(null, function () { return null; });
+      return Promise.all([acctFetch('/clan.json?tag=' + encodeURIComponent(tag)), stats]).then(function (both) {
+        var c = both[0], st = both[1] && both[1].tag === String(c.tag).toUpperCase() ? both[1] : null;
+        var mineC = view && view.clan && view.clan.tag === c.tag ? view.clan : null, me = mineC ? mineC.role : '';
+        var rank = { leader: 3, officer: 2, member: 1, recruit: 0 }[me];
+        document.title = (c.showTag === false ? '' : '[' + c.tag + '] ') + c.name + ' · TrueCombat: Platinum';   /* a tag under review stays out of the title */
+        q('[data-cl-back]').hidden = false;
+        q('[data-cl-eyebrow]').innerHTML = clanMark(c, 64) + ' ' + tagHTML(c);
+        q('[data-cl-title]').textContent = c.name;
+        q('[data-cl-lede]').textContent = c.frozen ? L.clFrozen : '';
+        q('[data-cl-lede]').hidden = !c.frozen;
+        q('[data-cl-search]').hidden = true;
+        q('[data-cl-page]').hidden = false;
+        q('[data-cl-recruit]').textContent = L['clRecruit_' + c.recruit];
+        q('[data-cl-desc]').textContent = c.description || L.clNoDesc;
+        q('[data-cl-region]').textContent = L['clRegion_' + c.region] || c.region;
+        q('[data-cl-lang]').textContent = L['clLang_' + c.lang] || c.lang;
+        q('[data-cl-count]').textContent = String(c.members);
+        q('[data-cl-founded]').textContent = fmtDate(new Date(c.created * 1000).toISOString());
+        q('[data-cl-roster-count]').textContent = membersN(c.members);
+
+        /* visitor and member actions */
+        var acts = [];
+        if (mineC) acts.push('<button type="button" class="btn" data-cl-do="leave">' + L.clLeave + '</button>');
+        else if (signedIn && !view.clan) {
+          if (c.recruit === 'open') acts.push('<button type="button" class="btn btn-play" data-cl-do="join">' + L.clJoin + '</button>');
+          if (c.recruit === 'apply' && !view.applications.some(function (a) { return a.tag === c.tag; })) acts.push('<button type="button" class="btn btn-play" data-cl-apply>' + L.clApply + '</button>');
+        } else if (!signedIn) acts.push('<a class="btn btn-play" href="account">' + L.clSignIn + '</a>');
+        if (signedIn && !mineC) acts.push('<button type="button" class="btn" data-cl-report>' + L.clReport + '</button>');
+        if (signedIn && !mineC) acts.push('<button type="button" class="btn" data-cl-do="block" data-cl-clan="' + esc(c.tag) + '" data-cl-confirm="' + esc(L.clBlockAsk) + '">' + L.clBlock + '</button>');
+        q('[data-cl-actions]').innerHTML = acts.join(' ');
+
+        /* roster: members see clan-match eligibility; officers and the leader get tools */
+        q('[data-cl-elig-h]').hidden = !mineC;
+        q('[data-cl-tools-h]').hidden = !(rank >= 2);
+        var roster = mineC ? mineC.roster : c.roster;
+        /* the header words label each cell when a phone stacks the rows */
+        var heads = [].map.call(document.querySelectorAll('.cl-roster thead th'), function (th) { return esc(th.textContent.trim()); });
+        var by = st ? st.byMember || {} : null;
+        [].forEach.call(document.querySelectorAll('[data-cl-stat-h]'), function (th) { th.hidden = !by; });
+        q('[data-cl-roster]').innerHTML = roster.map(function (m) {
+          var who = m.pid ? '<span class="cl-dot" data-cl-on="' + esc(String(m.name).toLowerCase()) + '" hidden></span><a href="player?id=' + esc(m.pid) + '">' + esc(m.name) + '</a>' : '<span class="muted">' + esc(L.clPrivate) + '</span>';
+          var mb = by && m.pid ? by[m.pid] : null;
+          var tools = '';
+          if (rank >= 2 && m.pid && m.pid !== mineC.you) {
+            var r = { leader: 3, officer: 2, member: 1, recruit: 0 }[m.role];
+            if (m.role === 'recruit') tools += '<button type="button" class="btn" data-cl-do="promote" data-cl-member="' + esc(m.pid) + '">' + L.clMakeMember + '</button>';
+            if (rank === 3 && m.role === 'member') tools += '<button type="button" class="btn" data-cl-do="promote" data-cl-member="' + esc(m.pid) + '">' + L.clMakeOfficer + '</button>';
+            if (rank === 3 && m.role === 'officer') tools += '<button type="button" class="btn" data-cl-do="demote" data-cl-member="' + esc(m.pid) + '">' + L.clDemote + '</button>';
+            if (rank === 3 && m.role !== 'leader') tools += '<button type="button" class="btn" data-cl-do="handover" data-cl-member="' + esc(m.pid) + '" data-cl-confirm="' + esc(L.clHandoverAsk.replace('{name}', m.name)) + '">' + L.clHandover + '</button>';
+            if (r < rank) tools += '<button type="button" class="btn" data-cl-do="kick" data-cl-member="' + esc(m.pid) + '" data-cl-confirm="' + esc(L.clKickAsk.replace('{name}', m.name)) + '">' + L.clKick + '</button>';
+          }
+          return '<tr><td>' + who + '</td><td><span class="cl-role cl-role-' + m.role + '">' + L['clRole_' + m.role] + '</span></td><td data-l="' + heads[2] + '">' + fmtDate(new Date(m.joined * 1000).toISOString()) + '</td>' +
+            (by ? '<td data-l="' + heads[3] + '">' + (mb && mb.rating != null ? badge(mb.rank) + ' ' + num(mb.rating) : '<span class="muted">–</span>') + '</td>' +
+                  '<td data-l="' + heads[4] + '">' + (mb ? num(mb.matches30) : '<span class="muted">–</span>') + '</td>' : '') +
+            (mineC ? '<td data-l="' + heads[5] + '">' + (m.eligible ? '<span class="pill ok">' + L.clReady + '</span>' : '<span class="muted">' + (m.eligibleIn > 172800 ? L.clReadyInD.replace('{n}', days(m.eligibleIn)) : L.clReadyIn.replace('{n}', Math.ceil(m.eligibleIn / 3600))) + '</span>') + '</td>' : '') +
+            (rank >= 2 ? '<td class="cl-tools">' + tools + '</td>' : '') + '</tr>';
+        }).join('');
+
+        clanStats(st);
+
+        /* officers: recruiting and settings; the leader: name, tag, disband */
+        q('[data-cl-manage]').hidden = !(rank >= 2);
+        q('[data-cl-settings]').hidden = !(rank >= 2);
+        q('[data-cl-leader]').hidden = rank !== 3;
+        if (rank >= 2) {
+          q('[data-cl-apps]').innerHTML = (mineC.applications || []).map(function (a) {
+            return '<li><a href="player?id=' + esc(a.pid) + '">' + esc(a.name) + '</a> <span class="muted">' + esc(a.note || '') + '</span><span class="cl-btns">' +
+              '<button type="button" class="btn btn-play" data-cl-do="accept_app" data-cl-member="' + esc(a.pid) + '">' + L.clAccept + '</button>' +
+              '<button type="button" class="btn" data-cl-do="decline_app" data-cl-member="' + esc(a.pid) + '">' + L.clDecline + '</button></span></li>';
+          }).join('') || '<li class="muted">' + L.clNoApps + '</li>';
+          q('[data-cl-out]').innerHTML = (mineC.invitesOut || []).map(function (i) {
+            return '<li>' + esc(i.name) + ' <span class="muted">' + L.clExpires.replace('{d}', fmtDate(new Date(i.expires * 1000).toISOString())) + '</span><span class="cl-btns">' +
+              '<button type="button" class="btn" data-cl-do="uninvite" data-cl-who="' + esc(i.pid) + '">' + L.clWithdraw + '</button></span></li>';
+          }).join('') || '<li class="muted">' + L.clNoInvites + '</li>';
+          var ef = q('[data-cl-edit-form]');
+          if (!ef.dataset.loaded) {
+            ef.dataset.loaded = '1';
+            ef.description.value = mineC.description || '';
+            ef.recruit.value = mineC.recruit; ef.region.value = mineC.region; ef.lang.value = mineC.lang;
+            pick.colour = mineC.colour; pick.emb = Object.assign({ shape: 0, icon: 0, c1: 0, c2: 1 }, mineC.emblem || {});
+            pickers();
+          }
+        }
+        lfRecruit(rank >= 2);
+        if (rank === 3) {
+          var n = mineC.nameChangeIn, t = mineC.tagChangeIn;
+          q('[data-cl-change-note]').textContent = (n > 0 ? L.clNameIn.replace('{n}', days(n)) : L.clNameNow) + ' ' + (t > 0 ? L.clTagIn.replace('{n}', days(t)) : L.clTagNow);
+          q('[data-cl-rename-form] input').placeholder = mineC.name;
+          q('[data-cl-retag-form] input').placeholder = mineC.tag;
+        }
+      }, function (e) {
+        if (e.status === 404 && /open/i.test(e.message)) throw e;
+        q('[data-cl-missing]').hidden = false;
+        q('[data-cl-search]').hidden = true;
+      });
+    }
+
+    /* the clan's record (stats service, verified matches only) and who is on a server right now */
+    function clanStats(st) {
+      q('[data-cl-stats]').hidden = !st;
+      if (!st) return;
+      var t = st.together, enough = t.all >= 3;
+      q('[data-cl-stats-none]').hidden = enough;
+      q('[data-cl-stats-body]').hidden = !enough;
+      if (enough) {
+        q('[data-cl-k-matches]').textContent = num(t.all);
+        q('[data-cl-k-month]').textContent = L.clKMonth.replace('{n}', num(t.d30));
+        q('[data-cl-k-win]').textContent = Math.round(100 * t.wins / t.all) + '%';
+        q('[data-cl-k-wins]').textContent = L.clWinsOf.replace('{w}', num(t.wins)).replace('{n}', num(t.all));
+        var r = st.rating || {};
+        q('[data-cl-k-rating]').textContent = r.mean != null ? num(r.mean) : '–';
+        q('[data-cl-k-top5]').textContent = r.mean != null ? (r.rated > 5 ? L.clTop5.replace('{n}', num(r.top5)) + ' · ' : '') + L.clRatedN.replace('{n}', r.rated) : L.clNoRating;
+        q('[data-cl-k-spark]').innerHTML = sparkSVG(r.spark);
+        q('[data-cl-results]').innerHTML = (st.recent || []).map(function (m) {
+          var named = m.members.filter(function (w) { return w.name; }), hidden = m.members.length - named.length;
+          var who = named.map(function (w) { return esc(w.name); }).join(', ') + (hidden ? (named.length ? ' + ' : '') + (hidden === 1 ? L.clPrivate1 : L.clPrivateN.replace('{n}', hidden)) : '');
+          return '<li><span class="cl-wl ' + (m.won ? 'w' : 'l') + '" title="' + (m.won ? L.won : L.lost) + '">' + (m.won ? L.clW : L.clL) + '</span>' +
+            '<span class="cl-res-txt"><span><a href="' + matchHref(m.id) + '">' + esc(MAPS[String(m.map || '').toLowerCase()] || m.map) + '</a> · ' + esc(m.mode || '') +
+            (m.ranked ? ' · ' + L.clRanked : '') + '</span><small>' + esc(fmtDate(m.ended)) + ' · ' + who + '</small></span></li>';
+        }).join('');
+        var tops = [['kills', L.clTopKills], ['kd', L.clTopKd], ['objectives', L.clTopObj]];
+        q('[data-cl-tops]').innerHTML = tops.map(function (k) {
+          var b = (st.top || {})[k[0]];
+          var v = !b ? '–' : k[0] === 'kd' ? Number(b.value).toFixed(2) : num(b.value);
+          var who = !b ? '<span class="muted">' + L.clTopNone + '</span>' : b.id ? '<a href="' + profileHref(b.id) + '">' + esc(b.name) + '</a>' : '<span class="muted">' + esc(L.clPrivate) + '</span>';
+          return '<div class="cl-top"><span class="cl-top-l">' + k[1] + '</span><b>' + v + '</b>' + who + '</div>';
+        }).join('');
+        var w = st.weeks || [], top = Math.max.apply(null, w.concat([1]));
+        q('[data-cl-weeks]').innerHTML = '<div class="cl-bars" role="img" aria-label="' + esc(L.clWeeksLabel.replace('{n}', w.reduce(function (a, b) { return a + b; }, 0))) + '">' +
+          w.map(function (n, i) {
+            return '<span title="' + esc((i === w.length - 1 ? L.clThisWeek : L.clWeeksAgo.replace('{n}', w.length - 1 - i)) + ': ' + n) + '"><i style="height:' + Math.max(n ? 6 : 2, Math.round(100 * n / top)) + '%"' + (n ? '' : ' class="z"') + '></i></span>';
+          }).join('') + '</div><div class="cl-bars-x"><span>' + L.clWeeksAgo.replace('{n}', 11) + '</span><span>' + L.clThisWeek + '</span></div>';
+      }
+      online();
+    }
+    function sparkSVG(v) {
+      if (!v || v.length < 2) return '';
+      var lo = Math.min.apply(null, v), hi = Math.max.apply(null, v), span = Math.max(hi - lo, 10);
+      var pts = v.map(function (y, i) { return (i * 120 / (v.length - 1)).toFixed(1) + ',' + (26 - 22 * (y - lo) / span).toFixed(1); }).join(' ');
+      return '<svg viewBox="0 0 120 28" preserveAspectRatio="none"><polyline points="' + pts + '"/></svg>';
+    }
+    /* public members on an official server right now: a dot in the roster and a count in the header */
+    function plainName(n) { return String(n || '').replace(/\^./g, '').replace(/^\s*\[[^\]]{1,8}\]\s*/, '').trim().toLowerCase(); }
+    function online() {
+      var dots = document.querySelectorAll('[data-cl-on]');
+      if (!dots.length) return;
+      api('/servers.json').then(function (d) {
+        var on = {};
+        ((d && d.servers) || []).forEach(function (s) {
+          (s.playerList || []).forEach(function (p) { on[plainName(p.name)] = shortName(s.name); });
+        });
+        var n = 0;
+        [].forEach.call(dots, function (dot) {
+          var where = on[dot.getAttribute('data-cl-on')];
+          dot.hidden = !where;
+          if (where) { n++; dot.title = L.clOnlineOn.replace('{s}', where); dot.setAttribute('aria-label', dot.title); dot.setAttribute('role', 'img'); }
+        });
+        var pill = q('[data-cl-online]');
+        pill.hidden = !n;
+        pill.textContent = L.clOnlineN.replace('{n}', n);
+      }, function () {});
+    }
+
+    /* tag colour and emblem pickers (settings) */
+    var pick = { colour: 0, emb: { shape: 0, icon: 0, c1: 0, c2: 1 } };
+    function swatches(key, sel) {
+      q(sel).innerHTML = CLAN_COLOURS.map(function (hex, i) {
+        var on = key === 'colour' ? pick.colour === i : pick.emb[key] === i;
+        return '<button type="button" class="cl-sw' + (on ? ' on' : '') + '" style="background:' + hex + '" data-cl-pick="' + key + '" data-cl-val="' + i + '" aria-label="' + L.clColourN.replace('{n}', i + 1) + '" aria-pressed="' + on + '"></button>';
+      }).join('');
+    }
+    function pickers() {
+      swatches('colour', '[data-cl-colours]'); swatches('c1', '[data-cl-c1]'); swatches('c2', '[data-cl-c2]');
+      q('[data-cl-shapes]').innerHTML = EMB_SHAPES.map(function (_, i) {
+        return '<button type="button" class="cl-opt' + (pick.emb.shape === i ? ' on' : '') + '" data-cl-pick="shape" data-cl-val="' + i + '" aria-pressed="' + (pick.emb.shape === i) + '" aria-label="' + L.clShapeN.replace('{n}', i + 1) + '">' +
+          emblemSVG({ shape: i, icon: pick.emb.icon, c1: pick.emb.c1, c2: pick.emb.c2 }, 30) + '</button>';
+      }).join('');
+      q('[data-cl-icons]').innerHTML = EMB_ICONS.map(function (_, i) {
+        return '<button type="button" class="cl-opt' + (pick.emb.icon === i ? ' on' : '') + '" data-cl-pick="icon" data-cl-val="' + i + '" aria-pressed="' + (pick.emb.icon === i) + '" aria-label="' + L.clIconN.replace('{n}', i + 1) + '">' +
+          emblemSVG({ shape: pick.emb.shape, icon: i, c1: pick.emb.c1, c2: pick.emb.c2 }, 30) + '</button>';
+      }).join('');
+      q('[data-cl-emb-preview]').innerHTML = emblemSVG(pick.emb, 72) + '<span class="cl-tag cl-tag-big" style="color:' + clanColour(pick.colour) + '">[' + esc(view && view.clan ? view.clan.tag : 'TAG') + ']</span>';
+    }
+    root.addEventListener('click', function (e) {
+      var p = e.target.closest('[data-cl-pick]');
+      if (p) {
+        var k = p.dataset.clPick, v = +p.dataset.clVal;
+        if (k === 'colour') pick.colour = v; else pick.emb[k] = v;
+        pickers();
+        return;
+      }
+      var b = e.target.closest('[data-cl-do]');
+      if (b) {
+        if (b.dataset.clConfirm && !window.confirm(b.dataset.clConfirm)) return;
+        var a = b.dataset.clDo, args = {};
+        if (b.dataset.clClan) args.clan = b.dataset.clClan;
+        else if (a === 'join' || a === 'apply') args.clan = tag;
+        if (b.dataset.clMember) args.member = b.dataset.clMember;
+        if (b.dataset.clWho) args.who = b.dataset.clWho;
+        if (a === 'leave' && !window.confirm(L.clLeaveAsk)) return;
+        b.disabled = true;
+        clanAct(a, args).then(function () { if (a === 'leave' || a === 'handover') location.reload(); else refresh(); },
+          function (x) { b.disabled = false; err(b.closest('[data-cl-mine]') || !tag ? '[data-cl-mine-error]' : '[data-cl-error]', x); });
+        return;
+      }
+      if (e.target.closest('[data-cl-apply]')) { q('[data-cl-apply-form]').hidden = false; q('[data-cl-apply-form] input').focus(); return; }
+      if (e.target.closest('[data-cl-report]')) { q('[data-cl-report-form]').hidden = false; }
+    });
+    function form(sel, action, args, errSel, after) {
+      q(sel).addEventListener('submit', function (e) {
+        e.preventDefault();
+        var btn = e.target.querySelector('button[type=submit]');
+        btn.disabled = true;
+        err(errSel, null);
+        clanAct(action, args(e.target)).then(function (v) { btn.disabled = false; if (after) after(v, e.target); else refresh(); },
+          function (x) { btn.disabled = false; err(errSel, x); });
+      });
+    }
+    form('[data-cl-create-form]', 'create', function (f) { return { name: f.name.value.trim(), tag: f.tag.value.trim().toUpperCase(), recruit: f.recruit.value, region: f.region.value }; },
+      '[data-cl-create-error]', function (v) { location.href = clanUrl(v.clan.tag); });
+    form('[data-cl-apply-form]', 'apply', function (f) { return { clan: tag, note: f.note.value.trim() }; }, '[data-cl-error]',
+      function () { q('[data-cl-apply-form]').hidden = true; var n = q('[data-cl-note]'); n.textContent = L.clApplied; n.hidden = false; refresh(); });
+    form('[data-cl-report-form]', 'report', function (f) { return { clan: tag, field: f.field.value, reason: f.reason.value }; }, '[data-cl-error]',
+      function () { q('[data-cl-report-form]').hidden = true; var n = q('[data-cl-note]'); n.textContent = L.clReported; n.hidden = false; });
+    form('[data-cl-invite-form]', 'invite', function (f) { return { who: f.who.value.trim() }; }, '[data-cl-manage-error]',
+      function (v, f) { f.reset(); refresh(); });
+    form('[data-cl-edit-form]', 'edit', function (f) {
+      return { description: f.description.value, recruit: f.recruit.value, region: f.region.value, lang: f.lang.value, colour: pick.colour, emblem: pick.emb };
+    }, '[data-cl-edit-error]', function () { q('[data-cl-edit-form]').dataset.loaded = ''; refresh(); });
+    form('[data-cl-rename-form]', 'rename', function (f) { return { name: f.name.value.trim() }; }, '[data-cl-leader-error]', function (v) { location.href = clanUrl(v.clan.tag); });
+    form('[data-cl-retag-form]', 'retag', function (f) { return { tag: f.tag.value.trim().toUpperCase() }; }, '[data-cl-leader-error]', function (v) { location.href = clanUrl(v.clan.tag); });
+    form('[data-cl-disband-form]', 'disband', function (f) { return { confirm: f.confirm.value }; }, '[data-cl-leader-error]', function () { location.href = 'clans'; });
+
+    var sf = q('[data-cl-search]'), timer = null;
+    sf.addEventListener('submit', function (e) { e.preventDefault(); directory(false); });
+    sf.addEventListener('input', function () { clearTimeout(timer); timer = setTimeout(function () { directory(false); }, 300); });
+    q('[data-cl-more] button').addEventListener('click', function () { directory(true); });
+
+    function refresh() {
+      return mine().then(function () { return tag ? page() : directory(false); }).catch(function (e) {
+        if (e && e.status === 404) off();
+      });
+    }
+    refresh();
+  });
+
+  /* the account page: a short clan card (hidden while clans are closed) */
+  $all('[data-acct-clan]').forEach(function (card) {
+    acctFetch('/clan/me').then(function (v) {
+      var body = card.querySelector('[data-acct-clan-body]');
+      if (v.clan) body.innerHTML = '<p class="cl-mine-row">' + clanMark(v.clan, 36) + ' <a href="' + clanUrl(v.clan.tag) + '">' + tagHTML(v.clan) + ' ' + esc(v.clan.name) + '</a> <span class="pill">' + L['clRole_' + v.clan.role] + '</span></p>';
+      else body.innerHTML = '<p class="acct-hint">' + (v.invites.length ? (v.invites.length === 1 ? L.clInvites1 : L.clInvitesN.replace('{n}', v.invites.length)) : L.clNone) + '</p><p><a class="btn" href="clans">' + L.clFind + '</a></p>';
+      card.hidden = false;
+    }, function () { card.hidden = true; });
+  });
+
+  /* ---------- clan notifications (accounts 1.8.0) ----------
+     The bell sits in the top bar of every page for a signed-in player with an account. It asks once per page view and
+     then every minute while the page is in view. A visitor who is not signed in is asked once per browser session. */
+  var NB_OFF = 'tcp-nb-off';
+  var ROOT_CL = /^(de|fr|pl)$/.test(lang) ? '../' : '';          // the clan pages are English and Dutch only
+  var csrfP = null;
+  function acctCsrf() {
+    if (!csrfP) csrfP = acctFetch('/me').then(function (d) { return d.csrf || ''; }, function (e) { csrfP = null; throw e; });
+    return csrfP;
+  }
+  function nbClan(c) { return c ? (c.showTag === false ? '' : '[' + c.tag + '] ') + c.name : ''; }
+  function nbText(e) {
+    var d = e.data || {}, k = e.kind, key = 'nb_' + k;
+    if (k === 'invite_answer') key = d.answer === 'accepted' ? 'nb_invite_accepted' : 'nb_invite_declined';
+    else if (k === 'application_answer') key = d.answer === 'accepted' ? 'nb_app_accepted' : 'nb_app_declined';
+    else if (k === 'member_joined') key = 'nb_joined';
+    else if (k === 'member_left') key = d.why === 'removed' ? 'nb_removed_other' : 'nb_left';
+    else if (k === 'role') key = d.change === 'removed' ? 'nb_removed' : d.change === 'demoted' ? 'nb_demoted' : d.role === 'officer' ? 'nb_officer' : 'nb_member';
+    else if (k === 'leader' && e.who && e.who.you) key = 'nb_leader_you';
+    else if (k === 'logo') key = 'nb_logo_' + (d.decision === 'approved' ? 'approved' : d.decision === 'removed' ? 'removed' : 'rejected');
+    else if (k === 'hidden') key = d.hidden ? 'nb_hidden' : 'nb_shown';
+    var t = L[key];
+    if (!t) return '';
+    var who = e.who ? e.who.name : L.nbSomeone;
+    return esc(t).replace('{clan}', '<b>' + esc(nbClan(e.clan)) + '</b>').replace('{who}', '<b>' + esc(who) + '</b>')
+      .replace('{field}', esc(L['nbField_' + d.field] || d.field || ''));
+  }
+  function nbLink(e) {
+    var c = e.clan;
+    if (e.kind === 'logo') return 'clan-logo';                   // the logo page exists in every language
+    if (e.kind === 'invite' || e.kind === 'disbanded' || !c || c.gone) return ROOT_CL + 'clans';   // invites wait on the clans page
+    return ROOT_CL + clanUrl(c.tag);
+  }
+  function nbAgo(t) {
+    var s = Math.max(0, Math.floor(Date.now() / 1000) - t);
+    try {
+      var rtf = new Intl.RelativeTimeFormat(document.documentElement.lang || 'en', { numeric: 'auto' });
+      if (s < 60) return rtf.format(0, 'second');
+      if (s < 3600) return rtf.format(-Math.floor(s / 60), 'minute');
+      if (s < 86400) return rtf.format(-Math.floor(s / 3600), 'hour');
+      return rtf.format(-Math.floor(s / 86400), 'day');
+    } catch (x) { return new Date(t * 1000).toLocaleDateString(); }
+  }
+  (function bell() {
+    var bar = document.querySelector('.nav.tb > .wrap'), dl = bar && bar.querySelector('.tb-dl');
+    if (!bar || !dl || !window.fetch) return;
+    try { if (sessionStorage.getItem(NB_OFF)) return; } catch (x) { /* storage blocked: ask anyway */ }
+    var box = null, feed = null, timer = null;
+    function build() {
+      box = document.createElement('div');
+      box.className = 'nb';
+      box.innerHTML = '<button class="nb-btn" type="button" aria-expanded="false" aria-controls="nb-pop" aria-label="' + esc(L.nbTitle) + '" title="' + esc(L.nbTitle) + '">' +
+        '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>' +
+        '<b class="nb-n" hidden></b></button>' +
+        '<div class="nb-pop" id="nb-pop" role="region" aria-label="' + esc(L.nbTitle) + '"><b class="nb-h">' + esc(L.nbTitle) + '</b><ul class="nb-list"></ul>' +
+        '<a class="nb-all" href="' + ROOT_CL + 'account#notify">' + esc(L.nbSettings) + '</a></div>';
+      bar.insertBefore(box, dl);
+      var btn = box.querySelector('.nb-btn');
+      btn.addEventListener('click', function () { box.classList.contains('open') ? close() : open(); });
+      document.addEventListener('click', function (ev) { if (box.classList.contains('open') && !box.contains(ev.target)) close(); });
+      document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape' && box.classList.contains('open')) { close(); btn.focus(); } });
+    }
+    function badge() {
+      var n = feed.unread, b = box.querySelector('.nb-n');
+      b.textContent = n > 9 ? '9+' : String(n);
+      b.hidden = !n;
+      box.querySelector('.nb-btn').setAttribute('aria-label', L.nbTitle + (n ? ' · ' + L.nbUnread.replace('{n}', n) : ''));
+    }
+    function draw() {
+      badge();
+      box.querySelector('.nb-list').innerHTML = feed.events.length ? feed.events.map(function (e) {
+        var text = nbText(e);
+        if (!text) return '';
+        return '<li' + (e.read ? '' : ' class="new"') + '><a href="' + esc(nbLink(e)) + '">' + (e.clan ? clanMark(e.clan, 28) : '<i></i>') +
+          '<span><span class="nb-t">' + text + '</span><small>' + esc(nbAgo(e.at)) + '</small></span></a></li>';
+      }).join('') : '<li class="nb-empty">' + esc(L.nbEmpty) + '</li>';
+    }
+    function load() {
+      return acctFetch('/clan/events').then(function (d) {
+        feed = d;
+        if (!box) build();
+        box.hidden = false;
+        draw();
+      }, function (e) {
+        if (e.status === 401 || e.status === 404 || e.status === 409) {
+          try { sessionStorage.setItem(NB_OFF, '1'); } catch (x) { /* fine */ }
+          if (box) box.hidden = true;
+          clearInterval(timer);
+        }
+      });
+    }
+    function open() {
+      box.classList.add('open');
+      box.querySelector('.nb-btn').setAttribute('aria-expanded', 'true');
+      var top = feed && feed.events[0];
+      if (!top || !feed.unread) return;
+      acctCsrf().then(function (csrf) {
+        return acctFetch('/clan/events/read', { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-CSRF': csrf }, body: JSON.stringify({ upto: top.id }) });
+      }).then(function (r) {
+        feed.unread = r.unread;
+        feed.events.forEach(function (e) { if (e.id <= top.id) e.read = true; });
+        badge();                                                  // the list keeps its highlights until it closes
+      }, function () {});
+    }
+    function close() {
+      box.classList.remove('open');
+      box.querySelector('.nb-btn').setAttribute('aria-expanded', 'false');
+      draw();
+    }
+    load();
+    timer = setInterval(function () { if (!document.hidden && !(box && box.classList.contains('open'))) load(); }, 60000);
+  })();
+
+  /* the account page: which clan notifications also arrive on Discord */
+  $all('[data-acct-clan]').forEach(function (card) {
+    var holder = document.createElement('div');
+    holder.className = 'server-card full acct-card';
+    holder.id = 'notify';
+    holder.hidden = true;
+    card.parentNode.insertBefore(holder, card.nextSibling);
+    var prefs = null;
+    function draw(msg) {
+      var closed = prefs.closedUntil ? '<p class="acct-error">' + esc(L.nfClosed.replace('{d}', fmtDate(new Date(prefs.closedUntil * 1000).toISOString()))) + '</p>' : '';
+      holder.innerHTML = '<header><h2>' + esc(L.nfTitle) + '</h2></header><div class="acct-body">' +
+        '<label class="acct-check nf-check"><input type="checkbox" data-nf-dm' + (prefs.dm ? ' checked' : '') + '> <span>' + esc(L.nfDm) + '</span></label>' + closed +
+        '<fieldset class="nf-kinds"' + (prefs.dm ? '' : ' disabled') + '><legend class="sr-only">' + esc(L.nfTitle) + '</legend>' +
+        Object.keys(prefs.kinds).map(function (k) {
+          return '<label class="acct-check nf-check"><input type="checkbox" data-nf-kind="' + esc(k) + '"' + (prefs.kinds[k] ? ' checked' : '') + '> <span>' + esc(L['nfKind_' + k] || k) + '</span></label>';
+        }).join('') + '</fieldset><p class="acct-hint">' + esc(L.nfHint) + '</p><p class="acct-hint" data-nf-msg role="status">' + esc(msg || '') + '</p></div>';
+    }
+    function save(body) {
+      return acctCsrf().then(function (csrf) {
+        return acctFetch('/clan/notify', { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-CSRF': csrf }, body: JSON.stringify(body) });
+      }).then(function (p) { prefs = p; draw(L.nfSaved); }, function (e) { draw(e.message || String(e)); });
+    }
+    holder.addEventListener('change', function (ev) {
+      var t = ev.target;
+      if (t.hasAttribute('data-nf-dm')) save({ dm: t.checked });
+      else if (t.hasAttribute('data-nf-kind')) { var k = {}; k[t.getAttribute('data-nf-kind')] = t.checked; save({ kinds: k }); }
+    });
+    acctFetch('/clan/notify').then(function (p) {
+      prefs = p; draw(); holder.hidden = false;
+      if (location.hash === '#notify') holder.scrollIntoView();
+    }, function () {});
+  });
+
+  /* the account page: the looking-for-clan listing (after the clan card, before the notification switches) */
+  $all('[data-acct-clan]').forEach(function (card) {
+    var holder = document.createElement('div');
+    holder.className = 'server-card full acct-card lf-card-acct';
+    holder.id = 'lfc';
+    holder.hidden = true;
+    card.parentNode.insertBefore(holder, card.nextSibling);
+    var st = null;
+    function draw(msg, bad) {
+      var li = st.listing, why = lfWhy(st), on = li && li.active;
+      var pill = on ? '<span class="pill ok">' + L.lfListedPill + '</span>' : li ? '<span class="pill">' + L.lfExpiredPill + '</span>' : '';
+      var regionSel = '<select name="region">' + LF_REGIONS.map(function (r) {
+        return '<option value="' + r + '"' + ((li ? li.region : 'EU') === r ? ' selected' : '') + '>' + esc(L['clRegion_' + r]) + '</option>';
+      }).join('') + '</select>';
+      holder.innerHTML = '<header><h2>' + esc(L.lfTitle) + '</h2>' + pill + '</header><div class="acct-body">' +
+        '<p class="acct-hint">' + esc(L.lfIntro) + '</p>' +
+        (why ? '<p class="acct-hint">' + esc(why) + '</p>' :
+        (li ? '<p class="' + (on ? 'acct-hint' : 'acct-error') + '">' + esc((on ? L.lfUntil : L.lfExpired).replace('{d}', fmtDate(new Date(li.expires * 1000).toISOString()))) + '</p>' : '') +
+        (li && li.noteHidden ? '<p class="acct-error">' + esc(L.lfNoteHidden) + '</p>' : '') +
+        '<form class="lf-form" data-lf-form>' +
+        '<label class="acct-field"><span>' + esc(L.lfRegion) + '</span>' + regionSel + '</label>' +
+        '<fieldset class="lf-checks"><legend>' + esc(L.lfLangs) + '</legend>' + lfChecks('langs', LF_LANGS, li ? li.langs : [LF_LANGS.indexOf(lang) >= 0 ? lang : 'en'], function (k) { return L['clLang_' + k]; }, 3) + '</fieldset>' +
+        '<fieldset class="lf-checks"><legend>' + esc(L.lfTimes) + '</legend>' + lfChecks('slots', st.slots, li ? li.slots : [], function (k) { return L['lfSlot_' + k]; }) + '</fieldset>' +
+        '<fieldset class="lf-checks"><legend>' + esc(L.lfModes) + '</legend>' + lfChecks('modes', st.modes, li ? li.modes : [], function (k) { return L['lfMode_' + k]; }) + '</fieldset>' +
+        '<label class="acct-field"><span>' + esc(L.lfNote) + '</span><input name="note" maxlength="140" value="' + esc(li ? li.note : '') + '" placeholder="' + esc(L.lfNotePh) + '"></label>' +
+        '<p class="acct-row cl-actions"><button class="btn btn-play" type="submit">' + esc(li ? L.lfUpdate : L.lfList) + '</button>' +
+        (li ? '<button class="btn" type="button" data-lf-act="renew">' + esc(L.lfRenew) + '</button><button class="btn" type="button" data-lf-act="end">' + esc(L.lfEnd) + '</button>' : '') +
+        '</p></form>') +
+        '<p class="' + (bad ? 'acct-error' : 'acct-hint') + '" role="status">' + esc(msg || '') + '</p>' +
+        (st.clans && st.clans.length ? '<p><a class="btn" href="' + (/^(de|fr|pl)$/.test(lang) ? '../' : '') + 'clans">' + esc(L.lfSeeClans) + '</a></p>' : '') + '</div>';
+      /* the 3-language cap holds for the boxes already ticked */
+      var langs = holder.querySelectorAll('input[name="langs"]'), n = [].filter.call(langs, function (i) { return i.checked; }).length;
+      [].forEach.call(langs, function (i) { i.disabled = !i.checked && n >= 3; });
+    }
+    function send(body, ok) {
+      [].forEach.call(holder.querySelectorAll('button'), function (b) { b.disabled = true; });
+      lfPost('/lfc', body).then(function (d) { st = d; draw(ok); }, function (x) {
+        /* keep what the player typed: only the message and the buttons change */
+        var m = holder.querySelector('[role=status]');
+        m.className = 'acct-error'; m.textContent = x.message || String(x);
+        [].forEach.call(holder.querySelectorAll('button'), function (b) { b.disabled = false; });
+      });
+    }
+    holder.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var f = e.target;
+      send({ action: 'list', region: f.region.value, langs: lfPicked(f, 'langs'), slots: lfPicked(f, 'slots'), modes: lfPicked(f, 'modes'),
+             tz: lfTz(), note: f.note.value.trim() }, L.lfSaved);
+    });
+    holder.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-lf-act]');
+      if (!b) return;
+      var a = b.getAttribute('data-lf-act');
+      send({ action: a }, a === 'end' ? L.lfEnded : L.lfSaved);
+    });
+    acctFetch('/lfc').then(function (d) {
+      st = d;
+      if (d.problemCode === 'clan' || d.problemCode === 'banned') return;      /* in a clan already: nothing to list */
+      draw(); holder.hidden = false;
+      if (location.hash === '#lfc') holder.scrollIntoView();
+    }, function () {});
+  });
+
   /* ---------- servers page: who is looking for a squad right now ---------- */
   $all('[data-lfs]').forEach(function (box) {
     acctFetch('/lfs.json').then(function (d) {
@@ -1187,6 +2029,8 @@ var TCP_API = 'https://api.truecombat.eu';
       q('[data-pf-name]').textContent = p.name;
       function extras(a) {      // badge, former names and "looking for a squad" under the name
         var html = teamHTML(a.team) ? '<p class="pf-team">' + teamHTML(a.team) + '</p>' : '';
+        html += clanLineHTML(a.clan);
+        if (a.lookingForClan && !a.clan) html += '<p class="pf-lfc"><a href="' + (/^(de|fr|pl)$/.test(lang) ? '../' : '') + 'clans">' + esc(L.pfLfc) + '</a></p>';
         var b = badgesHTML(a.badges);
         if (b) html += '<p class="pf-badges">' + b + '</p>';
         if ((a.formerly || []).length) html += '<p class="acct-formerly">' + esc(L.acctFormerly.replace('{names}', a.formerly.join(', '))) + '</p>';

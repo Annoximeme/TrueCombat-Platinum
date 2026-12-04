@@ -6,16 +6,17 @@ image: img/devlog/ground-up-teaser-clean.webp
 tag: Update
 kicker: Update 0.40.0
 version: 0.40.0
+updated: 2026-12-02
 ---
 ![Key art voor update 0.40.0: Ground Up](img/devlog/ground-up-teaser.webp "Update 0.40.0: Ground Up. Village, Ultra-preset, DirectX 12.")
 
-Toen we 0.40.0 begonnen te plannen, was de opdracht kort: maak er een mijlpaal van. Geen patch met een lange lijst eraan, maar een update die verandert hoe TrueCombat: Platinum eruitziet, klinkt en aanvoelt, van het moment dat je de launcher opent tot de laatste ronde van een match.
+Toen we 0.40.0 begonnen te plannen, was de opdracht kort: maak er een mijlpaal van, een update die verandert hoe TrueCombat: Platinum eruitziet, klinkt en aanvoelt, van het moment dat je de launcher opent tot de laatste ronde van een match.
 
 Dat betekende dat we bijna alles moesten aanpakken. Elk menu is opnieuw ontworpen. Achter de belichting zit een nieuwe generatie effecten. De soldaten, de maps en de geluiden zijn geremasterd, en voor het eerst kies je zelf of je met die nieuwe laag speelt of met het spel zoals het er twintig jaar geleden uitzag. Season 1 komt eraan, zodat elke match iets krijgt om naartoe te spelen. Locatiepings geven elk team een stem, ook zonder microfoon. En close quarters combat, dat twee updates lang achter een experimentele schakelaar zat, wordt een vast onderdeel van het spel.
 
 Laat in de ontwikkeling lazen we ook een ronde feedback van de community over richten, terugslag en sniperen, en besloten we dat die verbeteringen niet tot een volgende release konden wachten. Ook die zitten in 0.40.0.
 
-0.40.0 zit nu in de laatste testfase en komt binnenkort. Dit is de lange versie, met alles wat we veranderd hebben en waarom, zodat je alles kunt lezen voor je speelt.
+0.40.0 zit nu in de laatste testfase en komt binnenkort. Hier lees je alles wat we veranderd hebben en waarom, zodat je weet wat je te wachten staat voor je speelt.
 
 ## Een interface gemaakt voor dit spel
 
@@ -151,6 +152,8 @@ Als de spawnpunten van een team vol stonden, kon het spel een speler in de vijan
 
 ## Een nieuwe map: Lockgate
 
+> **Update, 2 december 2026:** Lockgate is uit de rotatie van de officiële servers gehaald terwijl we de map herwerken. Hij haalt nog niet de lat die we voor elke Platinum-map leggen, dus we nemen de tijd om het goed te doen. Zodra hij klaar is, komt hij terug.
+
 0.40.0 brengt een map die van de grond af voor Platinum gebouwd is. Lockgate is een drooggelegde kanaalsluis in een oude industriewijk: een pomphuis aan de westkant, de sluiskolk met zijn loopbruggen in het midden en een draaibrug voor het spoor in het oosten. De Terrorists starten in een bakstenen brouwerijwijk in het noorden, de Special Forces in de betonnen douanegebouwen in het zuiden.
 
 We hebben Lockgate in de eerste plaats eerlijk ontworpen. De map is gespiegeld over het kanaal, dus beide teams hebben identieke routes, identieke dekking en identieke timings: beide kanten doen er even lang over om elk van de drie lanes te bereiken, en aanvallers bereiken elke bomsite in ongeveer vijftien seconden. Elke lane speelt anders. Het pomphuis is close quarters met een galerij erboven, de sluis is een gevecht op middellange afstand over en in de kolk, en de draaibrug biedt de langste zichtlijn van de map voor wie liever een hoek vasthoudt. Geen enkele spawn kijkt in een andere.
@@ -195,10 +198,10 @@ Het spellogo is het originele logo van TrueCombat: Platinum, nu in hoge resoluti
 
 Officiële servers gebruiken nu aan het einde van elke match een mapstemming van 20 seconden, zodat de volgende map snel gekozen wordt, door de spelers op de server.
 
-We hebben onze beveiligingsmaatregelen aangescherpt en uitgebreid.
+Elk nieuw bestand in deze update, ook de Remastered- en Classic-pakketten, valt onder de bestandscontroles van het spel.
 
 ## Wat volgt
 
 0.40.0 is een mijlpaal, geen eindstreep. Met de nieuwe interface, de nieuwe renderer en de remaster-schakelaar op hun plaats kunnen de volgende updates voortbouwen op een veel sterkere basis. Zoals altijd staan in de patch notes op Discord alle wijzigingen, en we lezen elke melding.
 
-Bedankt om te spelen, voor elke bugmelding en voor alle feedback die deze update mee vormgaf. Tot op het front.
+Bedankt voor elke bugmelding en alle feedback die deze update mee vormgaf. Tot op het front.

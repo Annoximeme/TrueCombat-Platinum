@@ -2,7 +2,7 @@
 title: Achter de schermen van 0.36.0, de update die je hoort
 date: 2026-11-13
 time: 14:30
-summary: Voicechat, teampings, bots die de map lezen, een volledig vernieuwde audio en optioneel 128 updates per seconde. Dit is de lange versie: wat er veranderde, waarom we het zo bouwden, hoe we het testten en wat er nog komt.
+summary: Voicechat, teampings, bots die de map lezen, een volledig vernieuwde audio en optioneel 128 updates per seconde. Wat er veranderde, waarom we het zo bouwden, hoe we het testten en wat er nog komt.
 image: img/hero-village-contact.webp
 tag: Release
 version: 0.36.0
@@ -107,7 +107,7 @@ Dit is het nuttigste wat je voor de game kunt doen. Een rapport dat je verstuurt
 
 ## Beveiliging
 
-We hebben onze beveiligingsmaatregelen in deze update aangescherpt en uitgebreid. Zoals altijd gaan we niet in detail in op hoe.
+De launcher controleert joinlinks en updatebestanden nu strikt voordat hij ze gebruikt, en voicechat aanvaardt alleen nog correcte spraakgegevens.
 
 ## Fixes
 
@@ -144,6 +144,6 @@ Die staan gepland voor de volgende update, en ze verschijnen wanneer ze door dez
 
 ## Bedankt
 
-Bijna alles in deze update begon bij een speler: een vraag naar ingebouwde voice, een klacht dat bots robotachtig aanvoelden, een vraag over een groeiende installatiemap. Bedankt om te spelen, te melden en geduldig te zijn terwijl we het goed kregen.
+Bijna alles in deze update begon bij een speler: een vraag naar ingebouwde voice, een klacht dat bots robotachtig aanvoelden, een vraag over een groeiende installatiemap. Bedankt voor je geduld terwijl we het goed kregen.
 
 Voelt er iets niet goed aan in 0.36.0, druk dan op F12 in de game of laat het ons weten op [Discord](https://discord.gg/7Dg4yhhvGF). Tot op de servers.

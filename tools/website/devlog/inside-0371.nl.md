@@ -60,7 +60,7 @@ Meer texturen in de wereld hebben nu speculaire details op de Ultra-preset, voor
 
 Oranje is nu voor iedereen beschikbaar in de kleurkiezer voor namen. Accounthouders van wie het account even nodig had om geverifieerd te worden, kwamen soms binnen als "Player####". Dat gebeurt niet meer: je naam wordt hersteld zodra de controle klaar is. Foutmeldingen via **F12** bewaren je concept nu tot ze echt verstuurd zijn, zodat een verbroken verbinding je niet meer kost wat je geschreven had.
 
-Daarnaast hebben we onze beveiligingsmaatregelen aangescherpt en uitgebreid.
+Daarnaast vallen de optionele HD-texturepakketten nu onder de bestandscontroles van het spel: je kunt zonder spelen, en als je ze hebt, moeten het de officiële zijn.
 
 ## Launcher 2.5
 
