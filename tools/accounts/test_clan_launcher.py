@@ -137,14 +137,19 @@ def main():
     # ---- decline_old
     a1, a2 = Player(acc, "Applicant One"), Player(acc, "Applicant Two")
     a1.signed("apply", {"clan": "LNT", "note": "old"})
-    clock.t += 15 * DAY
+    clock.t += 8 * DAY
     a2.signed("apply", {"clan": "LNT", "note": "new"})
     r = lead.signed("decline_old")
-    check("decline_old declines only the ones older than 14 days", r.get("declined") == 1 and
+    check("decline_old declines only the ones older than 7 days", r.get("declined") == 1 and
           [x["name"] for x in r["clan"]["applications"]] == ["Applicant Two"], (r.get("declined"), r["clan"].get("applications")))
     ev = a1.signed("view")["events"]
     check("the applicant is told", ev["items"] and ev["items"][0]["kind"] == "application_answer" and ev["items"][0]["data"].get("answer") == "declined", ev)
     check("nothing old left: 0 declined", lead.signed("decline_old").get("declined") == 0)
+    a3 = Player(acc, "Applicant Three")
+    a3.signed("apply", {"clan": "LNT", "note": "ancient"})
+    acc.store.x("UPDATE cl_applications SET created=? WHERE account=?", (clock() - 15 * DAY, a3.id))
+    check("an application past its 14 days is left to expire", lead.signed("decline_old").get("declined") == 0 and
+          acc.store.one("SELECT state FROM cl_applications WHERE account=?", (a3.id,))["state"] == "open")
     member.signed("view")
     check("decline_old needs an officer", err(Player(acc, "Nobody Here").signed("decline_old"), 409))
     audit = acc.store.one("SELECT detail FROM cl_audit WHERE action='decline_old'")

@@ -54,6 +54,7 @@ MAX_OPEN_INVITES = 20
 MAX_OPEN_APPLICATIONS = 3
 INVITE_DAYS = 7
 APPLICATION_DAYS = 14
+DECLINE_OLD_DAYS = 7            # 1.9.0: "Decline all older than 7 days" (open applications expire at 14 on their own)
 REAPPLY_DAYS = 7                # after a decline
 CLOSED_KEEP_DAYS = 30           # closed invites and applications are kept this long, then deleted
 RECRUIT_DAYS = 7
@@ -627,15 +628,17 @@ class Clans:
         self.events.read(a["id"], args.get("upto"))
 
     def _a_decline_old(self, a, me, args):
-        """1.9.0: decline every open application older than 14 days in one go (the applicants are told, as for one)."""
+        """1.9.0: decline every open application older than DECLINE_OLD_DAYS in one go (the applicants are told, as for one).
+        Applications expire by themselves after APPLICATION_DAYS, so the expired ones are left alone."""
         c = self._need_role(me, "officer")
-        cut = self.now() - 14 * 86400
+        t = self.now()
+        cut, floor = t - DECLINE_OLD_DAYS * 86400, t - APPLICATION_DAYS * 86400
         with self.store.tx() as db:
-            rows = db.db.execute("SELECT account FROM cl_applications WHERE clan=? AND state='open' AND created<=?",
-                                 (c["id"], cut)).fetchall()
+            rows = db.db.execute("SELECT account FROM cl_applications WHERE clan=? AND state='open' AND created<=? AND created>?",
+                                 (c["id"], cut, floor)).fetchall()
             for r in rows:
                 db.db.execute("UPDATE cl_applications SET state='declined', closed=? WHERE clan=? AND account=? AND state='open'",
-                              (self.now(), c["id"], r["account"]))
+                              (t, c["id"], r["account"]))
                 self.events.note(db, "application_answer", c["id"], [r["account"]], data={"answer": "declined"})
             if rows:
                 self._audit(db, c["id"], a["id"], "decline_old", {"count": len(rows)})

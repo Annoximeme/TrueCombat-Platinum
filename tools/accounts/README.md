@@ -376,7 +376,7 @@ player and the player from that clan. `POST lfc/report` by 3 players hides a not
 `suggest`: the 3 recruiting clans that fit them best, from their looking-for-clan listing or else by region. The
 website's own answers are unchanged. New actions: `find {q}` (leader and officers: up to 8 public profiles whose name
 starts with, then contains, 2+ letters or digits, each with rating, matches and "clan" or "invited"), `events_read
-{upto}` and `decline_old` (every open application older than 14 days, the applicants told as usual; audited). `invite`
+{upto}` and `decline_old` (every open application older than 7 days and not yet expired, the applicants told as usual; audited). `invite`
 also takes `{friend}`, the 12-character id the friends list shows, which reaches only an account on the inviter's own
 friends list. A `create` error about the name or the tag carries `field: "name"` or `"tag"`. The friends list marks
 each friend with `account` (a TrueCombat account, not only a PC) and `inClan`, so the launcher offers "Invite to clan"
