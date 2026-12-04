@@ -1277,10 +1277,25 @@ var TCP_API = 'https://api.truecombat.eu';
     if (!c || typeof c.tag !== 'string' || !c.name) return '';
     var href = (/^(de|fr|pl)$/.test(lang) ? '../' : '') + clanUrl(c.tag), role = L['clRole_' + c.role] || '';
     return '<p class="pf-clan"><a class="pf-clan-link" href="' + esc(href) + '" title="' + esc(c.name + ' · ' + L.pfClanTip) + '" style="--cl:' + clanColour(c.colour) + '">' +
-      clanMark(c, 40) + '<span class="pf-clan-txt"><small class="pf-clan-k">' + esc(L.pfClan) +
+      '<span class="pf-clan-mark">' + clanMark(c, 48) + '</span><span class="pf-clan-txt"><small class="pf-clan-k">' +
+      '<svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2 4 5.2v6.3c0 5.1 3.4 8.9 8 10.5 4.6-1.6 8-5.4 8-10.5V5.2z"/></svg>' + esc(L.pfClan) +
       (role ? '<span class="cl-role cl-role-' + esc(c.role) + '">' + esc(role) + '</span>' : '') + '</small>' +
-      '<span class="pf-clan-n">' + (c.showTag === false ? '' : tagHTML(c) + ' ') + '<b>' + esc(c.name) + '</b></span></span>' +
-      '<span class="pf-clan-go" aria-hidden="true">' + esc(L.pfClanGo) + ' <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></p>';
+      '<span class="pf-clan-n">' + (c.showTag === false ? '' : tagHTML(c) + ' ') + '<b>' + esc(c.name) + '</b></span>' +
+      '<small class="pf-clan-meta" data-pf-clan-meta hidden></small></span>' +
+      '<span class="pf-clan-go" aria-hidden="true"><span>' + esc(L.pfClanGo) + '</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></p>';
+  }
+  /* the clan card's second line (region, members, recruiting) from the public clan page; the card stands without it */
+  function clanLineMeta(c) {
+    if (!c || typeof c.tag !== 'string') return;
+    acctFetch('/clan.json?tag=' + encodeURIComponent(c.tag)).then(function (p) {
+      var el = document.querySelector('[data-pf-clan-meta]');
+      if (!el || !p || String(p.tag).toUpperCase() !== String(c.tag).toUpperCase()) return;
+      var bits = [[L['clRegion_' + p.region], ''], [typeof p.members === 'number' ? membersN(p.members) : '', ''],
+                  [L['clRecruit_' + p.recruit], 'pf-clan-rec pf-clan-rec-' + p.recruit]].filter(function (b) { return b[0]; });
+      if (!bits.length) return;
+      el.innerHTML = bits.map(function (b) { return '<span' + (b[1] ? ' class="' + esc(b[1]) + '"' : '') + '>' + esc(b[0]) + '</span>'; }).join('');
+      el.hidden = false;
+    }, function () {});
   }
   function membersN(n) { return (n === 1 ? L.clMembers1 : L.clMembersN).replace('{n}', n); }
   function days(sec) { return Math.max(1, Math.ceil(sec / 86400)); }
@@ -2039,6 +2054,7 @@ var TCP_API = 'https://api.truecombat.eu';
         if (a.lookingForSquad) html += '<p class="acct-lfs-line"><b>' + L.lfsLooking + '</b> <span class="muted">' + L.lfsUntil.replace('{t}', clock(a.lookingForSquad.until)) +
           (a.lookingForSquad.note ? ' · ' + esc(a.lookingForSquad.note) : '') + '</span></p>';
         if (html) q('[data-pf-name]').insertAdjacentHTML('afterend', html);
+        clanLineMeta(a.clan);
       }
       if (acct) {
         q('[data-pf-name]').innerHTML = esc(acct.name) + ' ' + TICK;

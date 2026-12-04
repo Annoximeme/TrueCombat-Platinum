@@ -2747,20 +2747,48 @@ h1 .acct-tick { width: .34em; height: .34em; min-width: 16px; min-height: 16px; 
 .le-bullets { margin: 0; padding-left: 1.1em; display: grid; gap: 6px; }
 .le-credits { margin: 0; padding-left: 1.1em; display: grid; gap: 4px; font-size: .88rem; }
 .cl-logo { flex: none; display: inline-block; vertical-align: middle; border-radius: 4px; object-fit: contain; }
-.pf-clan { margin: 12px 0 0; max-width: 100%; min-width: 0; }
-/* the player's clan: a labelled card ("Clan · Leader", the name, "View clan"), so it never reads as a badge */
-.pf-clan-link { display: flex; width: fit-content; box-sizing: border-box; align-items: center; gap: 12px; max-width: min(100%, 520px); padding: 8px 14px 8px 8px; color: var(--fg); text-decoration: none; border: 1px solid var(--line); border-left: 3px solid var(--cl, var(--line)); border-radius: 4px; background: rgba(255,255,255,.03); background: linear-gradient(90deg, color-mix(in srgb, var(--cl, transparent) 14%, transparent), rgba(255,255,255,.03) 60%); }
-.pf-clan-link:hover, .pf-clan-link:focus-visible { border-color: var(--cl, var(--fg)); }
-.pf-clan-txt { flex: 0 1 auto; min-width: 0; display: grid; gap: 2px; }
-.pf-clan-k { display: flex; align-items: baseline; gap: 0; font: 600 .7rem/1.2 var(--f-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
-.pf-clan-k .cl-role { flex: none; font: inherit; }
-.pf-clan-k .cl-role::before { content: "·"; margin: 0 7px; color: var(--dim); }
-.pf-clan-n { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 1.05rem; }
-.pf-clan-n b { font-weight: 600; }
-.pf-clan-go { flex: none; display: inline-flex; align-items: center; gap: 6px; margin-left: 8px; padding-left: 14px; border-left: 1px solid var(--line); font-size: .85rem; color: var(--muted); white-space: nowrap; }
-.pf-clan-link:hover .pf-clan-go, .pf-clan-link:focus-visible .pf-clan-go { color: var(--fg); }
-.pf-clan .cl-emb-none { width: 40px; height: 42px; }
-@media (max-width: 480px) { .pf-clan-go { display: none; } }
+.pf-clan { margin: 14px 0 0; max-width: 100%; min-width: 0; }
+/* the player's clan: a labelled card (shield "Clan · Leader", the name, region · members · recruiting, "View clan"),
+   lit in the clan's colour so it reads as the player's clan and never as a badge */
+.pf-clan-link { --cl-a: color-mix(in srgb, var(--cl) 22%, transparent); --cl-b: color-mix(in srgb, var(--cl) 55%, transparent);
+  position: relative; isolation: isolate; overflow: hidden; display: flex; width: fit-content; box-sizing: border-box; align-items: center; gap: 14px; max-width: min(100%, 560px);
+  padding: 10px 16px 10px 10px; color: var(--fg); text-decoration: none; border: 1px solid rgba(255,255,255,.08); border-left: 3px solid var(--cl, var(--line)); border-radius: 6px;
+  background: rgba(20,24,32,.72);
+  background: linear-gradient(100deg, var(--cl-a) 0%, rgba(20,24,32,.55) 45%, rgba(20,24,32,.72) 100%);
+  box-shadow: 0 1px 0 rgba(255,255,255,.05) inset, 0 10px 26px -14px rgba(0,0,0,.8);
+  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+  transition: border-color .2s, box-shadow .25s, transform .25s; }
+/* a fine diagonal hatch and a slow sheen on hover */
+.pf-clan-link::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: .5;
+  background: repeating-linear-gradient(135deg, rgba(255,255,255,.025) 0 2px, transparent 2px 9px);
+  -webkit-mask-image: linear-gradient(90deg, #000, transparent 55%); mask-image: linear-gradient(90deg, #000, transparent 55%); }
+.pf-clan-link::after { content: ""; position: absolute; top: 0; bottom: 0; left: -60%; width: 40%; z-index: -1; pointer-events: none;
+  background: linear-gradient(100deg, transparent, rgba(255,255,255,.07), transparent); transform: skewX(-18deg); transition: left .6s ease; }
+.pf-clan-link:hover, .pf-clan-link:focus-visible { border-color: var(--cl-b, var(--fg)); border-left-color: var(--cl, var(--fg)); transform: translateY(-1px);
+  box-shadow: 0 1px 0 rgba(255,255,255,.06) inset, 0 14px 30px -14px var(--cl-b, rgba(0,0,0,.8)); }
+.pf-clan-link:hover::after, .pf-clan-link:focus-visible::after { left: 120%; }
+.pf-clan-mark { flex: none; display: grid; place-items: center; width: 60px; height: 60px; border-radius: 6px;
+  background: radial-gradient(circle at 50% 40%, var(--cl-a, rgba(255,255,255,.06)), rgba(0,0,0,.25) 75%); border: 1px solid rgba(255,255,255,.07); }
+.pf-clan-mark > * { filter: drop-shadow(0 3px 6px rgba(0,0,0,.45)); }
+.pf-clan-txt { flex: 0 1 auto; min-width: 0; display: grid; gap: 3px; }
+.pf-clan-k { display: flex; align-items: center; gap: 6px; font: 600 .68rem/1.2 var(--f-mono); letter-spacing: .16em; text-transform: uppercase; color: var(--cl, var(--muted)); }
+.pf-clan-k svg { flex: none; opacity: .9; }
+.pf-clan-k .cl-role { flex: none; margin-left: 4px; padding: 2px 6px; font: inherit; letter-spacing: .12em; border: 1px solid currentColor; border-radius: 3px; line-height: 1.1; }
+.pf-clan-n { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 700 1.2rem/1.15 var(--f-display); letter-spacing: .02em; }
+.pf-clan-n b { font-weight: 700; }
+.pf-clan-meta { display: flex; flex-wrap: wrap; gap: 2px 0; font-size: .8rem; color: var(--muted); }
+.pf-clan-meta[hidden] { display: none; }
+.pf-clan-meta span:not(:last-child)::after { content: "·"; margin: 0 7px; color: var(--dim); }   /* the dot ends a line when the row wraps */
+.pf-clan-rec-open { color: var(--ok); }
+.pf-clan-go { flex: none; display: inline-flex; align-items: center; gap: 8px; margin-left: 10px; padding: 7px 12px; border: 1px solid rgba(255,255,255,.12); border-radius: 4px;
+  font-size: .82rem; font-weight: 600; color: var(--fg); background: rgba(255,255,255,.04); white-space: nowrap; transition: background .2s, border-color .2s; }
+.pf-clan-go svg { transition: transform .25s; }
+.pf-clan-link:hover .pf-clan-go, .pf-clan-link:focus-visible .pf-clan-go { background: var(--cl-a, rgba(255,255,255,.08)); border-color: var(--cl-b, rgba(255,255,255,.3)); }
+.pf-clan-link:hover .pf-clan-go svg, .pf-clan-link:focus-visible .pf-clan-go svg { transform: translateX(3px); }
+.pf-clan .cl-emb-none { width: 48px; height: 50px; }
+@media (max-width: 520px) { .pf-clan-link { gap: 12px; padding-right: 12px; } .pf-clan-go { display: none; } .pf-clan-mark { width: 52px; height: 52px; } .pf-clan-n { font-size: 1.1rem; } }
+@supports not (background: color-mix(in srgb, red 50%, transparent)) { .pf-clan-link { --cl-a: rgba(255,255,255,.05); --cl-b: rgba(255,255,255,.25); } }   /* the colour vars would otherwise be invalid */
+@media (prefers-reduced-motion: reduce) { .pf-clan-link, .pf-clan-link::after, .pf-clan-go svg { transition: none; } .pf-clan-link:hover { transform: none; } }
 @media (max-width: 1180px) { .le-work { grid-template-columns: 220px minmax(0, 1fr); } .le-props { grid-column: 1 / -1; max-height: none; } .le-below { grid-template-columns: 1fr; } }
 @media (max-width: 760px) { .le-work { grid-template-columns: 1fr; } .le-list { max-height: 240px; } .le-crop { grid-template-columns: 1fr; } .le-canvas { min-width: 0; } }
 .cl-logo-cta { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 0; }
