@@ -26,7 +26,7 @@ var TCP_API = 'https://api.truecombat.eu';
       latest: 'Latest', kindSetupLong: 'Windows installer', kindSetup: 'Installer', kindZip: 'Full game, zip', offline: 'Master server offline', online: 'Online', loading: 'Checking…',
       noServersOffline: 'The live server list is unreachable right now. The Servers tab in the launcher shows the same list.',
       wkEye: 'Weekly highlights', wkTitle7: 'This week on the servers', wkTitle30: 'This month on the servers', wkSub7: 'Last 7 days. Verified matches against real players.', wkSub30: 'Last 30 days. Verified matches against real players.', wkMatches: 'Matches', wkPlayers: 'Players', wkNew: 'New players', wkKills: 'Kills', wkHs: 'Headshots', wkHours: 'Hours played', wkPotw: 'Player of the week', wkPotm: 'Player of the month', wkXp: '{n} XP from {m} matches', wkProfile: 'View profile', wkBest: 'Top performance', wkBestV: '{k} kills on {map}', wkReport: 'Match report', wkMostKills: 'Most kills', wkClimb: 'Biggest climb', wkClimbV: '+{n} rating', wkWins: 'Most wins', wkWinsV: '{n} wins', wkKillsV: '{n} kills', wkKd: 'Best K/D', wkActive: 'Most active', wkWeapon: 'Weapon of the week', wkWeaponM: 'Weapon of the month', wkWeaponV: '{k} kills · {h} headshots', wkMap: 'Busiest map', wkMatchesN: '{n} matches', wkBoards: 'Full leaderboards',
-      moreNotes: 'Show the full notes', topAll: 'All time', top30: 'Last 30 days', cmpAdd: 'Compare', cmpOn: 'Comparing', cmpTitle: 'Compare weapons', cmpHint: 'Pick up to three weapons to compare.', cmpClear: 'Clear', cmpDmg: 'Damage per hit', cmpRpm: 'Fire rate', cmpDps: 'Damage per second', cmpMag: 'Magazine', cmpEmpty: 'Time to empty', cmpReload: 'Full reload', cmpPellets: 'pellets', cmpNote: 'Body hits before range and armour. Shotguns count every pellet.', lessNotes: 'Show less', liveNow: '{p} playing on {s} servers right now', liveIdle: '{s} servers online right now',
+      moreNotes: 'Show the full notes', topAll: 'All time', top30: 'Last 30 days', cmpAdd: 'Compare', cmpOn: 'Comparing', cmpTitle: 'Compare weapons', cmpHint: 'Pick up to three weapons to compare.', cmpClear: 'Clear', cmpDmg: 'Damage per hit', cmpRpm: 'Fire rate', cmpDps: 'Damage per second', cmpMag: 'Magazine', cmpEmpty: 'Time to empty', cmpReload: 'Full reload', cmpPellets: 'pellets', cmpNote: 'Body hits before range and armour. Shotguns count every pellet.', lessNotes: 'Show less', relMajor: 'Major update', relPatch: 'Patch', chg1: '{n} change', chgN: '{n} changes', rnTools: 'Search and filter the patch notes', rnSearch: 'Search the patch notes', rnClear: 'Clear the search', rnShow: 'Show', rnAll: 'All', rnFixes: 'Fixes', rnKnown: 'Known issues', rnMatch1: '1 match', rnMatchN: '{n} matches', rnIn1: 'in 1 release', rnInN: 'in {r} releases', rnNone: 'Nothing in the patch notes matches that.', rnJump: 'Jump to a version', rnVersions: 'Versions', rnExpand: 'Expand all', rnCollapse: 'Collapse all', liveNow: '{p} playing on {s} servers right now', liveIdle: '{s} servers online right now',
       noServers: 'Nobody is hosting a public server right now. Host one from the launcher with List publicly switched on.',
       players: 'players', servers: 'servers', password: 'Password', ranked: 'Ranked', unranked: 'Unranked', rankedTip: 'Matches count toward the leaderboards', need1: 'Needs 1 player', needN: 'Needs {n} players', needTip: 'A player left mid-match. Fill in now and you cannot lose rating this match.', unrankedTip: 'Matches do not count toward the leaderboards', bot: 'bot', bots: 'bots', copy: 'Copy address', copied: 'Copied', verified: 'Verified', verifiedTip: 'Checked by the TrueCombat: Platinum team', eac: 'Anti-cheat', eacTip: 'Protected by Easy Anti-Cheat', eacReqTip: 'Protected by Easy Anti-Cheat. Required to join.', joinBtn: 'Join',
       updated: 'Updated', join: 'In the launcher: Servers → Join by address',
@@ -101,7 +101,7 @@ var TCP_API = 'https://api.truecombat.eu';
       latest: 'Nieuwste', kindSetupLong: 'Windows-installatieprogramma', kindSetup: 'Installatieprogramma', kindZip: 'Volledig spel, zip', offline: 'Masterserver offline', online: 'Online', loading: 'Bezig…',
       noServersOffline: 'De live serverlijst is nu niet bereikbaar. Het tabblad Servers in de launcher toont dezelfde lijst.',
       wkEye: 'Hoogtepunten van de week', wkTitle7: 'Deze week op de servers', wkTitle30: 'Deze maand op de servers', wkSub7: 'Laatste 7 dagen. Geverifieerde potjes tegen echte spelers.', wkSub30: 'Laatste 30 dagen. Geverifieerde potjes tegen echte spelers.', wkMatches: 'Potjes', wkPlayers: 'Spelers', wkNew: 'Nieuwe spelers', wkKills: 'Kills', wkHs: 'Headshots', wkHours: 'Uren gespeeld', wkPotw: 'Speler van de week', wkPotm: 'Speler van de maand', wkXp: '{n} XP uit {m} potjes', wkProfile: 'Bekijk profiel', wkBest: 'Topprestatie', wkBestV: '{k} kills op {map}', wkReport: 'Matchverslag', wkMostKills: 'Meeste kills', wkClimb: 'Grootste stijger', wkClimbV: '+{n} rating', wkWins: 'Meeste overwinningen', wkWinsV: '{n} overwinningen', wkKillsV: '{n} kills', wkKd: 'Beste K/D', wkActive: 'Meest actief', wkWeapon: 'Wapen van de week', wkWeaponM: 'Wapen van de maand', wkWeaponV: '{k} kills · {h} headshots', wkMap: 'Drukste map', wkMatchesN: '{n} potjes', wkBoards: 'Alle ranglijsten',
-      moreNotes: 'Toon alle notities', topAll: 'Altijd', top30: 'Laatste 30 dagen', cmpAdd: 'Vergelijk', cmpOn: 'Vergeleken', cmpTitle: 'Wapens vergelijken', cmpHint: 'Kies tot drie wapens om te vergelijken.', cmpClear: 'Wissen', cmpDmg: 'Schade per treffer', cmpRpm: 'Vuursnelheid', cmpDps: 'Schade per seconde', cmpMag: 'Magazijn', cmpEmpty: 'Tijd tot leeg', cmpReload: 'Volledig herladen', cmpPellets: 'hagels', cmpNote: 'Rompschoten, voor afstand en bepantsering. Bij hagelgeweren telt elke hagel mee.', lessNotes: 'Minder tonen', liveNow: '{p} spelers op {s} servers op dit moment', liveIdle: '{s} servers nu online',
+      moreNotes: 'Toon alle notities', topAll: 'Altijd', top30: 'Laatste 30 dagen', cmpAdd: 'Vergelijk', cmpOn: 'Vergeleken', cmpTitle: 'Wapens vergelijken', cmpHint: 'Kies tot drie wapens om te vergelijken.', cmpClear: 'Wissen', cmpDmg: 'Schade per treffer', cmpRpm: 'Vuursnelheid', cmpDps: 'Schade per seconde', cmpMag: 'Magazijn', cmpEmpty: 'Tijd tot leeg', cmpReload: 'Volledig herladen', cmpPellets: 'hagels', cmpNote: 'Rompschoten, voor afstand en bepantsering. Bij hagelgeweren telt elke hagel mee.', lessNotes: 'Minder tonen', relMajor: 'Grote update', relPatch: 'Patch', chg1: '{n} wijziging', chgN: '{n} wijzigingen', rnTools: 'Patchnotes doorzoeken en filteren', rnSearch: 'Zoek in de patchnotes', rnClear: 'Zoekopdracht wissen', rnShow: 'Toon', rnAll: 'Alles', rnFixes: 'Oplossingen', rnKnown: 'Bekende problemen', rnMatch1: '1 resultaat', rnMatchN: '{n} resultaten', rnIn1: 'in 1 release', rnInN: 'in {r} releases', rnNone: 'Niets in de patchnotes komt overeen.', rnJump: 'Ga naar een versie', rnVersions: 'Versies', rnExpand: 'Alles openen', rnCollapse: 'Alles sluiten', liveNow: '{p} spelers op {s} servers op dit moment', liveIdle: '{s} servers nu online',
       noServers: 'Er host nu niemand een publieke server. Host er zelf een vanuit de launcher met Openbaar tonen aan.',
       players: 'spelers', servers: 'servers', password: 'Wachtwoord', ranked: 'Ranked', unranked: 'Unranked', rankedTip: 'Potjes tellen mee voor de ranglijsten', need1: 'Zoekt 1 speler', needN: 'Zoekt {n} spelers', needTip: 'Er is iemand vertrokken tijdens het potje. Val nu in en je kunt deze match geen rating verliezen.', unrankedTip: 'Potjes tellen niet mee voor de ranglijsten', bot: 'bot', bots: 'bots', copy: 'Adres kopiëren', copied: 'Gekopieerd', verified: 'Geverifieerd', verifiedTip: 'Gecontroleerd door het TrueCombat: Platinum-team', eac: 'Anti-cheat', eacTip: 'Beschermd door Easy Anti-Cheat', eacReqTip: 'Beschermd door Easy Anti-Cheat. Verplicht om te joinen.', joinBtn: 'Joinen',
       updated: 'Bijgewerkt', join: 'In de launcher: Servers → Verbinden met adres',
@@ -438,6 +438,7 @@ var TCP_API = 'https://api.truecombat.eu';
   /* same headings as tools/website/release_sync.py */
   var TITLES = { 'HUD': 'HUD', 'UI': 'UI', 'DX12': 'DirectX 12', 'DIRECTX 12': 'DirectX 12', 'STATUS': 'Known issues', 'KNOWN ISSUES': 'Known issues', 'FIXES': 'Fixes', 'BUG FIXES': 'Fixes' };
   function sectionTitle(t) { var u = t.toUpperCase(); return TITLES[u] || (t === u ? t.charAt(0) + t.slice(1).toLowerCase() : t); } /* all-caps headings become sentence case; mixed case ("New map: Lockgate", "CQB joins the core game") stays as written */
+  function noteLabel(l) { return l.length < 80 && /:$/.test(l) && !/^[<#*_>|\[!]/.test(l); } /* "Being worked on:" names the list below it */
   function parseNotes(body) {
     var lines = (body || '').replace(/\r/g, '').split('\n');
     var out = { num: '', build: '', summary: '', sections: [] }, sec = null;
@@ -449,13 +450,19 @@ var TCP_API = 'https://api.truecombat.eu';
         var num = /Patch Notes\s*#(\d+)/i.exec(t);
         if (num) { out.num = num[1]; return; }
         if (/^TRUECOMBAT/i.test(t)) return;
-        sec = { title: sectionTitle(t), items: [] };
+        sec = { title: sectionTitle(t), groups: [{ label: null, items: [] }] };
         if (!/^development$/i.test(t)) out.sections.push(sec);
         return;
       }
       if (h && /Packaged Native Sandbox/i.test(h[1])) { out.build = h[2].trim(); return; }
       if (h) return;
-      if (/^[-*]\s+/.test(l)) { if (sec) sec.items.push(l.replace(/^[-*]\s+/, '')); return; }
+      if (/^[-*]\s+/.test(l)) { if (sec) sec.groups[sec.groups.length - 1].items.push(l.replace(/^[-*]\s+/, '')); return; }
+      if (sec && noteLabel(l)) {
+        var g = sec.groups[sec.groups.length - 1];
+        if (g.items.length || g.label) { g = { label: null, items: [] }; sec.groups.push(g); }
+        g.label = l.slice(0, -1).trim();
+        return;
+      }
       if (!sec && !out.summary) {
         var sm = l.replace(/^New download for the native 64-bit sandbox[.,]?\s*(with\s+)?/i, '');
         out.summary = sm.charAt(0).toUpperCase() + sm.slice(1);
@@ -464,18 +471,37 @@ var TCP_API = 'https://api.truecombat.eu';
     return out;
   }
   function verOf(rel) { var m = /^v?(\d+\.\d+\.\d+)/.exec(rel.tag_name || ''); return m ? 'v' + m[1] : rel.tag_name; }
+  /* same markup as render_block() in tools/website/releases.py */
+  function relKind(ver) { var m = /^v?\d+\.\d+\.(\d+)/.exec(ver || ''); return m && +m[1] ? 'patch' : 'major'; }
+  function relCat(title) {
+    var t = title.trim().toLowerCase();
+    if (t.indexOf('known issue') === 0) return 'known';
+    return /^(fixes|bug fixes|hotfix|hotfixes)$/.test(t) || / fixes$/.test(t) ? 'fixes' : '';
+  }
+  function relCount(n) {
+    var few = L.chgFew && n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14);   /* Polish 2-4 form */
+    return (n === 1 ? L.chg1 : few ? L.chgFew : L.chgN).replace('{n}', '<b>' + n + '</b>');
+  }
   function releaseHTML(rel, first, withLink) {
     var n = parseNotes(rel.body);
     if (!n.sections.length) return '';
-    var ver = esc(verOf(rel));
-    var meta = (n.num ? '#' + esc(n.num) + ' · ' : '') + esc(n.build || rel.tag_name) + ' · ' + fmtDate(rel.published_at);
+    var ver = esc(verOf(rel)), kind = relKind(verOf(rel)), total = 0;
     var secs = n.sections.map(function (sec) {
-      return '<section><h3>' + esc(sec.title) + '</h3><ul>' + sec.items.map(function (it) { return '<li>' + inline(it) + '</li>'; }).join('') + '</ul></section>';
+      var cat = relCat(sec.title), count = 0;
+      var lists = sec.groups.filter(function (g) { return g.items.length || !g.label; }).map(function (g) {
+        count += g.items.length;
+        return (g.label ? '<h4>' + inline(g.label) + '</h4>' : '') + '<ul>' + g.items.map(function (it) { return '<li>' + inline(it) + '</li>'; }).join('') + '</ul>';
+      }).join('') || '<ul></ul>';
+      total += count;
+      return '<section' + (cat ? ' data-cat="' + cat + '"' : '') + '><h3>' + esc(sec.title) + '<span class="n" aria-hidden="true">' + count + '</span></h3>' + lists + '</section>';
     }).join('');
+    var bid = (n.num ? '#' + esc(n.num) + ' · ' : '') + esc(n.build || rel.tag_name);
+    var when = rel.published_at ? '<time datetime="' + esc(rel.published_at.slice(0, 10)) + '">' + fmtDate(rel.published_at) + '</time>' : '';
     var link = withLink && rel.html_url ? '<p class="rel-link"><a href="' + esc(rel.html_url) + '">GitHub ↗</a></p>' : '';
-    return '<details class="release" id="' + ver + '" data-ver="' + ver + '"' + (first ? ' open' : '') + '><summary><span class="ver">' + ver +
+    return '<details class="release" id="' + ver + '" data-ver="' + ver + '" data-type="' + kind + '"' + (first ? ' open' : '') + '><summary><span class="ver">' + ver +
+      '<span class="kind">' + (kind === 'patch' ? L.relPatch : L.relMajor) + '</span>' +
       (first ? '<span class="latest">' + L.latest + '</span>' : '') + '</span><span class="sum">' + inline(n.summary) +
-      '</span><span class="meta">' + meta + CHEV + '</span></summary><div class="body">' + secs + link + '</div></details>';
+      '</span><span class="meta">' + when + '<span class="cnt">' + relCount(total) + '</span><span class="bid">' + bid + '</span>' + CHEV + '</span></summary><div class="body">' + secs + link + '</div></details>';
   }
   /* the home page shows the latest notes folded to a preview, with a toggle for the rest */
   function clampNotes(box) {
@@ -507,7 +533,192 @@ var TCP_API = 'https://api.truecombat.eu';
     $all('.release[data-ver]', box).forEach(function (d) { var b = d.querySelector('.body'); if (b && pages[d.dataset.ver] && !b.querySelector('.rel-page')) b.insertAdjacentHTML('beforeend', pages[d.dataset.ver]); });
     older.slice(0, Math.max(0, limit - Object.keys(seen).length)).forEach(function (d) { box.appendChild(d); });
     clampNotes(box);
+    newsTools(box);
     if (location.hash) { var t = document.getElementById(location.hash.slice(1)); if (t && t.tagName === 'DETAILS') { t.open = true; t.scrollIntoView(); } }
+  }
+  /* news page: version rail, search, Fixes / Known issues filters and Expand all, built from the blocks on the page
+     after every render, so it always matches what is shown. Without JavaScript the page is the plain list. */
+  function newsTools(box) {
+    var layout = box.closest('.rn-layout');
+    if (!layout || box.dataset.releases !== 'all') return;
+    var st = layout._rn;
+    if (!st) {
+      st = layout._rn = { q: '', f: '' };
+      var rail = document.createElement('aside');
+      rail.className = 'rn-rail';
+      rail.setAttribute('aria-label', L.rnTools);
+      rail.innerHTML =
+        '<div class="rn-bar">' +
+          '<label class="rn-search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>' +
+            '<span class="sr-only">' + esc(L.rnSearch) + '</span><input type="search" placeholder="' + esc(L.rnSearch) + '" autocomplete="off" spellcheck="false" enterkeyhint="search">' +
+            '<button type="button" class="rn-clear" aria-label="' + esc(L.rnClear) + '" hidden><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></label>' +
+          '<label class="rn-jump"><span class="sr-only">' + esc(L.rnJump) + '</span><select></select></label>' +
+        '</div>' +
+        '<div class="rn-opts">' +
+          '<div class="rn-filter" role="group" aria-label="' + esc(L.rnShow) + '">' +
+            '<button type="button" data-f="" aria-pressed="true">' + esc(L.rnAll) + '</button>' +
+            '<button type="button" data-f="fixes" aria-pressed="false">' + esc(L.rnFixes) + '</button>' +
+            '<button type="button" data-f="known" aria-pressed="false">' + esc(L.rnKnown) + '</button></div>' +
+          '<button type="button" class="rn-all" aria-expanded="false">' + esc(L.rnExpand) + '</button>' +
+          '<p class="rn-count" aria-live="polite"></p>' +
+        '</div>' +
+        '<nav class="rn-vers" aria-label="' + esc(L.rnVersions) + '"></nav>';
+      layout.insertBefore(rail, layout.firstChild);
+      layout.classList.add('rn-on');
+      /* on narrow screens the search bar sticks just under the site's top bar */
+      var bar = document.querySelector('.nav.tb');
+      var top = function () { if (bar) layout.style.setProperty('--rn-top', Math.round(bar.getBoundingClientRect().height) + 'px'); };
+      top();
+      window.addEventListener('resize', top, { passive: true });
+      st.rail = rail;
+      st.input = rail.querySelector('input');
+      var timer;
+      st.input.addEventListener('input', function () { clearTimeout(timer); timer = setTimeout(function () { st.q = st.input.value.trim(); rnApply(box, st); }, 90); });
+      st.input.addEventListener('keydown', function (e) { if (e.key === 'Escape' && st.input.value) { e.preventDefault(); st.input.value = ''; st.q = ''; rnApply(box, st); } });
+      rail.querySelector('.rn-clear').addEventListener('click', function () { st.input.value = ''; st.q = ''; rnApply(box, st); st.input.focus(); });
+      $all('.rn-filter button', rail).forEach(function (b) {
+        b.addEventListener('click', function () {
+          st.f = b.dataset.f;
+          $all('.rn-filter button', rail).forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+          rnApply(box, st);
+        });
+      });
+      rail.querySelector('.rn-all').addEventListener('click', function () {
+        var open = this.getAttribute('aria-expanded') !== 'true';
+        $all('.release', box).forEach(function (d) { if (!d.hidden) d.open = open; });
+        rnAllLabel(st, open);
+      });
+      rail.querySelector('select').addEventListener('change', function () { rnGo(this.value, st); this.value = ''; });
+      rail.querySelector('.rn-vers').addEventListener('click', function (e) {
+        var a = e.target.closest('a[data-ver]');
+        if (!a) return;
+        e.preventDefault();
+        rnGo(a.dataset.ver, st);
+      });
+      box.addEventListener('toggle', function () { rnAllLabel(st); }, true);
+    }
+    /* versions, grouped by series (0.41, 0.40 ...) */
+    var groups = [], last = null;
+    $all('.release[data-ver]', box).forEach(function (d) {
+      var ver = d.dataset.ver, series = ver.replace(/^v?(\d+\.\d+).*$/, '$1');
+      var t = d.querySelector('summary time');
+      if (!last || last.s !== series) { last = { s: series, items: [] }; groups.push(last); }
+      last.items.push({ id: d.id, ver: ver, date: t ? t.textContent : '', latest: !!d.querySelector('.latest'), kind: d.dataset.type || '' });
+    });
+    st.rail.querySelector('.rn-vers').innerHTML = groups.map(function (g) {
+      return '<div class="rn-ser"><p>' + esc(g.s) + '</p><ul>' + g.items.map(function (it) {
+        return '<li><a href="#' + esc(it.id || it.ver) + '" data-ver="' + esc(it.ver) + '"' + (it.kind === 'patch' ? ' class="is-patch"' : '') + '><b>' + esc(it.ver) + '</b>' +
+          (it.latest ? '<i>' + esc(L.latest) + '</i>' : '') + '<time>' + esc(it.date) + '</time></a></li>';
+      }).join('') + '</ul></div>';
+    }).join('');
+    st.rail.querySelector('select').innerHTML = '<option value="">' + esc(L.rnVersions) + '</option>' + groups.map(function (g) {
+      return g.items.map(function (it) { return '<option value="' + esc(it.ver) + '">' + esc(it.ver) + (it.date ? ' · ' + esc(it.date) : '') + '</option>'; }).join('');
+    }).join('');
+    rnSpy(box, st);
+    rnApply(box, st);
+  }
+  function rnRel(ver) { return $all('.release[data-ver]').filter(function (d) { return d.dataset.ver === ver; })[0]; }
+  function rnGo(ver, st) {
+    var d = ver && rnRel(ver);
+    if (!d) return;
+    if (d.hidden && st) {   /* hidden by the search or a filter: show everything again first */
+      st.q = st.f = ''; st.input.value = '';
+      $all('.rn-filter button', st.rail).forEach(function (x) { x.setAttribute('aria-pressed', String(!x.dataset.f)); });
+      rnApply(d.parentNode, st);
+    }
+    d.open = true;
+    d.scrollIntoView({ block: 'start', behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    if (d.id && history.replaceState) history.replaceState(null, '', '#' + d.id);
+    var s = d.querySelector('summary');
+    if (s) s.focus({ preventScroll: true });
+  }
+  function rnAllLabel(st, open) {
+    var b = st.rail && st.rail.querySelector('.rn-all');
+    if (!b) return;
+    if (open === undefined) {
+      var shown = $all('.release', st.rail.parentNode).filter(function (d) { return !d.hidden; });
+      open = shown.length > 0 && shown.every(function (d) { return d.open; });
+    }
+    b.setAttribute('aria-expanded', String(open));
+    b.textContent = open ? L.rnCollapse : L.rnExpand;
+  }
+  /* highlights the version being read: the last card whose top has passed the line under the sticky bars */
+  function rnSpy(box, st) {
+    if (st.spy) return;
+    var ticking = false;
+    st.spy = function () {
+      ticking = false;
+      var line = (parseFloat(getComputedStyle(st.rail.parentNode).getPropertyValue('--rn-top')) || 70) + 90, cur = null;
+      $all('.release', box).some(function (d) {
+        if (d.hidden) return false;
+        if (d.getBoundingClientRect().top <= line || !cur) cur = d;
+        return d.getBoundingClientRect().top > line;
+      });
+      $all('.rn-vers a', st.rail).forEach(function (a) {
+        var on = !!cur && a.dataset.ver === cur.dataset.ver;
+        a.classList.toggle('is-on', on);
+        if (on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+      });
+    };
+    window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(st.spy); } }, { passive: true });
+  }
+  /* search and filters: hide what does not match, open releases that do, mark the words found */
+  function rnApply(box, st) {
+    var q = st.q.toLowerCase(), f = st.f, active = !!(q || f), hits = 0, rels = 0;
+    st.rail.querySelector('.rn-clear').hidden = !st.q;
+    box.classList.toggle('rn-filtering', active);
+    $all('.release', box).forEach(function (d) {
+      if (active && d.dataset.wasOpen === undefined) d.dataset.wasOpen = d.open ? '1' : '';
+      var found = 0;
+      $all('.body section', d).forEach(function (sec) {
+        var okSec = !f || sec.dataset.cat === f, inSec = 0;
+        $all('li', sec).forEach(function (li) {
+          if (li._rnMarked) { li.innerHTML = li._rn; li._rnMarked = false; }
+          var ok = okSec && (!q || li.textContent.toLowerCase().indexOf(q) !== -1);
+          li.hidden = !ok;
+          if (ok) { inSec++; if (q) { li._rn = li.innerHTML; rnMark(li, q); } }
+        });
+        $all('h4', sec).forEach(function (h) {
+          var ul = h.nextElementSibling;
+          h.hidden = !!ul && !$all('li', ul).some(function (li) { return !li.hidden; });
+        });
+        sec.hidden = active && !inSec;
+        found += inSec;
+      });
+      d.hidden = active && !found;
+      if (active && found) { d.open = true; hits += found; rels++; }
+      if (!active && d.dataset.wasOpen !== undefined) { d.open = d.dataset.wasOpen === '1'; delete d.dataset.wasOpen; }
+    });
+    $all('.rn-vers li', st.rail).forEach(function (li) {
+      var d = rnRel(li.firstChild.dataset.ver);
+      li.hidden = !!(d && d.hidden);
+    });
+    $all('.rn-ser', st.rail).forEach(function (g) { g.hidden = !$all('li', g).some(function (li) { return !li.hidden; }); });
+    var c = st.rail.querySelector('.rn-count');
+    c.textContent = !active ? '' : hits ? (hits === 1 ? L.rnMatch1 : L.rnMatchN.replace('{n}', hits)) + ' ' + (rels === 1 ? L.rnIn1 : L.rnInN.replace('{r}', rels)) : L.rnNone;
+    rnAllLabel(st);
+    st.spy();
+  }
+  function rnMark(el, q) {
+    var walk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), nodes = [], n;
+    while ((n = walk.nextNode())) nodes.push(n);
+    nodes.forEach(function (node) {
+      var text = node.nodeValue, low = text.toLowerCase(), at = low.indexOf(q);
+      if (at === -1) return;
+      var frag = document.createDocumentFragment(), from = 0;
+      while (at !== -1) {
+        if (at > from) frag.appendChild(document.createTextNode(text.slice(from, at)));
+        var m = document.createElement('mark');
+        m.className = 'rn-hit';
+        m.textContent = text.slice(at, at + q.length);
+        frag.appendChild(m);
+        from = at + q.length;
+        at = low.indexOf(q, from);
+      }
+      if (from < text.length) frag.appendChild(document.createTextNode(text.slice(from)));
+      node.parentNode.replaceChild(frag, node);
+      el._rnMarked = true;
+    });
   }
   function applyDownload(rels) {
     $all('[data-version]').forEach(function (el) { el.textContent = verOf(rels[0]); });
@@ -541,6 +752,7 @@ var TCP_API = 'https://api.truecombat.eu';
   }
   var noteBoxes = $all('[data-releases]');
   noteBoxes.forEach(clampNotes);
+  noteBoxes.forEach(newsTools);
   if (noteBoxes.length || document.querySelector('[data-download]')) {
     getReleases(function (rels) {
       if (!rels || !rels.length) {

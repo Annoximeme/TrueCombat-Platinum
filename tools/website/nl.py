@@ -15,6 +15,17 @@ COMMON = [
     ('<span data-kind="long">Full game, zip</span>', '<span data-kind="long">Volledig spel, zip</span>'),
     ('<span data-kind="short">Full game, zip</span>', '<span data-kind="short">Volledig spel, zip</span>'),
     ('aria-label="On this page"', 'aria-label="Op deze pagina"'),
+    # patch-notes blocks and the news page's latest-update card (tools/website/releases.py)
+    ('<span class="kind">Major update</span>', '<span class="kind">Grote update</span>'),
+    ('</b> changes<', '</b> wijzigingen<'),
+    ('</b> change<', '</b> wijziging<'),
+    ('</b> areas</li>', '</b> onderdelen</li>'),
+    ('</b> area</li>', '</b> onderdeel</li>'),
+    ('<li>Patch notes <b>#', '<li>Patchnotes <b>#'),
+    ('<span class="rn-spot-eye">Latest update</span>', '<span class="rn-spot-eye">Nieuwste update</span>'),
+    ('>Read the full notes</a>', '>Lees alle patchnotes</a>'),
+    ('">Read the devlog</a><a class="btn btn-ghost" href="download.html">Download</a>', '">Lees de devlog</a><a class="btn btn-ghost" href="download.html">Downloaden</a>'),
+    ('</a><a class="btn btn-ghost" href="download.html">Download</a></div>', '</a><a class="btn btn-ghost" href="download.html">Downloaden</a></div>'),
 ]
 
 PAGES = {}
