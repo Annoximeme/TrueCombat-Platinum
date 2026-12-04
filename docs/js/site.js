@@ -187,7 +187,7 @@ var TCP_API = 'https://api.truecombat.eu';
     clNoApps: 'No open applications.', clNoInvites: 'No open invites.', clExpires: 'until {d}',
     clNameIn: 'The name can change again in {n} days.', clNameNow: 'The name can change now.', clTagIn: 'The tag can change again in {n} days.', clTagNow: 'The tag can change now.',
     clColourN: 'Colour {n}', clShapeN: 'Shape {n}', clIconN: 'Icon {n}',
-    clRole_leader: 'Leader', clRole_officer: 'Officer', clRole_member: 'Member', clRole_recruit: 'Recruit', pfClanTip: 'Open the clan page',
+    clRole_leader: 'Leader', clRole_officer: 'Officer', clRole_member: 'Member', clRole_recruit: 'Recruit', pfClanTip: 'Open the clan page', pfClan: 'Clan', pfClanGo: 'View clan',
     clRecruit_open: 'Open to join', clRecruit_apply: 'Taking applications', clRecruit_invite: 'Invite only',
     clRegion_EU: 'Europe', clRegion_NA: 'North America', clRegion_SA: 'South America', clRegion_AS: 'Asia', clRegion_OC: 'Oceania', clRegion_AF: 'Africa',
     lfTitle: 'Looking for a clan', lfIntro: 'List yourself and recruiting clans see you on their Recruit tab. A listing lasts 30 days and ends when you join a clan.',
@@ -227,7 +227,7 @@ var TCP_API = 'https://api.truecombat.eu';
     clNoApps: 'Geen open aanmeldingen.', clNoInvites: 'Geen open uitnodigingen.', clExpires: 'tot {d}',
     clNameIn: 'De naam kan over {n} dagen weer veranderen.', clNameNow: 'De naam kan nu veranderen.', clTagIn: 'De tag kan over {n} dagen weer veranderen.', clTagNow: 'De tag kan nu veranderen.',
     clColourN: 'Kleur {n}', clShapeN: 'Vorm {n}', clIconN: 'Symbool {n}',
-    clRole_leader: 'Leider', clRole_officer: 'Officier', clRole_member: 'Lid', clRole_recruit: 'Rekruut', pfClanTip: 'Open de clanpagina',
+    clRole_leader: 'Leider', clRole_officer: 'Officier', clRole_member: 'Lid', clRole_recruit: 'Rekruut', pfClanTip: 'Open de clanpagina', pfClan: 'Clan', pfClanGo: 'Bekijk clan',
     clRecruit_open: 'Vrij toegankelijk', clRecruit_apply: 'Aanmelden mogelijk', clRecruit_invite: 'Alleen op uitnodiging',
     clRegion_EU: 'Europa', clRegion_NA: 'Noord-Amerika', clRegion_SA: 'Zuid-Amerika', clRegion_AS: 'Azië', clRegion_OC: 'Oceanië', clRegion_AF: 'Afrika',
     lfTitle: 'Op zoek naar een clan', lfIntro: 'Zet jezelf op de lijst en clans die werven zien je op hun wervingstab. Een vermelding loopt 30 dagen en stopt zodra je bij een clan gaat.',
@@ -1277,8 +1277,10 @@ var TCP_API = 'https://api.truecombat.eu';
     if (!c || typeof c.tag !== 'string' || !c.name) return '';
     var href = (/^(de|fr|pl)$/.test(lang) ? '../' : '') + clanUrl(c.tag), role = L['clRole_' + c.role] || '';
     return '<p class="pf-clan"><a class="pf-clan-link" href="' + esc(href) + '" title="' + esc(c.name + ' · ' + L.pfClanTip) + '" style="--cl:' + clanColour(c.colour) + '">' +
-      clanMark(c, 32) + '<span class="pf-clan-txt">' + (c.showTag === false ? '' : tagHTML(c) + ' ') + '<b>' + esc(c.name) + '</b></span>' +
-      (role ? '<span class="cl-role cl-role-' + esc(c.role) + '">' + esc(role) + '</span>' : '') + '</a></p>';
+      clanMark(c, 40) + '<span class="pf-clan-txt"><small class="pf-clan-k">' + esc(L.pfClan) +
+      (role ? '<span class="cl-role cl-role-' + esc(c.role) + '">' + esc(role) + '</span>' : '') + '</small>' +
+      '<span class="pf-clan-n">' + (c.showTag === false ? '' : tagHTML(c) + ' ') + '<b>' + esc(c.name) + '</b></span></span>' +
+      '<span class="pf-clan-go" aria-hidden="true">' + esc(L.pfClanGo) + ' <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></p>';
   }
   function membersN(n) { return (n === 1 ? L.clMembers1 : L.clMembersN).replace('{n}', n); }
   function days(sec) { return Math.max(1, Math.ceil(sec / 86400)); }
