@@ -308,6 +308,8 @@ def audit(fs, native, sheet=None, only=None, blends=True, log=print, use_ik=Fals
         for vname, mpath in variants:
             found = fs.model(mpath) if mpath else None
             guns.append((w, vname, mpath, found))
+    # the red-dot models ship in a client-only pak: server game data (the kit gate's soak data) has none of them
+    reddot_data = any(found for w, vname, mpath, found in guns if vname == 'red dot')
     report = dict(rules=RULES, mesh=body.mesh_path, palm_local=body.palm_local.round(3).tolist(), guns=[])
     row_cache = {}
     for w, vname, mpath, found in guns:
@@ -315,6 +317,9 @@ def audit(fs, native, sheet=None, only=None, blends=True, log=print, use_ik=Fals
                      pak=fs.where(found) if found else None, trim=w['trim'], fails=0, held=0, held_fail=0,
                      spread_fails=0, blend_fails=0, rows=[])
         report['guns'].append(entry)
+        if not found and vname == 'red dot' and not reddot_data:
+            entry['skipped'] = 'no red-dot models in this game data (client pak): not checked'
+            continue
         if not found or not found.lower().endswith('.md3'):
             entry['error'] = 'world model missing' if not found else 'MDC world model: not readable by the audit'
             entry['fails'] = 1
@@ -473,8 +478,9 @@ def to_markdown(rep):
          '', '| Gun | Model (pak) | Band x | Held frames failing | Blend samples failing | Worst held row |',
          '| --- | --- | --- | --- | --- | --- |']
     for g in sorted(rep['guns'], key=lambda g: -g['fails']):
-        if 'error' in g:
-            L.append('| %s %s | %s | - | %s | - | - |' % (g['name'], '' if g['variant'] == 'plain' else '(red dot)', g['model'], g['error']))
+        if 'error' in g or 'skipped' in g:
+            L.append('| %s %s | %s | - | %s | - | - |' % (g['name'], '' if g['variant'] == 'plain' else '(red dot)', g['model'],
+                                                         g.get('error') or g['skipped']))
             continue
         held = [r for r in g['rows'] if r['kind'] == 'hold' and r.get('failed_frames')]
         worst = max(held, key=lambda r: r['failed_frames'] / max(1, r['frames']), default=None)
@@ -539,7 +545,9 @@ def main():
     json.dump(rep, open(os.path.join(a.out, 'grip-audit.json'), 'w'), indent=1, default=float)
     open(os.path.join(a.out, 'grip-audit.md'), 'w').write(to_markdown(rep))
     total = sum(g['fails'] for g in rep['guns'])
-    print('GRIP AUDIT %s: %d failing samples over %d guns' % ('FAIL' if total else 'PASS', total, len(rep['guns'])))
+    skipped = sum(1 for g in rep['guns'] if 'skipped' in g)
+    print('GRIP AUDIT %s: %d failing samples over %d guns%s' % ('FAIL' if total else 'PASS', total, len(rep['guns']) - skipped,
+                                                            ' (%d red-dot models not in this game data)' % skipped if skipped else ''))
     sys.exit(1 if (a.gate and total) else 0)
 
 
