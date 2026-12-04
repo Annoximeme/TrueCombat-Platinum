@@ -54,6 +54,7 @@ MAX_OPEN_INVITES = 20
 MAX_OPEN_APPLICATIONS = 3
 INVITE_DAYS = 7
 APPLICATION_DAYS = 14
+DECLINE_OLD_DAYS = 7            # 1.9.0: "Decline all older than 7 days" (open applications expire at 14 on their own)
 REAPPLY_DAYS = 7                # after a decline
 CLOSED_KEEP_DAYS = 30           # closed invites and applications are kept this long, then deleted
 RECRUIT_DAYS = 7
@@ -77,7 +78,7 @@ RESERVED = ("TT", "TCP", "TERMINUS", "TEAMTERMINUS", "STAFF", "ADMIN", "ADMINS",
             "SERVER", "RAZIC", "RAVOC")
 ACTIONS = ("create", "edit", "rename", "retag", "handover", "disband", "invite", "uninvite", "accept_app", "decline_app",
            "promote", "demote", "kick", "accept_invite", "decline_invite", "apply", "withdraw", "join", "leave",
-           "report", "block", "unblock", "view")
+           "report", "block", "unblock", "view", "find", "events_read", "decline_old")
 STAFF_ACTIONS = ("rename", "retag", "clear", "freeze", "unfreeze", "disband", "remove", "reserve", "unreserve",
                  "unhide", "close_reports")
 
@@ -380,8 +381,11 @@ class Clans:
             raise Error(429, "Too many requests. Try again in a minute.")
         with self.store.lock:          # the role read and the change are one step: nothing else writes in between
             me = self.membership(a["id"])
-            getattr(self, "_a_" + action)(a, me, args)
-            return self.view(self.acc.account(account_id))
+            extra = getattr(self, "_a_" + action)(a, me, args)
+            out = self.view(self.acc.account(account_id))
+            if isinstance(extra, dict):                  # 1.9.0: find and decline_old answer with the view plus their result
+                out.update(extra)
+            return out
 
     def _a_create(self, a, me, args):
         why = self.create_problem(a)
@@ -390,9 +394,12 @@ class Clans:
         name = re.sub(r"\s+", " ", self.clean(args.get("name", "")))
         tag = str(args.get("tag", "")).strip().upper()
         staff = self.is_staff(a)
-        why = self.name_problem(name, staff=staff) or self.tag_problem(tag, staff=staff)
+        why = self.name_problem(name, staff=staff)
         if why:
-            raise self.Error(400, why)
+            raise self.Error(400, why, field="name")     # 1.9.0: the launcher shows it under the field
+        why = self.tag_problem(tag, staff=staff)
+        if why:
+            raise self.Error(400, why, field="tag")
         desc, flagged = self._description(args.get("description", ""))
         recruit = args.get("recruit") if args.get("recruit") in RECRUIT_MODES else "apply"
         region = args.get("region") if args.get("region") in REGIONS else "EU"
@@ -521,7 +528,7 @@ class Clans:
     def _a_invite(self, a, me, args):
         c = self._need_role(me, "officer")
         self._not_frozen(c)
-        target = self._account_by_who(args.get("who"))
+        target = self._friend_account(a["id"], args.get("friend")) if args.get("friend") else self._account_by_who(args.get("who"))
         if not target or target["id"] == a["id"]:
             raise self.Error(404, "No player with that name or friend code.")
         if self.acc.limited("clan-invite:" + a["id"], 10, 3600):
@@ -580,6 +587,62 @@ class Clans:
                                   (self.now(), c["id"], target["id"])).rowcount
                 if n:
                     self.events.note(db, "application_answer", c["id"], [target["id"]], data={"answer": "declined"})
+
+    def _friend_account(self, account: str, short) -> dict | None:
+        """1.9.0: a friend of this account by the short id the friends list shows (the launcher's "Invite to clan"),
+        only when that friend is an account. Nobody outside the friends list can be reached this way."""
+        short = str(short or "")
+        if not re.fullmatch(r"[0-9a-f]{12}", short):
+            return None
+        row = self.store.one("SELECT b FROM fr_links WHERE a=? AND b LIKE 'a:%' AND substr(b, 3, 12)=?", ("a:" + account, short))
+        return self.acc.account(row["b"][2:]) if row else None
+
+    def _a_find(self, a, me, args):
+        """1.9.0, the launcher's Invite players box: up to 8 public profiles whose name starts with (then contains) what
+        was typed, at least 2 letters or digits. Private profiles never show; each row says whether the player is in a
+        clan already or has this clan's invite."""
+        c = self._need_role(me, "officer")
+        q = re.sub(r"\s+", " ", self.clean(args.get("q", "")))[:24]
+        sk = self.skeleton(q)
+        if len(sk) < 2:
+            return {"found": [], "q": q}
+        t = self.now()
+        rows = self.store.all(
+            "SELECT a.id, a.name, a.matches, r.rating, (SELECT 1 FROM cl_members m WHERE m.account=a.id) inclan, "
+            "(SELECT 1 FROM cl_invites i WHERE i.account=a.id AND i.clan=? AND i.state='open' AND i.expires>?) invited "
+            "FROM accounts a LEFT JOIN cl_ratings r ON r.account=a.id WHERE a.visibility='public' AND a.id!=? "
+            "AND a.skeleton LIKE ? ORDER BY (substr(a.skeleton, 1, ?)=?) DESC, a.last_active DESC LIMIT 20",
+            (c["id"], t, a["id"], "%" + sk + "%", len(sk), sk))
+        out = []
+        for r in rows:
+            if self.acc.ban_of(account=r["id"]):
+                continue
+            out.append({"pid": self.pid(r["id"]), "name": r["name"], "rating": r["rating"], "matches": r["matches"] or 0,
+                        "state": "clan" if r["inclan"] else "invited" if r["invited"] else ""})
+            if len(out) == 8:
+                break
+        return {"found": out, "q": q}
+
+    def _a_events_read(self, a, me, args):
+        """1.9.0: the launcher's Updates list was seen up to this event."""
+        self.events.read(a["id"], args.get("upto"))
+
+    def _a_decline_old(self, a, me, args):
+        """1.9.0: decline every open application older than DECLINE_OLD_DAYS in one go (the applicants are told, as for one).
+        Applications expire by themselves after APPLICATION_DAYS, so the expired ones are left alone."""
+        c = self._need_role(me, "officer")
+        t = self.now()
+        cut, floor = t - DECLINE_OLD_DAYS * 86400, t - APPLICATION_DAYS * 86400
+        with self.store.tx() as db:
+            rows = db.db.execute("SELECT account FROM cl_applications WHERE clan=? AND state='open' AND created<=? AND created>?",
+                                 (c["id"], cut, floor)).fetchall()
+            for r in rows:
+                db.db.execute("UPDATE cl_applications SET state='declined', closed=? WHERE clan=? AND account=? AND state='open'",
+                              (t, c["id"], r["account"]))
+                self.events.note(db, "application_answer", c["id"], [r["account"]], data={"answer": "declined"})
+            if rows:
+                self._audit(db, c["id"], a["id"], "decline_old", {"count": len(rows)})
+        return {"declined": len(rows)}
 
     def _target_member(self, c: dict, me: dict, args: dict) -> dict:
         m = self.member_by_pid(c["id"], args.get("member"))
@@ -788,7 +851,19 @@ class Clans:
         row = self.store.one("SELECT account FROM keys WHERE kid=? AND retired IS NULL", (kid,))
         if not row:
             raise Error(409, "Link this PC to a TrueCombat account to use clans.")
-        return self.act(row["account"], action, args)
+        out = self.act(row["account"], action, args)
+        return self.launcher_extras(row["account"], out)
+
+    def launcher_extras(self, account: str, out: dict) -> dict:
+        """1.9.0, only for the launcher: its 10 newest clan updates with the unread count, and for a player without a
+        clan the 3 recruiting clans that fit them best (from their looking-for-clan listing, else their region)."""
+        feed = self.events.feed(account)
+        out["events"] = {"unread": feed["unread"], "items": feed["events"][:10]}
+        a = self.acc.account(account)
+        if a and not out.get("clan") and not self.acc.ban_of(account=account):
+            listing = self.lfc.listing(account)
+            out["suggest"] = self.lfc.clans_for(a, listing)[:3]
+        return out
 
     # ------------------------------------------------------------ what people see
     def _hidden(self, c: dict) -> set:

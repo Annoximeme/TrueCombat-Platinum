@@ -371,6 +371,17 @@ player and the player from that clan. `POST lfc/report` by 3 players hides a not
 (`/internal/clans/lfc-reports`, `/internal/clans/lfc-staff`, portal token). The public profile carries
 `lookingForClan`. The bot uses `/internal/clans/discord` with action `lfc`. Tidy, export and account deletion cover it.
 
+1.9.0: the launcher's Clan page (launcher 4.3.0). Every signed launcher answer (`POST /api/account/clans`) also carries
+`events` (the unread count and the 10 newest clan updates, as on the website) and, for a player without a clan,
+`suggest`: the 3 recruiting clans that fit them best, from their looking-for-clan listing or else by region. The
+website's own answers are unchanged. New actions: `find {q}` (leader and officers: up to 8 public profiles whose name
+starts with, then contains, 2+ letters or digits, each with rating, matches and "clan" or "invited"), `events_read
+{upto}` and `decline_old` (every open application older than 7 days and not yet expired, the applicants told as usual; audited). `invite`
+also takes `{friend}`, the 12-character id the friends list shows, which reaches only an account on the inviter's own
+friends list. A `create` error about the name or the tag carries `field: "name"` or `"tag"`. The friends list marks
+each friend with `account` (a TrueCombat account, not only a PC) and `inClan`, so the launcher offers "Invite to clan"
+only where it can work.
+
 `tcp_logos.py` (submissions, review, files), `tcp_logo_doc.py` (the editor document check and the SVG drawn from it),
 `tcp_logo_worker.py` (the image worker, its own service) and `logo-lib-1.json` (every shape, icon, pattern and font
 outline; built by `tools/logos/build_logo_lib.py`). Off until `logos.enabled` (and `clans.enabled`).
