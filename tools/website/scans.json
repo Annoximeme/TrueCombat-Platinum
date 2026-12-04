@@ -679,8 +679,8 @@
    "flagged_by": [
     "Bkav: W32.Malware.6DF6A44"
    ],
-   "checked": "2026-12-04T02:26:34Z",
-   "settle": true
+   "checked": "2026-12-04T15:22:59Z",
+   "settle": false
   },
   "49e3075697ecf14f068744797b68d3c0661086f083f94c08d6ac665d44e9fd75": {
    "name": "cgame_mp_x64.dll",
@@ -1304,9 +1304,9 @@
    "malicious": 0,
    "suspicious": 0,
    "engines": 69,
-   "analysed": "2026-12-04T00:50:09Z",
-   "checked": "2026-12-04T02:19:10Z",
-   "settle": true,
+   "analysed": "2026-12-04T07:12:03Z",
+   "checked": "2026-12-04T15:23:31Z",
+   "settle": false,
    "flagged_by": []
   },
   "7c67dac483332e6e9c074c49949ecc274d04c085cb2b4f0fd54bc9c6bbdc7e5e": {
@@ -1708,9 +1708,9 @@
    "malicious": 0,
    "suspicious": 0,
    "engines": 69,
-   "analysed": "2026-12-04T00:50:34Z",
-   "checked": "2026-12-04T02:19:56Z",
-   "settle": true,
+   "analysed": "2026-12-04T07:13:31Z",
+   "checked": "2026-12-04T15:24:05Z",
+   "settle": false,
    "flagged_by": []
   },
   "a8ae2584f9b951ecd140f105809d607bc262e0e6c476a6118e95c5777d0b4fad": {
@@ -1980,8 +1980,8 @@
    "flagged_by": [
     "Kaspersky: VHO:Backdoor.Win32.Convagent.gen"
    ],
-   "checked": "2026-12-04T02:26:49Z",
-   "settle": true
+   "checked": "2026-12-04T15:23:15Z",
+   "settle": false
   },
   "c1d818c7ef139366934f5c80c27e7abce9fffc468bbb9a598b24ba2346b7afeb": {
    "name": "qagame_mp_x64.dll",
@@ -2141,9 +2141,9 @@
    "bytes": 178616,
    "malicious": 0,
    "suspicious": 0,
-   "engines": 69,
-   "analysed": "2026-12-04T00:50:23Z",
-   "checked": "2026-12-04T02:19:40Z",
+   "engines": 66,
+   "analysed": "2026-12-04T14:53:53Z",
+   "checked": "2026-12-04T15:23:47Z",
    "settle": true,
    "flagged_by": []
   },
@@ -2640,8 +2640,8 @@
  },
  "releases": {
   "v0.41.0-sandbox46": {
-   "published": "",
-   "draft": true,
+   "published": "2026-12-04T03:13:57Z",
+   "draft": false,
    "setup": "49b466e182b362421bd0f355ba145b2c4c8b3b69d97ed717c69c7956b63277f8",
    "files": {
     "TrueCombat-Platinum-Setup.exe": "49b466e182b362421bd0f355ba145b2c4c8b3b69d97ed717c69c7956b63277f8",
