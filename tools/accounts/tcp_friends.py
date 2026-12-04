@@ -127,11 +127,18 @@ class Friends:
 
     def _view(self, me: str, t: int) -> dict:
         out = []
+        clans = {}                                       # 1.9.0: friends who are in a clan (the launcher's "Invite to clan")
+        cl = getattr(self.acc, "clans", None)
+        if cl is not None and cl.enabled():
+            clans = {"a:" + r["account"]: r["tag"] for r in self.store.all(
+                "SELECT m.account, c.tag FROM fr_links l JOIN cl_members m ON l.b='a:' || m.account JOIN cl_clans c ON c.id=m.clan "
+                "WHERE l.a=? AND c.disbanded IS NULL", (me,))}
         for p in self.store.all("SELECT p.* FROM fr_links l JOIN fr_people p ON p.id=l.b WHERE l.a=? ORDER BY p.name_lower",
                                 (me,)):
             online = p["show_online"] and t - p["seen"] <= ONLINE_FOR and p["state"] != "offline"
             entry = {"id": p["id"][2:14], "name": p["name"], "state": p["state"] if online else "offline",
-                     "server": "", "map": "", "addr": "", "seen": 0}
+                     "server": "", "map": "", "addr": "", "seen": 0,
+                     "account": p["id"].startswith("a:"), "inClan": p["id"] in clans}
             if online and p["state"] == "playing" and p["show_server"]:
                 entry.update(server=p["server"] or "", map=p["map"] or "", addr=p["addr"] or "")
             if not online and p["show_online"]:

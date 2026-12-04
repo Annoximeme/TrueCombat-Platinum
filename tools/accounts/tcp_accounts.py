@@ -52,7 +52,7 @@ import tcp_friends
 import tcp_health
 import tcp_webauthn as webauthn
 
-VERSION = "1.8.0"
+VERSION = "1.9.0"
 log = logging.getLogger("tcp-accounts")
 
 LINK_TAG = b"TrueCombat account link v1\n"
@@ -302,10 +302,11 @@ CREATE INDEX IF NOT EXISTS names_account ON names(account);
 
 
 class ApiError(Exception):
-    def __init__(self, status: int, message: str):
+    def __init__(self, status: int, message: str, field: str | None = None):
         super().__init__(message)
         self.status = status
         self.message = message
+        self.field = field          # 1.9.0: the form field an error belongs to (clan create), for the launcher
 
 
 class Store:
@@ -1485,7 +1486,7 @@ def make_handler(acc: Accounts):
                 acc.health.request(path, 200)
             except ApiError as e:
                 acc.health.request(path, e.status)
-                self.json({"error": e.message}, e.status)
+                self.json(dict({"error": e.message}, **({"field": e.field} if e.field else {})), e.status)
             except Exception:  # noqa: BLE001
                 log.exception("request failed: %s %s", method, path)
                 acc.health.request(path, 500)
