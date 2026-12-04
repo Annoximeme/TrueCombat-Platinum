@@ -1,6 +1,6 @@
 ---
 title: The Platinum Engine
-date: 2026-12-03
+date: 2026-12-04
 summary: A living sky, real-time sunlight, nights that are actually dark, glass that breaks where you shoot it, a rebuilt graphics menu, smarter netcode, parties and much more. Update 0.41.0 brings everything we planned for 0.40.1, 0.41 and 0.42 in one release.
 image: img/devlog/pe-teaser-clean.webp
 tag: Update
@@ -9,13 +9,13 @@ version: 0.41.0
 ---
 A week ago we wrote that 0.40.0 was a milestone, not a finish line. We meant it. While 0.40.0 was in final testing, three more updates were already taking shape behind it: a small 0.40.1 with fixes, a 0.41 built around feel, sound and online play, and a 0.42 that would take the second big step in turning the engine underneath TrueCombat: Platinum into something new.
 
-![The Platinum Engine, Update 0.41.0](img/devlog/pe-teaser.webp "Update 0.41.0: The Platinum Engine. Ultra preset, DirectX 12.")
+![Golden hour on Village](img/devlog/pe-teaser.webp "Golden hour on Village. Every screenshot in this post comes from the final 0.41.0 build on Ultra with DirectX 12.")
 
 We had a choice. Ship them one after another over the coming weeks, or hold them back and release them together. We chose the second. Many of the new graphics features lean on each other: the sky drives the sunlight, the sunlight drives the shadows, the shadows and the weather drive the water, and the darkness at night depends on all of them. Releasing them in pieces would have meant shipping half a picture. So 0.41.0 is one update with everything in it.
 
 It's the largest update we've ever made, so this is a long post. Use the contents list to jump to what you care about.
 
-> Update 0.41.0 is in final testing. Everything described here is in the release. Every new visual effect is on by default for everyone, Ranked included, and nearly every one has its own switch in the new graphics menu. Most of what's new needs DirectX 12: on OpenGL you keep the look of 0.40.0 with simpler particle effects, and DLSS and FSR are DirectX 12 only. The new effects were tuned on the six official maps. Updating from 0.40.0 through the launcher downloads about 181 MB, or about 376 MB with Remastered content on; the HD texture packs haven't changed. A fresh install is a 1.4 GB download and takes 1.2 GB on disk, or about 3.7 GB with Remastered and HD content.
+> Update 0.41.0 arrives through the launcher today. Everything described here is in the release. Every new visual effect is on by default for everyone, Ranked included, and nearly every one has its own switch in the new graphics menu. Most of what's new needs DirectX 12: on OpenGL you keep the look of 0.40.0 with simpler particle effects, and DLSS and FSR are DirectX 12 only. The new effects were tuned on the six official maps. Updating from 0.40.0 through the launcher downloads about 181 MB, or about 376 MB with Remastered content on; the HD texture packs haven't changed. A fresh install is a 1.4 GB download and takes 1.2 GB on disk, or about 3.7 GB with Remastered and HD content.
 
 ## The Platinum Engine
 
@@ -49,7 +49,7 @@ Weather can also change during a round. A weather front can roll in, a clear mor
 
 The horizon of every official map has been redrawn in higher resolution, so the edge of the world holds up next to the new sky.
 
-!compare(img/devlog/pe-sky-before.webp | 0.40.0 | img/devlog/pe-sky-after.webp | 0.41.0 | The same view on Village, before and after.)
+!compare(img/devlog/pe-sky-before.webp | 0.40.0 | img/devlog/pe-sky-after.webp | 0.41.0 | The same view on Village after rain: the painted sky of 0.40.0 against the volumetric clouds of 0.41.0.)
 
 ## Sunlight in real time
 
@@ -59,7 +59,7 @@ In 0.41.0 the sun is calculated in real time on DirectX 12. On the six official 
 
 Real-time sunlight also means the light can change. Passing clouds dim it, lightning flashes cast their own shadows, and smoke between you and the sun casts a shadow of its own. Shadows reach much further than before, so a long street keeps its shadows all the way to the end.
 
-![Real-time sun shadows on Northport](img/devlog/pe-sun-shadows.webp "Real-time sun shadows on Northport. Ultra preset, DirectX 12.")
+![Late sun and long shadows on Stadtrand](img/devlog/pe-sun-shadows.webp "Late sun on Stadtrand: every shadow here comes from the live sun, including the car's.")
 
 ## Light that fills a room
 
@@ -78,6 +78,8 @@ Every surface in the game now knows what it's made of. Brick, concrete, wood, me
 **Reflections.** Screen-space reflections are now part of every shiny surface instead of just puddles. Glass, polished floors, wet stone and metal reflect the world around them on High and Ultra.
 
 **Rain that soaks in.** When it rains, surfaces darken and start to shine. Porous stone soaks up water, smooth tiles bead it, and puddles form where the ground actually dips, mapped for every official map from the level geometry. Raindrops ripple in the puddles and run down walls. Under a roof or a deep overhang, the ground stays dry, with a soft edge where blown rain reaches just under the eaves. When the rain stops, everything dries out again over the following minutes.
+
+![Rain on Northport](img/devlog/pe-wet.webp "Rain on Northport: the concrete darkens, and water pools where the ground dips.")
 
 **Water.** Northport's harbour is real water now: moving, reflecting, refracting the ground beneath it and reacting when something hits it.
 
@@ -107,7 +109,7 @@ Your eyes adapt, too. Step out of a lit room into the night and it takes a few s
 
 We balanced night rounds before we polished them. Every one of these tools has a cost and a counter. Each was tuned with a clear goal: a round at night should be as winnable for both sides as a round in daylight, and there should be several good ways to play it. Bots follow the same rules: they see by the same light you do, they use the same tools and they fall for the same tricks.
 
-![A night round on Snow under a street lamp](img/devlog/pe-night.webp "A night round on Snow. Ultra preset, DirectX 12.")
+![A night round on Stadtrand under the street lamps](img/devlog/pe-night.webp "Night on Stadtrand. The street lamps and one lit doorway are the only light; the alley on the left stays dark.")
 
 ## Built to break
 
@@ -130,6 +132,8 @@ Every first-person weapon now has edge wear where hands and holsters would have 
 ## Smoke, shock and wear
 
 **Smoke grenades** are now real volumes of smoke, simulated rather than drawn as a handful of sprites. They fill the space they are thrown into, roll around corners, drift with the wind and block sight completely. Muzzle flashes and fire light them up from the inside. Smoke looks the same for every player on every setting.
+
+![A smoke grenade on Railhouse](img/devlog/pe-smoke.webp "A smoke grenade on Railhouse, seconds after it went off. The cloud rolls along the wall and closes the lane.")
 
 **Suppression** has more weight. Rounds cracking past your head blur the edges of your vision and narrow your view for a moment. A nearby blast washes out the screen, throws dust into the air around you and leaves your ears ringing.
 

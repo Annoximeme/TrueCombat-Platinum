@@ -1,6 +1,6 @@
 ---
 title: De Platinum Engine
-date: 2026-12-03
+date: 2026-12-04
 summary: Een levende lucht, zonlicht in realtime, nachten die echt donker zijn, glas dat breekt waar je schiet, een vernieuwd grafisch menu, slimmere netcode, party's en nog veel meer. Update 0.41.0 bundelt alles wat we voor 0.40.1, 0.41 en 0.42 gepland hadden in één release.
 image: img/devlog/pe-teaser-clean.webp
 tag: Update
@@ -9,13 +9,13 @@ version: 0.41.0
 ---
 Een week geleden schreven we dat 0.40.0 een mijlpaal was, geen eindpunt. Dat meenden we. Terwijl 0.40.0 in de laatste testfase zat, kregen er achter de schermen al drie nieuwe updates vorm: een kleine 0.40.1 met fixes, een 0.41 rond gevoel, geluid en online spelen, en een 0.42 die de tweede grote stap zou zetten om de engine onder TrueCombat: Platinum om te bouwen tot iets nieuws.
 
-![De Platinum Engine, update 0.41.0](img/devlog/pe-teaser.webp "Update 0.41.0: de Platinum Engine. Ultra-preset, DirectX 12.")
+![Gouden uur op Village](img/devlog/pe-teaser.webp "Gouden uur op Village. Elke screenshot in deze post komt uit de definitieve build van 0.41.0, op Ultra met DirectX 12.")
 
 We hadden de keuze. Ze de komende weken één na één uitbrengen, of ze tegenhouden en samen uitbrengen. We kozen voor het tweede. Veel van de nieuwe grafische features steunen op elkaar: de lucht stuurt het zonlicht, het zonlicht stuurt de schaduwen, de schaduwen en het weer sturen het water, en de duisternis 's nachts hangt van allemaal af. Ze in stukken uitbrengen zou betekenen dat we een half beeld afleveren. Daarom is 0.41.0 één update met alles erin.
 
 Het is de grootste update die we ooit gemaakt hebben, dus dit is een lange post. Via de inhoudsopgave spring je meteen naar wat jou interesseert.
 
-> Update 0.41.0 zit in de laatste testfase. Alles wat hier beschreven staat, zit in de release. Elk nieuw visueel effect staat standaard aan voor iedereen, Ranked inbegrepen, en bijna elk effect heeft een eigen schakelaar in het nieuwe grafische menu. Het meeste nieuwe vraagt DirectX 12: op OpenGL hou je de look van 0.40.0 met eenvoudigere deeltjeseffecten, en DLSS en FSR werken alleen op DirectX 12. De nieuwe effecten zijn afgesteld op de zes officiële maps. Bijwerken vanaf 0.40.0 via de launcher downloadt ongeveer 181 MB, of ongeveer 376 MB met Remastered-content aan; de HD-texturepakketten zijn niet veranderd. Een nieuwe installatie is een download van 1,4 GB en neemt 1,2 GB in beslag, of ongeveer 3,7 GB met Remastered- en HD-content.
+> Update 0.41.0 komt vandaag via de launcher. Alles wat hier beschreven staat, zit in de release. Elk nieuw visueel effect staat standaard aan voor iedereen, Ranked inbegrepen, en bijna elk effect heeft een eigen schakelaar in het nieuwe grafische menu. Het meeste nieuwe vraagt DirectX 12: op OpenGL hou je de look van 0.40.0 met eenvoudigere deeltjeseffecten, en DLSS en FSR werken alleen op DirectX 12. De nieuwe effecten zijn afgesteld op de zes officiële maps. Bijwerken vanaf 0.40.0 via de launcher downloadt ongeveer 181 MB, of ongeveer 376 MB met Remastered-content aan; de HD-texturepakketten zijn niet veranderd. Een nieuwe installatie is een download van 1,4 GB en neemt 1,2 GB in beslag, of ongeveer 3,7 GB met Remastered- en HD-content.
 
 ## De Platinum Engine
 
@@ -49,7 +49,7 @@ Het weer kan ook tijdens een ronde veranderen. Er kan een weerfront binnenrollen
 
 De horizon van elke officiële map is opnieuw getekend in hogere resolutie, zodat de rand van de wereld standhoudt naast de nieuwe lucht.
 
-!compare(img/devlog/pe-sky-before.webp | 0.40.0 | img/devlog/pe-sky-after.webp | 0.41.0 | Hetzelfde zicht op Village, voor en na.)
+!compare(img/devlog/pe-sky-before.webp | 0.40.0 | img/devlog/pe-sky-after.webp | 0.41.0 | Hetzelfde zicht op Village na de regen: de geschilderde lucht van 0.40.0 tegenover de volumetrische wolken van 0.41.0.)
 
 ## Zonlicht in realtime
 
@@ -59,7 +59,7 @@ In 0.41.0 wordt de zon op DirectX 12 in realtime berekend. Op de zes officiële 
 
 Zonlicht in realtime betekent ook dat het licht kan veranderen. Overdrijvende wolken dimmen het, bliksemflitsen werpen hun eigen schaduwen en rook tussen jou en de zon werpt zelf een schaduw. Schaduwen reiken veel verder dan vroeger, zodat een lange straat haar schaduwen tot helemaal achteraan houdt.
 
-![Zonschaduwen in realtime op Northport](img/devlog/pe-sun-shadows.webp "Zonschaduwen in realtime op Northport. Ultra-preset, DirectX 12.")
+![Late zon en lange schaduwen op Stadtrand](img/devlog/pe-sun-shadows.webp "Late zon op Stadtrand: elke schaduw hier komt van de live zon, ook die van de auto.")
 
 ## Licht dat een kamer vult
 
@@ -78,6 +78,8 @@ Elk oppervlak in het spel weet nu waaruit het bestaat. Baksteen, beton, hout, me
 **Reflecties.** Screen-space reflecties horen nu bij elk glanzend oppervlak, niet alleen bij plassen. Glas, gepolijste vloeren, natte steen en metaal weerspiegelen de wereld rondom op High en Ultra.
 
 **Regen die intrekt.** Als het regent, worden oppervlakken donkerder en beginnen ze te glanzen. Poreuze steen zuigt water op, gladde tegels laten het parelen, en plassen vormen zich waar de grond echt daalt, voor elke officiële map in kaart gebracht vanuit de geometrie van het level. Regendruppels rimpelen in de plassen en lopen langs muren naar beneden. Onder een dak of een diepe overkapping blijft de grond droog, met een zachte rand waar verwaaide regen net onder de dakrand komt. Als de regen stopt, droogt alles de minuten daarna weer op.
+
+![Regen op Northport](img/devlog/pe-wet.webp "Regen op Northport: het beton wordt donkerder en water blijft staan waar de grond daalt.")
 
 **Water.** De haven van Northport is nu echt water: bewegend, weerspiegelend, met de bodem die erdoor breekt, en reagerend als er iets in terechtkomt.
 
@@ -107,7 +109,7 @@ Ook je ogen passen zich aan. Stap vanuit een verlichte kamer de nacht in en het 
 
 We hebben nachtrondes eerst in balans gebracht en pas daarna mooi gemaakt. Elk van deze middelen heeft een prijs en een antwoord. Alles werd afgesteld met een duidelijk doel: een ronde 's nachts moet voor beide kanten even goed te winnen zijn als een ronde overdag, en er moeten verschillende goede manieren zijn om ze te spelen. Bots volgen dezelfde regels: ze zien bij hetzelfde licht als jij, ze gebruiken dezelfde middelen en ze trappen in dezelfde trucs.
 
-![Een nachtronde op Snow onder een straatlamp](img/devlog/pe-night.webp "Een nachtronde op Snow. Ultra-preset, DirectX 12.")
+![Een nachtronde op Stadtrand onder de straatlampen](img/devlog/pe-night.webp "Nacht op Stadtrand. De straatlampen en één verlichte deuropening zijn het enige licht; de steeg links blijft donker.")
 
 ## Gemaakt om te breken
 
@@ -130,6 +132,8 @@ Elk wapen in eerste persoon heeft nu slijtage aan de randen waar handen en holst
 ## Rook, schok en slijtage
 
 **Rookgranaten** zijn nu echte volumes rook, gesimuleerd in plaats van getekend als een handvol sprites. Ze vullen de ruimte waarin ze gegooid worden, rollen om hoeken, drijven mee met de wind en blokkeren het zicht volledig. Mondingsvuur en vuur verlichten ze van binnenuit. Rook ziet er voor elke speler op elke instelling hetzelfde uit.
+
+![Een rookgranaat op Railhouse](img/devlog/pe-smoke.webp "Een rookgranaat op Railhouse, enkele seconden nadat ze afging. De wolk rolt langs de muur en sluit de doorgang af.")
 
 **Onderdrukking** heeft meer gewicht. Kogels die langs je hoofd fluiten, vervagen de randen van je zicht en vernauwen je blik even. Een explosie dichtbij overbelicht het scherm, gooit stof rond je op en laat je oren suizen.
 
