@@ -1273,6 +1273,34 @@ var TCP_API = 'https://api.truecombat.eu';
   function clanUrl(tag) { return 'clans?tag=' + encodeURIComponent(tag); }
   /* the clan line on a player profile (accounts profile "clan": tag, showTag, name, colour, emblem, logo, role);
      the clan pages are English and Dutch only, like the studio page */
+  /* the Discord line on a profile: avatar with a Discord mark, the display name, "on Discord" */
+  var DC_MARK = '<svg class="dc-mark" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">' +
+    '<path d="M8 10h.01M16 10h.01M7 16c3 1.5 7 1.5 10 0M6 6c4-1.5 8-1.5 12 0 2 3 3 7 2 11-2 1.5-4 2-4 2l-1-2M6 6c-2 3-3 7-2 11 2 1.5 4 2 4 2l1-2"/></svg>';
+  function discordLineHTML(d) {
+    var av = typeof d.avatar === 'string' && /^https:\/\/cdn\.discordapp\.com\//.test(d.avatar) ? d.avatar : '';
+    return '<p class="acct-discord-line"><span class="dc-av">' +
+      (av ? '<img src="' + esc(av) + '" alt="" width="34" height="34" decoding="async" referrerpolicy="no-referrer" data-dc-av>' : '<span class="dc-av-none">' + DC_MARK + '</span>') +
+      '<span class="dc-badge">' + DC_MARK + '</span></span><span class="dc-txt"><b>' + esc(d.name) + '</b><small>' + esc(L.acctOnDiscord) + '</small></span></p>';
+  }
+  /* an avatar hash goes stale when the player changes their Discord picture: fall back to Discord's own default
+     picture for that account (index from the id in the URL), then to the plain mark */
+  function discordAvatarFallback(img) {
+    if (!img) return;
+    var tried = false;
+    function fail() {
+      var m = /\/avatars\/(\d{15,21})\//.exec(img.getAttribute('src') || '');
+      if (!tried && m && typeof BigInt === 'function') {
+        tried = true;
+        img.src = 'https://cdn.discordapp.com/embed/avatars/' + Number((BigInt(m[1]) >> BigInt(22)) % BigInt(6)) + '.png';
+        return;
+      }
+      img.removeEventListener('error', fail);
+      img.insertAdjacentHTML('afterend', '<span class="dc-av-none">' + DC_MARK + '</span>');
+      img.remove();
+    }
+    img.addEventListener('error', fail);
+    if (img.complete && !img.naturalWidth && img.getAttribute('src')) fail();
+  }
   function clanLineHTML(c) {
     if (!c || typeof c.tag !== 'string' || !c.name) return '';
     var href = (/^(de|fr|pl)$/.test(lang) ? '../' : '') + clanUrl(c.tag), role = L['clRole_' + c.role] || '';
@@ -2059,8 +2087,8 @@ var TCP_API = 'https://api.truecombat.eu';
       if (acct) {
         q('[data-pf-name]').innerHTML = esc(acct.name) + ' ' + TICK;
         if (acct.discord && acct.discord.name) {
-          q('[data-pf-name]').insertAdjacentHTML('afterend', '<p class="acct-discord-line">' + (acct.discord.avatar ? '<img src="' + esc(acct.discord.avatar) +
-            '" alt="" width="22" height="22" loading="lazy">' : '') + '<span>' + esc(acct.discord.name) + '</span> <span class="muted">' + L.acctOnDiscord + '</span></p>');
+          q('[data-pf-name]').insertAdjacentHTML('afterend', discordLineHTML(acct.discord));
+          discordAvatarFallback(q('[data-dc-av]'));
         }
         extras(acct);      // after the Discord line, so the team ribbon sits right under the name
       } else {
