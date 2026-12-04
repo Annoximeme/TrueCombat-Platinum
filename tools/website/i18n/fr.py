@@ -2894,3 +2894,6 @@ JS.update({'nbTitle': 'Notifications de clan', 'nbUnread': '{n} non lues', 'nbEm
 
 # looking for a clan (accounts 1.8.0): the profile ribbon
 JS.update({'pfLfc': 'À la recherche d’un clan'})
+# patch-notes blocks (tools/website/releases.py)
+PAIRS.update({'<span class="kind">Major update</span>': '<span class="kind">Mise à jour majeure</span>', '<span class="kind">Patch</span>': '<span class="kind">Correctif</span>', '</b> changes<': '</b> modifications<', '</b> change<': '</b> modification<'})
+JS.update({'relMajor': 'Mise à jour majeure', 'relPatch': 'Correctif', 'chg1': '{n} modification', 'chgN': '{n} modifications'})

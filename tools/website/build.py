@@ -2031,6 +2031,8 @@ def main():
             html = put(html, "devlog-hero", devlog_hero(lang, posts[lang]), path)
             html = hero_teaser(lang, posts[lang], html)
             html = put(html, "devlog-home", devlog_home(lang, posts[lang]), path)
+        if page == "news":
+            html = put(html, "rel-spot", releases.spotlight(lang, releases.parse(html), posts[lang]), path)
         if page == "devlog":
             html = put(html, "devlog", devlog_list(lang, posts[lang]), path)
             html = put(html, "devlog-tags", devlog_tags(lang, posts[lang]), path)

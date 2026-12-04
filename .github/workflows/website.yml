@@ -39,6 +39,7 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           python tools/design/gen_tokens.py --check
+          python tools/website/test_release_notes.py
           python tools/website/release_sync.py
           python tools/website/build.py
           python tools/website/check_site.py
