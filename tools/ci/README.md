@@ -77,6 +77,15 @@ bots soak. It writes `kit-gate/SUMMARY.md` with the base tag and the kit's check
 next to the kit manifest. The integrator accepts only kits whose summary passed on the current base and
 matches the kit's checksum.
 
+Once the tree carries the third-person support-hand IK (`game_src/native/tcp_gripik_cg.h`), the gate adds a
+`grip` step after the soak, on the soak's game data plus the kit's own `zz_platinum_grip3p.pk3` and
+`z_remaster_anim.pk3` (a kit's pak wins over the base's). It runs the grip audit's self-test, then
+`grip_audit.py --ik --gate`, where every two-handed gun must hold its support hand on the handguard in every row
+and blend, then `grip_fade.py`, where the hand must leave and rejoin the gun around reloads and raises without a
+flick or passing through it. Without game data (bots skipped) the step is listed as skipped and the summary says
+it is not a full gate; `GRIP_DATA=<folder with etmain/ and tcetest/>` supplies data without the soak. See
+`tools/grip/README.md`.
+
 The base can also be a checkout of the development repository: `build-windows.sh` then copies the
 shipped renderer files from `experiments/dlss/source` into the engine first, as the PC candidate build
 does. Set `BUILD_CACHE=<folder>` to share a compiler cache (ccache) between gate runs; a second gate in
@@ -96,7 +105,7 @@ another work folder reuses almost every object.
 | `setup-toolchain.sh` | Downloads pinned LLVM-MinGW 20261020 and Streamline 2.14.16 headers |
 | `compose-source.sh` | Base release source + a request's changed files |
 | `bots-soak.sh` | Bots-only soak of a Linux server build, with server CPU per map |
-| `kit-gate.sh` | Kit gate for feature threads: apply, scan, build, soak, summary |
+| `kit-gate.sh` | Kit gate for feature threads: apply, scan, build, soak, grip, summary |
 | `scan_metadata.py` | Provenance / tool metadata scanner (files, folders, pk3 members, embedded image arrays) |
 | `request.py` | Send a tree, check status, fetch results, clean up |
 | `draft.py` | Hidden draft release storage (used by the above and the workflow) |
