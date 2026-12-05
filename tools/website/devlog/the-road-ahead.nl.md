@@ -1,13 +1,13 @@
 ---
 title: De weg vooruit, voluit
 date: 2026-11-11
-summary: De volgende twee updates zijn gepland, en het werk erachter ook. Een herbouwde bewegingskern, een matchverslag dat replays en coaching mogelijk maakt, bots die moeten kijken en luisteren zoals jij, pick-ups op Discord en meer. Dit is de lange versie, met hoe elk onderdeel werkt en waarom we het zo bouwen.
+summary: De volgende twee updates zijn gepland, en het werk erachter ook. Een herbouwde bewegingskern, een matchverslag dat replays en coaching mogelijk maakt, bots die moeten kijken en luisteren zoals jij, pick-ups op Discord en meer. Hier lees je hoe elk onderdeel werkt en waarom we het zo bouwen.
 image: img/map-delta.webp
 tag: Roadmap
 ---
 Twee dagen geleden publiceerden we [Waar we hierna aan werken](devlog-whats-next.html) en [Wat de playtests ons leerden](devlog-playtest-fixes.html). Sindsdien is het plan van een lijst een werkvolgorde geworden: we weten wat in de volgende update zit, wat in die daarna, en hoe de grotere projecten erachter eruitzien.
 
-Deze post is de lange versie. Hij herhaalt de twee eerdere lijsten niet. Hij legt uit hoe de belangrijkste onderdelen werken, want een aantal ervan zijn dingen waarvoor een spel van deze leeftijd nooit ontworpen is, en een opsommingsteken doet ze geen recht. Het is een lange tekst, dus gebruik de inhoudslijst om naar het deel te springen dat je interesseert.
+Deze post herhaalt die lijsten niet. Hij legt uit hoe de belangrijkste onderdelen werken, want een aantal ervan zijn dingen waarvoor een spel van deze leeftijd nooit gebouwd is. Via de inhoudslijst spring je naar wat jou interesseert.
 
 > Niets in deze post heeft een datum. Een update komt uit als elk onderdeel door de volledige testronde komt, op het spel, de server, beide renderers en de launcher. Waar iets afhangt van een partij buiten ons team, zeggen we dat erbij.
 

@@ -7,6 +7,12 @@
 #   sudo ./deploy/install.sh caddy         adds /api/account/* and /u/<name> to the truecombat.eu block (backup + validate + reload)
 #   sudo ./deploy/install.sh comments      1.3.0: turns devlog comments on (site_root in config.json); the staff portal
 #                                          links itself with its own install.sh accounts-link
+#   sudo ./deploy/install.sh logos         1.7.0: clan logos: the tcplogo user, the sandboxed image worker service, the
+#                                          spool and media folders, "logos" in config.json (left off until you turn it on)
+#   sudo ./deploy/install.sh logos-caddy   adds the media.truecombat.eu site (approved logos only; backup + validate + reload).
+#                                          The DNS record for media.truecombat.eu (proxied, like the main site) comes first.
+#   sudo ./deploy/install.sh health        1.8.0: failure markers for the watchdog: tcp-alert@.service, /var/lib/tcp-alerts,
+#                                          and OnFailure= on the accounts service, the logo worker and the staff portal
 #   sudo ./deploy/install.sh uninstall     stops and removes the service (keeps data and config)
 #
 # Before install: the Discord OAuth client secret goes in /etc/tcp-accounts/client-secret (one line). It is the
@@ -23,6 +29,11 @@ UNIT=tcp-accounts.service
 PORT=8095
 HOMES="/var/lib/tcpgame/home /var/lib/tcpgame/home-unranked /var/lib/tcpgame/home-pickup1 /var/lib/tcpgame/home-pickup2"
 MODE=${1:-inspect}
+CODE="tcp_accounts.py tcp_health.py tcp_clan_events.py tcp_clan_lfc.py tcp_webauthn.py tcp_friends.py tcp_comments.py tcp_clans.py tcp_logos.py tcp_logo_doc.py tcp_logo_worker.py"
+DATAFILES="logo-lib-1.json"
+SPOOL=/var/lib/tcp-logos
+MEDIA=/var/lib/tcp-media
+WORKER=tcp-logo-worker.service
 
 say() { printf '%s\n' "$*"; }
 filled() { [ -f "$1" ] && grep -q '[^[:space:]]' "$1"; }
@@ -48,6 +59,9 @@ inspect() {
   for h in $HOMES; do say "server:  $h $( [ -d "$h/tcetest" ] && echo "names list -> $h/tcetest/accounts/names.txt" || echo '(no such server)')"; done
   say "comments: $(grep -q '"site_root"' $ETC/config.json 2>/dev/null && echo 'site_root set' || echo 'site_root not set (install.sh comments)'); token $( filled $ETC/comments-token && echo present || echo 'made on install')"
   say "site:    $( [ -r /var/www/truecombat/devlog.html ] && echo '/var/www/truecombat readable' || echo '/var/www/truecombat/devlog.html NOT FOUND')"
+  say "logos:   worker $(systemctl is-active $WORKER 2>/dev/null || true); user $(id tcplogo >/dev/null 2>&1 && echo present || echo 'tcplogo (made by install.sh logos)')"
+  say "         pillow $(python3 -c 'import PIL; print(PIL.__version__)' 2>/dev/null || echo 'MISSING (apt install python3-pil)'); rsvg-convert $(command -v rsvg-convert >/dev/null && echo present || echo 'MISSING (apt install librsvg2-bin)')"
+  say "         media host $(grep -q '^media.truecombat.eu' /etc/caddy/Caddyfile 2>/dev/null && echo 'in Caddy' || echo 'not in Caddy yet (install.sh logos-caddy)')"
 }
 
 install_all() {
@@ -55,11 +69,11 @@ install_all() {
   user=$(port_user)
   if [ -n "$user" ] && ! systemctl is-active -q $UNIT 2>/dev/null; then say "port $PORT is taken by $user; stop"; exit 1; fi
   python3 -c 'import sys; sys.exit(sys.version_info < (3, 10))' || { say "needs Python 3.10+"; exit 1; }
-  ( cd "$HERE" && python3 -m py_compile tcp_accounts.py tcp_webauthn.py tcp_friends.py tcp_comments.py )
+  ( cd "$HERE" && python3 -m py_compile $CODE )
   getent group tcpaccounts >/dev/null || groupadd --system tcpaccounts
   id tcpaccounts >/dev/null 2>&1 || useradd --system --gid tcpaccounts --home-dir $DATA --shell /usr/sbin/nologin tcpaccounts
   install -d -m 0755 /opt/tcp "$APP"
-  for f in tcp_accounts.py tcp_webauthn.py tcp_friends.py tcp_comments.py; do
+  for f in $CODE $DATAFILES; do
     if [ -f "$APP/$f" ]; then cp -p "$APP/$f" "$APP/$f.bak-$(date -u +%Y%m%d-%H%M%S)"; fi
     install -m 0644 "$HERE/$f" "$APP/$f"
   done
@@ -118,6 +132,83 @@ PY
   say "comments on: GET comments?post=inside-0372 answered $code (200 = the post page has data-comments=on; 404 = the site has no comment section yet)"
 }
 
+logos() {
+  need_root
+  python3 -c 'import PIL' 2>/dev/null || { say "install Pillow first: apt install python3-pil"; exit 1; }
+  command -v rsvg-convert >/dev/null || { say "install librsvg first: apt install librsvg2-bin"; exit 1; }
+  [ -f "$APP/tcp_logo_worker.py" ] || { say "run install.sh install first (1.7.0 code)"; exit 1; }
+  getent group tcplogo >/dev/null || groupadd --system tcplogo
+  id tcplogo >/dev/null 2>&1 || useradd --system --gid tcplogo --home-dir $SPOOL --shell /usr/sbin/nologin tcplogo
+  usermod -a -G tcplogo tcpaccounts
+  # inbox: accounts writes, the worker reads and deletes. outbox: the worker writes, accounts moves and deletes.
+  # setgid keeps every file in group tcplogo; nothing here is reachable by the web server.
+  install -d -m 0750 -o root -g tcplogo $SPOOL
+  install -d -m 2770 -o tcpaccounts -g tcplogo $SPOOL/inbox
+  install -d -m 2770 -o tcplogo -g tcplogo $SPOOL/outbox
+  # approved logos by hash: accounts writes, Caddy serves
+  install -d -m 0755 -o root -g root $MEDIA
+  install -d -m 0755 -o tcpaccounts -g tcpaccounts $MEDIA/clan
+  install -d -m 0770 -o tcpaccounts -g tcplogo $DATA/logos
+  install -d -m 0755 /etc/systemd/system/$UNIT.d
+  cat > /etc/systemd/system/$UNIT.d/50-logos.conf <<CONF
+[Service]
+SupplementaryGroups=tcplogo
+ReadWritePaths=$SPOOL/inbox $SPOOL/outbox $MEDIA/clan
+CONF
+  install -m 0644 "$HERE/deploy/$WORKER" /etc/systemd/system/$WORKER
+  cp -p $ETC/config.json "$ETC/config.json.bak-$(date -u +%Y%m%d-%H%M%S)-pre-logos"
+  python3 - "$ETC/config.json" <<'PY'
+import json, sys
+p = sys.argv[1]
+cfg = json.load(open(p, encoding="utf-8"))
+l = cfg.setdefault("logos", {})
+l.setdefault("enabled", False)
+l.setdefault("spool", "/var/lib/tcp-logos")
+l.setdefault("store", "/var/lib/tcp-accounts/logos")
+l.setdefault("media", "/var/lib/tcp-media/clan")
+l.setdefault("media_url", "https://media.truecombat.eu/clan/")
+l.setdefault("lib_dir", "/opt/tcp/accounts")
+open(p, "w", encoding="utf-8").write(json.dumps(cfg, indent=2) + "\n")
+PY
+  systemctl daemon-reload
+  systemctl enable $WORKER >/dev/null
+  systemctl restart $WORKER $UNIT
+  sleep 2
+  systemctl is-active -q $WORKER && say "logo worker running" || { say "logo worker did not start: journalctl -u $WORKER"; exit 1; }
+  say "logos installed; turn them on with \"enabled\": true under \"logos\" in $ETC/config.json and restart $UNIT"
+}
+
+health() {
+  need_root
+  install -d -m 0755 -o root -g root /var/lib/tcp-alerts
+  install -m 0644 "$HERE/deploy/tcp-alert@.service" /etc/systemd/system/tcp-alert@.service
+  for u in $UNIT $WORKER tcp-staff-portal.service; do
+    systemctl cat "$u" >/dev/null 2>&1 || { say "skip $u (not installed)"; continue; }
+    install -d -m 0755 "/etc/systemd/system/$u.d"
+    install -m 0644 "$HERE/deploy/80-onfailure.conf" "/etc/systemd/system/$u.d/80-onfailure.conf"
+    say "OnFailure marker on $u"
+  done
+  systemctl daemon-reload
+  say "health: markers go to /var/lib/tcp-alerts (nothing restarted; the watchdog runs inside tcp-accounts)"
+}
+
+logos_caddy() {
+  need_root
+  F=/etc/caddy/Caddyfile
+  if grep -q '^media.truecombat.eu' $F; then say "media host already present"; return 0; fi
+  B="$F.bak-$(date -u +%Y%m%d-%H%M%S)-pre-media"
+  cp -p $F "$B"
+  printf '\n' >> $F
+  cat "$HERE/deploy/Caddyfile.media.snippet" >> $F
+  if caddy validate --config $F --adapter caddyfile >/dev/null 2>&1; then
+    systemctl reload caddy
+    say "caddy: media.truecombat.eu added (backup $B)"
+  else
+    cp -p "$B" $F
+    say "caddy validate FAILED: restored $B, nothing changed"; exit 1
+  fi
+}
+
 caddy() {
   need_root
   F=/etc/caddy/Caddyfile
@@ -149,6 +240,9 @@ case "$MODE" in
   stats-link) stats_link ;;
   caddy) caddy ;;
   comments) comments ;;
-  uninstall) need_root; systemctl disable --now $UNIT || true; rm -f /etc/systemd/system/$UNIT; systemctl daemon-reload; say "removed (data in $DATA, config in $ETC kept)" ;;
-  *) say "usage: install.sh inspect|install|stats-link|caddy|comments|uninstall"; exit 2 ;;
+  logos) logos ;;
+  health) health ;;
+  logos-caddy) logos_caddy ;;
+  uninstall) need_root; systemctl disable --now $UNIT $WORKER 2>/dev/null || true; rm -f /etc/systemd/system/$UNIT /etc/systemd/system/$WORKER; systemctl daemon-reload; say "removed (data in $DATA and $SPOOL, config in $ETC kept)" ;;
+  *) say "usage: install.sh inspect|install|stats-link|caddy|comments|logos|logos-caddy|uninstall"; exit 2 ;;
 esac

@@ -60,6 +60,8 @@ A private web console for the people who run the official and pickup servers, se
 | IP addresses, audit log, staff list | | ✓ | ✓ |
 | Punish, watchlist, saved replies, schedule announcements | ✓ | ✓ | ✓ |
 | Answer appeals, chat filter, event mode, settings, live map, stats review | | ✓ | ✓ |
+| Clan logos: approve, reject, take down | ✓ | ✓ | ✓ |
+| Clan logos: lift a clan's 30-day pause early | | ✓ | ✓ |
 | Make or change admins, reset someone's two-step sign-in | | | ✓ |
 
 Owners come only from `owners` in the config: taking someone out of that list ends their owner rights at the next start.
@@ -216,8 +218,8 @@ once a day. Player IP addresses and identity keys in the live server view are se
 Moderation for the comments players post under devlog posts on truecombat.eu (accounts service 1.3.0,
 `tools/accounts/tcp_comments.py`). Menu: Moderation, Devlog comments (moderators and up; closing a whole post is
 admin). The portal reads and acts through the accounts service's loopback `/internal/comments/*` with its own token
-(credential `accounts-token`, `install.sh accounts-link`), which reaches comments and nothing else in the accounts
-service.
+(credential `accounts-token`, `install.sh accounts-link`), which reaches comments and, from accounts 1.7.0, the clan
+staff routes (never the Discord bot's routes or account lookups).
 
 * **Needs a look:** held comments (first comment of an account with no linked PC, word filter, link from an account
   with no linked PC) and reported ones, with account age, matches, linked PC, clean record and who reported it.
@@ -228,6 +230,43 @@ service.
 * **Alerts:** once a minute the portal checks how many comments wait; when the number grows it raises a `comments`
   alert (and the staff Discord post) with counts only, never comment text.
 * **Audit log:** every action, as `comment.<action>`, with the author and the first 200 characters.
+
+## Clan logos (1.8.0)
+
+Review for clan logos (accounts service 1.7.0, `tools/accounts/tcp_logos.py`). Menu: Moderation, Clan logos (key `o`;
+moderators and up). Same loopback link and token as Devlog comments, through `/internal/clans/logos/*`. Nothing a clan
+sends shows anywhere until it is approved here.
+
+* **Needs a decision:** every waiting logo at 256 px on dark and light, at 64 and 32 px as in the launcher and
+  scoreboard, the words in it, open reports, the clan's earlier logos, and a flag when it looks like a logo that was
+  rejected before. Uploaded images are shown as our worker redrew them, never as sent. Approved logos that 3 reports
+  took down come back here as rechecks (Keep it, Take it down).
+* **Actions:** approve, reject with a reason the clan sees (and an optional note), reject and pause the clan's logos
+  for 30 days. Live logos: search clans, see a clan's history, take a logo down (optionally with the 30-day pause).
+  Admins can lift a pause early. Staff cannot decide on their own clan's logo.
+* **Alerts:** a `logos` alert when the number waiting grows, and one reminder per 12 hours while any has waited over
+  12 hours; counts only, no pictures or logo words. `"clan_logos": false` in the config turns the check off.
+* **Audit log:** `logo.approve`, `logo.reject`, `logo.lock`, `logo.revoke`, `logo.unlock`, with the clan tag.
+* **1.8.1:** Home lists waiting clan logos under Needs attention; the clan's current logo reads "Live now"; the history
+  dialog has a single Close button.
+
+### Looking-for-clan notes (1.9.0, needs accounts 1.8.0)
+
+* **Clan logos page, "Looking-for-clan notes" tab** (`logos`): notes from the looking-for-clan board that players
+  reported. Three reports hide a note on their own until someone looks. **Nothing wrong** closes the reports and shows
+  the note again; **Remove note** clears the note and keeps the listing up. Audit log: `lfc.dismiss`, `lfc.clear`.
+
+### Clan services watchdog (1.9.0, needs accounts 1.8.0)
+
+* **Health page:** a Clan services panel lists every watchdog check from the accounts service (logo worker, services,
+  logo queue, logo hand-over, clan requests, logo images, disk space, logo reviews) with its state, since when, and the
+  last 7 days of problems and recoveries.
+* **Banner:** while any check is critical, a red banner on every page names the failing checks and links to Health.
+  The portal caches the state every minute; a cache older than 5 minutes never shows a banner.
+* **Mark service failures as handled** (admins, `health.restart`): once systemd's failed service is running again,
+  earlier failure markers stop counting. Audit log: `health.ack`.
+* Discord alerts for these checks come from the bot (1.7.0), not from the portal. `"clan_health": false` in the
+  config stops the minute check.
 
 ## Server settings (1.6.0)
 

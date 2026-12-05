@@ -63,7 +63,7 @@ We tested the bot changes in matched matches against 0.36.0 on all six Bomb maps
 
 Map votes now only offer maps from the server's own rotation, and a vote no longer breaks a server's mode rotation. The number of votes each player can call now also survives a map restart.
 
-We have also tightened and expanded our security measures.
+Joining an official server is also stricter now, and a ban holds when a player reconnects.
 
 ## The launcher
 

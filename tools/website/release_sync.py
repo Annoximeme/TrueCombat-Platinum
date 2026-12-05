@@ -22,10 +22,11 @@ import re
 import sys
 import urllib.request
 
+import releases
+
 DOCS = pathlib.Path(__file__).resolve().parents[2] / "docs"
 REPO = os.environ.get("GITHUB_REPOSITORY", "Annoximeme/TrueCombat-Platinum")
-MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
-CHEV = ' <svg class="chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>'
+MONTHS = releases.MONTHS
 
 # Section headings as release notes write them (upper case) -> how the site shows them.
 TITLES = {"HUD": "HUD", "UI": "UI", "DX12": "DirectX 12", "DIRECTX 12": "DirectX 12", "STATUS": "Known issues",
@@ -59,6 +60,12 @@ def fetch():
     return [x for x in data if not x.get("draft") and not x.get("prerelease")]
 
 
+def is_label(line):
+    """A plain line ending in a colon names the list below it ("Already fixed for the next update:").
+    Markup, comments and sign-offs never end that way; site.js uses the same rule."""
+    return len(line) < 80 and line.endswith(":") and not re.match(r"^[<#*_>|\[!]", line)
+
+
 def parse(body):
     out = {"num": "", "build": "", "summary": "", "sections": []}
     sec = None
@@ -75,7 +82,7 @@ def parse(body):
                 continue
             if re.match(r"^TRUECOMBAT", t, re.I):
                 continue
-            sec = {"title": section_title(t), "items": []}
+            sec = {"title": section_title(t), "groups": [{"label": None, "items": []}]}
             if t.upper() not in SKIP:
                 out["sections"].append(sec)
             continue
@@ -86,7 +93,13 @@ def parse(body):
             continue
         if re.match(r"^[-*]\s+", line):
             if sec is not None:
-                sec["items"].append(re.sub(r"^[-*]\s+", "", line))
+                sec["groups"][-1]["items"].append(re.sub(r"^[-*]\s+", "", line))
+            continue
+        if sec is not None and is_label(line):
+            # "Being worked on:" inside Known issues starts a labelled list of its own
+            if sec["groups"][-1]["items"] or sec["groups"][-1]["label"]:
+                sec["groups"].append({"label": None, "items": []})
+            sec["groups"][-1]["label"] = line[:-1].strip()
             continue
         if sec is None and not out["summary"]:
             out["summary"] = clean_summary(line)
@@ -113,18 +126,12 @@ def release_html(rel, first, link):
     n = parse(rel.get("body"))
     if not n["sections"]:
         return ""
-    ver = html.escape(version(rel))
-    meta = ("#%s · " % n["num"] if n["num"] else "") + html.escape(n["build"] or rel["tag_name"]) + " · " + fmt_date(rel["published_at"])
-    secs = "\n".join(
-        '          <section><h3>%s</h3><ul>\n%s\n          </ul></section>' % (
-            html.escape(s["title"]), "\n".join("            <li>%s</li>" % inline(i) for i in s["items"]))
-        for s in n["sections"])
-    gh = '\n          <p class="rel-link"><a href="%s">GitHub ↗</a></p>' % html.escape(rel["html_url"]) if link else ""
-    return ('      <details class="release" id="%s" data-ver="%s"%s>\n'
-            '        <summary><span class="ver">%s%s</span><span class="sum">%s</span><span class="meta">%s%s</span></summary>\n'
-            '        <div class="body">\n%s%s\n        </div>\n      </details>') % (
-        ver, ver, " open" if first else "", ver, '<span class="latest">Latest</span>' if first else "",
-        inline(n["summary"]), meta, CHEV, secs, gh)
+    build = ("#%s · " % n["num"] if n["num"] else "") + html.escape(n["build"] or rel["tag_name"])
+    sections = [{"title": html.escape(s["title"]),
+                 "groups": [{"label": inline(g["label"]) if g["label"] else None, "items": [inline(i) for i in g["items"]]}
+                            for g in s["groups"]]} for s in n["sections"]]
+    return releases.render_block(version(rel), inline(n["summary"]), rel["published_at"][:10], fmt_date(rel["published_at"]),
+                                 build, sections, first, rel["html_url"] if link else None)
 
 
 def put(text, rels, limit):
@@ -136,8 +143,7 @@ def put(text, rels, limit):
     seen = {version(r) for r in rels}
     for m in re.finditer(r'[ \t]*<details class="release"[^>]*data-ver="([^"]+)".*?</details>', current.group(1) if current else "", re.S):
         if m.group(1) not in seen and len(blocks) < limit:
-            old = re.sub(r'<span class="latest">[^<]*</span>', "", m.group(0)).replace(" open>", ">")
-            blocks.append(old)
+            blocks.append(releases.upgrade(m.group(0)))
             seen.add(m.group(1))
     block = "\n\n".join(blocks)
     return re.sub(r"<!--releases-->.*?<!--/releases-->", lambda m: "<!--releases-->\n" + block + "\n<!--/releases-->", text, count=1, flags=re.S)

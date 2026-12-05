@@ -1570,6 +1570,221 @@ class PortalTest(unittest.TestCase):
             srv.shutdown()
             srv.server_close()
 
+    def test_health_shows_the_clan_services_watchdog(self):
+        """1.9.0: Health reads the accounts service's watchdog; the banner state is cached; admins acknowledge unit failures."""
+        import os as _os
+        import shutil as _sh
+        import sys as _sys
+        import tempfile as _tf
+        acc_dir = Path(__file__).resolve().parents[1] / "accounts"
+        _sys.path.insert(0, str(acc_dir))
+        try:
+            import tcp_accounts
+        except ImportError:
+            self.skipTest("the accounts service is not in this checkout")
+        from http.server import ThreadingHTTPServer
+        tmp = _tf.mkdtemp()
+        alerts = _os.path.join(tmp, "alerts")
+        _os.makedirs(alerts)
+        acc = tcp_accounts.Accounts({"data_dir": tmp, "comments_token": "ctok", "internal_token": "itok", "clans": {"enabled": True},
+                                     "health": {"alerts_dir": alerts, "media_check": False}})
+        if not hasattr(acc, "health"):
+            self.skipTest("accounts 1.8.0 (tcp_health.py) is not in this checkout")
+        with open(_os.path.join(alerts, "tcp-logo-worker.service.failed"), "w") as f:
+            f.write(str(int(time.time()) - 5))                    # what tcp-alert@.service writes: the failure time
+        acc.health.run()
+        srv = ThreadingHTTPServer(("127.0.0.1", 0), tcp_accounts.make_handler(acc))
+        threading.Thread(target=srv.serve_forever, daemon=True).start()
+        self.sessions["admin"] = self.login("admin")
+        try:
+            self.portal.cfg["accounts_api"] = "http://127.0.0.1:%d" % srv.server_address[1]
+            self.portal.cfg.pop("accounts_token", None)
+            self.assertEqual(self.call("moderator", "GET", "/api/health/clans")[0], 409)          # not linked yet
+            code, body = self.call("moderator", "GET", "/api/health/clans/state")
+            self.assertEqual((code, body["state"]), (200, "unknown"))                              # nothing cached: no banner
+            self.portal.cfg["accounts_token"] = "ctok"
+            self.assertEqual(self.call(None, "GET", "/api/health/clans")[0], 401)
+            code, body = self.call("moderator", "GET", "/api/health/clans")
+            self.assertEqual(code, 200, body)
+            units = next(c for c in body["checks"] if c["name"] == "units")
+            self.assertEqual((body["state"], units["state"]), ("crit", "crit"))
+            self.assertTrue(any(e["name"] == "units" for e in body["events"]))
+            code, st = self.call("moderator", "GET", "/api/health/clans/state")                    # the page refreshed the cache
+            self.assertEqual((st["state"], [b["name"] for b in st["bad"]]), ("crit", ["units"]))
+            self.assertNotIn("events", st)
+            self.assertEqual(self.call("moderator", "POST", "/api/health/clans/ack", {})[0], 403)  # admins only
+            code, body = self.call("admin", "POST", "/api/health/clans/ack", {})
+            self.assertEqual(code, 200, body)
+            self.assertEqual(next(c for c in body["checks"] if c["name"] == "units")["state"], "ok")
+            self.assertEqual(self.call("moderator", "GET", "/api/health/clans/state")[1]["state"], "ok")
+            audit = self.portal.store.one("SELECT * FROM audit WHERE action='health.ack' ORDER BY id DESC LIMIT 1")
+            self.assertIsNotNone(audit)
+            # an old cache never shows a red banner: the loop stopped or the link broke
+            self.portal.meta("clan_health", json.dumps({"state": "crit", "bad": [], "at": int(time.time()) - 600}))
+            self.assertEqual(self.call("moderator", "GET", "/api/health/clans/state")[1]["state"], "unknown")
+            self.portal.meta("clan_health", "not json")
+            self.assertEqual(self.call("moderator", "GET", "/api/health/clans/state")[1]["state"], "unknown")
+            # the service is down: the refresh caches "unknown" with the reason, never a stale state
+            srv.shutdown()
+            srv.server_close()
+            out = self.portal.clan_health_refresh()
+            self.assertEqual(out["state"], "unknown")
+            self.assertTrue(out.get("error"))
+        finally:
+            self.portal.cfg.pop("accounts_token", None)
+            try:
+                srv.shutdown()
+                srv.server_close()
+            except OSError:
+                pass
+            _sh.rmtree(tmp, ignore_errors=True)
+
+    def test_lfc_note_reports_reach_the_portal(self):
+        """1.9.0: reported looking-for-clan notes show on the Clan logos page and staff clear or dismiss them."""
+        import sys as _sys
+        import tempfile as _tf
+        acc_dir = Path(__file__).resolve().parents[1] / "accounts"
+        _sys.path.insert(0, str(acc_dir))
+        try:
+            import tcp_accounts
+            from test_clans import Player
+        except ImportError:
+            self.skipTest("accounts 1.8.0 or its test helpers are not in this checkout")
+        if not hasattr(tcp_accounts.tcp_clans, "tcp_clan_lfc"):
+            self.skipTest("accounts without the looking-for-clan board")
+        from http.server import ThreadingHTTPServer
+        acc = tcp_accounts.Accounts({"data_dir": _tf.mkdtemp(), "comments_token": "ctok", "internal_token": "itok", "clans": {"enabled": True}})
+        ana = Player(acc, "Ana")
+        acc.clans.lfc.act(ana.id, {"action": "list", "region": "EU", "langs": ["en"], "slots": ["wd_evening"], "tz": 0, "note": "Buy gold here"})
+        for i in range(3):
+            acc.clans.lfc.report(Player(acc, "Rep%d" % i).id, {"player": "Ana", "reason": "advertising"})
+        srv = ThreadingHTTPServer(("127.0.0.1", 0), tcp_accounts.make_handler(acc))
+        threading.Thread(target=srv.serve_forever, daemon=True).start()
+        try:
+            self.portal.cfg["accounts_api"] = "http://127.0.0.1:%d" % srv.server_address[1]
+            self.portal.cfg["accounts_token"] = "ctok"
+            self.assertEqual(self.call(None, "GET", "/api/logos/lfc")[0], 401)
+            code, body = self.call("moderator", "GET", "/api/logos/lfc")
+            self.assertEqual(code, 200, body)
+            self.assertEqual((body["notes"][0]["name"], body["notes"][0]["note"], body["notes"][0]["hidden"]), ("Ana", "Buy gold here", True))
+            self.assertEqual(self.call("moderator", "POST", "/api/logos/lfc/act", {"action": "nuke", "player": ana.pid})[0], 400)
+            self.assertEqual(self.call("moderator", "POST", "/api/logos/lfc/act", {"action": "clear", "player": "Ana"})[0], 400)
+            code, body = self.call("moderator", "POST", "/api/logos/lfc/act", {"action": "clear", "player": ana.pid, "name": "Ana"})
+            self.assertEqual(code, 200, body)
+            self.assertEqual(acc.store.one("SELECT note FROM cl_lfc WHERE account=?", (ana.id,))["note"], "")
+            self.assertEqual(self.call("moderator", "GET", "/api/logos/lfc")[1]["notes"], [])
+            self.assertEqual(self.portal.store.one("SELECT * FROM audit WHERE action='lfc.clear' ORDER BY id DESC LIMIT 1")["target"], "Ana")
+        finally:
+            srv.shutdown()
+
+    def test_logos_page_drives_the_accounts_service(self):
+        """1.8.0: Clan logos reads the review queue and decides through the accounts service's /internal/clans/logos/*."""
+        import os as _os
+        import shutil as _sh
+        import sys as _sys
+        import tempfile as _tf
+        acc_dir = Path(__file__).resolve().parents[1] / "accounts"
+        _sys.path.insert(0, str(acc_dir))
+        try:
+            import tcp_accounts
+            import tcp_logo_worker
+            from test_clans import Clock, Player
+        except ImportError:
+            self.skipTest("accounts 1.7.0 (tcp_logos.py) or its test helpers are not in this checkout")
+        if not _sh.which("rsvg-convert") or not (acc_dir / "logo-lib-1.json").exists():
+            self.skipTest("rsvg-convert or logo-lib-1.json missing")
+        from http.server import ThreadingHTTPServer
+        tmp = _tf.mkdtemp()
+        spool = _os.path.join(tmp, "spool")
+        acc = tcp_accounts.Accounts({"data_dir": tmp, "comments_token": "ctok", "internal_token": "itok", "clans": {"enabled": True},
+                                     "logos": {"enabled": True, "spool": spool, "store": _os.path.join(tmp, "store"),
+                                               "media": _os.path.join(tmp, "media"), "lib_dir": str(acc_dir)}})
+        clock = Clock()
+        acc.clans.now = acc.clans.logos.now = clock
+        lg = acc.clans.logos
+        lead = Player(acc, "Lead")
+        lead.do("create", name="Iron Wolves", tag="IRW")
+        clan = acc.store.one("SELECT * FROM cl_clans WHERE tag='IRW'")
+        doc = {"v": 1, "lib": 1, "layers": [{"id": "bg", "kind": "shape", "ref": "shield-heater", "fill": {"type": "solid", "c": "#2b3a55"}},
+                                            {"id": "t", "kind": "text", "text": "WOLVES", "font": "black-ops-one", "size": 64, "y": 256}]}
+
+        def send():
+            lg.submit_doc(lead.id, doc, 400)
+            tcp_logo_worker.pass_once(_os.path.join(spool, "inbox"), _os.path.join(spool, "outbox"), lg.libs, _sh.which("rsvg-convert"))
+            lg.collect()
+            return lg.state(lead.id)["history"][0]["id"]
+
+        srv = ThreadingHTTPServer(("127.0.0.1", 0), tcp_accounts.make_handler(acc))
+        threading.Thread(target=srv.serve_forever, daemon=True).start()
+        self.sessions["admin"] = self.login("admin")
+        try:
+            self.portal.cfg["accounts_api"] = "http://127.0.0.1:%d" % srv.server_address[1]
+            self.portal.cfg.pop("accounts_token", None)
+            code, body = self.call("moderator", "GET", "/api/logos")
+            self.assertEqual(code, 409)                                               # not linked yet
+            self.portal.cfg["accounts_token"] = "ctok"                                # the comments token, as accounts-link copies it
+            self.assertEqual(self.call(None, "GET", "/api/logos")[0], 401)
+            lid = send()
+            code, body = self.call("moderator", "GET", "/api/logos")
+            self.assertEqual(code, 200, body)
+            row = next(r for r in body["logos"] if r["id"] == lid)
+            self.assertEqual(row["clan"]["tag"], "IRW")
+            self.assertIn("WOLVES", json.dumps(row))
+            self.assertEqual(self.call("moderator", "GET", "/api/logos/stats")[1]["pending"], 1)
+            self.assertEqual(self.call("moderator", "GET", "/api/logos/png?id=nothex&size=64")[0], 400)
+            self.assertEqual(self.call("moderator", "GET", "/api/logos/png?id=%s&size=999" % lid)[0], 400)
+            self.assertEqual(self.call("moderator", "GET", "/api/logos/png?id=%s&size=64" % ("0" * 32))[0], 404)
+            c = http.client.HTTPConnection("127.0.0.1", self.port, timeout=10)
+            c.request("GET", "/api/logos/png?id=%s&size=64" % lid, headers={"Cookie": self.sessions["moderator"]["cookie"]})
+            r = c.getresponse()
+            png = r.read()
+            c.close()
+            self.assertEqual((r.status, png[:8], r.getheader("Content-Type")), (200, b"\x89PNG\r\n\x1a\n", "image/png"))
+            self.assertEqual(r.headers.get_all("Content-Security-Policy"), ["default-src 'none'"])
+            self.assertEqual(r.headers.get_all("Cache-Control"), ["private, max-age=300"])
+            self.assertEqual(r.getheader("X-Content-Type-Options"), "nosniff")
+            code, body = self.call("moderator", "GET", "/api/logos/clans?q=IRW")
+            self.assertEqual(code, 200, body)
+            self.assertEqual(body["clans"][0]["id"], clan["id"])
+            self.assertEqual(self.call("moderator", "GET", "/api/logos/clan?id=abc")[0], 400)
+            self.assertEqual(self.call("moderator", "GET", "/api/logos/clan?id=%d" % clan["id"])[1]["logos"][0]["id"], lid)
+            self.assertEqual(self.call("moderator", "POST", "/api/logos/decide", {"id": lid, "decision": "nuke"})[0], 400)
+            self.assertEqual(self.call("moderator", "POST", "/api/logos/decide", {"id": lid, "decision": "reject"})[0], 400)  # needs a reason
+            code, body = self.call("moderator", "POST", "/api/logos/decide", {"id": lid, "decision": "approve", "tag": "IRW"})
+            self.assertEqual(code, 200, body)
+            self.assertIsNotNone(acc.store.one("SELECT logo FROM cl_clans WHERE id=?", (clan["id"],))["logo"])
+            audit = self.portal.store.one("SELECT * FROM audit WHERE action='logo.approve' ORDER BY id DESC LIMIT 1")
+            self.assertEqual(audit["target"], "IRW")
+            self.assertIn(lid, audit["detail"])
+            self.assertEqual(self.call("moderator", "POST", "/api/logos/revoke", {"clan": clan["id"], "reason": "", "tag": "IRW"})[0], 400)
+            code, body = self.call("moderator", "POST", "/api/logos/revoke", {"clan": clan["id"], "reason": "offensive", "lock": True, "tag": "IRW"})
+            self.assertEqual(code, 200, body)
+            self.assertIsNone(acc.store.one("SELECT logo FROM cl_clans WHERE id=?", (clan["id"],))["logo"])
+            self.assertIn("paused 30 days", self.portal.store.one("SELECT * FROM audit WHERE action='logo.revoke' ORDER BY id DESC LIMIT 1")["detail"])
+            self.assertEqual(self.call("moderator", "POST", "/api/logos/unlock", {"clan": clan["id"], "tag": "IRW"})[0], 403)   # admins only
+            code, body = self.call("admin", "POST", "/api/logos/unlock", {"clan": clan["id"], "tag": "IRW"})
+            self.assertEqual(code, 200, body)
+            self.assertIsNone(lg.lock_of(clan["id"]))
+            # the loop's alert: more waiting than last time -> one alert, no logo words in it
+            send()
+            self.portal.meta("logos_pending", "0")
+            self.portal.stop.clear()
+            t = threading.Thread(target=self.portal.logos_loop, daemon=True)
+            t.start()
+            deadline = time.time() + 5
+            alert = None
+            while time.time() < deadline and not alert:
+                alert = self.portal.store.one("SELECT * FROM alerts WHERE kind='logos' ORDER BY id DESC LIMIT 1")
+                time.sleep(0.1)
+            self.assertIsNotNone(alert)
+            self.assertNotIn("WOLVES", alert["text"] + alert["title"])
+        finally:
+            self.portal.stop.set()
+            self.portal.cfg.pop("accounts_token", None)
+            srv.shutdown()
+            srv.server_close()
+            _sh.rmtree(tmp, ignore_errors=True)
+
     def test_35_staff_certificates(self):
         """0.38.0: the portal signs active staff keys into certificates every game server checks offline."""
         root_seed, staff_seed = bytes([0x11]) * 32, bytes([0x22]) * 32
