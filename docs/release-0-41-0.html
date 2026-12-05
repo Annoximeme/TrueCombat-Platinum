@@ -14,11 +14,12 @@
 <meta property="og:locale" content="en_GB">
 <meta property="og:title" content="TrueCombat: Platinum v0.41.0 · Release notes">
 <meta property="og:description" content="The Platinum Engine update. Two updates in one: everything planned for 0.41 and the complete 0.42 graphics overhaul, together with the latest fixes. Every new visual effect is on by default and has its own setting.">
-<meta property="og:image" content="https://truecombat.eu/img/og-news.jpg">
+<meta property="og:image" content="https://truecombat.eu/img/og-devlog-platinum-engine.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://truecombat.eu/img/og-news.jpg">
+<meta name="twitter:image" content="https://truecombat.eu/img/og-devlog-platinum-engine.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"TrueCombat: Platinum 0.41.0","description":"The Platinum Engine update. Two updates in one: everything planned for 0.41 and the complete 0.42 graphics overhaul, together with the latest fixes. Every new visual effect is on by default and has its own setting.","image":"https://truecombat.eu/img/og-devlog-platinum-engine.jpg","mainEntityOfPage":"https://truecombat.eu/release-0-41-0","inLanguage":"en","author":{"@type":"Organization","name":"Team Terminus","url":"https://truecombat.eu/studio"},"publisher":{"@type":"Organization","name":"Team Terminus","logo":{"@type":"ImageObject","url":"https://truecombat.eu/img/team-terminus.webp"}},"datePublished":"2026-12-04"}</script>
 <!--alt-->
 <link rel="preload" href="fonts/ibm-plex-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/saira-condensed-700-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -33,7 +34,7 @@
 <link rel="alternate" type="application/atom+xml" title="Patch notes (RSS)" href="https://github.com/Annoximeme/TrueCombat-Platinum/releases.atom">
 <!--/alt-->
 <link rel="icon" type="image/png" href="img/favicon.png">
-<link rel="stylesheet" href="style.css?v=65b0395341">
+<link rel="stylesheet" href="style.css?v=665845922b">
 </head>
 <body>
 <!--nav-->
@@ -74,194 +75,282 @@
 <!--/nav-->
 
 <main id="top">
-<section class="page-head rel-head">
-  <div class="head-art" style="--art: url(img/devlog/pe-teaser-clean.webp); --art-s: url(img/devlog/pe-teaser-clean-640.webp)" aria-hidden="true"></div>
-  <div class="wrap">
-    <a class="pf-back" href="news">← Patch notes</a>
-    <span class="eyebrow">Release · 4 Dec 2026</span>
-    <h1>TrueCombat: Platinum 0.41.0</h1>
+<section class="rp-hero" data-type="major">
+  <img class="rp-art" src="img/devlog/pe-teaser-clean-640.webp" srcset="img/devlog/pe-teaser-clean-640.webp 640w, img/devlog/pe-teaser-clean.webp 1280w" sizes="100vw" width="1280" height="720" alt="" fetchpriority="high" decoding="async">
+  <div class="wrap rp-hero-in">
+    <a class="back" href="news">Patch notes</a>
+    <p class="rp-tags"><span class="kind">Major update</span><time datetime="2026-12-04">4 Dec 2026</time><span class="rp-no">Patch notes #76</span></p>
+    <h1><span class="rp-game">TrueCombat: Platinum</span> <span class="rp-num">0.41.0</span></h1>
     <p class="lede">The Platinum Engine update. Two updates in one: everything planned for 0.41 and the complete 0.42 graphics overhaul, together with the latest fixes. Every new visual effect is on by default and has its own setting.</p>
-    <p class="rel-facts"><span>109 changes</span><span>21 areas</span><span>#76 · 0.41.0-sandbox46 · 4 Dec 2026</span></p>
-    <div class="hero-cta"><a class="btn btn-ghost" href="https://github.com/Annoximeme/TrueCombat-Platinum/releases/tag/v0.41.0-sandbox46">Download this version</a><a class="btn btn-ghost" href="devlog-platinum-engine">Read the devlog</a><a class="btn btn-ghost" href="news#v0.41.0">All patch notes</a></div>
-    <div class="rel-scan"><a class="btn btn-ghost" href="https://www.virustotal.com/gui/file/49b466e182b362421bd0f355ba145b2c4c8b3b69d97ed717c69c7956b63277f8" target="_blank" rel="noopener">VirusTotal report ↗</a><div class="sha-row" data-scan="v0.41.0-sandbox46"><span class="sha-label">SHA-256 checksum</span><code class="sha">49b466e182b362421bd0f355ba145b2c4c8b3b69d97ed717c69c7956b63277f8</code><button type="button" class="btn btn-ghost sha-copy" data-copy="49b466e182b362421bd0f355ba145b2c4c8b3b69d97ed717c69c7956b63277f8">Copy</button></div></div>
+    <div class="hero-cta"><a class="btn btn-play" href="https://github.com/Annoximeme/TrueCombat-Platinum/releases/tag/v0.41.0-sandbox46">Download v0.41.0 on GitHub</a><a class="btn btn-ghost" href="devlog-platinum-engine">Read the devlog</a></div>
   </div>
 </section>
 
-<section class="band rel-glance">
-  <div class="wrap">
-    <h2 class="eyebrow">At a glance</h2>
-    <ul class="rel-cards">
-      <li><a href="#s-netcode-hit-registration"><b>Netcode &amp; Hit Registration</b><span>5 changes</span><p>Hit registration now matches what you see on screen far more closely, even on unstable or wireless</p></a></li>
-      <li><a href="#s-bots"><b>Bots</b><span>3 changes</span><p>Bots now fight as a squad: they use cover, peek, duck out to reload, stage before a site and execute</p></a></li>
-      <li><a href="#s-particles-effects"><b>Particles &amp; Effects</b><span>9 changes</span><p>All-new GPU particle system on DirectX 12, with a full CPU path on</p></a></li>
-      <li><a href="#s-interface-hud"><b>Interface &amp; HUD</b><span>11 changes</span><p>Full HUD editor: move, resize, fade or hide every element, with Default, Compact and Competitive layouts plus three custom</p></a></li>
-      <li><a href="#s-matchmaking"><b>Matchmaking</b><span>3 changes</span><p>Parties: group up with friends and land on the same</p></a></li>
-      <li><a href="#s-audio"><b>Audio</b><span>2 changes</span><p>Sound travels realistically through rooms and</p></a></li>
-    </ul>
-  </div>
+<section class="rp-stats-band" aria-label="This release in numbers">
+  <div class="wrap"><dl class="rp-stats"><div><dt>changes</dt><dd>104</dd></div><div><dt>areas</dt><dd>20</dd></div><div><dt>fixes</dt><dd>13</dd></div><div class="is-known"><dt>known issues</dt><dd>5</dd></div></dl></div>
 </section>
 
-<section class="band band-alt rel-notes">
-  <div class="wrap">
-    <section class="rel-sec" id="s-netcode-hit-registration"><h2>Netcode &amp; Hit Registration</h2><ul>
-      <li>Hit registration now matches what you see on screen far more closely, even on unstable or wireless connections.</li>
-      <li>Hitboxes follow the visible body through running, strafing, crouch-walking, leaning, stance changes and sprinting.</li>
-      <li>Enemy movement is drawn at a steady pace, without stutter or rubberbanding on jittery links.</li>
-      <li>Short upload dropouts no longer snap your own view back.</li>
-      <li>Joining or reconnecting on an unstable connection no longer leaves you stuck on the loading screen.</li>
-    </ul></section>
-    <section class="rel-sec" id="s-bots"><h2>Bots</h2><ul>
-      <li>Bots now fight as a squad: they use cover, peek, duck out to reload, stage before a site and execute together.</li>
-      <li>Sharper bomb play, with fewer stalled rounds and more decisive plants and defuses.</li>
-      <li>Bots no longer throw grenades into a wall short of their target.</li>
-    </ul></section>
-    <section class="rel-sec" id="s-particles-effects"><h2>Particles &amp; Effects</h2><ul>
-      <li>All-new GPU particle system on DirectX 12, with a full CPU path on OpenGL.</li>
-      <li>Bullet impacts by material: sparks off metal, splinters from wood, chips from stone, splashes on water.</li>
-      <li>Lingering battlefield effects: barrel smoke, settling dust and heavy blast dust.</li>
-      <li>Lit smoke that casts soft shadows. Particles sit correctly in shade and sunlight.</li>
-      <li>Sparks and debris bounce off the world.</li>
-      <li>Heat haze over hot barrels and explosions, and fires that linger after charges and frags on wood.</li>
-      <li>Rain splashes and ripples, snow glittering near lights, wet footsteps, snow kicks and water trickling from bullet holes.</li>
-      <li>Ambient life: dust motes drifting indoors, leaves and paper blowing across windy maps.</li>
-      <li>New Particles setting (Off to Ultra) and an automatic particle budget that protects your frame rate without ever thinning smoke or cover.</li>
-    </ul></section>
-    <section class="rel-sec" id="s-interface-hud"><h2>Interface &amp; HUD</h2><ul>
-      <li>Full HUD editor: move, resize, fade or hide every element, with Default, Compact and Competitive layouts plus three custom slots.</li>
-      <li>Kill feed headshot and wallbang marks, plus multi-kill callouts. The scoreboard gains HS% and damage columns.</li>
-      <li>Hold TAB and aim to bring up a cursor on the scoreboard. Click any player to open their card, mute or report.</li>
-      <li>Richer post-match screen with headshot and wallbang accolades.</li>
-      <li>Deployment shows your weapon as a live 3D model with stat bars, plus a 3D view of your soldier.</li>
-      <li>New outfit pieces: Special Forces vest colour and hat, Terrorist chest rig colour.</li>
-      <li>Loading screens show real progress, the map's tactical layout with bomb sites, and new tips. New loading cards for all 13 maps.</li>
-      <li>Smoother menu motion, new interface sounds and icons rebuilt at high resolution.</li>
-      <li>Ultrawide support: HUD width option (21:9, 16:9, Full) and menus that fill up to 32:9.</li>
-      <li>Bomb sites now show on the compass.</li>
-      <li>Red dot sights behave like the real thing: the dot sits where your rifle points, moves with sway and recoil, shows only through the glass and fades in as you aim.</li>
-    </ul></section>
-    <section class="rel-sec" id="s-matchmaking"><h2>Matchmaking</h2><ul>
-      <li>Parties: group up with friends and land on the same team.</li>
-      <li>Smarter Quick Play that keeps your party together.</li>
-      <li>Server regions, with a region filter in the browser.</li>
-    </ul></section>
-    <section class="rel-sec" id="s-audio"><h2>Audio</h2><ul>
-      <li>Sound travels realistically through rooms and doorways.</li>
-      <li>Every map is acoustically measured on first load. Reverb follows the room you stand in and blends as you move between spaces.</li>
-    </ul></section>
-    <section class="rel-sec" id="s-maps"><h2>Maps</h2><ul>
-      <li>Remastered lighting: Northport, Village, Stadtrand, Snow, Railhouse and Delta are fully relit with physically based sun, sky and lamp light, replacing the original baked lighting. Light now matches the time of day and the weather of every round. Classic visuals keep the original look.</li>
-    </ul></section>
-    <section class="rel-sec" id="s-studio"><h2>Studio</h2><ul>
-      <li>New Team Terminus studio logo and intro, also on the Credits, exit and loading screens.</li>
-      <li>New animated Platinum Engine splash.</li>
-      <li>Official servers carry the Team Terminus Official Server mark, and the launcher and installer carry the Team Terminus logo.</li>
-    </ul></section>
-    <section class="rel-sec" id="s-sky-weather"><h2>Sky &amp; Weather</h2><ul>
-      <li>Volumetric clouds that drift with the wind, cast soft moving shadows and follow each round's weather.</li>
-      <li>Physically based atmosphere, sun shafts through cloud gaps and lightning that lights the storm from within.</li>
-      <li>Weather fronts that roll in mid-round. Rain and snow fall harder under dense clouds, and snow settles on open ground.</li>
-      <li>Ground mist and real fog, gusts that sweep the map, and rainbows after the rain.</li>
-      <li>The real sky now reaches down to every map's skyline.</li>
-    </ul></section>
-    <section class="rel-sec" id="s-time-of-day-darkness"><h2>Time of Day &amp; Darkness</h2><ul>
-      <li>Rounds can play out at day, golden hour, dawn, blue hour or night, rolled like the weather.</li>
-      <li>Real night skies: moonlight, stars and a faint sky glow on moonless nights, with natural night vision colour.</li>
-      <li>Lamps that can be shot out, and breakers that cut whole groups of lights.</li>
-      <li>Weapon lights, hand flares and night vision goggles.</li>
-      <li>Realistic eye adaptation in the dark, and muzzle flashes that light up the night.</li>
-      <li>Bots adapt to darkness and react to lights.</li>
-    </ul></section>
-    <section class="rel-sec" id="s-lighting-shadows"><h2>Lighting &amp; Shadows</h2><ul>
-      <li>Real-time sun shadows with soft penumbras on the world, players, models and your own weapon.</li>
-      <li>Global illumination: sunlight and explosions bounce around the scene.</li>
-      <li>Ambient occlusion with contact shadows around characters.</li>
-      <li>Every nearby lamp lights the scene, and the closest lamps and muzzle flashes cast real shadows.</li>
-      <li>Volumetric fog lit by lamps, muzzle flashes and fire.</li>
-    </ul></section>
-    <section class="rel-sec" id="s-image-quality"><h2>Image Quality</h2><ul>
-      <li>Rebuilt temporal anti-aliasing with upscaling.</li>
-      <li>DLSS with Auto mode and model choice. AMD FSR 3.1 and FSR 4 support.</li>
-      <li>Frame generation and low-latency modes.</li>
-      <li>True HDR10 output, natural eye adaptation, energy-conserving bloom and a filmic grade.</li>
-      <li>Dynamic resolution that holds your target frame rate.</li>
-    </ul></section>
-    <section class="rel-sec" id="s-surfaces-water"><h2>Surfaces &amp; Water</h2><ul>
-      <li>Physically based materials across the world.</li>
-      <li>Screen-space reflections on windows, metal and water.</li>
-      <li>Wet surfaces, puddles and rain ripples that follow the weather.</li>
-      <li>Real water in canals, pools and harbours.</li>
-      <li>Parallax with self-shadowing and true tessellation on detailed surfaces.</li>
-    </ul></section>
-    <section class="rel-sec" id="s-foliage-characters"><h2>Foliage &amp; Characters</h2><ul>
-      <li>Blade grass that bends around players, plus wildflowers and ground detail.</li>
-      <li>Remastered trees. Foliage sways in the wind and shakes with explosions.</li>
-      <li>Sunlight filters through leaves, and foliage edges stay clean and stable at any distance.</li>
-      <li>New character materials, with each part of a uniform shaded as what it is.</li>
-      <li>Smoother animation blending and foot placement on slopes and stairs.</li>
-      <li>Players keep full detail at every distance.</li>
-    </ul></section>
-    <section class="rel-sec" id="s-destruction-decals"><h2>Destruction &amp; Decals</h2><ul>
-      <li>Bullet holes and scorch marks by material, lasting the whole round and reacting to the weather.</li>
-      <li>Walls break down under sustained fire. See-through windows crack hit by hit and shatter into falling shards, while solid painted windows take bullet marks.</li>
-      <li>Crates and panels come apart, and explosions leave rubble behind.</li>
-      <li>Weathered maps with grime, stains and wear.</li>
-      <li>Your weapon gathers soot as you fire, and your muzzle flash lights your gun and hands.</li>
-      <li>Casings tumble, ricochet and stay where they land.</li>
-    </ul></section>
-    <section class="rel-sec" id="s-gpu-physics"><h2>GPU Physics</h2><ul>
-      <li>Hundreds of thousands of GPU-simulated particles that collide with the world.</li>
-      <li>Explosions throw earth, brick and debris that rolls and settles.</li>
-      <li>Heavy rain and snow storms, embers drifting from fires and leaves carried by the wind.</li>
-      <li>Tarps, awnings and flags that move in the wind.</li>
-    </ul></section>
-    <section class="rel-sec" id="s-smoke-suppression-wear"><h2>Smoke, Suppression &amp; Wear</h2><ul>
-      <li>Volumetric M83 smoke, identical for every player.</li>
-      <li>Suppression and blast shock effects.</li>
-      <li>Uniforms that show the fight.</li>
-    </ul></section>
-    <section class="rel-sec" id="s-ray-traced-audio"><h2>Ray Traced Audio</h2><ul>
-      <li>Sound is traced through the real geometry of the map: it carries through walls and glass and bends around corners.</li>
-      <li>Echoes and reverb are traced from the room around you. Doors and destruction change how a space sounds.</li>
-      <li>New Ray traced audio setting (Off to Ultra).</li>
-    </ul></section>
-    <section class="rel-sec" id="s-graphics-settings-performance"><h2>Graphics Settings &amp; Performance</h2><ul>
-      <li>A completely rebuilt Graphics page with Low to Ultra presets and live cost meters.</li>
-      <li>Auto-detect picks the best settings for your hardware and your goal.</li>
-      <li>Live compare: tweak settings while the match runs behind the menu.</li>
-      <li>Built-in benchmark and a cinematic Showcase tour of the official maps.</li>
-      <li>Photo mode with a real camera lens, depth of field and a cinematic sky.</li>
-      <li>Faster loading and smoother frame times with shader prebuilding, plus variable rate shading on the lower presets.</li>
-    </ul></section>
-    <section class="rel-sec" id="s-fixes" data-cat="fixes"><h2>Fixes</h2><ul>
-      <li>Boot Camp and benchmark settings no longer carry over into later games.</li>
-      <li>Fixed a rare issue on the kill card.</li>
-      <li>Free camera paths and photo mode are now limited to replays, spectating and private sessions.</li>
-      <li>Many visual refinements from pre-release testing: steadier tree bark and grass, cleaner edges in shade, accurate sunlight brightness on the relit maps and a true blue hour sky.</li>
-      <li>Your Texture filtering setting now stays applied after changing video settings.</li>
-      <li>Fences and other cut-out textures no longer shimmer at a distance.</li>
-      <li>Moonlit grass and foliage now take on natural night colour, while lamp-lit surfaces keep their warmth.</li>
-      <li>The night sky on the High and Medium presets is no longer too bright.</li>
-      <li>Removed hanging canvas sheets that looked out of place on Northport, Snow, Stadtrand and Delta.</li>
-      <li>Tarps and awnings now show their natural canvas colour instead of a pink tint.</li>
-      <li>Fixed some lamps and emergency lights staying dark at night on Railhouse, Snow, Delta and Stadtrand.</li>
-      <li>Fixed players and objects that could stop drawing during long firefights with many spent casings on the ground.</li>
-      <li>Debris chips, sparks and blast embers are now realistically small and no longer hang in the air above the rooftops.</li>
-    </ul></section>
-    <section class="rel-sec" id="s-known-issues" data-cat="known"><h2>Known issues</h2>
-      <h3>Already fixed for the next update</h3><ul>
-      <li>With OpenGL, sparks from bullet impacts look thicker than with DirectX 12.</li>
-      <li>With DirectX 12 and GPU physics on, sparks from bullet impacts don't leave their short streaks of light.</li>
-      <li>On Snow, the chain-link fence wires look paler than the rest of the fence in the distance.</li>
-    </ul>
-      <h3>Being worked on</h3><ul>
-      <li>Some tree trunks on Stadtrand can flicker slightly while you move.</li>
-      <li>The M4 can show its iron sights instead of the red dot sight after you respawn.</li>
-    </ul></section>
+<section class="band rp-body">
+  <div class="wrap rp-layout">
+    <aside class="rp-rail">
+      <nav class="rp-toc" aria-label="In this release">
+        <p class="rp-toc-h">In this release</p>
+        <ol>
+          <li><a href="#s-netcode-hit-registration"><svg class="rp-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="6" rx="1"/><rect x="4" y="14" width="16" height="6" rx="1"/><path d="M8 7h.01M8 17h.01"/></svg><span>Netcode &amp; Hit Registration</span><b>5</b></a></li>
+          <li><a href="#s-bots"><svg class="rp-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="8" width="14" height="11" rx="2"/><path d="M12 4v4M9 13h.01M15 13h.01M9.5 16.5h5"/></svg><span>Bots</span><b>3</b></a></li>
+          <li><a href="#s-particles-effects"><svg class="rp-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M5.6 18.4l2.8-2.8M15.6 8.4l2.8-2.8"/></svg><span>Particles &amp; Effects</span><b>9</b></a></li>
+          <li><a href="#s-interface-hud"><svg class="rp-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="1.5"/><path d="M3 9h18M9 9v11"/></svg><span>Interface &amp; HUD</span><b>11</b></a></li>
+          <li><a href="#s-matchmaking"><svg class="rp-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="3"/><circle cx="16" cy="16" r="3"/><path d="M10.5 10.5l3 3M16 5v6M13 8h6"/></svg><span>Matchmaking</span><b>3</b></a></li>
+          <li><a href="#s-audio"><svg class="rp-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10v4h4l5 4V6L8 10H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg><span>Audio</span><b>2</b></a></li>
+          <li><a href="#s-maps"><svg class="rp-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6.5 9 4l6 2.5L21 4v13.5L15 20l-6-2.5L3 20z"/><path d="M9 4v13.5M15 6.5V20"/></svg><span>Maps</span><b>1</b></a></li>
+          <li><a href="#s-studio"><svg class="rp-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 20a6 6 0 0 1 12 0"/><path d="M16 5.2a3 3 0 0 1 0 5.6M18 14.2a6 6 0 0 1 3 5.8"/></svg><span>Studio</span><b>3</b></a></li>
+          <li><a href="#s-sky-weather"><svg class="rp-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 18h10a4 4 0 0 0 .6-8 6 6 0 0 0-11.4 1.6A3.3 3.3 0 0 0 7 18z"/></svg><span>Sky &amp; Weather</span><b>5</b></a></li>
+          <li><a href="#s-time-of-day-darkness"><svg class="rp-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg><span>Time of Day &amp; Darkness</span><b>6</b></a></li>
+          <li><a href="#s-lighting-shadows"><svg class="rp-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></svg><span>Lighting &amp; Shadows</span><b>5</b></a></li>
+          <li><a href="#s-image-quality"><svg class="rp-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><span>Image Quality</span><b>5</b></a></li>
+          <li><a href="#s-surfaces-water"><svg class="rp-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3s6 6.6 6 11a6 6 0 0 1-12 0c0-4.4 6-11 6-11z"/></svg><span>Surfaces &amp; Water</span><b>5</b></a></li>
+          <li><a href="#s-foliage-characters"><svg class="rp-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19C5 10 11 5 20 4c-1 9-6 15-15 15z"/><path d="M5 19 13 11"/></svg><span>Foliage &amp; Characters</span><b>6</b></a></li>
+          <li><a href="#s-destruction-decals"><svg class="rp-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M5.6 18.4l2.8-2.8M15.6 8.4l2.8-2.8"/></svg><span>Destruction &amp; Decals</span><b>6</b></a></li>
+          <li><a href="#s-gpu-physics"><svg class="rp-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></svg><span>GPU Physics</span><b>4</b></a></li>
+          <li><a href="#s-smoke-suppression-wear"><svg class="rp-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M5.6 18.4l2.8-2.8M15.6 8.4l2.8-2.8"/></svg><span>Smoke, Suppression &amp; Wear</span><b>3</b></a></li>
+          <li><a href="#s-ray-traced-audio"><svg class="rp-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10v4h4l5 4V6L8 10H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg><span>Ray Traced Audio</span><b>3</b></a></li>
+          <li><a href="#s-graphics-settings-performance"><svg class="rp-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 16a8 8 0 1 1 16 0"/><path d="M12 16l4.5-5"/><circle cx="12" cy="16" r="1.4"/></svg><span>Graphics Settings &amp; Performance</span><b>6</b></a></li>
+          <li><a href="#s-fixes" data-cat="fixes"><svg class="rp-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 6.5a4 4 0 0 0-5.2 5.2L4 17l3 3 5.3-5.3a4 4 0 0 0 5.2-5.2l-2.6 2.6-2.4-.6-.6-2.4z"/></svg><span>Fixes</span><b>13</b></a></li>
+          <li><a href="#s-known-issues" data-cat="known"><svg class="rp-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2 20h20L12 3z"/><path d="M12 10v4M12 17.2v.1"/></svg><span>Known issues</span><b>5</b></a></li>
+        </ol>
+      </nav>
+      <button type="button" class="btn btn-ghost rp-share" data-share hidden>Copy link to this release</button>
+    </aside>
+    <div class="rp-main">
+    <section class="rp-sec" id="s-netcode-hit-registration">
+      <h2><svg class="rp-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="6" rx="1"/><rect x="4" y="14" width="16" height="6" rx="1"/><path d="M8 7h.01M8 17h.01"/></svg><span class="rp-t">Netcode &amp; Hit Registration</span><span class="rp-n">5</span><a class="rp-anchor" href="#s-netcode-hit-registration" aria-label="Link to Netcode &amp; Hit Registration">#</a></h2>
+      <ul>
+        <li>Hit registration now matches what you see on screen far more closely, even on unstable or wireless connections.</li>
+        <li>Hitboxes follow the visible body through running, strafing, crouch-walking, leaning, stance changes and sprinting.</li>
+        <li>Enemy movement is drawn at a steady pace, without stutter or rubberbanding on jittery links.</li>
+        <li>Short upload dropouts no longer snap your own view back.</li>
+        <li>Joining or reconnecting on an unstable connection no longer leaves you stuck on the loading screen.</li>
+      </ul>
+    </section>
+    <section class="rp-sec" id="s-bots">
+      <h2><svg class="rp-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="8" width="14" height="11" rx="2"/><path d="M12 4v4M9 13h.01M15 13h.01M9.5 16.5h5"/></svg><span class="rp-t">Bots</span><span class="rp-n">3</span><a class="rp-anchor" href="#s-bots" aria-label="Link to Bots">#</a></h2>
+      <ul>
+        <li>Bots now fight as a squad: they use cover, peek, duck out to reload, stage before a site and execute together.</li>
+        <li>Sharper bomb play, with fewer stalled rounds and more decisive plants and defuses.</li>
+        <li>Bots no longer throw grenades into a wall short of their target.</li>
+      </ul>
+    </section>
+    <section class="rp-sec" id="s-particles-effects">
+      <h2><svg class="rp-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M5.6 18.4l2.8-2.8M15.6 8.4l2.8-2.8"/></svg><span class="rp-t">Particles &amp; Effects</span><span class="rp-n">9</span><a class="rp-anchor" href="#s-particles-effects" aria-label="Link to Particles &amp; Effects">#</a></h2>
+      <ul>
+        <li>All-new GPU particle system on DirectX 12, with a full CPU path on OpenGL.</li>
+        <li>Bullet impacts by material: sparks off metal, splinters from wood, chips from stone, splashes on water.</li>
+        <li>Lingering battlefield effects: barrel smoke, settling dust and heavy blast dust.</li>
+        <li>Lit smoke that casts soft shadows. Particles sit correctly in shade and sunlight.</li>
+        <li>Sparks and debris bounce off the world.</li>
+        <li>Heat haze over hot barrels and explosions, and fires that linger after charges and frags on wood.</li>
+        <li>Rain splashes and ripples, snow glittering near lights, wet footsteps, snow kicks and water trickling from bullet holes.</li>
+        <li>Ambient life: dust motes drifting indoors, leaves and paper blowing across windy maps.</li>
+        <li>New Particles setting (Off to Ultra) and an automatic particle budget that protects your frame rate without ever thinning smoke or cover.</li>
+      </ul>
+    </section>
+    <section class="rp-sec" id="s-interface-hud">
+      <h2><svg class="rp-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="1.5"/><path d="M3 9h18M9 9v11"/></svg><span class="rp-t">Interface &amp; HUD</span><span class="rp-n">11</span><a class="rp-anchor" href="#s-interface-hud" aria-label="Link to Interface &amp; HUD">#</a></h2>
+      <ul>
+        <li>Full HUD editor: move, resize, fade or hide every element, with Default, Compact and Competitive layouts plus three custom slots.</li>
+        <li>Kill feed headshot and wallbang marks, plus multi-kill callouts. The scoreboard gains HS% and damage columns.</li>
+        <li>Hold TAB and aim to bring up a cursor on the scoreboard. Click any player to open their card, mute or report.</li>
+        <li>Richer post-match screen with headshot and wallbang accolades.</li>
+        <li>Deployment shows your weapon as a live 3D model with stat bars, plus a 3D view of your soldier.</li>
+        <li>New outfit pieces: Special Forces vest colour and hat, Terrorist chest rig colour.</li>
+        <li>Loading screens show real progress, the map's tactical layout with bomb sites, and new tips. New loading cards for all 13 maps.</li>
+        <li>Smoother menu motion, new interface sounds and icons rebuilt at high resolution.</li>
+        <li>Ultrawide support: HUD width option (21:9, 16:9, Full) and menus that fill up to 32:9.</li>
+        <li>Bomb sites now show on the compass.</li>
+        <li>Red dot sights behave like the real thing: the dot sits where your rifle points, moves with sway and recoil, shows only through the glass and fades in as you aim.</li>
+      </ul>
+    </section>
+    <section class="rp-sec" id="s-matchmaking">
+      <h2><svg class="rp-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="3"/><circle cx="16" cy="16" r="3"/><path d="M10.5 10.5l3 3M16 5v6M13 8h6"/></svg><span class="rp-t">Matchmaking</span><span class="rp-n">3</span><a class="rp-anchor" href="#s-matchmaking" aria-label="Link to Matchmaking">#</a></h2>
+      <ul>
+        <li>Parties: group up with friends and land on the same team.</li>
+        <li>Smarter Quick Play that keeps your party together.</li>
+        <li>Server regions, with a region filter in the browser.</li>
+      </ul>
+    </section>
+    <section class="rp-sec" id="s-audio">
+      <h2><svg class="rp-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10v4h4l5 4V6L8 10H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg><span class="rp-t">Audio</span><span class="rp-n">2</span><a class="rp-anchor" href="#s-audio" aria-label="Link to Audio">#</a></h2>
+      <ul>
+        <li>Sound travels realistically through rooms and doorways.</li>
+        <li>Every map is acoustically measured on first load. Reverb follows the room you stand in and blends as you move between spaces.</li>
+      </ul>
+    </section>
+    <section class="rp-sec" id="s-maps">
+      <h2><svg class="rp-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6.5 9 4l6 2.5L21 4v13.5L15 20l-6-2.5L3 20z"/><path d="M9 4v13.5M15 6.5V20"/></svg><span class="rp-t">Maps</span><span class="rp-n">1</span><a class="rp-anchor" href="#s-maps" aria-label="Link to Maps">#</a></h2>
+      <ul>
+        <li>Remastered lighting: Northport, Village, Stadtrand, Snow, Railhouse and Delta are fully relit with physically based sun, sky and lamp light, replacing the original baked lighting. Light now matches the time of day and the weather of every round. Classic visuals keep the original look.</li>
+      </ul>
+    </section>
+    <section class="rp-sec" id="s-studio">
+      <h2><svg class="rp-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 20a6 6 0 0 1 12 0"/><path d="M16 5.2a3 3 0 0 1 0 5.6M18 14.2a6 6 0 0 1 3 5.8"/></svg><span class="rp-t">Studio</span><span class="rp-n">3</span><a class="rp-anchor" href="#s-studio" aria-label="Link to Studio">#</a></h2>
+      <ul>
+        <li>New Team Terminus studio logo and intro, also on the Credits, exit and loading screens.</li>
+        <li>New animated Platinum Engine splash.</li>
+        <li>Official servers carry the Team Terminus Official Server mark, and the launcher and installer carry the Team Terminus logo.</li>
+      </ul>
+    </section>
+    <section class="rp-sec" id="s-sky-weather">
+      <h2><svg class="rp-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 18h10a4 4 0 0 0 .6-8 6 6 0 0 0-11.4 1.6A3.3 3.3 0 0 0 7 18z"/></svg><span class="rp-t">Sky &amp; Weather</span><span class="rp-n">5</span><a class="rp-anchor" href="#s-sky-weather" aria-label="Link to Sky &amp; Weather">#</a></h2>
+      <ul>
+        <li>Volumetric clouds that drift with the wind, cast soft moving shadows and follow each round's weather.</li>
+        <li>Physically based atmosphere, sun shafts through cloud gaps and lightning that lights the storm from within.</li>
+        <li>Weather fronts that roll in mid-round. Rain and snow fall harder under dense clouds, and snow settles on open ground.</li>
+        <li>Ground mist and real fog, gusts that sweep the map, and rainbows after the rain.</li>
+        <li>The real sky now reaches down to every map's skyline.</li>
+      </ul>
+    </section>
+    <section class="rp-sec" id="s-time-of-day-darkness">
+      <h2><svg class="rp-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg><span class="rp-t">Time of Day &amp; Darkness</span><span class="rp-n">6</span><a class="rp-anchor" href="#s-time-of-day-darkness" aria-label="Link to Time of Day &amp; Darkness">#</a></h2>
+      <ul>
+        <li>Rounds can play out at day, golden hour, dawn, blue hour or night, rolled like the weather.</li>
+        <li>Real night skies: moonlight, stars and a faint sky glow on moonless nights, with natural night vision colour.</li>
+        <li>Lamps that can be shot out, and breakers that cut whole groups of lights.</li>
+        <li>Weapon lights, hand flares and night vision goggles.</li>
+        <li>Realistic eye adaptation in the dark, and muzzle flashes that light up the night.</li>
+        <li>Bots adapt to darkness and react to lights.</li>
+      </ul>
+    </section>
+    <section class="rp-sec" id="s-lighting-shadows">
+      <h2><svg class="rp-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></svg><span class="rp-t">Lighting &amp; Shadows</span><span class="rp-n">5</span><a class="rp-anchor" href="#s-lighting-shadows" aria-label="Link to Lighting &amp; Shadows">#</a></h2>
+      <ul>
+        <li>Real-time sun shadows with soft penumbras on the world, players, models and your own weapon.</li>
+        <li>Global illumination: sunlight and explosions bounce around the scene.</li>
+        <li>Ambient occlusion with contact shadows around characters.</li>
+        <li>Every nearby lamp lights the scene, and the closest lamps and muzzle flashes cast real shadows.</li>
+        <li>Volumetric fog lit by lamps, muzzle flashes and fire.</li>
+      </ul>
+    </section>
+    <section class="rp-sec" id="s-image-quality">
+      <h2><svg class="rp-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><span class="rp-t">Image Quality</span><span class="rp-n">5</span><a class="rp-anchor" href="#s-image-quality" aria-label="Link to Image Quality">#</a></h2>
+      <ul>
+        <li>Rebuilt temporal anti-aliasing with upscaling.</li>
+        <li>DLSS with Auto mode and model choice. AMD FSR 3.1 and FSR 4 support.</li>
+        <li>Frame generation and low-latency modes.</li>
+        <li>True HDR10 output, natural eye adaptation, energy-conserving bloom and a filmic grade.</li>
+        <li>Dynamic resolution that holds your target frame rate.</li>
+      </ul>
+    </section>
+    <section class="rp-sec" id="s-surfaces-water">
+      <h2><svg class="rp-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3s6 6.6 6 11a6 6 0 0 1-12 0c0-4.4 6-11 6-11z"/></svg><span class="rp-t">Surfaces &amp; Water</span><span class="rp-n">5</span><a class="rp-anchor" href="#s-surfaces-water" aria-label="Link to Surfaces &amp; Water">#</a></h2>
+      <ul>
+        <li>Physically based materials across the world.</li>
+        <li>Screen-space reflections on windows, metal and water.</li>
+        <li>Wet surfaces, puddles and rain ripples that follow the weather.</li>
+        <li>Real water in canals, pools and harbours.</li>
+        <li>Parallax with self-shadowing and true tessellation on detailed surfaces.</li>
+      </ul>
+    </section>
+    <section class="rp-sec" id="s-foliage-characters">
+      <h2><svg class="rp-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19C5 10 11 5 20 4c-1 9-6 15-15 15z"/><path d="M5 19 13 11"/></svg><span class="rp-t">Foliage &amp; Characters</span><span class="rp-n">6</span><a class="rp-anchor" href="#s-foliage-characters" aria-label="Link to Foliage &amp; Characters">#</a></h2>
+      <ul>
+        <li>Blade grass that bends around players, plus wildflowers and ground detail.</li>
+        <li>Remastered trees. Foliage sways in the wind and shakes with explosions.</li>
+        <li>Sunlight filters through leaves, and foliage edges stay clean and stable at any distance.</li>
+        <li>New character materials, with each part of a uniform shaded as what it is.</li>
+        <li>Smoother animation blending and foot placement on slopes and stairs.</li>
+        <li>Players keep full detail at every distance.</li>
+      </ul>
+    </section>
+    <section class="rp-sec" id="s-destruction-decals">
+      <h2><svg class="rp-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M5.6 18.4l2.8-2.8M15.6 8.4l2.8-2.8"/></svg><span class="rp-t">Destruction &amp; Decals</span><span class="rp-n">6</span><a class="rp-anchor" href="#s-destruction-decals" aria-label="Link to Destruction &amp; Decals">#</a></h2>
+      <ul>
+        <li>Bullet holes and scorch marks by material, lasting the whole round and reacting to the weather.</li>
+        <li>Walls break down under sustained fire. See-through windows crack hit by hit and shatter into falling shards, while solid painted windows take bullet marks.</li>
+        <li>Crates and panels come apart, and explosions leave rubble behind.</li>
+        <li>Weathered maps with grime, stains and wear.</li>
+        <li>Your weapon gathers soot as you fire, and your muzzle flash lights your gun and hands.</li>
+        <li>Casings tumble, ricochet and stay where they land.</li>
+      </ul>
+    </section>
+    <section class="rp-sec" id="s-gpu-physics">
+      <h2><svg class="rp-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></svg><span class="rp-t">GPU Physics</span><span class="rp-n">4</span><a class="rp-anchor" href="#s-gpu-physics" aria-label="Link to GPU Physics">#</a></h2>
+      <ul>
+        <li>Hundreds of thousands of GPU-simulated particles that collide with the world.</li>
+        <li>Explosions throw earth, brick and debris that rolls and settles.</li>
+        <li>Heavy rain and snow storms, embers drifting from fires and leaves carried by the wind.</li>
+        <li>Tarps, awnings and flags that move in the wind.</li>
+      </ul>
+    </section>
+    <section class="rp-sec" id="s-smoke-suppression-wear">
+      <h2><svg class="rp-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M5.6 18.4l2.8-2.8M15.6 8.4l2.8-2.8"/></svg><span class="rp-t">Smoke, Suppression &amp; Wear</span><span class="rp-n">3</span><a class="rp-anchor" href="#s-smoke-suppression-wear" aria-label="Link to Smoke, Suppression &amp; Wear">#</a></h2>
+      <ul>
+        <li>Volumetric M83 smoke, identical for every player.</li>
+        <li>Suppression and blast shock effects.</li>
+        <li>Uniforms that show the fight.</li>
+      </ul>
+    </section>
+    <section class="rp-sec" id="s-ray-traced-audio">
+      <h2><svg class="rp-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10v4h4l5 4V6L8 10H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg><span class="rp-t">Ray Traced Audio</span><span class="rp-n">3</span><a class="rp-anchor" href="#s-ray-traced-audio" aria-label="Link to Ray Traced Audio">#</a></h2>
+      <ul>
+        <li>Sound is traced through the real geometry of the map: it carries through walls and glass and bends around corners.</li>
+        <li>Echoes and reverb are traced from the room around you. Doors and destruction change how a space sounds.</li>
+        <li>New Ray traced audio setting (Off to Ultra).</li>
+      </ul>
+    </section>
+    <section class="rp-sec" id="s-graphics-settings-performance">
+      <h2><svg class="rp-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 16a8 8 0 1 1 16 0"/><path d="M12 16l4.5-5"/><circle cx="12" cy="16" r="1.4"/></svg><span class="rp-t">Graphics Settings &amp; Performance</span><span class="rp-n">6</span><a class="rp-anchor" href="#s-graphics-settings-performance" aria-label="Link to Graphics Settings &amp; Performance">#</a></h2>
+      <ul>
+        <li>A completely rebuilt Graphics page with Low to Ultra presets and live cost meters.</li>
+        <li>Auto-detect picks the best settings for your hardware and your goal.</li>
+        <li>Live compare: tweak settings while the match runs behind the menu.</li>
+        <li>Built-in benchmark and a cinematic Showcase tour of the official maps.</li>
+        <li>Photo mode with a real camera lens, depth of field and a cinematic sky.</li>
+        <li>Faster loading and smoother frame times with shader prebuilding, plus variable rate shading on the lower presets.</li>
+      </ul>
+    </section>
+    <section class="rp-sec" id="s-fixes" data-cat="fixes">
+      <h2><svg class="rp-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 6.5a4 4 0 0 0-5.2 5.2L4 17l3 3 5.3-5.3a4 4 0 0 0 5.2-5.2l-2.6 2.6-2.4-.6-.6-2.4z"/></svg><span class="rp-t">Fixes</span><span class="rp-n">13</span><a class="rp-anchor" href="#s-fixes" aria-label="Link to Fixes">#</a></h2>
+      <ul>
+        <li>Boot Camp and benchmark settings no longer carry over into later games.</li>
+        <li>Fixed a rare issue on the kill card.</li>
+        <li>Free camera paths and photo mode are now limited to replays, spectating and private sessions.</li>
+        <li>Many visual refinements from pre-release testing: steadier tree bark and grass, cleaner edges in shade, accurate sunlight brightness on the relit maps and a true blue hour sky.</li>
+        <li>Your Texture filtering setting now stays applied after changing video settings.</li>
+        <li>Fences and other cut-out textures no longer shimmer at a distance.</li>
+        <li>Moonlit grass and foliage now take on natural night colour, while lamp-lit surfaces keep their warmth.</li>
+        <li>The night sky on the High and Medium presets is no longer too bright.</li>
+        <li>Removed hanging canvas sheets that looked out of place on Northport, Snow, Stadtrand and Delta.</li>
+        <li>Tarps and awnings now show their natural canvas colour instead of a pink tint.</li>
+        <li>Fixed some lamps and emergency lights staying dark at night on Railhouse, Snow, Delta and Stadtrand.</li>
+        <li>Fixed players and objects that could stop drawing during long firefights with many spent casings on the ground.</li>
+        <li>Debris chips, sparks and blast embers are now realistically small and no longer hang in the air above the rooftops.</li>
+      </ul>
+    </section>
+    <section class="rp-sec" id="s-known-issues" data-cat="known">
+      <h2><svg class="rp-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2 20h20L12 3z"/><path d="M12 10v4M12 17.2v.1"/></svg><span class="rp-t">Known issues</span><span class="rp-n">5</span><a class="rp-anchor" href="#s-known-issues" aria-label="Link to Known issues">#</a></h2>
+      <h3>Already fixed for the next update</h3>
+      <ul>
+        <li>With OpenGL, sparks from bullet impacts look thicker than with DirectX 12.</li>
+        <li>With DirectX 12 and GPU physics on, sparks from bullet impacts don't leave their short streaks of light.</li>
+        <li>On Snow, the chain-link fence wires look paler than the rest of the fence in the distance.</li>
+      </ul>
+      <h3>Being worked on</h3>
+      <ul>
+        <li>Some tree trunks on Stadtrand can flicker slightly while you move.</li>
+        <li>The M4 can show its iron sights instead of the red dot sight after you respawn.</li>
+      </ul>
+    </section>
+    <section class="rp-get" aria-labelledby="rp-get-h">
+      <div class="rp-get-txt"><h2 id="rp-get-h">Download and verify</h2><p>Older versions stay on GitHub for testing and server hosts. To play online, use the latest version.</p></div>
+      <div class="rp-get-act"><a class="btn btn-play" href="https://github.com/Annoximeme/TrueCombat-Platinum/releases/tag/v0.41.0-sandbox46">Download v0.41.0</a></div>
+      <div class="rel-scan"><a class="btn btn-ghost" href="https://www.virustotal.com/gui/file/49b466e182b362421bd0f355ba145b2c4c8b3b69d97ed717c69c7956b63277f8" target="_blank" rel="noopener">VirusTotal report ↗</a><div class="sha-row" data-scan="v0.41.0-sandbox46"><span class="sha-label">SHA-256 checksum</span><code class="sha">49b466e182b362421bd0f355ba145b2c4c8b3b69d97ed717c69c7956b63277f8</code><button type="button" class="btn btn-ghost sha-copy" data-copy="49b466e182b362421bd0f355ba145b2c4c8b3b69d97ed717c69c7956b63277f8">Copy</button></div></div>
+    </section>
     <aside class="post-sign rel-sign" aria-label="Team Terminus">
       <img src="img/team-terminus-horizontal.webp" alt="Team Terminus" width="900" height="257" loading="lazy">
       <div><span class="eyebrow">Released by Team Terminus</span><p>Built, tested and shipped by the studio behind TrueCombat: Platinum. Found a problem? Tell us on Discord.</p><a href="studio">Meet the team</a></div>
     </aside>
-    <nav class="rel-pager" aria-label="Other releases"><a class="rel-prev" href="release-0-40-0"><span>Previous release</span><b>v0.40.0</b></a><a class="rel-next" href="release-0-41-1"><span>Next release</span><b>v0.41.1</b></a></nav>
+    <nav class="rp-pager" aria-label="Other releases"><a class="rp-pg rp-prev" href="release-0-40-0" data-type="major"><img src="img/devlog/ground-up-teaser-clean-640.webp" alt="" width="640" height="360" loading="lazy" decoding="async"><span class="rp-pg-txt"><span class="rp-pg-k">Previous release</span><b>v0.40.0</b><span class="rp-pg-m"><span class="kind">Major update</span><time datetime="2026-11-26">26 Nov 2026</time></span><span class="rp-pg-s">Our biggest update yet. A new map, a rebuilt interface, a new generation of lighting and effects, remastered…</span></span></a><a class="rp-pg rp-next" href="release-0-41-1" data-type="patch"><img src="img/hero-village-rooftop-640.webp" alt="" width="640" height="360" loading="lazy" decoding="async"><span class="rp-pg-txt"><span class="rp-pg-k">Next release</span><b>v0.41.1</b><span class="rp-pg-m"><span class="kind">Patch</span><time datetime="2026-12-05">5 Dec 2026</time></span><span class="rp-pg-s">A hotfix for 0.41.0 with better Ultra performance on big screens, smoother player animation, fixes for ray…</span></span></a></nav>
+    </div>
   </div>
 </section>
 </main>
@@ -298,6 +387,6 @@
 </footer>
 <!--/footer-->
 
-<script src="js/site.js?v=7c5a76d7df"></script>
+<script src="js/site.js?v=6a2a8fc89e"></script>
 </body>
 </html>

@@ -19,6 +19,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://truecombat.eu/img/og-news.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"TrueCombat: Platinum 0.28.0","description":"It brings the restyled launcher with a built-in update bar, optional DLSS/DLAA, steadier startup and a new connection version.","image":"https://truecombat.eu/img/og-news.jpg","mainEntityOfPage":"https://truecombat.eu/release-0-28-0","inLanguage":"en","author":{"@type":"Organization","name":"Team Terminus","url":"https://truecombat.eu/studio"},"publisher":{"@type":"Organization","name":"Team Terminus","logo":{"@type":"ImageObject","url":"https://truecombat.eu/img/team-terminus.webp"}},"datePublished":"2026-11-05"}</script>
 <!--alt-->
 <link rel="preload" href="fonts/ibm-plex-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/saira-condensed-700-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -33,7 +34,7 @@
 <link rel="alternate" type="application/atom+xml" title="Patch notes (RSS)" href="https://github.com/Annoximeme/TrueCombat-Platinum/releases.atom">
 <!--/alt-->
 <link rel="icon" type="image/png" href="img/favicon.png">
-<link rel="stylesheet" href="style.css?v=65b0395341">
+<link rel="stylesheet" href="style.css?v=665845922b">
 </head>
 <body>
 <!--nav-->
@@ -74,59 +75,80 @@
 <!--/nav-->
 
 <main id="top">
-<section class="page-head rel-head">
-  <div class="head-art" style="--art: url(img/hero-village-contact.webp); --art-s: url(img/hero-village-contact-640.webp)" aria-hidden="true"></div>
-  <div class="wrap">
-    <a class="pf-back" href="news">← Patch notes</a>
-    <span class="eyebrow">Release · 5 Nov 2026</span>
-    <h1>TrueCombat: Platinum 0.28.0</h1>
+<section class="rp-hero" data-type="major">
+  <img class="rp-art" src="img/hero-village-contact-640.webp" srcset="img/hero-village-contact-640.webp 640w, img/hero-village-contact.webp 1280w" sizes="100vw" width="1280" height="720" alt="" fetchpriority="high" decoding="async">
+  <div class="wrap rp-hero-in">
+    <a class="back" href="news">Patch notes</a>
+    <p class="rp-tags"><span class="kind">Major update</span><time datetime="2026-11-05">5 Nov 2026</time><span class="rp-no">Patch notes #49</span></p>
+    <h1><span class="rp-game">TrueCombat: Platinum</span> <span class="rp-num">0.28.0</span></h1>
     <p class="lede">It brings the restyled launcher with a built-in update bar, optional DLSS/DLAA, steadier startup and a new connection version.</p>
-    <p class="rel-facts"><span>13 changes</span><span>4 areas</span><span>#49 · 0.28.0-sandbox19 · 5 Nov 2026</span></p>
-    <div class="hero-cta"><a class="btn btn-ghost" href="https://github.com/Annoximeme/TrueCombat-Platinum/releases/tag/v0.28.0-sandbox19">Download this version</a><a class="btn btn-ghost" href="news#v0.28.0">All patch notes</a></div>
-    
+    <div class="hero-cta"><a class="btn btn-play" href="https://github.com/Annoximeme/TrueCombat-Platinum/releases/tag/v0.28.0-sandbox19">Download v0.28.0 on GitHub</a><a class="btn btn-ghost" href="news#v0.28.0">All patch notes</a></div>
   </div>
 </section>
 
-<section class="band rel-glance">
-  <div class="wrap">
-    <h2 class="eyebrow">At a glance</h2>
-    <ul class="rel-cards">
-      <li><a href="#s-launcher"><b>Launcher</b><span>6 changes</span><p>New title bar that blends into the artwork, with the game emblem, your version and window buttons that match the rest of the</p></a></li>
-      <li><a href="#s-graphics"><b>Graphics</b><span>2 changes</span><p>Added optional NVIDIA DLSS and DLAA for RTX graphics cards. It is off by default. Enter r_dx12Dlss 1 in the console for DLAA, or 2 to 5 for the DLSS…</p></a></li>
-      <li><a href="#s-multiplayer"><b>Multiplayer</b><span>2 changes</span><p>New connection version. Version 0.28.0 cannot join 0.27.0 or older servers, and older versions cannot join 0.28.0</p></a></li>
-      <li><a href="#s-known-issues"><b>Known issues</b><span>3 changes</span><p>Still unfinished: recoil, spread, penetration, leaning, ladders, swimming, aiming down sights and the original round</p></a></li>
-    </ul>
-  </div>
+<section class="rp-stats-band" aria-label="This release in numbers">
+  <div class="wrap"><dl class="rp-stats"><div><dt>changes</dt><dd>10</dd></div><div><dt>areas</dt><dd>3</dd></div><div class="is-known"><dt>known issues</dt><dd>3</dd></div></dl></div>
 </section>
 
-<section class="band band-alt rel-notes">
-  <div class="wrap">
-    <section class="rel-sec" id="s-launcher"><h2>Launcher</h2><ul>
-      <li>New title bar that blends into the artwork, with the game emblem, your version and window buttons that match the rest of the launcher.</li>
-      <li>New update bar above the PLAY button. It shows your version, checks for new versions, downloads and verifies them, and installs them on restart. Your settings, profile and server data are kept. It checks the official TrueCombat: Platinum releases on GitHub each time the launcher opens.</li>
-      <li>Servers &amp; hosting, Advanced graphics and the graphics report now have proper headers and grouped panels.</li>
-      <li>Smoother corners, soft shadows, icons on the section headings and clearer drop-down lists.</li>
-      <li>Text stays sharp when the launcher window is resized.</li>
-      <li>The Advanced graphics window no longer cuts off its notes and buttons.</li>
-    </ul></section>
-    <section class="rel-sec" id="s-graphics"><h2>Graphics</h2><ul>
-      <li>Added optional NVIDIA DLSS and DLAA for RTX graphics cards. It is off by default. Enter r_dx12Dlss 1 in the console for DLAA, or 2 to 5 for the DLSS quality levels, then vid_restart.</li>
-      <li>The game now recovers more gracefully when a graphics renderer fails to start.</li>
-    </ul></section>
-    <section class="rel-sec" id="s-multiplayer"><h2>Multiplayer</h2><ul>
-      <li>New connection version. Version 0.28.0 cannot join 0.27.0 or older servers, and older versions cannot join 0.28.0 servers.</li>
-      <li>A clear message now explains when your game and the server do not match.</li>
-    </ul></section>
-    <section class="rel-sec" id="s-known-issues" data-cat="known"><h2>Known issues</h2><ul>
-      <li>Still unfinished: recoil, spread, penetration, leaning, ladders, swimming, aiming down sights and the original round rules.</li>
-      <li>Tested on one PC over local connections. Separate PCs and the internet are not verified yet.</li>
-      <li>Use the separate RC8 download for complete TC:E matches.</li>
-    </ul></section>
+<section class="band rp-body">
+  <div class="wrap rp-layout">
+    <aside class="rp-rail">
+      <nav class="rp-toc" aria-label="In this release">
+        <p class="rp-toc-h">In this release</p>
+        <ol>
+          <li><a href="#s-launcher"><svg class="rp-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5"/><path d="M4 17v3h16v-3"/></svg><span>Launcher</span><b>6</b></a></li>
+          <li><a href="#s-graphics"><svg class="rp-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></svg><span>Graphics</span><b>2</b></a></li>
+          <li><a href="#s-multiplayer"><svg class="rp-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="6" rx="1"/><rect x="4" y="14" width="16" height="6" rx="1"/><path d="M8 7h.01M8 17h.01"/></svg><span>Multiplayer</span><b>2</b></a></li>
+          <li><a href="#s-known-issues" data-cat="known"><svg class="rp-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2 20h20L12 3z"/><path d="M12 10v4M12 17.2v.1"/></svg><span>Known issues</span><b>3</b></a></li>
+        </ol>
+      </nav>
+      <button type="button" class="btn btn-ghost rp-share" data-share hidden>Copy link to this release</button>
+    </aside>
+    <div class="rp-main">
+    <section class="rp-sec" id="s-launcher">
+      <h2><svg class="rp-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5"/><path d="M4 17v3h16v-3"/></svg><span class="rp-t">Launcher</span><span class="rp-n">6</span><a class="rp-anchor" href="#s-launcher" aria-label="Link to Launcher">#</a></h2>
+      <ul>
+        <li>New title bar that blends into the artwork, with the game emblem, your version and window buttons that match the rest of the launcher.</li>
+        <li>New update bar above the PLAY button. It shows your version, checks for new versions, downloads and verifies them, and installs them on restart. Your settings, profile and server data are kept. It checks the official TrueCombat: Platinum releases on GitHub each time the launcher opens.</li>
+        <li>Servers &amp; hosting, Advanced graphics and the graphics report now have proper headers and grouped panels.</li>
+        <li>Smoother corners, soft shadows, icons on the section headings and clearer drop-down lists.</li>
+        <li>Text stays sharp when the launcher window is resized.</li>
+        <li>The Advanced graphics window no longer cuts off its notes and buttons.</li>
+      </ul>
+    </section>
+    <section class="rp-sec" id="s-graphics">
+      <h2><svg class="rp-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></svg><span class="rp-t">Graphics</span><span class="rp-n">2</span><a class="rp-anchor" href="#s-graphics" aria-label="Link to Graphics">#</a></h2>
+      <ul>
+        <li>Added optional NVIDIA DLSS and DLAA for RTX graphics cards. It is off by default. Enter r_dx12Dlss 1 in the console for DLAA, or 2 to 5 for the DLSS quality levels, then vid_restart.</li>
+        <li>The game now recovers more gracefully when a graphics renderer fails to start.</li>
+      </ul>
+    </section>
+    <section class="rp-sec" id="s-multiplayer">
+      <h2><svg class="rp-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="6" rx="1"/><rect x="4" y="14" width="16" height="6" rx="1"/><path d="M8 7h.01M8 17h.01"/></svg><span class="rp-t">Multiplayer</span><span class="rp-n">2</span><a class="rp-anchor" href="#s-multiplayer" aria-label="Link to Multiplayer">#</a></h2>
+      <ul>
+        <li>New connection version. Version 0.28.0 cannot join 0.27.0 or older servers, and older versions cannot join 0.28.0 servers.</li>
+        <li>A clear message now explains when your game and the server do not match.</li>
+      </ul>
+    </section>
+    <section class="rp-sec" id="s-known-issues" data-cat="known">
+      <h2><svg class="rp-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2 20h20L12 3z"/><path d="M12 10v4M12 17.2v.1"/></svg><span class="rp-t">Known issues</span><span class="rp-n">3</span><a class="rp-anchor" href="#s-known-issues" aria-label="Link to Known issues">#</a></h2>
+      <ul>
+        <li>Still unfinished: recoil, spread, penetration, leaning, ladders, swimming, aiming down sights and the original round rules.</li>
+        <li>Tested on one PC over local connections. Separate PCs and the internet are not verified yet.</li>
+        <li>Use the separate RC8 download for complete TC:E matches.</li>
+      </ul>
+    </section>
+    <section class="rp-get" aria-labelledby="rp-get-h">
+      <div class="rp-get-txt"><h2 id="rp-get-h">Download and verify</h2><p>Older versions stay on GitHub for testing and server hosts. To play online, use the latest version.</p></div>
+      <div class="rp-get-act"><a class="btn btn-play" href="https://github.com/Annoximeme/TrueCombat-Platinum/releases/tag/v0.28.0-sandbox19">Download v0.28.0</a></div>
+      
+    </section>
     <aside class="post-sign rel-sign" aria-label="Team Terminus">
       <img src="img/team-terminus-horizontal.webp" alt="Team Terminus" width="900" height="257" loading="lazy">
       <div><span class="eyebrow">Released by Team Terminus</span><p>Built, tested and shipped by the studio behind TrueCombat: Platinum. Found a problem? Tell us on Discord.</p><a href="studio">Meet the team</a></div>
     </aside>
-    <nav class="rel-pager" aria-label="Other releases"><a class="rel-next" href="release-0-29-0"><span>Next release</span><b>v0.29.0</b></a></nav>
+    <nav class="rp-pager" aria-label="Other releases"><a class="rp-pg rp-next" href="release-0-29-0" data-type="major"><img src="img/map-northport-640.webp" alt="" width="640" height="360" loading="lazy" decoding="async"><span class="rp-pg-txt"><span class="rp-pg-k">Next release</span><b>v0.29.0</b><span class="rp-pg-m"><span class="kind">Major update</span><time datetime="2026-11-05">5 Nov 2026</time></span><span class="rp-pg-s">The launcher becomes a full hub with a living map header, a server list and in-launcher news, and movement…</span></span></a></nav>
+    </div>
   </div>
 </section>
 </main>
@@ -163,6 +185,6 @@
 </footer>
 <!--/footer-->
 
-<script src="js/site.js?v=7c5a76d7df"></script>
+<script src="js/site.js?v=6a2a8fc89e"></script>
 </body>
 </html>

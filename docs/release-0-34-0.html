@@ -14,11 +14,12 @@
 <meta property="og:locale" content="en_GB">
 <meta property="og:title" content="TrueCombat: Platinum v0.34.0 · Release notes">
 <meta property="og:description" content="A redesigned launcher, a Custom graphics preset, weapons that feel alive, the original voice commands, ultrawide support, Discord Rich Presence and a long list of quality-of-life features. Update through the launcher; the new launcher installs itself first.">
-<meta property="og:image" content="https://truecombat.eu/img/og-news.jpg">
+<meta property="og:image" content="https://truecombat.eu/img/og-devlog-linux-servers.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://truecombat.eu/img/og-news.jpg">
+<meta name="twitter:image" content="https://truecombat.eu/img/og-devlog-linux-servers.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"TrueCombat: Platinum 0.34.0","description":"A redesigned launcher, a Custom graphics preset, weapons that feel alive, the original voice commands, ultrawide support, Discord Rich Presence and a long list of quality-of-life features. Update through the launcher; the new launcher installs itself first.","image":"https://truecombat.eu/img/og-devlog-linux-servers.jpg","mainEntityOfPage":"https://truecombat.eu/release-0-34-0","inLanguage":"en","author":{"@type":"Organization","name":"Team Terminus","url":"https://truecombat.eu/studio"},"publisher":{"@type":"Organization","name":"Team Terminus","logo":{"@type":"ImageObject","url":"https://truecombat.eu/img/team-terminus.webp"}},"datePublished":"2026-11-09"}</script>
 <!--alt-->
 <link rel="preload" href="fonts/ibm-plex-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/saira-condensed-700-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -33,7 +34,7 @@
 <link rel="alternate" type="application/atom+xml" title="Patch notes (RSS)" href="https://github.com/Annoximeme/TrueCombat-Platinum/releases.atom">
 <!--/alt-->
 <link rel="icon" type="image/png" href="img/favicon.png">
-<link rel="stylesheet" href="style.css?v=65b0395341">
+<link rel="stylesheet" href="style.css?v=665845922b">
 </head>
 <body>
 <!--nav-->
@@ -74,84 +75,119 @@
 <!--/nav-->
 
 <main id="top">
-<section class="page-head rel-head">
-  <div class="head-art" style="--art: url(img/hero-northport-gashouse.webp); --art-s: url(img/hero-northport-gashouse-640.webp)" aria-hidden="true"></div>
-  <div class="wrap">
-    <a class="pf-back" href="news">← Patch notes</a>
-    <span class="eyebrow">Release · 9 Nov 2026</span>
-    <h1>TrueCombat: Platinum 0.34.0</h1>
+<section class="rp-hero" data-type="major">
+  <img class="rp-art" src="img/hero-northport-gashouse-640.webp" srcset="img/hero-northport-gashouse-640.webp 640w, img/hero-northport-gashouse.webp 1280w" sizes="100vw" width="1280" height="720" alt="" fetchpriority="high" decoding="async">
+  <div class="wrap rp-hero-in">
+    <a class="back" href="news">Patch notes</a>
+    <p class="rp-tags"><span class="kind">Major update</span><time datetime="2026-11-09">9 Nov 2026</time><span class="rp-no">Patch notes #55</span></p>
+    <h1><span class="rp-game">TrueCombat: Platinum</span> <span class="rp-num">0.34.0</span></h1>
     <p class="lede">A redesigned launcher, a Custom graphics preset, weapons that feel alive, the original voice commands, ultrawide support, Discord Rich Presence and a long list of quality-of-life features. Update through the launcher; the new launcher installs itself first.</p>
-    <p class="rel-facts"><span>28 changes</span><span>8 areas</span><span>#55 · 0.34.0-sandbox25 · 9 Nov 2026</span></p>
-    <div class="hero-cta"><a class="btn btn-ghost" href="https://github.com/Annoximeme/TrueCombat-Platinum/releases/tag/v0.34.0-sandbox25">Download this version</a><a class="btn btn-ghost" href="devlog-linux-servers">Read the devlog</a><a class="btn btn-ghost" href="news#v0.34.0">All patch notes</a></div>
-    <div class="rel-scan"><a class="btn btn-ghost" href="https://www.virustotal.com/gui/file/1de6be5c36a123a35d8fb8012db654d1f4d7846b359d918d515b74d53a852e06" target="_blank" rel="noopener">VirusTotal report ↗</a><div class="sha-row" data-scan="v0.34.0-sandbox25"><span class="sha-label">SHA-256 checksum</span><code class="sha">1de6be5c36a123a35d8fb8012db654d1f4d7846b359d918d515b74d53a852e06</code><button type="button" class="btn btn-ghost sha-copy" data-copy="1de6be5c36a123a35d8fb8012db654d1f4d7846b359d918d515b74d53a852e06">Copy</button></div></div>
+    <div class="hero-cta"><a class="btn btn-play" href="https://github.com/Annoximeme/TrueCombat-Platinum/releases/tag/v0.34.0-sandbox25">Download v0.34.0 on GitHub</a><a class="btn btn-ghost" href="devlog-linux-servers">Read the devlog</a></div>
   </div>
 </section>
 
-<section class="band rel-glance">
-  <div class="wrap">
-    <h2 class="eyebrow">At a glance</h2>
-    <ul class="rel-cards">
-      <li><a href="#s-launcher-1-4-0"><b>Launcher 1.4.0</b><span>4 changes</span><p>A complete visual redesign in the TrueCombat.eu style, with a Launcher update</p></a></li>
-      <li><a href="#s-graphics"><b>Graphics</b><span>3 changes</span><p>New Custom graphics preset: pick Low, High, Ultra or Custom and turn every graphics option on or off, in the launcher and on the new in-game Graphics…</p></a></li>
-      <li><a href="#s-weapons-and-movement"><b>Weapons and movement</b><span>5 changes</span><p>Weapons and movement feel alive: view and weapon bob, sway and recoil kick, sprint, crawl and ladder weapon poses, smooth stance changes, ejected…</p></a></li>
-      <li><a href="#s-voice-commands"><b>Voice commands</b><span>1 change</span><p>The original TC:E voice commands return: vsay, vsay_team and vsay_buddy, with the original voices and text. Server hosts can limit them with…</p></a></li>
-      <li><a href="#s-quality-of-life"><b>Quality of life</b><span>6 changes</span><p>Killed-by card and damage direction</p></a></li>
-      <li><a href="#s-online-play"><b>Online play</b><span>6 changes</span><p>Discord Rich Presence: your Discord profile now shows the server, mode, map and live score, and friends can join your match straight from Discord.…</p></a></li>
-    </ul>
-  </div>
+<section class="rp-stats-band" aria-label="This release in numbers">
+  <div class="wrap"><dl class="rp-stats"><div><dt>changes</dt><dd>26</dd></div><div><dt>areas</dt><dd>7</dd></div><div class="is-known"><dt>known issues</dt><dd>2</dd></div></dl></div>
 </section>
 
-<section class="band band-alt rel-notes">
-  <div class="wrap">
-    <section class="rel-sec" id="s-launcher-1-4-0"><h2>Launcher 1.4.0</h2><ul>
-      <li>A complete visual redesign in the TrueCombat.eu style, with a Launcher update button.</li>
-      <li>Quick Play finds the best server for you, and the server browser gets filters.</li>
-      <li>Profile &amp; demos page with identity backup.</li>
-      <li>The Hosting dialog now fits smaller screens.</li>
-    </ul></section>
-    <section class="rel-sec" id="s-graphics"><h2>Graphics</h2><ul>
-      <li>New Custom graphics preset: pick Low, High, Ultra or Custom and turn every graphics option on or off, in the launcher and on the new in-game Graphics page.</li>
-      <li>Ultrawide support: 21:9 and 32:9 screens now get a wider field of view instead of a zoomed-in picture, and the HUD stays in a comfortable centred area (cg_hudAspect).</li>
-      <li>Fixed taking a screenshot on very high resolution screens, such as 5120x1440, disconnecting you from the game.</li>
-    </ul></section>
-    <section class="rel-sec" id="s-weapons-and-movement"><h2>Weapons and movement</h2><ul>
-      <li>Weapons and movement feel alive: view and weapon bob, sway and recoil kick, sprint, crawl and ladder weapon poses, smooth stance changes, ejected shell casings, gear worn on the back, heartbeat and scope breathing.</li>
-      <li>The original fall damage is back (server option g_fallDamage).</li>
-      <li>The original ledge climbing sounds.</li>
-      <li>Original camouflage on soldier models and first-person sleeves.</li>
-      <li>Bullet impact effects can be switched off (cg_impactEffects).</li>
-    </ul></section>
-    <section class="rel-sec" id="s-voice-commands"><h2>Voice commands</h2><ul>
-      <li>The original TC:E voice commands return: vsay, vsay_team and vsay_buddy, with the original voices and text. Server hosts can limit them with g_voiceChatsAllowed.</li>
-    </ul></section>
-    <section class="rel-sec" id="s-quality-of-life"><h2>Quality of life</h2><ul>
-      <li>Killed-by card and damage direction indicator.</li>
-      <li>Player votes, quick radio, mute and chat history.</li>
-      <li>Automatic demos, loadout presets and a separate scope sensitivity.</li>
-      <li>Optional hit feedback (always off on Ranked).</li>
-      <li>Accessibility options and practice tools (g_practice 1).</li>
-      <li>A modern new in-game font.</li>
-    </ul></section>
-    <section class="rel-sec" id="s-online-play"><h2>Online play</h2><ul>
-      <li>Discord Rich Presence: your Discord profile now shows the server, mode, map and live score, and friends can join your match straight from Discord. Turn it off with cl_discord 0, or hide match details with cl_discordPrivate 1.</li>
-      <li>Skill-based team balance from player ratings (g_balanceSkill), and spectators are no longer pulled into teams.</li>
-      <li>Away-from-keyboard players are moved to spectators after two minutes (g_afkTime), never in competitive matches.</li>
-      <li>/report a player from the console; reports reach the staff.</li>
-      <li>Server-side demo recording (sv_autoDemo) and a faster bot start on every map.</li>
-      <li>Bomb servers now report the correct mode name.</li>
-    </ul></section>
-    <section class="rel-sec" id="s-servers"><h2>Servers</h2><ul>
-      <li>Server hosts: a native Linux dedicated server kit is now built for every release and attached to it on GitHub shortly after publication.</li>
-    </ul></section>
-    <section class="rel-sec" id="s-known-issues" data-cat="known"><h2>Known issues</h2><ul>
-      <li>Easy Anti-Cheat is built and nearly through testing. It ships in the next update.</li>
-      <li>Coming next: shadows from muzzle flashes and explosions, and a Discord pickup queue.</li>
-    </ul></section>
+<section class="band rp-body">
+  <div class="wrap rp-layout">
+    <aside class="rp-rail">
+      <nav class="rp-toc" aria-label="In this release">
+        <p class="rp-toc-h">In this release</p>
+        <ol>
+          <li><a href="#s-launcher-1-4-0"><svg class="rp-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5"/><path d="M4 17v3h16v-3"/></svg><span>Launcher 1.4.0</span><b>4</b></a></li>
+          <li><a href="#s-graphics"><svg class="rp-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></svg><span>Graphics</span><b>3</b></a></li>
+          <li><a href="#s-weapons-and-movement"><svg class="rp-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="7"/><path d="M12 2v5M12 17v5M2 12h5M17 12h5"/></svg><span>Weapons and movement</span><b>5</b></a></li>
+          <li><a href="#s-voice-commands"><svg class="rp-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10v4h4l5 4V6L8 10H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg><span>Voice commands</span><b>1</b></a></li>
+          <li><a href="#s-quality-of-life"><svg class="rp-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg><span>Quality of life</span><b>6</b></a></li>
+          <li><a href="#s-online-play"><svg class="rp-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="6" rx="1"/><rect x="4" y="14" width="16" height="6" rx="1"/><path d="M8 7h.01M8 17h.01"/></svg><span>Online play</span><b>6</b></a></li>
+          <li><a href="#s-servers"><svg class="rp-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="6" rx="1"/><rect x="4" y="14" width="16" height="6" rx="1"/><path d="M8 7h.01M8 17h.01"/></svg><span>Servers</span><b>1</b></a></li>
+          <li><a href="#s-known-issues" data-cat="known"><svg class="rp-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2 20h20L12 3z"/><path d="M12 10v4M12 17.2v.1"/></svg><span>Known issues</span><b>2</b></a></li>
+        </ol>
+      </nav>
+      <button type="button" class="btn btn-ghost rp-share" data-share hidden>Copy link to this release</button>
+    </aside>
+    <div class="rp-main">
+    <section class="rp-sec" id="s-launcher-1-4-0">
+      <h2><svg class="rp-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5"/><path d="M4 17v3h16v-3"/></svg><span class="rp-t">Launcher 1.4.0</span><span class="rp-n">4</span><a class="rp-anchor" href="#s-launcher-1-4-0" aria-label="Link to Launcher 1.4.0">#</a></h2>
+      <ul>
+        <li>A complete visual redesign in the TrueCombat.eu style, with a Launcher update button.</li>
+        <li>Quick Play finds the best server for you, and the server browser gets filters.</li>
+        <li>Profile &amp; demos page with identity backup.</li>
+        <li>The Hosting dialog now fits smaller screens.</li>
+      </ul>
+    </section>
+    <section class="rp-sec" id="s-graphics">
+      <h2><svg class="rp-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></svg><span class="rp-t">Graphics</span><span class="rp-n">3</span><a class="rp-anchor" href="#s-graphics" aria-label="Link to Graphics">#</a></h2>
+      <ul>
+        <li>New Custom graphics preset: pick Low, High, Ultra or Custom and turn every graphics option on or off, in the launcher and on the new in-game Graphics page.</li>
+        <li>Ultrawide support: 21:9 and 32:9 screens now get a wider field of view instead of a zoomed-in picture, and the HUD stays in a comfortable centred area (cg_hudAspect).</li>
+        <li>Fixed taking a screenshot on very high resolution screens, such as 5120x1440, disconnecting you from the game.</li>
+      </ul>
+    </section>
+    <section class="rp-sec" id="s-weapons-and-movement">
+      <h2><svg class="rp-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="7"/><path d="M12 2v5M12 17v5M2 12h5M17 12h5"/></svg><span class="rp-t">Weapons and movement</span><span class="rp-n">5</span><a class="rp-anchor" href="#s-weapons-and-movement" aria-label="Link to Weapons and movement">#</a></h2>
+      <ul>
+        <li>Weapons and movement feel alive: view and weapon bob, sway and recoil kick, sprint, crawl and ladder weapon poses, smooth stance changes, ejected shell casings, gear worn on the back, heartbeat and scope breathing.</li>
+        <li>The original fall damage is back (server option g_fallDamage).</li>
+        <li>The original ledge climbing sounds.</li>
+        <li>Original camouflage on soldier models and first-person sleeves.</li>
+        <li>Bullet impact effects can be switched off (cg_impactEffects).</li>
+      </ul>
+    </section>
+    <section class="rp-sec" id="s-voice-commands">
+      <h2><svg class="rp-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10v4h4l5 4V6L8 10H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg><span class="rp-t">Voice commands</span><span class="rp-n">1</span><a class="rp-anchor" href="#s-voice-commands" aria-label="Link to Voice commands">#</a></h2>
+      <ul>
+        <li>The original TC:E voice commands return: vsay, vsay_team and vsay_buddy, with the original voices and text. Server hosts can limit them with g_voiceChatsAllowed.</li>
+      </ul>
+    </section>
+    <section class="rp-sec" id="s-quality-of-life">
+      <h2><svg class="rp-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg><span class="rp-t">Quality of life</span><span class="rp-n">6</span><a class="rp-anchor" href="#s-quality-of-life" aria-label="Link to Quality of life">#</a></h2>
+      <ul>
+        <li>Killed-by card and damage direction indicator.</li>
+        <li>Player votes, quick radio, mute and chat history.</li>
+        <li>Automatic demos, loadout presets and a separate scope sensitivity.</li>
+        <li>Optional hit feedback (always off on Ranked).</li>
+        <li>Accessibility options and practice tools (g_practice 1).</li>
+        <li>A modern new in-game font.</li>
+      </ul>
+    </section>
+    <section class="rp-sec" id="s-online-play">
+      <h2><svg class="rp-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="6" rx="1"/><rect x="4" y="14" width="16" height="6" rx="1"/><path d="M8 7h.01M8 17h.01"/></svg><span class="rp-t">Online play</span><span class="rp-n">6</span><a class="rp-anchor" href="#s-online-play" aria-label="Link to Online play">#</a></h2>
+      <ul>
+        <li>Discord Rich Presence: your Discord profile now shows the server, mode, map and live score, and friends can join your match straight from Discord. Turn it off with cl_discord 0, or hide match details with cl_discordPrivate 1.</li>
+        <li>Skill-based team balance from player ratings (g_balanceSkill), and spectators are no longer pulled into teams.</li>
+        <li>Away-from-keyboard players are moved to spectators after two minutes (g_afkTime), never in competitive matches.</li>
+        <li>/report a player from the console; reports reach the staff.</li>
+        <li>Server-side demo recording (sv_autoDemo) and a faster bot start on every map.</li>
+        <li>Bomb servers now report the correct mode name.</li>
+      </ul>
+    </section>
+    <section class="rp-sec" id="s-servers">
+      <h2><svg class="rp-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="6" rx="1"/><rect x="4" y="14" width="16" height="6" rx="1"/><path d="M8 7h.01M8 17h.01"/></svg><span class="rp-t">Servers</span><span class="rp-n">1</span><a class="rp-anchor" href="#s-servers" aria-label="Link to Servers">#</a></h2>
+      <ul>
+        <li>Server hosts: a native Linux dedicated server kit is now built for every release and attached to it on GitHub shortly after publication.</li>
+      </ul>
+    </section>
+    <section class="rp-sec" id="s-known-issues" data-cat="known">
+      <h2><svg class="rp-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2 20h20L12 3z"/><path d="M12 10v4M12 17.2v.1"/></svg><span class="rp-t">Known issues</span><span class="rp-n">2</span><a class="rp-anchor" href="#s-known-issues" aria-label="Link to Known issues">#</a></h2>
+      <ul>
+        <li>Easy Anti-Cheat is built and nearly through testing. It ships in the next update.</li>
+        <li>Coming next: shadows from muzzle flashes and explosions, and a Discord pickup queue.</li>
+      </ul>
+    </section>
+    <section class="rp-get" aria-labelledby="rp-get-h">
+      <div class="rp-get-txt"><h2 id="rp-get-h">Download and verify</h2><p>Older versions stay on GitHub for testing and server hosts. To play online, use the latest version.</p></div>
+      <div class="rp-get-act"><a class="btn btn-play" href="https://github.com/Annoximeme/TrueCombat-Platinum/releases/tag/v0.34.0-sandbox25">Download v0.34.0</a></div>
+      <div class="rel-scan"><a class="btn btn-ghost" href="https://www.virustotal.com/gui/file/1de6be5c36a123a35d8fb8012db654d1f4d7846b359d918d515b74d53a852e06" target="_blank" rel="noopener">VirusTotal report ↗</a><div class="sha-row" data-scan="v0.34.0-sandbox25"><span class="sha-label">SHA-256 checksum</span><code class="sha">1de6be5c36a123a35d8fb8012db654d1f4d7846b359d918d515b74d53a852e06</code><button type="button" class="btn btn-ghost sha-copy" data-copy="1de6be5c36a123a35d8fb8012db654d1f4d7846b359d918d515b74d53a852e06">Copy</button></div></div>
+    </section>
     <aside class="post-sign rel-sign" aria-label="Team Terminus">
       <img src="img/team-terminus-horizontal.webp" alt="Team Terminus" width="900" height="257" loading="lazy">
       <div><span class="eyebrow">Released by Team Terminus</span><p>Built, tested and shipped by the studio behind TrueCombat: Platinum. Found a problem? Tell us on Discord.</p><a href="studio">Meet the team</a></div>
     </aside>
-    <nav class="rel-pager" aria-label="Other releases"><a class="rel-prev" href="release-0-33-0"><span>Previous release</span><b>v0.33.0</b></a><a class="rel-next" href="release-0-34-1"><span>Next release</span><b>v0.34.1</b></a></nav>
+    <nav class="rp-pager" aria-label="Other releases"><a class="rp-pg rp-prev" href="release-0-33-0" data-type="major"><img src="img/devlog/ultra-railhouse-ultra-640.webp" alt="" width="640" height="360" loading="lazy" decoding="async"><span class="rp-pg-txt"><span class="rp-pg-k">Previous release</span><b>v0.33.0</b><span class="rp-pg-m"><span class="kind">Major update</span><time datetime="2026-11-08">8 Nov 2026</time></span><span class="rp-pg-s">Our biggest visual update yet. The new Ultra preset brings modern lighting, real surface materials and…</span></span></a><a class="rp-pg rp-next" href="release-0-34-1" data-type="patch"><img src="img/hero-snow-warehouse-640.webp" alt="" width="640" height="360" loading="lazy" decoding="async"><span class="rp-pg-txt"><span class="rp-pg-k">Next release</span><b>v0.34.1</b><span class="rp-pg-m"><span class="kind">Patch</span><time datetime="2026-11-09">9 Nov 2026</time></span><span class="rp-pg-s">Instant replay clips, a per-life damage report, fairer teams in long matches and a fix for offline bot…</span></span></a></nav>
+    </div>
   </div>
 </section>
 </main>
@@ -188,6 +224,6 @@
 </footer>
 <!--/footer-->
 
-<script src="js/site.js?v=7c5a76d7df"></script>
+<script src="js/site.js?v=6a2a8fc89e"></script>
 </body>
 </html>

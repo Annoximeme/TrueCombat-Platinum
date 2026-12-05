@@ -14,11 +14,12 @@
 <meta property="og:locale" content="en_GB">
 <meta property="og:title" content="TrueCombat: Platinum v0.37.1 · Release notes">
 <meta property="og:description" content="A big follow-up to 0.37.0. A HUD you can size and tune to your liking, a cleaner ammo and health readout, tighter shotgun and sprint handling, smoother map loads, and a long list of fixes from your reports.">
-<meta property="og:image" content="https://truecombat.eu/img/og-news.jpg">
+<meta property="og:image" content="https://truecombat.eu/img/og-devlog-inside-0371.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://truecombat.eu/img/og-news.jpg">
+<meta name="twitter:image" content="https://truecombat.eu/img/og-devlog-inside-0371.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"TrueCombat: Platinum 0.37.1","description":"A big follow-up to 0.37.0. A HUD you can size and tune to your liking, a cleaner ammo and health readout, tighter shotgun and sprint handling, smoother map loads, and a long list of fixes from your reports.","image":"https://truecombat.eu/img/og-devlog-inside-0371.jpg","mainEntityOfPage":"https://truecombat.eu/release-0-37-1","inLanguage":"en","author":{"@type":"Organization","name":"Team Terminus","url":"https://truecombat.eu/studio"},"publisher":{"@type":"Organization","name":"Team Terminus","logo":{"@type":"ImageObject","url":"https://truecombat.eu/img/team-terminus.webp"}},"datePublished":"2026-11-15"}</script>
 <!--alt-->
 <link rel="preload" href="fonts/ibm-plex-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/saira-condensed-700-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -33,7 +34,7 @@
 <link rel="alternate" type="application/atom+xml" title="Patch notes (RSS)" href="https://github.com/Annoximeme/TrueCombat-Platinum/releases.atom">
 <!--/alt-->
 <link rel="icon" type="image/png" href="img/favicon.png">
-<link rel="stylesheet" href="style.css?v=65b0395341">
+<link rel="stylesheet" href="style.css?v=665845922b">
 </head>
 <body>
 <!--nav-->
@@ -74,105 +75,144 @@
 <!--/nav-->
 
 <main id="top">
-<section class="page-head rel-head">
-  <div class="head-art" style="--art: url(img/hero-snow-warehouse.webp); --art-s: url(img/hero-snow-warehouse-640.webp)" aria-hidden="true"></div>
-  <div class="wrap">
-    <a class="pf-back" href="news">← Patch notes</a>
-    <span class="eyebrow">Release · 15 Nov 2026</span>
-    <h1>TrueCombat: Platinum 0.37.1</h1>
+<section class="rp-hero" data-type="patch">
+  <img class="rp-art" src="img/hero-snow-warehouse-640.webp" srcset="img/hero-snow-warehouse-640.webp 640w, img/hero-snow-warehouse.webp 1280w" sizes="100vw" width="1280" height="720" alt="" fetchpriority="high" decoding="async">
+  <div class="wrap rp-hero-in">
+    <a class="back" href="news">Patch notes</a>
+    <p class="rp-tags"><span class="kind">Patch</span><time datetime="2026-11-15">15 Nov 2026</time><span class="rp-no">Patch notes #61</span></p>
+    <h1><span class="rp-game">TrueCombat: Platinum</span> <span class="rp-num">0.37.1</span></h1>
     <p class="lede">A big follow-up to 0.37.0. A HUD you can size and tune to your liking, a cleaner ammo and health readout, tighter shotgun and sprint handling, smoother map loads, and a long list of fixes from your reports.</p>
-    <p class="rel-facts"><span>47 changes</span><span>9 areas</span><span>#61 · 0.37.1-sandbox31 · 15 Nov 2026</span></p>
-    <div class="hero-cta"><a class="btn btn-ghost" href="https://github.com/Annoximeme/TrueCombat-Platinum/releases/tag/v0.37.1-sandbox31">Download this version</a><a class="btn btn-ghost" href="devlog-inside-0371">Read the devlog</a><a class="btn btn-ghost" href="news#v0.37.1">All patch notes</a></div>
-    <div class="rel-scan"><a class="btn btn-ghost" href="https://www.virustotal.com/gui/file/f2e35186bbb8568ec09de4d87450aca6c28ab277ecf4b8431c81cca028d3d9a6" target="_blank" rel="noopener">VirusTotal report ↗</a><div class="sha-row" data-scan="v0.37.1-sandbox31"><span class="sha-label">SHA-256 checksum</span><code class="sha">f2e35186bbb8568ec09de4d87450aca6c28ab277ecf4b8431c81cca028d3d9a6</code><button type="button" class="btn btn-ghost sha-copy" data-copy="f2e35186bbb8568ec09de4d87450aca6c28ab277ecf4b8431c81cca028d3d9a6">Copy</button></div></div>
+    <div class="hero-cta"><a class="btn btn-play" href="https://github.com/Annoximeme/TrueCombat-Platinum/releases/tag/v0.37.1-sandbox31">Download v0.37.1 on GitHub</a><a class="btn btn-ghost" href="devlog-inside-0371">Read the devlog</a></div>
   </div>
 </section>
 
-<section class="band rel-glance">
-  <div class="wrap">
-    <h2 class="eyebrow">At a glance</h2>
-    <ul class="rel-cards">
-      <li><a href="#s-hud-interface"><b>HUD &amp; Interface</b><span>8 changes</span><p>New Menu size (50-100%) and In-game UI size (50-150%) sliders, adjustable in 5%</p></a></li>
-      <li><a href="#s-ammo-health"><b>Ammo &amp; Health</b><span>6 changes</span><p>Your ammo is now shown as a magazine icon with an exact count of spare magazines, just like the</p></a></li>
-      <li><a href="#s-gameplay"><b>Gameplay</b><span>11 changes</span><p>Automatic weapons now fire at exactly their original TrueCombat:Elite</p></a></li>
-      <li><a href="#s-bots"><b>Bots</b><span>2 changes</span><p>Improved bot pathfinding, so bots get stuck less and take better</p></a></li>
-      <li><a href="#s-performance-stability"><b>Performance &amp; Stability</b><span>5 changes</span><p>Fixed stutter caused by the graphics cache being rebuilt on every map</p></a></li>
-      <li><a href="#s-graphics"><b>Graphics</b><span>2 changes</span><p>More world textures now have specular detail on the Ultra</p></a></li>
-    </ul>
-  </div>
+<section class="rp-stats-band" aria-label="This release in numbers">
+  <div class="wrap"><dl class="rp-stats"><div><dt>changes</dt><dd>47</dd></div><div><dt>areas</dt><dd>9</dd></div></dl></div>
 </section>
 
-<section class="band band-alt rel-notes">
-  <div class="wrap">
-    <section class="rel-sec" id="s-hud-interface"><h2>HUD &amp; Interface</h2><ul>
-      <li>New <b>Menu size</b> (50-100%) and <b>In-game UI size</b> (50-150%) sliders, adjustable in 5% steps.</li>
-      <li>Opacity is now split three ways: HUD panels, HUD text and icons, and chat.</li>
-      <li>The centre-screen "You killed" notice is gone. The death card now sits bottom-right and fades out after about 2.5 seconds.</li>
-      <li>Map loading screens are back.</li>
-      <li>The HUD round timer and team scores can now be shown or hidden separately.</li>
-      <li>The FPS counter option now works.</li>
-      <li>Default Settings restores the correct Platinum key layout, and new players get F3 for Call a vote.</li>
-      <li>Key changes made in game are no longer overwritten by the launcher.</li>
-    </ul></section>
-    <section class="rel-sec" id="s-ammo-health"><h2>Ammo &amp; Health</h2><ul>
-      <li>Your ammo is now shown as a magazine icon with an exact count of spare magazines, just like the original.</li>
-      <li>The ammo panel shows the icon of the weapon in your hands.</li>
-      <li>New <b>Check Magazine</b> key to see how full your current magazine is.</li>
-      <li>The reload prompt has been removed, and the empty-gun click is louder so you know when you're dry.</li>
-      <li>A body silhouette now shows where you've been hit, and warns you when you're limping or close to death.</li>
-      <li>The official servers show the silhouette only. On community servers that allow it, health numbers can be turned on in the options.</li>
-    </ul></section>
-    <section class="rel-sec" id="s-gameplay"><h2>Gameplay</h2><ul>
-      <li>Automatic weapons now fire at exactly their original TrueCombat:Elite rates.</li>
-      <li>Bolt-action rifles cycle at their original speed again.</li>
-      <li>Pump shotguns now fire at the correct rate, with a full pump between shots.</li>
-      <li>The shotgun reload no longer plays a doubled, delayed sound. You hear one shell going in at a time.</li>
-      <li>Aiming down sights now ends a sprint, and you can no longer sprint on an empty stamina bar.</li>
-      <li>Weapon switching now plays its proper animation.</li>
-      <li>Frag grenade explosions have been restored to their original look in both DirectX 12 and OpenGL.</li>
-      <li>Each class now uses its own character model.</li>
-      <li>Thrown frag grenades no longer show the smoke grenade model.</li>
-      <li>Bullet holes and blood are cleared at the start of every round.</li>
-      <li>In borderless window mode, the mouse now stays on the game's monitor.</li>
-    </ul></section>
-    <section class="rel-sec" id="s-bots"><h2>Bots</h2><ul>
-      <li>Improved bot pathfinding, so bots get stuck less and take better routes.</li>
-      <li>Bots are better at keeping out of your line of fire.</li>
-    </ul></section>
-    <section class="rel-sec" id="s-performance-stability"><h2>Performance &amp; Stability</h2><ul>
-      <li>Fixed stutter caused by the graphics cache being rebuilt on every map load.</li>
-      <li>Fixed several cases where the game could hang during startup or while connecting.</li>
-      <li>Frame Generation now pauses while the game is minimised or in the background.</li>
-      <li>The previous session's console log is now kept, which makes crash reports more useful.</li>
-      <li>Restored nine sounds that were missing.</li>
-    </ul></section>
-    <section class="rel-sec" id="s-graphics"><h2>Graphics</h2><ul>
-      <li>More world textures now have specular detail on the Ultra preset.</li>
-      <li>HDR reflections have been tuned for a more natural look.</li>
-    </ul></section>
-    <section class="rel-sec" id="s-names-accounts-reports"><h2>Names, Accounts &amp; Reports</h2><ul>
-      <li>Orange is now available to everyone in the name colour picker.</li>
-      <li>Fixed account holders sometimes joining as "Player####" when their account took a moment to verify.</li>
-      <li>Bug reports (F12) now keep your draft until it has been sent.</li>
-      <li>We've tightened and expanded our security measures.</li>
-    </ul></section>
-    <section class="rel-sec" id="s-launcher-2-5"><h2>Launcher 2.5</h2><ul>
-      <li><b>HD textures are now optional.</b> Turn them off under Settings &gt; Updates to save disk space and download time. If any HD files are missing, the launcher fetches them for you.</li>
-      <li>With HD textures off, you can still join any server without downloading them first.</li>
-      <li>The News page and patch notes load again.</li>
-      <li>"What's New" no longer overlaps the Support button, and the layout holds up in maximised and larger windows.</li>
-      <li>Only one launcher runs per install, so no more duplicate tray icons.</li>
-      <li>Your desktop shortcut no longer disappears after an update.</li>
-      <li>Cleaner download progress text and improved German, French and Polish translations.</li>
-    </ul></section>
-    <section class="rel-sec" id="s-studio"><h2>Studio</h2><ul>
-      <li>A new intro: the Team Terminus card, followed by the Platinum logo. The old intro movies and exit screens have been replaced.</li>
-      <li>Intro music: "Venom" by Scott Buckley, licensed under CC BY 4.0.</li>
-    </ul></section>
+<section class="band rp-body">
+  <div class="wrap rp-layout">
+    <aside class="rp-rail">
+      <nav class="rp-toc" aria-label="In this release">
+        <p class="rp-toc-h">In this release</p>
+        <ol>
+          <li><a href="#s-hud-interface"><svg class="rp-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="1.5"/><path d="M3 9h18M9 9v11"/></svg><span>HUD &amp; Interface</span><b>8</b></a></li>
+          <li><a href="#s-ammo-health"><svg class="rp-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="7"/><path d="M12 2v5M12 17v5M2 12h5M17 12h5"/></svg><span>Ammo &amp; Health</span><b>6</b></a></li>
+          <li><a href="#s-gameplay"><svg class="rp-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg><span>Gameplay</span><b>11</b></a></li>
+          <li><a href="#s-bots"><svg class="rp-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="8" width="14" height="11" rx="2"/><path d="M12 4v4M9 13h.01M15 13h.01M9.5 16.5h5"/></svg><span>Bots</span><b>2</b></a></li>
+          <li><a href="#s-performance-stability"><svg class="rp-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 6.5a4 4 0 0 0-5.2 5.2L4 17l3 3 5.3-5.3a4 4 0 0 0 5.2-5.2l-2.6 2.6-2.4-.6-.6-2.4z"/></svg><span>Performance &amp; Stability</span><b>5</b></a></li>
+          <li><a href="#s-graphics"><svg class="rp-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></svg><span>Graphics</span><b>2</b></a></li>
+          <li><a href="#s-names-accounts-reports"><svg class="rp-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 20a6 6 0 0 1 12 0"/><path d="M16 5.2a3 3 0 0 1 0 5.6M18 14.2a6 6 0 0 1 3 5.8"/></svg><span>Names, Accounts &amp; Reports</span><b>4</b></a></li>
+          <li><a href="#s-launcher-2-5"><svg class="rp-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5"/><path d="M4 17v3h16v-3"/></svg><span>Launcher 2.5</span><b>7</b></a></li>
+          <li><a href="#s-studio"><svg class="rp-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 20a6 6 0 0 1 12 0"/><path d="M16 5.2a3 3 0 0 1 0 5.6M18 14.2a6 6 0 0 1 3 5.8"/></svg><span>Studio</span><b>2</b></a></li>
+        </ol>
+      </nav>
+      <button type="button" class="btn btn-ghost rp-share" data-share hidden>Copy link to this release</button>
+    </aside>
+    <div class="rp-main">
+    <section class="rp-sec" id="s-hud-interface">
+      <h2><svg class="rp-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="1.5"/><path d="M3 9h18M9 9v11"/></svg><span class="rp-t">HUD &amp; Interface</span><span class="rp-n">8</span><a class="rp-anchor" href="#s-hud-interface" aria-label="Link to HUD &amp; Interface">#</a></h2>
+      <ul>
+        <li>New <b>Menu size</b> (50-100%) and <b>In-game UI size</b> (50-150%) sliders, adjustable in 5% steps.</li>
+        <li>Opacity is now split three ways: HUD panels, HUD text and icons, and chat.</li>
+        <li>The centre-screen "You killed" notice is gone. The death card now sits bottom-right and fades out after about 2.5 seconds.</li>
+        <li>Map loading screens are back.</li>
+        <li>The HUD round timer and team scores can now be shown or hidden separately.</li>
+        <li>The FPS counter option now works.</li>
+        <li>Default Settings restores the correct Platinum key layout, and new players get F3 for Call a vote.</li>
+        <li>Key changes made in game are no longer overwritten by the launcher.</li>
+      </ul>
+    </section>
+    <section class="rp-sec" id="s-ammo-health">
+      <h2><svg class="rp-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="7"/><path d="M12 2v5M12 17v5M2 12h5M17 12h5"/></svg><span class="rp-t">Ammo &amp; Health</span><span class="rp-n">6</span><a class="rp-anchor" href="#s-ammo-health" aria-label="Link to Ammo &amp; Health">#</a></h2>
+      <ul>
+        <li>Your ammo is now shown as a magazine icon with an exact count of spare magazines, just like the original.</li>
+        <li>The ammo panel shows the icon of the weapon in your hands.</li>
+        <li>New <b>Check Magazine</b> key to see how full your current magazine is.</li>
+        <li>The reload prompt has been removed, and the empty-gun click is louder so you know when you're dry.</li>
+        <li>A body silhouette now shows where you've been hit, and warns you when you're limping or close to death.</li>
+        <li>The official servers show the silhouette only. On community servers that allow it, health numbers can be turned on in the options.</li>
+      </ul>
+    </section>
+    <section class="rp-sec" id="s-gameplay">
+      <h2><svg class="rp-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg><span class="rp-t">Gameplay</span><span class="rp-n">11</span><a class="rp-anchor" href="#s-gameplay" aria-label="Link to Gameplay">#</a></h2>
+      <ul>
+        <li>Automatic weapons now fire at exactly their original TrueCombat:Elite rates.</li>
+        <li>Bolt-action rifles cycle at their original speed again.</li>
+        <li>Pump shotguns now fire at the correct rate, with a full pump between shots.</li>
+        <li>The shotgun reload no longer plays a doubled, delayed sound. You hear one shell going in at a time.</li>
+        <li>Aiming down sights now ends a sprint, and you can no longer sprint on an empty stamina bar.</li>
+        <li>Weapon switching now plays its proper animation.</li>
+        <li>Frag grenade explosions have been restored to their original look in both DirectX 12 and OpenGL.</li>
+        <li>Each class now uses its own character model.</li>
+        <li>Thrown frag grenades no longer show the smoke grenade model.</li>
+        <li>Bullet holes and blood are cleared at the start of every round.</li>
+        <li>In borderless window mode, the mouse now stays on the game's monitor.</li>
+      </ul>
+    </section>
+    <section class="rp-sec" id="s-bots">
+      <h2><svg class="rp-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="8" width="14" height="11" rx="2"/><path d="M12 4v4M9 13h.01M15 13h.01M9.5 16.5h5"/></svg><span class="rp-t">Bots</span><span class="rp-n">2</span><a class="rp-anchor" href="#s-bots" aria-label="Link to Bots">#</a></h2>
+      <ul>
+        <li>Improved bot pathfinding, so bots get stuck less and take better routes.</li>
+        <li>Bots are better at keeping out of your line of fire.</li>
+      </ul>
+    </section>
+    <section class="rp-sec" id="s-performance-stability">
+      <h2><svg class="rp-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 6.5a4 4 0 0 0-5.2 5.2L4 17l3 3 5.3-5.3a4 4 0 0 0 5.2-5.2l-2.6 2.6-2.4-.6-.6-2.4z"/></svg><span class="rp-t">Performance &amp; Stability</span><span class="rp-n">5</span><a class="rp-anchor" href="#s-performance-stability" aria-label="Link to Performance &amp; Stability">#</a></h2>
+      <ul>
+        <li>Fixed stutter caused by the graphics cache being rebuilt on every map load.</li>
+        <li>Fixed several cases where the game could hang during startup or while connecting.</li>
+        <li>Frame Generation now pauses while the game is minimised or in the background.</li>
+        <li>The previous session's console log is now kept, which makes crash reports more useful.</li>
+        <li>Restored nine sounds that were missing.</li>
+      </ul>
+    </section>
+    <section class="rp-sec" id="s-graphics">
+      <h2><svg class="rp-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></svg><span class="rp-t">Graphics</span><span class="rp-n">2</span><a class="rp-anchor" href="#s-graphics" aria-label="Link to Graphics">#</a></h2>
+      <ul>
+        <li>More world textures now have specular detail on the Ultra preset.</li>
+        <li>HDR reflections have been tuned for a more natural look.</li>
+      </ul>
+    </section>
+    <section class="rp-sec" id="s-names-accounts-reports">
+      <h2><svg class="rp-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 20a6 6 0 0 1 12 0"/><path d="M16 5.2a3 3 0 0 1 0 5.6M18 14.2a6 6 0 0 1 3 5.8"/></svg><span class="rp-t">Names, Accounts &amp; Reports</span><span class="rp-n">4</span><a class="rp-anchor" href="#s-names-accounts-reports" aria-label="Link to Names, Accounts &amp; Reports">#</a></h2>
+      <ul>
+        <li>Orange is now available to everyone in the name colour picker.</li>
+        <li>Fixed account holders sometimes joining as "Player####" when their account took a moment to verify.</li>
+        <li>Bug reports (F12) now keep your draft until it has been sent.</li>
+        <li>We've tightened and expanded our security measures.</li>
+      </ul>
+    </section>
+    <section class="rp-sec" id="s-launcher-2-5">
+      <h2><svg class="rp-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5"/><path d="M4 17v3h16v-3"/></svg><span class="rp-t">Launcher 2.5</span><span class="rp-n">7</span><a class="rp-anchor" href="#s-launcher-2-5" aria-label="Link to Launcher 2.5">#</a></h2>
+      <ul>
+        <li><b>HD textures are now optional.</b> Turn them off under Settings &gt; Updates to save disk space and download time. If any HD files are missing, the launcher fetches them for you.</li>
+        <li>With HD textures off, you can still join any server without downloading them first.</li>
+        <li>The News page and patch notes load again.</li>
+        <li>"What's New" no longer overlaps the Support button, and the layout holds up in maximised and larger windows.</li>
+        <li>Only one launcher runs per install, so no more duplicate tray icons.</li>
+        <li>Your desktop shortcut no longer disappears after an update.</li>
+        <li>Cleaner download progress text and improved German, French and Polish translations.</li>
+      </ul>
+    </section>
+    <section class="rp-sec" id="s-studio">
+      <h2><svg class="rp-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 20a6 6 0 0 1 12 0"/><path d="M16 5.2a3 3 0 0 1 0 5.6M18 14.2a6 6 0 0 1 3 5.8"/></svg><span class="rp-t">Studio</span><span class="rp-n">2</span><a class="rp-anchor" href="#s-studio" aria-label="Link to Studio">#</a></h2>
+      <ul>
+        <li>A new intro: the Team Terminus card, followed by the Platinum logo. The old intro movies and exit screens have been replaced.</li>
+        <li>Intro music: "Venom" by Scott Buckley, licensed under CC BY 4.0.</li>
+      </ul>
+    </section>
+    <section class="rp-get" aria-labelledby="rp-get-h">
+      <div class="rp-get-txt"><h2 id="rp-get-h">Download and verify</h2><p>Older versions stay on GitHub for testing and server hosts. To play online, use the latest version.</p></div>
+      <div class="rp-get-act"><a class="btn btn-play" href="https://github.com/Annoximeme/TrueCombat-Platinum/releases/tag/v0.37.1-sandbox31">Download v0.37.1</a></div>
+      <div class="rel-scan"><a class="btn btn-ghost" href="https://www.virustotal.com/gui/file/f2e35186bbb8568ec09de4d87450aca6c28ab277ecf4b8431c81cca028d3d9a6" target="_blank" rel="noopener">VirusTotal report ↗</a><div class="sha-row" data-scan="v0.37.1-sandbox31"><span class="sha-label">SHA-256 checksum</span><code class="sha">f2e35186bbb8568ec09de4d87450aca6c28ab277ecf4b8431c81cca028d3d9a6</code><button type="button" class="btn btn-ghost sha-copy" data-copy="f2e35186bbb8568ec09de4d87450aca6c28ab277ecf4b8431c81cca028d3d9a6">Copy</button></div></div>
+    </section>
     <aside class="post-sign rel-sign" aria-label="Team Terminus">
       <img src="img/team-terminus-horizontal.webp" alt="Team Terminus" width="900" height="257" loading="lazy">
       <div><span class="eyebrow">Released by Team Terminus</span><p>Built, tested and shipped by the studio behind TrueCombat: Platinum. Found a problem? Tell us on Discord.</p><a href="studio">Meet the team</a></div>
     </aside>
-    <nav class="rel-pager" aria-label="Other releases"><a class="rel-prev" href="release-0-37-0"><span>Previous release</span><b>v0.37.0</b></a><a class="rel-next" href="release-0-37-2"><span>Next release</span><b>v0.37.2</b></a></nav>
+    <nav class="rp-pager" aria-label="Other releases"><a class="rp-pg rp-prev" href="release-0-37-0" data-type="major"><img src="img/devlog/a-new-look-640.webp" alt="" width="640" height="360" loading="lazy" decoding="async"><span class="rp-pg-txt"><span class="rp-pg-k">Previous release</span><b>v0.37.0</b><span class="rp-pg-m"><span class="kind">Major update</span><time datetime="2026-11-14">14 Nov 2026</time></span><span class="rp-pg-s">Our biggest update yet. A completely redesigned interface, new ways to see the battlefield, optional player…</span></span></a><a class="rp-pg rp-next" href="release-0-37-2" data-type="patch"><img src="img/hero-snow-warehouse-640.webp" alt="" width="640" height="360" loading="lazy" decoding="async"><span class="rp-pg-txt"><span class="rp-pg-k">Next release</span><b>v0.37.2</b><span class="rp-pg-m"><span class="kind">Patch</span><time datetime="2026-11-16">16 Nov 2026</time></span><span class="rp-pg-s">Eyes up. A live minimap, hits you can feel, friendly fire, and a game that finally looks like Platinum from…</span></span></a></nav>
+    </div>
   </div>
 </section>
 </main>
@@ -209,6 +249,6 @@
 </footer>
 <!--/footer-->
 
-<script src="js/site.js?v=7c5a76d7df"></script>
+<script src="js/site.js?v=6a2a8fc89e"></script>
 </body>
 </html>

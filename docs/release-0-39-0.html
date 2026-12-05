@@ -14,11 +14,12 @@
 <meta property="og:locale" content="en_GB">
 <meta property="og:title" content="TrueCombat: Platinum v0.39.0 · Release notes">
 <meta property="og:description" content="Smarter opponents, four classic community maps, a rebuilt launcher and a deeper layer of atmosphere on every map.">
-<meta property="og:image" content="https://truecombat.eu/img/og-news.jpg">
+<meta property="og:image" content="https://truecombat.eu/img/og-devlog-front-lines.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://truecombat.eu/img/og-news.jpg">
+<meta name="twitter:image" content="https://truecombat.eu/img/og-devlog-front-lines.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"TrueCombat: Platinum 0.39.0","description":"Smarter opponents, four classic community maps, a rebuilt launcher and a deeper layer of atmosphere on every map.","image":"https://truecombat.eu/img/og-devlog-front-lines.jpg","mainEntityOfPage":"https://truecombat.eu/release-0-39-0","inLanguage":"en","author":{"@type":"Organization","name":"Team Terminus","url":"https://truecombat.eu/studio"},"publisher":{"@type":"Organization","name":"Team Terminus","logo":{"@type":"ImageObject","url":"https://truecombat.eu/img/team-terminus.webp"}},"datePublished":"2026-11-18"}</script>
 <!--alt-->
 <link rel="preload" href="fonts/ibm-plex-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/saira-condensed-700-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -33,7 +34,7 @@
 <link rel="alternate" type="application/atom+xml" title="Patch notes (RSS)" href="https://github.com/Annoximeme/TrueCombat-Platinum/releases.atom">
 <!--/alt-->
 <link rel="icon" type="image/png" href="img/favicon.png">
-<link rel="stylesheet" href="style.css?v=65b0395341">
+<link rel="stylesheet" href="style.css?v=665845922b">
 </head>
 <body>
 <!--nav-->
@@ -74,130 +75,169 @@
 <!--/nav-->
 
 <main id="top">
-<section class="page-head rel-head">
-  <div class="head-art" style="--art: url(img/devlog/front-lines-teaser-clean.webp); --art-s: url(img/devlog/front-lines-teaser-clean-640.webp)" aria-hidden="true"></div>
-  <div class="wrap">
-    <a class="pf-back" href="news">← Patch notes</a>
-    <span class="eyebrow">Release · 18 Nov 2026</span>
-    <h1>TrueCombat: Platinum 0.39.0</h1>
+<section class="rp-hero" data-type="major">
+  <img class="rp-art" src="img/devlog/front-lines-teaser-clean-640.webp" srcset="img/devlog/front-lines-teaser-clean-640.webp 640w, img/devlog/front-lines-teaser-clean.webp 1280w" sizes="100vw" width="1280" height="720" alt="" fetchpriority="high" decoding="async">
+  <div class="wrap rp-hero-in">
+    <a class="back" href="news">Patch notes</a>
+    <p class="rp-tags"><span class="kind">Major update</span><time datetime="2026-11-18">18 Nov 2026</time><span class="rp-no">Patch notes #67</span></p>
+    <h1><span class="rp-game">TrueCombat: Platinum</span> <span class="rp-num">0.39.0</span></h1>
     <p class="lede">Smarter opponents, four classic community maps, a rebuilt launcher and a deeper layer of atmosphere on every map.</p>
-    <p class="rel-facts"><span>72 changes</span><span>9 areas</span><span>#67 · 0.39.0-sandbox37 · 18 Nov 2026</span></p>
-    <div class="hero-cta"><a class="btn btn-ghost" href="https://github.com/Annoximeme/TrueCombat-Platinum/releases/tag/v0.39.0-sandbox37">Download this version</a><a class="btn btn-ghost" href="devlog-front-lines">Read the devlog</a><a class="btn btn-ghost" href="news#v0.39.0">All patch notes</a></div>
-    <div class="rel-scan"><a class="btn btn-ghost" href="https://www.virustotal.com/gui/file/a4051859c8c722c1f6788eec5b70685d9f91dc4a0afcacbd561a3eb6e283b8da" target="_blank" rel="noopener">VirusTotal report ↗</a><div class="sha-row" data-scan="v0.39.0-sandbox37"><span class="sha-label">SHA-256 checksum</span><code class="sha">a4051859c8c722c1f6788eec5b70685d9f91dc4a0afcacbd561a3eb6e283b8da</code><button type="button" class="btn btn-ghost sha-copy" data-copy="a4051859c8c722c1f6788eec5b70685d9f91dc4a0afcacbd561a3eb6e283b8da">Copy</button></div></div>
+    <div class="hero-cta"><a class="btn btn-play" href="https://github.com/Annoximeme/TrueCombat-Platinum/releases/tag/v0.39.0-sandbox37">Download v0.39.0 on GitHub</a><a class="btn btn-ghost" href="devlog-front-lines">Read the devlog</a></div>
   </div>
 </section>
 
-<section class="band rel-glance">
-  <div class="wrap">
-    <h2 class="eyebrow">At a glance</h2>
-    <ul class="rel-cards">
-      <li><a href="#s-smarter-bots"><b>Smarter bots</b><span>11 changes</span><p>Bots now listen. Footsteps and gunfire give away your position, and they remember where they last saw</p></a></li>
-      <li><a href="#s-community-maps"><b>Community maps</b><span>6 changes</span><p>Four of the most played TrueCombat:Elite community maps return: Villa 2.1, Shozen, Snowtown and Chlite, playable on Unranked</p></a></li>
-      <li><a href="#s-interface-and-match-screens"><b>Interface and match screens</b><span>10 changes</span><p>Clearer match screens: map names read properly on the scoreboard and tactical map, round results name the teams (&quot;Terrorists win the round&quot;), and…</p></a></li>
-      <li><a href="#s-graphics"><b>Graphics</b><span>11 changes</span><p>Smoother baked lighting, with soft shadow edges on walls and</p></a></li>
-      <li><a href="#s-combat-feel-and-immersion"><b>Combat feel and immersion</b><span>5 changes</span><p>Focus zoom. While aiming, hold the right mouse button to steady your view with a slight extra zoom. Release to return to your normal sight picture.…</p></a></li>
-      <li><a href="#s-player-models"><b>Player models</b><span>3 changes</span><p>Your sidearm now rides on your right thigh, your knife on your left hip and your grenades on your belt, so everyone can see what you</p></a></li>
-    </ul>
-  </div>
+<section class="rp-stats-band" aria-label="This release in numbers">
+  <div class="wrap"><dl class="rp-stats"><div><dt>changes</dt><dd>72</dd></div><div><dt>areas</dt><dd>9</dd></div><div><dt>fixes</dt><dd>17</dd></div></dl></div>
 </section>
 
-<section class="band band-alt rel-notes">
-  <div class="wrap">
-    <section class="rel-sec" id="s-smarter-bots"><h2>Smarter bots</h2><ul>
-      <li>Bots now listen. Footsteps and gunfire give away your position, and they remember where they last saw you.</li>
-      <li>Bomb mode plays like a real match: attackers agree on a plan and can cover their entry with smoke, defenders hold sites and regroup to retake together.</li>
-      <li>Bots choose when to hold, push or fall back, and vary their peeks instead of rushing in one line.</li>
-      <li>Teams learn which round plans work on each map and adapt over a session.</li>
-      <li>The end of a round no longer causes a brief hitch on servers with bots.</li>
-      <li>Bots with sniper rifles now use the scope on every difficulty.</li>
-      <li>Bots no longer freeze in front of you while you aim down a scope. If they can't get out of your line of fire, they crouch and keep moving.</li>
-      <li>Bots no longer climb the same ledge over and over, and the bomb carrier no longer keeps switching between sites.</li>
-      <li>Bots that got stuck at the start of their route, or somewhere with no route (a roof, a pit by a ladder), now find their way out.</li>
-      <li>One bot keeps the defuse or bomb pickup job, and bots no longer stand inside you when you stop.</li>
-      <li>Bots walk quietly when they know an enemy is close, and round starts with many bots are smoother.</li>
-    </ul></section>
-    <section class="rel-sec" id="s-community-maps"><h2>Community maps</h2><ul>
-      <li>Four of the most played TrueCombat:Elite community maps return: Villa 2.1, Shozen, Snowtown and Chlite, playable on Unranked servers.</li>
-      <li>Several of their original sounds have been cleaned up and levelled to sit alongside our own ambience.</li>
-      <li>Stadtrand gets its second bomb site back: site A now works on every server, Ranked included.</li>
-      <li>Community maps have minimaps, tactical maps and loading screens with a map plan, picture and description.</li>
-      <li>Bots pick up the flag on Villa 2.1 in Flag Capture.</li>
-      <li>The site A crate on Villa 2.1 breaks when the bomb goes off.</li>
-    </ul></section>
-    <section class="rel-sec" id="s-interface-and-match-screens"><h2>Interface and match screens</h2><ul>
-      <li>Clearer match screens: map names read properly on the scoreboard and tactical map, round results name the teams ("Terrorists win the round"), and Bomb, Flag and Capture Point objective cards say what to do next.</li>
-      <li>Capture Point: the point is marked on the tactical map and the minimap.</li>
-      <li>Team Deathmatch and Flag: waiting players see "Deploying in N" instead of "No more deployments this round".</li>
-      <li>Spectators of team matches get the team scoreboard and the right status texts.</li>
-      <li>The firing range panel no longer overlaps the minimap and says how many targets are up. The FPS counter no longer sits on the minimap.</li>
-      <li>Small in-game UI sizes keep all text readable.</li>
-      <li>Match end: the podium is lit the same on every map, and the game view dims behind the map vote.</li>
-      <li>Kill feed, chat box, vote menu, weapon pickup prompt and first-launch tips no longer overlap or cut off text.</li>
-      <li>Flash grenades also blind the minimap, compass and objective card.</li>
-      <li>The final-kill replay camera no longer ends up inside the shooter or behind a fence.</li>
-    </ul></section>
-    <section class="rel-sec" id="s-graphics"><h2>Graphics</h2><ul>
-      <li>Smoother baked lighting, with soft shadow edges on walls and floors.</li>
-      <li>Trees, bushes, grass and canvas sway gently in the wind.</li>
-      <li>Sun shafts and soft glare when looking toward the sun (DX12).</li>
-      <li>Wet patches on the ground that reflect the world around them (DX12, Ultra).</li>
-      <li>Water ripples from players and gunfire.</li>
-      <li>Higher-detail fire and explosions, and smoke lit briefly by blasts and muzzle flashes.</li>
-      <li>Brick, cobblestone, gravel and rock gain real depth up close, from height maps that match their lighting (DX12, Ultra).</li>
-      <li>Aiming down sights softens the rear of your own weapon while the sights stay sharp (DX12).</li>
-      <li>Frost forms at the edges of your view in the cold on Snow and fades indoors.</li>
-      <li>Each map gets its own subtle colour mood.</li>
-      <li>Ranked servers and clan matches keep sun shafts, glare, colour mood, lens frost and lit smoke off, so every player sees the same picture.</li>
-    </ul></section>
-    <section class="rel-sec" id="s-combat-feel-and-immersion"><h2>Combat feel and immersion</h2><ul>
-      <li><b>Focus zoom.</b> While aiming, hold the right mouse button to steady your view with a slight extra zoom. Release to return to your normal sight picture. With hold-to-aim, the sprint key focuses instead.</li>
-      <li>Gear rustles and magazines rattle as you move, and the last round in the magazine ends with a dry click.</li>
-      <li>At low health you hear a slow heartbeat that quickens as you near death, sound dulls and colour drains from the world.</li>
-      <li>After a long sprint you catch your breath.</li>
-      <li>Fallen soldiers settle naturally: bodies fall away from walls, keep a little of their momentum and come to rest along slopes and stairs.</li>
-    </ul></section>
-    <section class="rel-sec" id="s-player-models"><h2>Player models</h2><ul>
-      <li>Your sidearm now rides on your right thigh, your knife on your left hip and your grenades on your belt, so everyone can see what you carry.</li>
-      <li>The support hand now sits on the handguard on every two-handed weapon in third person.</li>
-      <li>When spectating another player, their weapon now moves with them: sprint, aim, sway and bob are all visible.</li>
-    </ul></section>
-    <section class="rel-sec" id="s-launcher-3-0-2"><h2>Launcher 3.0.2</h2><ul>
-      <li>A completely rebuilt launcher: live server cards on the Play page, a new server browser with favourites, recent servers and search, and news with full articles.</li>
-      <li><b>Friends.</b> Add friends by code, see who is playing, and join or invite in one click. Optional and off until you turn it on.</li>
-      <li>Downloads panel with pause and resume, a dark tray menu with quick play, and update notifications.</li>
-      <li>New Accessibility settings: high contrast, larger text, colour-blind friendly markers and reduced motion.</li>
-      <li>The launcher is now also available in Dutch.</li>
-      <li>Includes the repair improvements from launcher 2.6.2: missing or damaged files are downloaded again automatically, and errors now say what went wrong.</li>
-    </ul></section>
-    <section class="rel-sec" id="s-cqb-experimental"><h2>CQB (experimental)</h2><ul>
-      <li>CQB spawn rules now apply only in the CQB Rules playlist. Every other mode keeps standard spawns.</li>
-      <li>Official #2 (Unranked) now runs with experimental content on: the new CQB weapons are in every match, and Harbour joins the rotation as Team Deathmatch.</li>
-      <li>CQB Rules: health regeneration and the Protected and Tank perks are no longer undone by the next hit.</li>
-    </ul></section>
-    <section class="rel-sec" id="s-fixes" data-cat="fixes"><h2>Fixes</h2><ul>
-      <li>Fixed game sound fading away or turning into thumps a few seconds into a match on audio devices set to high sample rates (96 kHz and above).</li>
-      <li>Bomb rounds are no longer scored twice when the explosion takes someone with it.</li>
-      <li>The bomb's explosion now hurts everyone nearby and counts for the player who planted it.</li>
-      <li>SpecOps can no longer plant a bomb they picked up.</li>
-      <li>Blocked rotating doors no longer swing backwards on servers.</li>
-      <li>Grenades and smoke from the previous round are cleared when a new round starts.</li>
-      <li>Players no longer slide down slopes while standing still, and stay planted when running downhill.</li>
-      <li>Pulling the pin on a grenade is now audible to you and nearby players.</li>
-      <li>Northport's harbour ambience plays again. It had been silent since the original release.</li>
-      <li>Smoother movement along the glass fronts on Railhouse, and fewer small freezes the first time a sound or effect is used.</li>
-      <li>A "Connection interrupted" notice appears when the server stops answering.</li>
-      <li>Recorded demos play back without menus opening over them.</li>
-      <li>The M4 SOPMOD sight shows a single red dot at 1440p and 4K.</li>
-      <li>Bug reports (F12) at high resolutions no longer say the screenshot is too large to upload.</li>
-      <li>The Deployment menu closes when the match ends.</li>
-      <li>Replaced an unused system sound that shipped with the original game files.</li>
-      <li>We've tightened and expanded our security measures.</li>
-    </ul></section>
+<section class="band rp-body">
+  <div class="wrap rp-layout">
+    <aside class="rp-rail">
+      <nav class="rp-toc" aria-label="In this release">
+        <p class="rp-toc-h">In this release</p>
+        <ol>
+          <li><a href="#s-smarter-bots"><svg class="rp-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="8" width="14" height="11" rx="2"/><path d="M12 4v4M9 13h.01M15 13h.01M9.5 16.5h5"/></svg><span>Smarter bots</span><b>11</b></a></li>
+          <li><a href="#s-community-maps"><svg class="rp-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6.5 9 4l6 2.5L21 4v13.5L15 20l-6-2.5L3 20z"/><path d="M9 4v13.5M15 6.5V20"/></svg><span>Community maps</span><b>6</b></a></li>
+          <li><a href="#s-interface-and-match-screens"><svg class="rp-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="1.5"/><path d="M3 9h18M9 9v11"/></svg><span>Interface and match screens</span><b>10</b></a></li>
+          <li><a href="#s-graphics"><svg class="rp-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></svg><span>Graphics</span><b>11</b></a></li>
+          <li><a href="#s-combat-feel-and-immersion"><svg class="rp-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="7"/><path d="M12 2v5M12 17v5M2 12h5M17 12h5"/></svg><span>Combat feel and immersion</span><b>5</b></a></li>
+          <li><a href="#s-player-models"><svg class="rp-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 20a6 6 0 0 1 12 0"/><path d="M16 5.2a3 3 0 0 1 0 5.6M18 14.2a6 6 0 0 1 3 5.8"/></svg><span>Player models</span><b>3</b></a></li>
+          <li><a href="#s-launcher-3-0-2"><svg class="rp-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5"/><path d="M4 17v3h16v-3"/></svg><span>Launcher 3.0.2</span><b>6</b></a></li>
+          <li><a href="#s-cqb-experimental"><svg class="rp-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg><span>CQB (experimental)</span><b>3</b></a></li>
+          <li><a href="#s-fixes" data-cat="fixes"><svg class="rp-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 6.5a4 4 0 0 0-5.2 5.2L4 17l3 3 5.3-5.3a4 4 0 0 0 5.2-5.2l-2.6 2.6-2.4-.6-.6-2.4z"/></svg><span>Fixes</span><b>17</b></a></li>
+        </ol>
+      </nav>
+      <button type="button" class="btn btn-ghost rp-share" data-share hidden>Copy link to this release</button>
+    </aside>
+    <div class="rp-main">
+    <section class="rp-sec" id="s-smarter-bots">
+      <h2><svg class="rp-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="8" width="14" height="11" rx="2"/><path d="M12 4v4M9 13h.01M15 13h.01M9.5 16.5h5"/></svg><span class="rp-t">Smarter bots</span><span class="rp-n">11</span><a class="rp-anchor" href="#s-smarter-bots" aria-label="Link to Smarter bots">#</a></h2>
+      <ul>
+        <li>Bots now listen. Footsteps and gunfire give away your position, and they remember where they last saw you.</li>
+        <li>Bomb mode plays like a real match: attackers agree on a plan and can cover their entry with smoke, defenders hold sites and regroup to retake together.</li>
+        <li>Bots choose when to hold, push or fall back, and vary their peeks instead of rushing in one line.</li>
+        <li>Teams learn which round plans work on each map and adapt over a session.</li>
+        <li>The end of a round no longer causes a brief hitch on servers with bots.</li>
+        <li>Bots with sniper rifles now use the scope on every difficulty.</li>
+        <li>Bots no longer freeze in front of you while you aim down a scope. If they can't get out of your line of fire, they crouch and keep moving.</li>
+        <li>Bots no longer climb the same ledge over and over, and the bomb carrier no longer keeps switching between sites.</li>
+        <li>Bots that got stuck at the start of their route, or somewhere with no route (a roof, a pit by a ladder), now find their way out.</li>
+        <li>One bot keeps the defuse or bomb pickup job, and bots no longer stand inside you when you stop.</li>
+        <li>Bots walk quietly when they know an enemy is close, and round starts with many bots are smoother.</li>
+      </ul>
+    </section>
+    <section class="rp-sec" id="s-community-maps">
+      <h2><svg class="rp-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6.5 9 4l6 2.5L21 4v13.5L15 20l-6-2.5L3 20z"/><path d="M9 4v13.5M15 6.5V20"/></svg><span class="rp-t">Community maps</span><span class="rp-n">6</span><a class="rp-anchor" href="#s-community-maps" aria-label="Link to Community maps">#</a></h2>
+      <ul>
+        <li>Four of the most played TrueCombat:Elite community maps return: Villa 2.1, Shozen, Snowtown and Chlite, playable on Unranked servers.</li>
+        <li>Several of their original sounds have been cleaned up and levelled to sit alongside our own ambience.</li>
+        <li>Stadtrand gets its second bomb site back: site A now works on every server, Ranked included.</li>
+        <li>Community maps have minimaps, tactical maps and loading screens with a map plan, picture and description.</li>
+        <li>Bots pick up the flag on Villa 2.1 in Flag Capture.</li>
+        <li>The site A crate on Villa 2.1 breaks when the bomb goes off.</li>
+      </ul>
+    </section>
+    <section class="rp-sec" id="s-interface-and-match-screens">
+      <h2><svg class="rp-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="1.5"/><path d="M3 9h18M9 9v11"/></svg><span class="rp-t">Interface and match screens</span><span class="rp-n">10</span><a class="rp-anchor" href="#s-interface-and-match-screens" aria-label="Link to Interface and match screens">#</a></h2>
+      <ul>
+        <li>Clearer match screens: map names read properly on the scoreboard and tactical map, round results name the teams ("Terrorists win the round"), and Bomb, Flag and Capture Point objective cards say what to do next.</li>
+        <li>Capture Point: the point is marked on the tactical map and the minimap.</li>
+        <li>Team Deathmatch and Flag: waiting players see "Deploying in N" instead of "No more deployments this round".</li>
+        <li>Spectators of team matches get the team scoreboard and the right status texts.</li>
+        <li>The firing range panel no longer overlaps the minimap and says how many targets are up. The FPS counter no longer sits on the minimap.</li>
+        <li>Small in-game UI sizes keep all text readable.</li>
+        <li>Match end: the podium is lit the same on every map, and the game view dims behind the map vote.</li>
+        <li>Kill feed, chat box, vote menu, weapon pickup prompt and first-launch tips no longer overlap or cut off text.</li>
+        <li>Flash grenades also blind the minimap, compass and objective card.</li>
+        <li>The final-kill replay camera no longer ends up inside the shooter or behind a fence.</li>
+      </ul>
+    </section>
+    <section class="rp-sec" id="s-graphics">
+      <h2><svg class="rp-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></svg><span class="rp-t">Graphics</span><span class="rp-n">11</span><a class="rp-anchor" href="#s-graphics" aria-label="Link to Graphics">#</a></h2>
+      <ul>
+        <li>Smoother baked lighting, with soft shadow edges on walls and floors.</li>
+        <li>Trees, bushes, grass and canvas sway gently in the wind.</li>
+        <li>Sun shafts and soft glare when looking toward the sun (DX12).</li>
+        <li>Wet patches on the ground that reflect the world around them (DX12, Ultra).</li>
+        <li>Water ripples from players and gunfire.</li>
+        <li>Higher-detail fire and explosions, and smoke lit briefly by blasts and muzzle flashes.</li>
+        <li>Brick, cobblestone, gravel and rock gain real depth up close, from height maps that match their lighting (DX12, Ultra).</li>
+        <li>Aiming down sights softens the rear of your own weapon while the sights stay sharp (DX12).</li>
+        <li>Frost forms at the edges of your view in the cold on Snow and fades indoors.</li>
+        <li>Each map gets its own subtle colour mood.</li>
+        <li>Ranked servers and clan matches keep sun shafts, glare, colour mood, lens frost and lit smoke off, so every player sees the same picture.</li>
+      </ul>
+    </section>
+    <section class="rp-sec" id="s-combat-feel-and-immersion">
+      <h2><svg class="rp-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="7"/><path d="M12 2v5M12 17v5M2 12h5M17 12h5"/></svg><span class="rp-t">Combat feel and immersion</span><span class="rp-n">5</span><a class="rp-anchor" href="#s-combat-feel-and-immersion" aria-label="Link to Combat feel and immersion">#</a></h2>
+      <ul>
+        <li><b>Focus zoom.</b> While aiming, hold the right mouse button to steady your view with a slight extra zoom. Release to return to your normal sight picture. With hold-to-aim, the sprint key focuses instead.</li>
+        <li>Gear rustles and magazines rattle as you move, and the last round in the magazine ends with a dry click.</li>
+        <li>At low health you hear a slow heartbeat that quickens as you near death, sound dulls and colour drains from the world.</li>
+        <li>After a long sprint you catch your breath.</li>
+        <li>Fallen soldiers settle naturally: bodies fall away from walls, keep a little of their momentum and come to rest along slopes and stairs.</li>
+      </ul>
+    </section>
+    <section class="rp-sec" id="s-player-models">
+      <h2><svg class="rp-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 20a6 6 0 0 1 12 0"/><path d="M16 5.2a3 3 0 0 1 0 5.6M18 14.2a6 6 0 0 1 3 5.8"/></svg><span class="rp-t">Player models</span><span class="rp-n">3</span><a class="rp-anchor" href="#s-player-models" aria-label="Link to Player models">#</a></h2>
+      <ul>
+        <li>Your sidearm now rides on your right thigh, your knife on your left hip and your grenades on your belt, so everyone can see what you carry.</li>
+        <li>The support hand now sits on the handguard on every two-handed weapon in third person.</li>
+        <li>When spectating another player, their weapon now moves with them: sprint, aim, sway and bob are all visible.</li>
+      </ul>
+    </section>
+    <section class="rp-sec" id="s-launcher-3-0-2">
+      <h2><svg class="rp-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5"/><path d="M4 17v3h16v-3"/></svg><span class="rp-t">Launcher 3.0.2</span><span class="rp-n">6</span><a class="rp-anchor" href="#s-launcher-3-0-2" aria-label="Link to Launcher 3.0.2">#</a></h2>
+      <ul>
+        <li>A completely rebuilt launcher: live server cards on the Play page, a new server browser with favourites, recent servers and search, and news with full articles.</li>
+        <li><b>Friends.</b> Add friends by code, see who is playing, and join or invite in one click. Optional and off until you turn it on.</li>
+        <li>Downloads panel with pause and resume, a dark tray menu with quick play, and update notifications.</li>
+        <li>New Accessibility settings: high contrast, larger text, colour-blind friendly markers and reduced motion.</li>
+        <li>The launcher is now also available in Dutch.</li>
+        <li>Includes the repair improvements from launcher 2.6.2: missing or damaged files are downloaded again automatically, and errors now say what went wrong.</li>
+      </ul>
+    </section>
+    <section class="rp-sec" id="s-cqb-experimental">
+      <h2><svg class="rp-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg><span class="rp-t">CQB (experimental)</span><span class="rp-n">3</span><a class="rp-anchor" href="#s-cqb-experimental" aria-label="Link to CQB (experimental)">#</a></h2>
+      <ul>
+        <li>CQB spawn rules now apply only in the CQB Rules playlist. Every other mode keeps standard spawns.</li>
+        <li>Official #2 (Unranked) now runs with experimental content on: the new CQB weapons are in every match, and Harbour joins the rotation as Team Deathmatch.</li>
+        <li>CQB Rules: health regeneration and the Protected and Tank perks are no longer undone by the next hit.</li>
+      </ul>
+    </section>
+    <section class="rp-sec" id="s-fixes" data-cat="fixes">
+      <h2><svg class="rp-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 6.5a4 4 0 0 0-5.2 5.2L4 17l3 3 5.3-5.3a4 4 0 0 0 5.2-5.2l-2.6 2.6-2.4-.6-.6-2.4z"/></svg><span class="rp-t">Fixes</span><span class="rp-n">17</span><a class="rp-anchor" href="#s-fixes" aria-label="Link to Fixes">#</a></h2>
+      <ul>
+        <li>Fixed game sound fading away or turning into thumps a few seconds into a match on audio devices set to high sample rates (96 kHz and above).</li>
+        <li>Bomb rounds are no longer scored twice when the explosion takes someone with it.</li>
+        <li>The bomb's explosion now hurts everyone nearby and counts for the player who planted it.</li>
+        <li>SpecOps can no longer plant a bomb they picked up.</li>
+        <li>Blocked rotating doors no longer swing backwards on servers.</li>
+        <li>Grenades and smoke from the previous round are cleared when a new round starts.</li>
+        <li>Players no longer slide down slopes while standing still, and stay planted when running downhill.</li>
+        <li>Pulling the pin on a grenade is now audible to you and nearby players.</li>
+        <li>Northport's harbour ambience plays again. It had been silent since the original release.</li>
+        <li>Smoother movement along the glass fronts on Railhouse, and fewer small freezes the first time a sound or effect is used.</li>
+        <li>A "Connection interrupted" notice appears when the server stops answering.</li>
+        <li>Recorded demos play back without menus opening over them.</li>
+        <li>The M4 SOPMOD sight shows a single red dot at 1440p and 4K.</li>
+        <li>Bug reports (F12) at high resolutions no longer say the screenshot is too large to upload.</li>
+        <li>The Deployment menu closes when the match ends.</li>
+        <li>Replaced an unused system sound that shipped with the original game files.</li>
+        <li>We've tightened and expanded our security measures.</li>
+      </ul>
+    </section>
+    <section class="rp-get" aria-labelledby="rp-get-h">
+      <div class="rp-get-txt"><h2 id="rp-get-h">Download and verify</h2><p>Older versions stay on GitHub for testing and server hosts. To play online, use the latest version.</p></div>
+      <div class="rp-get-act"><a class="btn btn-play" href="https://github.com/Annoximeme/TrueCombat-Platinum/releases/tag/v0.39.0-sandbox37">Download v0.39.0</a></div>
+      <div class="rel-scan"><a class="btn btn-ghost" href="https://www.virustotal.com/gui/file/a4051859c8c722c1f6788eec5b70685d9f91dc4a0afcacbd561a3eb6e283b8da" target="_blank" rel="noopener">VirusTotal report ↗</a><div class="sha-row" data-scan="v0.39.0-sandbox37"><span class="sha-label">SHA-256 checksum</span><code class="sha">a4051859c8c722c1f6788eec5b70685d9f91dc4a0afcacbd561a3eb6e283b8da</code><button type="button" class="btn btn-ghost sha-copy" data-copy="a4051859c8c722c1f6788eec5b70685d9f91dc4a0afcacbd561a3eb6e283b8da">Copy</button></div></div>
+    </section>
     <aside class="post-sign rel-sign" aria-label="Team Terminus">
       <img src="img/team-terminus-horizontal.webp" alt="Team Terminus" width="900" height="257" loading="lazy">
       <div><span class="eyebrow">Released by Team Terminus</span><p>Built, tested and shipped by the studio behind TrueCombat: Platinum. Found a problem? Tell us on Discord.</p><a href="studio">Meet the team</a></div>
     </aside>
-    <nav class="rel-pager" aria-label="Other releases"><a class="rel-prev" href="release-0-38-2"><span>Previous release</span><b>v0.38.2</b></a><a class="rel-next" href="release-0-39-1"><span>Next release</span><b>v0.39.1</b></a></nav>
+    <nav class="rp-pager" aria-label="Other releases"><a class="rp-pg rp-prev" href="release-0-38-2" data-type="patch"><img src="img/hero-village-rooftop-640.webp" alt="" width="640" height="360" loading="lazy" decoding="async"><span class="rp-pg-txt"><span class="rp-pg-k">Previous release</span><b>v0.38.2</b><span class="rp-pg-m"><span class="kind">Patch</span><time datetime="2026-11-18">18 Nov 2026</time></span><span class="rp-pg-s"># TrueCombat: Platinum 0.38.2</span></span></a><a class="rp-pg rp-next" href="release-0-39-1" data-type="patch"><img src="img/hero-village-rooftop-640.webp" alt="" width="640" height="360" loading="lazy" decoding="async"><span class="rp-pg-txt"><span class="rp-pg-k">Next release</span><b>v0.39.1</b><span class="rp-pg-m"><span class="kind">Patch</span><time datetime="2026-11-18">18 Nov 2026</time></span><span class="rp-pg-s">A fix update for 0.39.0: working voice chat, steadier shadows, cleaner competitive matches and muzzle flashes…</span></span></a></nav>
+    </div>
   </div>
 </section>
 </main>
@@ -234,6 +274,6 @@
 </footer>
 <!--/footer-->
 
-<script src="js/site.js?v=7c5a76d7df"></script>
+<script src="js/site.js?v=6a2a8fc89e"></script>
 </body>
 </html>

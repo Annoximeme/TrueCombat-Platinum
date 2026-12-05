@@ -14,11 +14,12 @@
 <meta property="og:locale" content="en_GB">
 <meta property="og:title" content="TrueCombat: Platinum v0.40.0 · Release notes">
 <meta property="og:description" content="Our biggest update yet. A new map, a rebuilt interface, a new generation of lighting and effects, remastered soldiers and maps, Season 1, location pings, and a long list of changes shaped by your feedback.">
-<meta property="og:image" content="https://truecombat.eu/img/og-news.jpg">
+<meta property="og:image" content="https://truecombat.eu/img/og-devlog-ground-up.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://truecombat.eu/img/og-news.jpg">
+<meta name="twitter:image" content="https://truecombat.eu/img/og-devlog-ground-up.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"TrueCombat: Platinum 0.40.0","description":"Our biggest update yet. A new map, a rebuilt interface, a new generation of lighting and effects, remastered soldiers and maps, Season 1, location pings, and a long list of changes shaped by your feedback.","image":"https://truecombat.eu/img/og-devlog-ground-up.jpg","mainEntityOfPage":"https://truecombat.eu/release-0-40-0","inLanguage":"en","author":{"@type":"Organization","name":"Team Terminus","url":"https://truecombat.eu/studio"},"publisher":{"@type":"Organization","name":"Team Terminus","logo":{"@type":"ImageObject","url":"https://truecombat.eu/img/team-terminus.webp"}},"datePublished":"2026-11-26"}</script>
 <!--alt-->
 <link rel="preload" href="fonts/ibm-plex-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/saira-condensed-700-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -33,7 +34,7 @@
 <link rel="alternate" type="application/atom+xml" title="Patch notes (RSS)" href="https://github.com/Annoximeme/TrueCombat-Platinum/releases.atom">
 <!--/alt-->
 <link rel="icon" type="image/png" href="img/favicon.png">
-<link rel="stylesheet" href="style.css?v=65b0395341">
+<link rel="stylesheet" href="style.css?v=665845922b">
 </head>
 <body>
 <!--nav-->
@@ -74,142 +75,213 @@
 <!--/nav-->
 
 <main id="top">
-<section class="page-head rel-head">
-  <div class="head-art" style="--art: url(img/devlog/ground-up-teaser-clean.webp); --art-s: url(img/devlog/ground-up-teaser-clean-640.webp)" aria-hidden="true"></div>
-  <div class="wrap">
-    <a class="pf-back" href="news">← Patch notes</a>
-    <span class="eyebrow">Release · 26 Nov 2026</span>
-    <h1>TrueCombat: Platinum 0.40.0</h1>
+<section class="rp-hero" data-type="major">
+  <img class="rp-art" src="img/devlog/ground-up-teaser-clean-640.webp" srcset="img/devlog/ground-up-teaser-clean-640.webp 640w, img/devlog/ground-up-teaser-clean.webp 1280w" sizes="100vw" width="1280" height="720" alt="" fetchpriority="high" decoding="async">
+  <div class="wrap rp-hero-in">
+    <a class="back" href="news">Patch notes</a>
+    <p class="rp-tags"><span class="kind">Major update</span><time datetime="2026-11-26">26 Nov 2026</time><span class="rp-no">Patch notes #75</span></p>
+    <h1><span class="rp-game">TrueCombat: Platinum</span> <span class="rp-num">0.40.0</span></h1>
     <p class="lede">Our biggest update yet. A new map, a rebuilt interface, a new generation of lighting and effects, remastered soldiers and maps, Season 1, location pings, and a long list of changes shaped by your feedback.</p>
-    <p class="rel-facts"><span>68 changes</span><span>17 areas</span><span>#75 · 0.40.0-sandbox45 · 26 Nov 2026</span></p>
-    <div class="hero-cta"><a class="btn btn-ghost" href="https://github.com/Annoximeme/TrueCombat-Platinum/releases/tag/v0.40.0-sandbox45">Download this version</a><a class="btn btn-ghost" href="devlog-ground-up">Read the devlog</a><a class="btn btn-ghost" href="news#v0.40.0">All patch notes</a></div>
-    <div class="rel-scan"><a class="btn btn-ghost" href="https://www.virustotal.com/gui/file/4cf31f133169534ab2cb534e788a440a3738d93d6de1768c2b5740d2553cc68d" target="_blank" rel="noopener">VirusTotal report ↗</a><div class="sha-row" data-scan="v0.40.0-sandbox45"><span class="sha-label">SHA-256 checksum</span><code class="sha">4cf31f133169534ab2cb534e788a440a3738d93d6de1768c2b5740d2553cc68d</code><button type="button" class="btn btn-ghost sha-copy" data-copy="4cf31f133169534ab2cb534e788a440a3738d93d6de1768c2b5740d2553cc68d">Copy</button></div></div>
+    <div class="hero-cta"><a class="btn btn-play" href="https://github.com/Annoximeme/TrueCombat-Platinum/releases/tag/v0.40.0-sandbox45">Download v0.40.0 on GitHub</a><a class="btn btn-ghost" href="devlog-ground-up">Read the devlog</a></div>
   </div>
 </section>
 
-<section class="band rel-glance">
-  <div class="wrap">
-    <h2 class="eyebrow">At a glance</h2>
-    <ul class="rel-cards">
-      <li><a href="#s-interface-rebuilt"><b>Interface, rebuilt</b><span>6 changes</span><p>Every menu redesigned: main menu, Options, Deployment, server browser, loading screen and match</p></a></li>
-      <li><a href="#s-launcher-3-2"><b>Launcher 3.2</b><span>4 changes</span><p>Optional Remastered and HD texture downloads, with per-file repair and</p></a></li>
-      <li><a href="#s-graphics"><b>Graphics</b><span>10 changes</span><p>Dynamic lights: muzzle flashes and explosions light up the world around</p></a></li>
-      <li><a href="#s-remastered-or-classic-your-choice"><b>Remastered or Classic: your choice</b><span>5 changes</span><p>One switch in Options between the remastered look and the original TrueCombat</p></a></li>
-      <li><a href="#s-season-1"><b>Season 1 †</b><span>4 changes</span><p>Ranks from Rookie to Platinum, earned by</p></a></li>
-      <li><a href="#s-new-map-lockgate"><b>New map: Lockgate</b><span>1 change</span><p>A drained canal lock with a pump house and a rail swing bridge, built for fair, fast rounds: mirror-matched lanes, cover and spawn times for both…</p></a></li>
-    </ul>
-  </div>
+<section class="rp-stats-band" aria-label="This release in numbers">
+  <div class="wrap"><dl class="rp-stats"><div><dt>changes</dt><dd>68</dd></div><div><dt>areas</dt><dd>17</dd></div><div><dt>fixes</dt><dd>6</dd></div></dl></div>
 </section>
 
-<section class="band band-alt rel-notes">
-  <div class="wrap">
-    <section class="rel-sec" id="s-interface-rebuilt"><h2>Interface, rebuilt</h2><ul>
-      <li>Every menu redesigned: main menu, Options, Deployment, server browser, loading screen and match screens.</li>
-      <li>New in-game HUD that defaults to 70% size and scales correctly for your resolution.</li>
-      <li>Death recap: see who got you, with what, and from where.</li>
-      <li>Post-match screen with your match summary.</li>
-      <li>Server browser filters, notification toasts, background blur, graphics presets, player portraits and a new cursor.</li>
-      <li>Map callouts now appear on screen and in pings.</li>
-    </ul></section>
-    <section class="rel-sec" id="s-launcher-3-2"><h2>Launcher 3.2</h2><ul>
-      <li>Optional Remastered and HD texture downloads, with per-file repair and resume.</li>
-      <li>Detects a graphics card change and offers to re-tune your settings.</li>
-      <li>Season card on the home screen.</li>
-      <li>New Credits and licences page.</li>
-    </ul></section>
-    <section class="rel-sec" id="s-graphics"><h2>Graphics</h2><ul>
-      <li>Dynamic lights: muzzle flashes and explosions light up the world around them.</li>
-      <li>New atmosphere and sky: sun-lit haze and a sky that matches each map's time of day (DX12).</li>
-      <li>Bounce light: sunlit surfaces now spill soft colour into nearby rooms and corners (DX12).</li>
-      <li>Lamp shadows, lit fog and pools of light under fittings.</li>
-      <li>Decal relief: bullet holes and scorch marks now have depth.</li>
-      <li>New particle system for impacts, smoke, sparks and debris.</li>
-      <li>Denser smoke and brass casings that stay on the floor.</li>
-      <li>Kill cam: depth of field and a cinematic colour grade during the replay (DX12).</li>
-      <li>Faster loading with a shader cache, and a smarter texture budget for lower-memory cards.</li>
-      <li>Every visual effect is now on by default on Ranked too: sun shafts, glare, atmosphere, bounce light, map colour mood, lit fog, and lens frost and drops. You can still turn each one off in Options. Smoke lit by muzzle flashes and full-strength weather now apply on Ranked too, the same as on Unranked.</li>
-    </ul></section>
-    <section class="rel-sec" id="s-remastered-or-classic-your-choice"><h2>Remastered or Classic: your choice</h2><ul>
-      <li>One switch in Options between the remastered look and the original TrueCombat look.</li>
-      <li>Remastered map materials and props, faithful to the originals.</li>
-      <li>Optional HD texture pack (about 1 GB), offered on Ultra in the launcher.</li>
-      <li>Remastered Special Forces and Terrorist soldiers with new vests and gear, rounded first-person hands and remastered items.</li>
-      <li>Each team now fields one soldier model, so every player reads the same in a firefight.</li>
-    </ul></section>
-    <section class="rel-sec" id="s-season-1"><h2>Season 1 †</h2><ul>
-      <li>Ranks from Rookie to Platinum, earned by playing.</li>
-      <li>Weekly contracts with clear goals.</li>
-      <li>Solo challenges: the Range Run and a bot challenge, each with its own leaderboard.</li>
-      <li>Frontline badge for everyone who plays the launch season.</li>
-    </ul></section>
-    <section class="rel-sec" id="s-new-map-lockgate"><h2>New map: Lockgate</h2><ul>
-      <li>A drained canal lock with a pump house and a rail swing bridge, built for fair, fast rounds: mirror-matched lanes, cover and spawn times for both teams.</li>
-    </ul></section>
-    <section class="rel-sec" id="s-location-pings"><h2>Location pings</h2><ul>
-      <li>New ping wheel: Go, Enemy, Danger, Watch, Help, Bomb, Acknowledge and Clear.</li>
-      <li>Pings use the map's callout names and show as dots on the minimap.</li>
-      <li>Bots respond to your pings.</li>
-    </ul></section>
-    <section class="rel-sec" id="s-cqb-joins-the-core-game"><h2>CQB joins the core game</h2><ul>
-      <li>CQB weapons, optics and sounds graduate into the core game: no experimental server needed.</li>
-      <li>The Harbour map joins the map pool, and CQB Rules becomes a regular Unranked mode.</li>
-      <li>G3 semi-automatic mode, plus fixes for the M110.</li>
-      <li>CQB weapons enter Ranked, except the Shorty shotguns and the Akimbo M1911, which stay Unranked for now.</li>
-    </ul></section>
-    <section class="rel-sec" id="s-combat-and-movement"><h2>Combat and movement</h2><ul>
-      <li>Injuries now matter: a hit to the legs stops sprinting and jumping and makes you limp; a hit to the torso widens your aim and slows stamina recovery.</li>
-      <li>New M4-family reload animation on the remastered hands.</li>
-      <li>New third-person sprint pose.</li>
-      <li>Choose your look in Deployment: six uniforms for the special forces, five for the Terrorists, plus a cap, headscarf or balaclava for the Terrorists (Snow keeps its winter kit).</li>
-      <li>Red dot sight: fit an M68 to ten rifles and SMGs from the Deployment menu.</li>
-    </ul></section>
-    <section class="rel-sec" id="s-your-feedback"><h2>Your feedback</h2><ul>
-      <li>Aiming down sights: the weapon sits closer, the iron sight is larger and easier to read, and blood and hit markers no longer cover your target.</li>
-      <li>Recoil: less vertical climb and a faster return between targets, starting with the AK family.</li>
-      <li>Sniper scopes zoom in faster and zoom out much faster.</li>
-      <li>Fixed shots with the R93 missing while leaning left in the scope.</li>
-      <li>Hit confirmation: new hit sounds, with a heavy, fleshy thwack on body hits, a bone crack on headshots and a heavier kill confirm (Remastered).</li>
-      <li>Hit sound and hit marker stay your choice on Unranked servers and are always off on Ranked. Options shows "Hitmarkers disabled in ranked" while you play Ranked.</li>
-    </ul></section>
-    <section class="rel-sec" id="s-new-players"><h2>New players</h2><ul>
-      <li>Boot Camp: a ten-minute training map that teaches the basics.</li>
-      <li>First-launch benchmark that picks the right graphics preset for your PC.</li>
-    </ul></section>
-    <section class="rel-sec" id="s-sound"><h2>Sound</h2><ul>
-      <li>Living maps: ambience beds for every map.</li>
-      <li>Gunfire changes with distance, from a sharp crack close by to a distant rumble.</li>
-      <li>More footstep variety on every surface.</li>
-      <li>Updated audio library for clean, stable sound at high sample rates.</li>
-    </ul></section>
-    <section class="rel-sec" id="s-bots"><h2>Bots</h2><ul>
-      <li>Bots play with distinct roles and pick weapons that suit the map.</li>
-      <li>Bots vault and escape ledges instead of getting stuck.</li>
-      <li>Fixes for bots on Chlite, Villa and Shozen.</li>
-      <li>Bots fill empty slots and leave smoothly as players join.</li>
-    </ul></section>
-    <section class="rel-sec" id="s-servers"><h2>Servers</h2><ul>
-      <li>Official servers use a 20-second map vote.</li>
-    </ul></section>
-    <section class="rel-sec" id="s-security"><h2>Security</h2><ul>
-      <li>We've tightened and expanded our security measures.</li>
-    </ul></section>
-    <section class="rel-sec" id="s-studio"><h2>Studio</h2><ul>
-      <li>Sharper, high-resolution TrueCombat: Platinum logo in the launcher and menus.</li>
-      <li>Credits now name the ET: Legacy team and id Software, whose open-source work the Platinum engine is built on.</li>
-    </ul></section>
-    <section class="rel-sec" id="s-fixes" data-cat="fixes"><h2>Fixes</h2><ul>
-      <li>Fixed shadows and lighting from the previous map showing on the next one after a map change, such as dark rectangles floating on walls (DX12).</li>
-      <li>Players can no longer be spawned in the enemy half of the map when their own spawn points are crowded.</li>
-      <li>First-person muzzle flashes are now clearly visible in daylight and start at the end of the barrel, including on pistols and akimbo pistols.</li>
-      <li>Shots that only graze a player no longer stop the bullet, show blood or count as a hit without doing damage. They now pass by.</li>
-      <li>Only our own official servers can show the OFFICIAL and RANKED tags in the server browser.</li>
-      <li>Plus many smaller fixes and polish across menus, HUD, graphics and gameplay.</li>
-    </ul></section>
+<section class="band rp-body">
+  <div class="wrap rp-layout">
+    <aside class="rp-rail">
+      <nav class="rp-toc" aria-label="In this release">
+        <p class="rp-toc-h">In this release</p>
+        <ol>
+          <li><a href="#s-interface-rebuilt"><svg class="rp-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="1.5"/><path d="M3 9h18M9 9v11"/></svg><span>Interface, rebuilt</span><b>6</b></a></li>
+          <li><a href="#s-launcher-3-2"><svg class="rp-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5"/><path d="M4 17v3h16v-3"/></svg><span>Launcher 3.2</span><b>4</b></a></li>
+          <li><a href="#s-graphics"><svg class="rp-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></svg><span>Graphics</span><b>10</b></a></li>
+          <li><a href="#s-remastered-or-classic-your-choice"><svg class="rp-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 21 12 12 21 3 12z"/></svg><span>Remastered or Classic: your choice</span><b>5</b></a></li>
+          <li><a href="#s-season-1"><svg class="rp-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 20a6 6 0 0 1 12 0"/><path d="M16 5.2a3 3 0 0 1 0 5.6M18 14.2a6 6 0 0 1 3 5.8"/></svg><span>Season 1 †</span><b>4</b></a></li>
+          <li><a href="#s-new-map-lockgate"><svg class="rp-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6.5 9 4l6 2.5L21 4v13.5L15 20l-6-2.5L3 20z"/><path d="M9 4v13.5M15 6.5V20"/></svg><span>New map: Lockgate</span><b>1</b></a></li>
+          <li><a href="#s-location-pings"><svg class="rp-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg><span>Location pings</span><b>3</b></a></li>
+          <li><a href="#s-cqb-joins-the-core-game"><svg class="rp-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg><span>CQB joins the core game</span><b>4</b></a></li>
+          <li><a href="#s-combat-and-movement"><svg class="rp-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="7"/><path d="M12 2v5M12 17v5M2 12h5M17 12h5"/></svg><span>Combat and movement</span><b>5</b></a></li>
+          <li><a href="#s-your-feedback"><svg class="rp-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 20a6 6 0 0 1 12 0"/><path d="M16 5.2a3 3 0 0 1 0 5.6M18 14.2a6 6 0 0 1 3 5.8"/></svg><span>Your feedback</span><b>6</b></a></li>
+          <li><a href="#s-new-players"><svg class="rp-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 20a6 6 0 0 1 12 0"/><path d="M16 5.2a3 3 0 0 1 0 5.6M18 14.2a6 6 0 0 1 3 5.8"/></svg><span>New players</span><b>2</b></a></li>
+          <li><a href="#s-sound"><svg class="rp-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10v4h4l5 4V6L8 10H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg><span>Sound</span><b>4</b></a></li>
+          <li><a href="#s-bots"><svg class="rp-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="8" width="14" height="11" rx="2"/><path d="M12 4v4M9 13h.01M15 13h.01M9.5 16.5h5"/></svg><span>Bots</span><b>4</b></a></li>
+          <li><a href="#s-servers"><svg class="rp-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="6" rx="1"/><rect x="4" y="14" width="16" height="6" rx="1"/><path d="M8 7h.01M8 17h.01"/></svg><span>Servers</span><b>1</b></a></li>
+          <li><a href="#s-security"><svg class="rp-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6l-8-3z"/><path d="m9 12 2 2 4-4"/></svg><span>Security</span><b>1</b></a></li>
+          <li><a href="#s-studio"><svg class="rp-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 20a6 6 0 0 1 12 0"/><path d="M16 5.2a3 3 0 0 1 0 5.6M18 14.2a6 6 0 0 1 3 5.8"/></svg><span>Studio</span><b>2</b></a></li>
+          <li><a href="#s-fixes" data-cat="fixes"><svg class="rp-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 6.5a4 4 0 0 0-5.2 5.2L4 17l3 3 5.3-5.3a4 4 0 0 0 5.2-5.2l-2.6 2.6-2.4-.6-.6-2.4z"/></svg><span>Fixes</span><b>6</b></a></li>
+        </ol>
+      </nav>
+      <button type="button" class="btn btn-ghost rp-share" data-share hidden>Copy link to this release</button>
+    </aside>
+    <div class="rp-main">
+    <section class="rp-sec" id="s-interface-rebuilt">
+      <h2><svg class="rp-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="1.5"/><path d="M3 9h18M9 9v11"/></svg><span class="rp-t">Interface, rebuilt</span><span class="rp-n">6</span><a class="rp-anchor" href="#s-interface-rebuilt" aria-label="Link to Interface, rebuilt">#</a></h2>
+      <ul>
+        <li>Every menu redesigned: main menu, Options, Deployment, server browser, loading screen and match screens.</li>
+        <li>New in-game HUD that defaults to 70% size and scales correctly for your resolution.</li>
+        <li>Death recap: see who got you, with what, and from where.</li>
+        <li>Post-match screen with your match summary.</li>
+        <li>Server browser filters, notification toasts, background blur, graphics presets, player portraits and a new cursor.</li>
+        <li>Map callouts now appear on screen and in pings.</li>
+      </ul>
+    </section>
+    <section class="rp-sec" id="s-launcher-3-2">
+      <h2><svg class="rp-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5"/><path d="M4 17v3h16v-3"/></svg><span class="rp-t">Launcher 3.2</span><span class="rp-n">4</span><a class="rp-anchor" href="#s-launcher-3-2" aria-label="Link to Launcher 3.2">#</a></h2>
+      <ul>
+        <li>Optional Remastered and HD texture downloads, with per-file repair and resume.</li>
+        <li>Detects a graphics card change and offers to re-tune your settings.</li>
+        <li>Season card on the home screen.</li>
+        <li>New Credits and licences page.</li>
+      </ul>
+    </section>
+    <section class="rp-sec" id="s-graphics">
+      <h2><svg class="rp-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></svg><span class="rp-t">Graphics</span><span class="rp-n">10</span><a class="rp-anchor" href="#s-graphics" aria-label="Link to Graphics">#</a></h2>
+      <ul>
+        <li>Dynamic lights: muzzle flashes and explosions light up the world around them.</li>
+        <li>New atmosphere and sky: sun-lit haze and a sky that matches each map's time of day (DX12).</li>
+        <li>Bounce light: sunlit surfaces now spill soft colour into nearby rooms and corners (DX12).</li>
+        <li>Lamp shadows, lit fog and pools of light under fittings.</li>
+        <li>Decal relief: bullet holes and scorch marks now have depth.</li>
+        <li>New particle system for impacts, smoke, sparks and debris.</li>
+        <li>Denser smoke and brass casings that stay on the floor.</li>
+        <li>Kill cam: depth of field and a cinematic colour grade during the replay (DX12).</li>
+        <li>Faster loading with a shader cache, and a smarter texture budget for lower-memory cards.</li>
+        <li>Every visual effect is now on by default on Ranked too: sun shafts, glare, atmosphere, bounce light, map colour mood, lit fog, and lens frost and drops. You can still turn each one off in Options. Smoke lit by muzzle flashes and full-strength weather now apply on Ranked too, the same as on Unranked.</li>
+      </ul>
+    </section>
+    <section class="rp-sec" id="s-remastered-or-classic-your-choice">
+      <h2><svg class="rp-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 21 12 12 21 3 12z"/></svg><span class="rp-t">Remastered or Classic: your choice</span><span class="rp-n">5</span><a class="rp-anchor" href="#s-remastered-or-classic-your-choice" aria-label="Link to Remastered or Classic: your choice">#</a></h2>
+      <ul>
+        <li>One switch in Options between the remastered look and the original TrueCombat look.</li>
+        <li>Remastered map materials and props, faithful to the originals.</li>
+        <li>Optional HD texture pack (about 1 GB), offered on Ultra in the launcher.</li>
+        <li>Remastered Special Forces and Terrorist soldiers with new vests and gear, rounded first-person hands and remastered items.</li>
+        <li>Each team now fields one soldier model, so every player reads the same in a firefight.</li>
+      </ul>
+    </section>
+    <section class="rp-sec" id="s-season-1">
+      <h2><svg class="rp-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 20a6 6 0 0 1 12 0"/><path d="M16 5.2a3 3 0 0 1 0 5.6M18 14.2a6 6 0 0 1 3 5.8"/></svg><span class="rp-t">Season 1 †</span><span class="rp-n">4</span><a class="rp-anchor" href="#s-season-1" aria-label="Link to Season 1 †">#</a></h2>
+      <ul>
+        <li>Ranks from Rookie to Platinum, earned by playing.</li>
+        <li>Weekly contracts with clear goals.</li>
+        <li>Solo challenges: the Range Run and a bot challenge, each with its own leaderboard.</li>
+        <li>Frontline badge for everyone who plays the launch season.</li>
+      </ul>
+    </section>
+    <section class="rp-sec" id="s-new-map-lockgate">
+      <h2><svg class="rp-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6.5 9 4l6 2.5L21 4v13.5L15 20l-6-2.5L3 20z"/><path d="M9 4v13.5M15 6.5V20"/></svg><span class="rp-t">New map: Lockgate</span><span class="rp-n">1</span><a class="rp-anchor" href="#s-new-map-lockgate" aria-label="Link to New map: Lockgate">#</a></h2>
+      <ul>
+        <li>A drained canal lock with a pump house and a rail swing bridge, built for fair, fast rounds: mirror-matched lanes, cover and spawn times for both teams.</li>
+      </ul>
+    </section>
+    <section class="rp-sec" id="s-location-pings">
+      <h2><svg class="rp-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg><span class="rp-t">Location pings</span><span class="rp-n">3</span><a class="rp-anchor" href="#s-location-pings" aria-label="Link to Location pings">#</a></h2>
+      <ul>
+        <li>New ping wheel: Go, Enemy, Danger, Watch, Help, Bomb, Acknowledge and Clear.</li>
+        <li>Pings use the map's callout names and show as dots on the minimap.</li>
+        <li>Bots respond to your pings.</li>
+      </ul>
+    </section>
+    <section class="rp-sec" id="s-cqb-joins-the-core-game">
+      <h2><svg class="rp-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg><span class="rp-t">CQB joins the core game</span><span class="rp-n">4</span><a class="rp-anchor" href="#s-cqb-joins-the-core-game" aria-label="Link to CQB joins the core game">#</a></h2>
+      <ul>
+        <li>CQB weapons, optics and sounds graduate into the core game: no experimental server needed.</li>
+        <li>The Harbour map joins the map pool, and CQB Rules becomes a regular Unranked mode.</li>
+        <li>G3 semi-automatic mode, plus fixes for the M110.</li>
+        <li>CQB weapons enter Ranked, except the Shorty shotguns and the Akimbo M1911, which stay Unranked for now.</li>
+      </ul>
+    </section>
+    <section class="rp-sec" id="s-combat-and-movement">
+      <h2><svg class="rp-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="7"/><path d="M12 2v5M12 17v5M2 12h5M17 12h5"/></svg><span class="rp-t">Combat and movement</span><span class="rp-n">5</span><a class="rp-anchor" href="#s-combat-and-movement" aria-label="Link to Combat and movement">#</a></h2>
+      <ul>
+        <li>Injuries now matter: a hit to the legs stops sprinting and jumping and makes you limp; a hit to the torso widens your aim and slows stamina recovery.</li>
+        <li>New M4-family reload animation on the remastered hands.</li>
+        <li>New third-person sprint pose.</li>
+        <li>Choose your look in Deployment: six uniforms for the special forces, five for the Terrorists, plus a cap, headscarf or balaclava for the Terrorists (Snow keeps its winter kit).</li>
+        <li>Red dot sight: fit an M68 to ten rifles and SMGs from the Deployment menu.</li>
+      </ul>
+    </section>
+    <section class="rp-sec" id="s-your-feedback">
+      <h2><svg class="rp-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 20a6 6 0 0 1 12 0"/><path d="M16 5.2a3 3 0 0 1 0 5.6M18 14.2a6 6 0 0 1 3 5.8"/></svg><span class="rp-t">Your feedback</span><span class="rp-n">6</span><a class="rp-anchor" href="#s-your-feedback" aria-label="Link to Your feedback">#</a></h2>
+      <ul>
+        <li>Aiming down sights: the weapon sits closer, the iron sight is larger and easier to read, and blood and hit markers no longer cover your target.</li>
+        <li>Recoil: less vertical climb and a faster return between targets, starting with the AK family.</li>
+        <li>Sniper scopes zoom in faster and zoom out much faster.</li>
+        <li>Fixed shots with the R93 missing while leaning left in the scope.</li>
+        <li>Hit confirmation: new hit sounds, with a heavy, fleshy thwack on body hits, a bone crack on headshots and a heavier kill confirm (Remastered).</li>
+        <li>Hit sound and hit marker stay your choice on Unranked servers and are always off on Ranked. Options shows "Hitmarkers disabled in ranked" while you play Ranked.</li>
+      </ul>
+    </section>
+    <section class="rp-sec" id="s-new-players">
+      <h2><svg class="rp-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 20a6 6 0 0 1 12 0"/><path d="M16 5.2a3 3 0 0 1 0 5.6M18 14.2a6 6 0 0 1 3 5.8"/></svg><span class="rp-t">New players</span><span class="rp-n">2</span><a class="rp-anchor" href="#s-new-players" aria-label="Link to New players">#</a></h2>
+      <ul>
+        <li>Boot Camp: a ten-minute training map that teaches the basics.</li>
+        <li>First-launch benchmark that picks the right graphics preset for your PC.</li>
+      </ul>
+    </section>
+    <section class="rp-sec" id="s-sound">
+      <h2><svg class="rp-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10v4h4l5 4V6L8 10H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg><span class="rp-t">Sound</span><span class="rp-n">4</span><a class="rp-anchor" href="#s-sound" aria-label="Link to Sound">#</a></h2>
+      <ul>
+        <li>Living maps: ambience beds for every map.</li>
+        <li>Gunfire changes with distance, from a sharp crack close by to a distant rumble.</li>
+        <li>More footstep variety on every surface.</li>
+        <li>Updated audio library for clean, stable sound at high sample rates.</li>
+      </ul>
+    </section>
+    <section class="rp-sec" id="s-bots">
+      <h2><svg class="rp-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="8" width="14" height="11" rx="2"/><path d="M12 4v4M9 13h.01M15 13h.01M9.5 16.5h5"/></svg><span class="rp-t">Bots</span><span class="rp-n">4</span><a class="rp-anchor" href="#s-bots" aria-label="Link to Bots">#</a></h2>
+      <ul>
+        <li>Bots play with distinct roles and pick weapons that suit the map.</li>
+        <li>Bots vault and escape ledges instead of getting stuck.</li>
+        <li>Fixes for bots on Chlite, Villa and Shozen.</li>
+        <li>Bots fill empty slots and leave smoothly as players join.</li>
+      </ul>
+    </section>
+    <section class="rp-sec" id="s-servers">
+      <h2><svg class="rp-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="6" rx="1"/><rect x="4" y="14" width="16" height="6" rx="1"/><path d="M8 7h.01M8 17h.01"/></svg><span class="rp-t">Servers</span><span class="rp-n">1</span><a class="rp-anchor" href="#s-servers" aria-label="Link to Servers">#</a></h2>
+      <ul>
+        <li>Official servers use a 20-second map vote.</li>
+      </ul>
+    </section>
+    <section class="rp-sec" id="s-security">
+      <h2><svg class="rp-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6l-8-3z"/><path d="m9 12 2 2 4-4"/></svg><span class="rp-t">Security</span><span class="rp-n">1</span><a class="rp-anchor" href="#s-security" aria-label="Link to Security">#</a></h2>
+      <ul>
+        <li>We've tightened and expanded our security measures.</li>
+      </ul>
+    </section>
+    <section class="rp-sec" id="s-studio">
+      <h2><svg class="rp-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 20a6 6 0 0 1 12 0"/><path d="M16 5.2a3 3 0 0 1 0 5.6M18 14.2a6 6 0 0 1 3 5.8"/></svg><span class="rp-t">Studio</span><span class="rp-n">2</span><a class="rp-anchor" href="#s-studio" aria-label="Link to Studio">#</a></h2>
+      <ul>
+        <li>Sharper, high-resolution TrueCombat: Platinum logo in the launcher and menus.</li>
+        <li>Credits now name the ET: Legacy team and id Software, whose open-source work the Platinum engine is built on.</li>
+      </ul>
+    </section>
+    <section class="rp-sec" id="s-fixes" data-cat="fixes">
+      <h2><svg class="rp-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 6.5a4 4 0 0 0-5.2 5.2L4 17l3 3 5.3-5.3a4 4 0 0 0 5.2-5.2l-2.6 2.6-2.4-.6-.6-2.4z"/></svg><span class="rp-t">Fixes</span><span class="rp-n">6</span><a class="rp-anchor" href="#s-fixes" aria-label="Link to Fixes">#</a></h2>
+      <ul>
+        <li>Fixed shadows and lighting from the previous map showing on the next one after a map change, such as dark rectangles floating on walls (DX12).</li>
+        <li>Players can no longer be spawned in the enemy half of the map when their own spawn points are crowded.</li>
+        <li>First-person muzzle flashes are now clearly visible in daylight and start at the end of the barrel, including on pistols and akimbo pistols.</li>
+        <li>Shots that only graze a player no longer stop the bullet, show blood or count as a hit without doing damage. They now pass by.</li>
+        <li>Only our own official servers can show the OFFICIAL and RANKED tags in the server browser.</li>
+        <li>Plus many smaller fixes and polish across menus, HUD, graphics and gameplay.</li>
+      </ul>
+    </section>
+    <section class="rp-get" aria-labelledby="rp-get-h">
+      <div class="rp-get-txt"><h2 id="rp-get-h">Download and verify</h2><p>Older versions stay on GitHub for testing and server hosts. To play online, use the latest version.</p></div>
+      <div class="rp-get-act"><a class="btn btn-play" href="https://github.com/Annoximeme/TrueCombat-Platinum/releases/tag/v0.40.0-sandbox45">Download v0.40.0</a></div>
+      <div class="rel-scan"><a class="btn btn-ghost" href="https://www.virustotal.com/gui/file/4cf31f133169534ab2cb534e788a440a3738d93d6de1768c2b5740d2553cc68d" target="_blank" rel="noopener">VirusTotal report ↗</a><div class="sha-row" data-scan="v0.40.0-sandbox45"><span class="sha-label">SHA-256 checksum</span><code class="sha">4cf31f133169534ab2cb534e788a440a3738d93d6de1768c2b5740d2553cc68d</code><button type="button" class="btn btn-ghost sha-copy" data-copy="4cf31f133169534ab2cb534e788a440a3738d93d6de1768c2b5740d2553cc68d">Copy</button></div></div>
+    </section>
     <aside class="post-sign rel-sign" aria-label="Team Terminus">
       <img src="img/team-terminus-horizontal.webp" alt="Team Terminus" width="900" height="257" loading="lazy">
       <div><span class="eyebrow">Released by Team Terminus</span><p>Built, tested and shipped by the studio behind TrueCombat: Platinum. Found a problem? Tell us on Discord.</p><a href="studio">Meet the team</a></div>
     </aside>
-    <nav class="rel-pager" aria-label="Other releases"><a class="rel-prev" href="release-0-39-7"><span>Previous release</span><b>v0.39.7</b></a><a class="rel-next" href="release-0-41-0"><span>Next release</span><b>v0.41.0</b></a></nav>
+    <nav class="rp-pager" aria-label="Other releases"><a class="rp-pg rp-prev" href="release-0-39-7" data-type="patch"><img src="img/hero-railhouse-south-640.webp" alt="" width="640" height="360" loading="lazy" decoding="async"><span class="rp-pg-txt"><span class="rp-pg-k">Previous release</span><b>v0.39.7</b><span class="rp-pg-m"><span class="kind">Patch</span><time datetime="2026-11-20">20 Nov 2026</time></span><span class="rp-pg-s">A focused update: a proper bomb plant, a second chance at your loadout, and the first round of fixes after…</span></span></a><a class="rp-pg rp-next" href="release-0-41-0" data-type="major"><img src="img/devlog/pe-teaser-clean-640.webp" alt="" width="640" height="360" loading="lazy" decoding="async"><span class="rp-pg-txt"><span class="rp-pg-k">Next release</span><b>v0.41.0</b><span class="rp-pg-m"><span class="kind">Major update</span><time datetime="2026-12-04">4 Dec 2026</time></span><span class="rp-pg-s">The Platinum Engine update. Two updates in one: everything planned for 0.41 and the complete 0.42 graphics…</span></span></a></nav>
+    </div>
   </div>
 </section>
 </main>
@@ -246,6 +318,6 @@
 </footer>
 <!--/footer-->
 
-<script src="js/site.js?v=7c5a76d7df"></script>
+<script src="js/site.js?v=6a2a8fc89e"></script>
 </body>
 </html>

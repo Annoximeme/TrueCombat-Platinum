@@ -2684,4 +2684,4 @@ JS.update({'nbTitle': 'Clan-Benachrichtigungen', 'nbUnread': '{n} ungelesen', 'n
 JS.update({'pfLfc': 'Auf Clansuche'})
 # patch-notes blocks (tools/website/releases.py)
 PAIRS.update({'<span class="kind">Major update</span>': '<span class="kind">Großes Update</span>', '<span class="kind">Patch</span>': '<span class="kind">Patch</span>', '</b> changes<': '</b> Änderungen<', '</b> change<': '</b> Änderung<'})
-JS.update({'relMajor': 'Großes Update', 'relPatch': 'Patch', 'chg1': '{n} Änderung', 'chgN': '{n} Änderungen'})
+JS.update({'relMajor': 'Großes Update', 'relPatch': 'Patch', 'chg1': '{n} Änderung', 'chgN': '{n} Änderungen', 'relCopyLink': 'Link zu diesem Release kopieren'})

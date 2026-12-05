@@ -2625,4 +2625,4 @@ JS.update({'nbTitle': 'Powiadomienia klanu', 'nbUnread': 'Nieprzeczytane: {n}', 
 JS.update({'pfLfc': 'Szuka klanu'})
 # patch-notes blocks (tools/website/releases.py)
 PAIRS.update({'<span class="kind">Major update</span>': '<span class="kind">Duża aktualizacja</span>', '<span class="kind">Patch</span>': '<span class="kind">Poprawka</span>', '</b> changes<': '</b> zmian<', '</b> change<': '</b> zmiana<'})
-JS.update({'relMajor': 'Duża aktualizacja', 'relPatch': 'Poprawka', 'chg1': '{n} zmiana', 'chgN': '{n} zmian', 'chgFew': '{n} zmiany'})
+JS.update({'relMajor': 'Duża aktualizacja', 'relPatch': 'Poprawka', 'chg1': '{n} zmiana', 'chgN': '{n} zmian', 'chgFew': '{n} zmiany', 'relCopyLink': 'Kopiuj link do tego wydania'})
