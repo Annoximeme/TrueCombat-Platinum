@@ -93,9 +93,9 @@ In third person, a soldier's support hand often hung below the rifle instead of 
 
 [SHOT: third-person grip before/after]
 
-## Warmer lamps at night
+## Light and the renderer
 
-Street lamps at night now light walls and paving with a warmer, more natural colour.
+Street lamps at night now light walls and paving with a warmer, more natural colour. Under the hood, the DirectX 12 renderer uses the newest shader model your graphics card supports, with a fallback for older cards.
 
 ## Settings in one place
 
