@@ -19,6 +19,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://truecombat.eu/img/og-news.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"TrueCombat: Platinum 0.39.4","description":"The weather update: storms, rain and snow roll in, tracers burn brighter, and the maps get real shadow.","image":"https://truecombat.eu/img/og-news.jpg","mainEntityOfPage":"https://truecombat.eu/release-0-39-4","inLanguage":"en","author":{"@type":"Organization","name":"Team Terminus","url":"https://truecombat.eu/studio"},"publisher":{"@type":"Organization","name":"Team Terminus","logo":{"@type":"ImageObject","url":"https://truecombat.eu/img/team-terminus.webp"}},"datePublished":"2026-11-19"}</script>
 <!--alt-->
 <link rel="preload" href="fonts/ibm-plex-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/saira-condensed-700-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -33,7 +34,7 @@
 <link rel="alternate" type="application/atom+xml" title="Patch notes (RSS)" href="https://github.com/Annoximeme/TrueCombat-Platinum/releases.atom">
 <!--/alt-->
 <link rel="icon" type="image/png" href="img/favicon.png">
-<link rel="stylesheet" href="style.css?v=65b0395341">
+<link rel="stylesheet" href="style.css?v=665845922b">
 </head>
 <body>
 <!--nav-->
@@ -74,64 +75,88 @@
 <!--/nav-->
 
 <main id="top">
-<section class="page-head rel-head">
-  <div class="head-art" style="--art: url(img/map-snow.webp); --art-s: url(img/map-snow-640.webp)" aria-hidden="true"></div>
-  <div class="wrap">
-    <a class="pf-back" href="news">← Patch notes</a>
-    <span class="eyebrow">Release · 19 Nov 2026</span>
-    <h1>TrueCombat: Platinum 0.39.4</h1>
+<section class="rp-hero" data-type="patch">
+  <img class="rp-art" src="img/map-snow-640.webp" srcset="img/map-snow-640.webp 640w, img/map-snow.webp 1280w" sizes="100vw" width="1280" height="720" alt="" fetchpriority="high" decoding="async">
+  <div class="wrap rp-hero-in">
+    <a class="back" href="news">Patch notes</a>
+    <p class="rp-tags"><span class="kind">Patch</span><time datetime="2026-11-19">19 Nov 2026</time><span class="rp-no">Patch notes #71</span></p>
+    <h1><span class="rp-game">TrueCombat: Platinum</span> <span class="rp-num">0.39.4</span></h1>
     <p class="lede">The weather update: storms, rain and snow roll in, tracers burn brighter, and the maps get real shadow.</p>
-    <p class="rel-facts"><span>15 changes</span><span>5 areas</span><span>#71 · 0.39.4-sandbox41 · 19 Nov 2026</span></p>
-    <div class="hero-cta"><a class="btn btn-ghost" href="https://github.com/Annoximeme/TrueCombat-Platinum/releases/tag/v0.39.4-sandbox41">Download this version</a><a class="btn btn-ghost" href="news#v0.39.4">All patch notes</a></div>
-    <div class="rel-scan"><a class="btn btn-ghost" href="https://www.virustotal.com/gui/file/9288f902b27ab3f28169781d2961421e272cb84d449cc67a64a12444dfdc408f" target="_blank" rel="noopener">VirusTotal report ↗</a><div class="sha-row" data-scan="v0.39.4-sandbox41"><span class="sha-label">SHA-256 checksum</span><code class="sha">9288f902b27ab3f28169781d2961421e272cb84d449cc67a64a12444dfdc408f</code><button type="button" class="btn btn-ghost sha-copy" data-copy="9288f902b27ab3f28169781d2961421e272cb84d449cc67a64a12444dfdc408f">Copy</button></div></div>
+    <div class="hero-cta"><a class="btn btn-play" href="https://github.com/Annoximeme/TrueCombat-Platinum/releases/tag/v0.39.4-sandbox41">Download v0.39.4 on GitHub</a><a class="btn btn-ghost" href="news#v0.39.4">All patch notes</a></div>
   </div>
 </section>
 
-<section class="band rel-glance">
-  <div class="wrap">
-    <h2 class="eyebrow">At a glance</h2>
-    <ul class="rel-cards">
-      <li><a href="#s-weather"><b>Weather</b><span>5 changes</span><p>Every map now rolls its own weather when it loads: clear skies, overcast, rain, thunderstorms, the soaked calm after the rain, snow or high wind.…</p></a></li>
-      <li><a href="#s-weapon-sounds"><b>Weapon sounds</b><span>2 changes</span><p>Original weapon sounds are the default again. The remastered set is now called Experimental (Options &gt; Audio &gt; Weapon sounds) and is now louder and…</p></a></li>
-      <li><a href="#s-sound"><b>Sound</b><span>5 changes</span><p>Walls now muffle sound by what they&#x27;re made of: you hear more through a wooden door than through</p></a></li>
-      <li><a href="#s-visuals"><b>Visuals</b><span>2 changes</span><p>Tracers: now every third round, longer, wider and brighter, lighting up walls and floors as they pass and where they</p></a></li>
-      <li><a href="#s-fixes"><b>Fixes</b><span>1 change</span><p>Bots no longer let go of ladders halfway up and fall back</p></a></li>
-    </ul>
-  </div>
+<section class="rp-stats-band" aria-label="This release in numbers">
+  <div class="wrap"><dl class="rp-stats"><div><dt>changes</dt><dd>15</dd></div><div><dt>areas</dt><dd>5</dd></div><div><dt>fix</dt><dd>1</dd></div></dl></div>
 </section>
 
-<section class="band band-alt rel-notes">
-  <div class="wrap">
-    <section class="rel-sec" id="s-weather"><h2>Weather</h2><ul>
-      <li>Every map now rolls its own weather when it loads: clear skies, overcast, rain, thunderstorms, the soaked calm after the rain, snow or high wind. Everyone on the server sees the same sky.</li>
-      <li>Thunderstorms bring heavy rain, lightning over the rooftops and thunder that arrives after the flash.</li>
-      <li>Rain falls in fine streaks and stays outside: step under a roof and you hear it drumming overhead instead. Wet ground shines on DX12.</li>
-      <li>Northport is the stormiest map, the snow maps get snowfall, and the loading screen tells you what's coming.</li>
-      <li>Ranked stays fair: rain and snow are capped so nothing hides a player, and the lightning flash is toned down.</li>
-    </ul></section>
-    <section class="rel-sec" id="s-weapon-sounds"><h2>Weapon sounds</h2><ul>
-      <li>Original weapon sounds are the default again. The remastered set is now called Experimental (Options &gt; Audio &gt; Weapon sounds) and is now louder and harder-hitting, without the low kick. The odd ricochet whines are gone.</li>
-      <li>With Experimental sounds, passing rounds crack and whizz past your ear, and casings and dropped magazines sound different on concrete, wood, dirt and snow.</li>
-    </ul></section>
-    <section class="rel-sec" id="s-sound"><h2>Sound</h2><ul>
-      <li>Walls now muffle sound by what they're made of: you hear more through a wooden door than through stone.</li>
-      <li>New Sound output setting (Options &gt; Audio): Automatic, Headphones (3D), Stereo speakers, 5.1 or 7.1 surround.</li>
-      <li>Grenades and charges hit harder: a deep low end, falling debris, a far-off rumble, and a pressure thump when they go off indoors.</li>
-      <li>Wind gusts outdoors, draughts and creaking indoors on the snow maps.</li>
-      <li>The sound engine uses less CPU in busy fights.</li>
-    </ul></section>
-    <section class="rel-sec" id="s-visuals"><h2>Visuals</h2><ul>
-      <li>Tracers: now every third round, longer, wider and brighter, lighting up walls and floors as they pass and where they hit.</li>
-      <li>Darker, moodier lighting: shadowed corners are darker and lit areas stand out.</li>
-    </ul></section>
-    <section class="rel-sec" id="s-fixes" data-cat="fixes"><h2>Fixes</h2><ul>
-      <li>Bots no longer let go of ladders halfway up and fall back down.</li>
-    </ul></section>
+<section class="band rp-body">
+  <div class="wrap rp-layout">
+    <aside class="rp-rail">
+      <nav class="rp-toc" aria-label="In this release">
+        <p class="rp-toc-h">In this release</p>
+        <ol>
+          <li><a href="#s-weather"><svg class="rp-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 18h10a4 4 0 0 0 .6-8 6 6 0 0 0-11.4 1.6A3.3 3.3 0 0 0 7 18z"/></svg><span>Weather</span><b>5</b></a></li>
+          <li><a href="#s-weapon-sounds"><svg class="rp-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10v4h4l5 4V6L8 10H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg><span>Weapon sounds</span><b>2</b></a></li>
+          <li><a href="#s-sound"><svg class="rp-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10v4h4l5 4V6L8 10H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg><span>Sound</span><b>5</b></a></li>
+          <li><a href="#s-visuals"><svg class="rp-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></svg><span>Visuals</span><b>2</b></a></li>
+          <li><a href="#s-fixes" data-cat="fixes"><svg class="rp-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 6.5a4 4 0 0 0-5.2 5.2L4 17l3 3 5.3-5.3a4 4 0 0 0 5.2-5.2l-2.6 2.6-2.4-.6-.6-2.4z"/></svg><span>Fixes</span><b>1</b></a></li>
+        </ol>
+      </nav>
+      <button type="button" class="btn btn-ghost rp-share" data-share hidden>Copy link to this release</button>
+    </aside>
+    <div class="rp-main">
+    <section class="rp-sec" id="s-weather">
+      <h2><svg class="rp-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 18h10a4 4 0 0 0 .6-8 6 6 0 0 0-11.4 1.6A3.3 3.3 0 0 0 7 18z"/></svg><span class="rp-t">Weather</span><span class="rp-n">5</span><a class="rp-anchor" href="#s-weather" aria-label="Link to Weather">#</a></h2>
+      <ul>
+        <li>Every map now rolls its own weather when it loads: clear skies, overcast, rain, thunderstorms, the soaked calm after the rain, snow or high wind. Everyone on the server sees the same sky.</li>
+        <li>Thunderstorms bring heavy rain, lightning over the rooftops and thunder that arrives after the flash.</li>
+        <li>Rain falls in fine streaks and stays outside: step under a roof and you hear it drumming overhead instead. Wet ground shines on DX12.</li>
+        <li>Northport is the stormiest map, the snow maps get snowfall, and the loading screen tells you what's coming.</li>
+        <li>Ranked stays fair: rain and snow are capped so nothing hides a player, and the lightning flash is toned down.</li>
+      </ul>
+    </section>
+    <section class="rp-sec" id="s-weapon-sounds">
+      <h2><svg class="rp-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10v4h4l5 4V6L8 10H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg><span class="rp-t">Weapon sounds</span><span class="rp-n">2</span><a class="rp-anchor" href="#s-weapon-sounds" aria-label="Link to Weapon sounds">#</a></h2>
+      <ul>
+        <li>Original weapon sounds are the default again. The remastered set is now called Experimental (Options &gt; Audio &gt; Weapon sounds) and is now louder and harder-hitting, without the low kick. The odd ricochet whines are gone.</li>
+        <li>With Experimental sounds, passing rounds crack and whizz past your ear, and casings and dropped magazines sound different on concrete, wood, dirt and snow.</li>
+      </ul>
+    </section>
+    <section class="rp-sec" id="s-sound">
+      <h2><svg class="rp-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10v4h4l5 4V6L8 10H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg><span class="rp-t">Sound</span><span class="rp-n">5</span><a class="rp-anchor" href="#s-sound" aria-label="Link to Sound">#</a></h2>
+      <ul>
+        <li>Walls now muffle sound by what they're made of: you hear more through a wooden door than through stone.</li>
+        <li>New Sound output setting (Options &gt; Audio): Automatic, Headphones (3D), Stereo speakers, 5.1 or 7.1 surround.</li>
+        <li>Grenades and charges hit harder: a deep low end, falling debris, a far-off rumble, and a pressure thump when they go off indoors.</li>
+        <li>Wind gusts outdoors, draughts and creaking indoors on the snow maps.</li>
+        <li>The sound engine uses less CPU in busy fights.</li>
+      </ul>
+    </section>
+    <section class="rp-sec" id="s-visuals">
+      <h2><svg class="rp-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></svg><span class="rp-t">Visuals</span><span class="rp-n">2</span><a class="rp-anchor" href="#s-visuals" aria-label="Link to Visuals">#</a></h2>
+      <ul>
+        <li>Tracers: now every third round, longer, wider and brighter, lighting up walls and floors as they pass and where they hit.</li>
+        <li>Darker, moodier lighting: shadowed corners are darker and lit areas stand out.</li>
+      </ul>
+    </section>
+    <section class="rp-sec" id="s-fixes" data-cat="fixes">
+      <h2><svg class="rp-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 6.5a4 4 0 0 0-5.2 5.2L4 17l3 3 5.3-5.3a4 4 0 0 0 5.2-5.2l-2.6 2.6-2.4-.6-.6-2.4z"/></svg><span class="rp-t">Fixes</span><span class="rp-n">1</span><a class="rp-anchor" href="#s-fixes" aria-label="Link to Fixes">#</a></h2>
+      <ul>
+        <li>Bots no longer let go of ladders halfway up and fall back down.</li>
+      </ul>
+    </section>
+    <section class="rp-get" aria-labelledby="rp-get-h">
+      <div class="rp-get-txt"><h2 id="rp-get-h">Download and verify</h2><p>Older versions stay on GitHub for testing and server hosts. To play online, use the latest version.</p></div>
+      <div class="rp-get-act"><a class="btn btn-play" href="https://github.com/Annoximeme/TrueCombat-Platinum/releases/tag/v0.39.4-sandbox41">Download v0.39.4</a></div>
+      <div class="rel-scan"><a class="btn btn-ghost" href="https://www.virustotal.com/gui/file/9288f902b27ab3f28169781d2961421e272cb84d449cc67a64a12444dfdc408f" target="_blank" rel="noopener">VirusTotal report ↗</a><div class="sha-row" data-scan="v0.39.4-sandbox41"><span class="sha-label">SHA-256 checksum</span><code class="sha">9288f902b27ab3f28169781d2961421e272cb84d449cc67a64a12444dfdc408f</code><button type="button" class="btn btn-ghost sha-copy" data-copy="9288f902b27ab3f28169781d2961421e272cb84d449cc67a64a12444dfdc408f">Copy</button></div></div>
+    </section>
     <aside class="post-sign rel-sign" aria-label="Team Terminus">
       <img src="img/team-terminus-horizontal.webp" alt="Team Terminus" width="900" height="257" loading="lazy">
       <div><span class="eyebrow">Released by Team Terminus</span><p>Built, tested and shipped by the studio behind TrueCombat: Platinum. Found a problem? Tell us on Discord.</p><a href="studio">Meet the team</a></div>
     </aside>
-    <nav class="rel-pager" aria-label="Other releases"><a class="rel-prev" href="release-0-39-3"><span>Previous release</span><b>v0.39.3</b></a><a class="rel-next" href="release-0-39-5"><span>Next release</span><b>v0.39.5</b></a></nav>
+    <nav class="rp-pager" aria-label="Other releases"><a class="rp-pg rp-prev" href="release-0-39-3" data-type="patch"><img src="img/devlog/front-lines-blast-courtyard-640.webp" alt="" width="640" height="360" loading="lazy" decoding="async"><span class="rp-pg-txt"><span class="rp-pg-k">Previous release</span><b>v0.39.3</b><span class="rp-pg-m"><span class="kind">Patch</span><time datetime="2026-11-19">19 Nov 2026</time></span><span class="rp-pg-s">The sound update: remastered gunfire, a smarter sound engine, free aim and two-handed AKs again.</span></span></a><a class="rp-pg rp-next" href="release-0-39-5" data-type="patch"><img src="img/hero-village-contact-640.webp" alt="" width="640" height="360" loading="lazy" decoding="async"><span class="rp-pg-txt"><span class="rp-pg-k">Next release</span><b>v0.39.5</b><span class="rp-pg-m"><span class="kind">Patch</span><time datetime="2026-11-19">19 Nov 2026</time></span><span class="rp-pg-s">The weather, tracer and sound update: dry interiors, brighter rounds, and a sound engine you can actually…</span></span></a></nav>
+    </div>
   </div>
 </section>
 </main>
@@ -168,6 +193,6 @@
 </footer>
 <!--/footer-->
 
-<script src="js/site.js?v=7c5a76d7df"></script>
+<script src="js/site.js?v=6a2a8fc89e"></script>
 </body>
 </html>

@@ -19,6 +19,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://truecombat.eu/img/og-news.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"TrueCombat: Platinum 0.38.2","description":"# TrueCombat: Platinum 0.38.2","image":"https://truecombat.eu/img/og-news.jpg","mainEntityOfPage":"https://truecombat.eu/release-0-38-2","inLanguage":"en","author":{"@type":"Organization","name":"Team Terminus","url":"https://truecombat.eu/studio"},"publisher":{"@type":"Organization","name":"Team Terminus","logo":{"@type":"ImageObject","url":"https://truecombat.eu/img/team-terminus.webp"}},"datePublished":"2026-11-18"}</script>
 <!--alt-->
 <link rel="preload" href="fonts/ibm-plex-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/saira-condensed-700-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -33,7 +34,7 @@
 <link rel="alternate" type="application/atom+xml" title="Patch notes (RSS)" href="https://github.com/Annoximeme/TrueCombat-Platinum/releases.atom">
 <!--/alt-->
 <link rel="icon" type="image/png" href="img/favicon.png">
-<link rel="stylesheet" href="style.css?v=65b0395341">
+<link rel="stylesheet" href="style.css?v=665845922b">
 </head>
 <body>
 <!--nav-->
@@ -74,41 +75,53 @@
 <!--/nav-->
 
 <main id="top">
-<section class="page-head rel-head">
-  <div class="head-art" style="--art: url(img/hero-village-rooftop.webp); --art-s: url(img/hero-village-rooftop-640.webp)" aria-hidden="true"></div>
-  <div class="wrap">
-    <a class="pf-back" href="news">← Patch notes</a>
-    <span class="eyebrow">Release · 18 Nov 2026</span>
-    <h1>TrueCombat: Platinum 0.38.2</h1>
+<section class="rp-hero" data-type="patch">
+  <img class="rp-art" src="img/hero-village-rooftop-640.webp" srcset="img/hero-village-rooftop-640.webp 640w, img/hero-village-rooftop.webp 1280w" sizes="100vw" width="1280" height="720" alt="" fetchpriority="high" decoding="async">
+  <div class="wrap rp-hero-in">
+    <a class="back" href="news">Patch notes</a>
+    <p class="rp-tags"><span class="kind">Patch</span><time datetime="2026-11-18">18 Nov 2026</time><span class="rp-no">Patch notes #66</span></p>
+    <h1><span class="rp-game">TrueCombat: Platinum</span> <span class="rp-num">0.38.2</span></h1>
     <p class="lede"># TrueCombat: Platinum 0.38.2</p>
-    <p class="rel-facts"><span>4 changes</span><span>1 areas</span><span>#66 · 0.38.2-sandbox36 · 18 Nov 2026</span></p>
-    <div class="hero-cta"><a class="btn btn-ghost" href="https://github.com/Annoximeme/TrueCombat-Platinum/releases/tag/v0.38.2-sandbox36">Download this version</a><a class="btn btn-ghost" href="news#v0.38.2">All patch notes</a></div>
-    <div class="rel-scan"><a class="btn btn-ghost" href="https://www.virustotal.com/gui/file/656ced87463c093bc38ffe93fe1c62edfe3d066a00684a1f4d401a49a7b56761" target="_blank" rel="noopener">VirusTotal report ↗</a><div class="sha-row" data-scan="v0.38.2-sandbox36"><span class="sha-label">SHA-256 checksum</span><code class="sha">656ced87463c093bc38ffe93fe1c62edfe3d066a00684a1f4d401a49a7b56761</code><button type="button" class="btn btn-ghost sha-copy" data-copy="656ced87463c093bc38ffe93fe1c62edfe3d066a00684a1f4d401a49a7b56761">Copy</button></div></div>
+    <div class="hero-cta"><a class="btn btn-play" href="https://github.com/Annoximeme/TrueCombat-Platinum/releases/tag/v0.38.2-sandbox36">Download v0.38.2 on GitHub</a><a class="btn btn-ghost" href="news#v0.38.2">All patch notes</a></div>
   </div>
 </section>
 
-<section class="band rel-glance">
-  <div class="wrap">
-    <h2 class="eyebrow">At a glance</h2>
-    <ul class="rel-cards">
-      <li><a href="#s-hotfix"><b>Hotfix</b><span>4 changes</span><p>Fixed game sound fading away or turning into thumps a few seconds into a match on audio devices set to high sample rates (96 kHz and</p></a></li>
-    </ul>
-  </div>
+<section class="rp-stats-band" aria-label="This release in numbers">
+  <div class="wrap"><dl class="rp-stats"><div><dt>changes</dt><dd>4</dd></div><div><dt>area</dt><dd>1</dd></div><div><dt>fixes</dt><dd>4</dd></div></dl></div>
 </section>
 
-<section class="band band-alt rel-notes">
-  <div class="wrap">
-    <section class="rel-sec" id="s-hotfix" data-cat="fixes"><h2>Hotfix</h2><ul>
-      <li>Fixed game sound fading away or turning into thumps a few seconds into a match on audio devices set to high sample rates (96 kHz and above).</li>
-      <li>When an update fails, the launcher now shows the exact reason in Settings &gt; Updates, in the status panel and on the PLAY button, instead of a generic "Update check failed".</li>
-      <li>If your antivirus blocks or quarantines a game file, the launcher names the file and asks you to add the TrueCombat Platinum folder as an exception.</li>
-      <li>Missing or damaged game files are detected at startup and replaced automatically. Verify and repair now works in every situation, including after a failed update.</li>
-    </ul></section>
+<section class="band rp-body">
+  <div class="wrap rp-layout">
+    <aside class="rp-rail">
+      <nav class="rp-toc" aria-label="In this release">
+        <p class="rp-toc-h">In this release</p>
+        <ol>
+          <li><a href="#s-hotfix" data-cat="fixes"><svg class="rp-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 6.5a4 4 0 0 0-5.2 5.2L4 17l3 3 5.3-5.3a4 4 0 0 0 5.2-5.2l-2.6 2.6-2.4-.6-.6-2.4z"/></svg><span>Hotfix</span><b>4</b></a></li>
+        </ol>
+      </nav>
+      <button type="button" class="btn btn-ghost rp-share" data-share hidden>Copy link to this release</button>
+    </aside>
+    <div class="rp-main">
+    <section class="rp-sec" id="s-hotfix" data-cat="fixes">
+      <h2><svg class="rp-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 6.5a4 4 0 0 0-5.2 5.2L4 17l3 3 5.3-5.3a4 4 0 0 0 5.2-5.2l-2.6 2.6-2.4-.6-.6-2.4z"/></svg><span class="rp-t">Hotfix</span><span class="rp-n">4</span><a class="rp-anchor" href="#s-hotfix" aria-label="Link to Hotfix">#</a></h2>
+      <ul>
+        <li>Fixed game sound fading away or turning into thumps a few seconds into a match on audio devices set to high sample rates (96 kHz and above).</li>
+        <li>When an update fails, the launcher now shows the exact reason in Settings &gt; Updates, in the status panel and on the PLAY button, instead of a generic "Update check failed".</li>
+        <li>If your antivirus blocks or quarantines a game file, the launcher names the file and asks you to add the TrueCombat Platinum folder as an exception.</li>
+        <li>Missing or damaged game files are detected at startup and replaced automatically. Verify and repair now works in every situation, including after a failed update.</li>
+      </ul>
+    </section>
+    <section class="rp-get" aria-labelledby="rp-get-h">
+      <div class="rp-get-txt"><h2 id="rp-get-h">Download and verify</h2><p>Older versions stay on GitHub for testing and server hosts. To play online, use the latest version.</p></div>
+      <div class="rp-get-act"><a class="btn btn-play" href="https://github.com/Annoximeme/TrueCombat-Platinum/releases/tag/v0.38.2-sandbox36">Download v0.38.2</a></div>
+      <div class="rel-scan"><a class="btn btn-ghost" href="https://www.virustotal.com/gui/file/656ced87463c093bc38ffe93fe1c62edfe3d066a00684a1f4d401a49a7b56761" target="_blank" rel="noopener">VirusTotal report ↗</a><div class="sha-row" data-scan="v0.38.2-sandbox36"><span class="sha-label">SHA-256 checksum</span><code class="sha">656ced87463c093bc38ffe93fe1c62edfe3d066a00684a1f4d401a49a7b56761</code><button type="button" class="btn btn-ghost sha-copy" data-copy="656ced87463c093bc38ffe93fe1c62edfe3d066a00684a1f4d401a49a7b56761">Copy</button></div></div>
+    </section>
     <aside class="post-sign rel-sign" aria-label="Team Terminus">
       <img src="img/team-terminus-horizontal.webp" alt="Team Terminus" width="900" height="257" loading="lazy">
       <div><span class="eyebrow">Released by Team Terminus</span><p>Built, tested and shipped by the studio behind TrueCombat: Platinum. Found a problem? Tell us on Discord.</p><a href="studio">Meet the team</a></div>
     </aside>
-    <nav class="rel-pager" aria-label="Other releases"><a class="rel-prev" href="release-0-38-1"><span>Previous release</span><b>v0.38.1</b></a><a class="rel-next" href="release-0-39-0"><span>Next release</span><b>v0.39.0</b></a></nav>
+    <nav class="rp-pager" aria-label="Other releases"><a class="rp-pg rp-prev" href="release-0-38-1" data-type="patch"><img src="img/hero-stadtrand-canal-640.webp" alt="" width="640" height="360" loading="lazy" decoding="async"><span class="rp-pg-txt"><span class="rp-pg-k">Previous release</span><b>v0.38.1</b><span class="rp-pg-m"><span class="kind">Patch</span><time datetime="2026-11-17">17 Nov 2026</time></span><span class="rp-pg-s"># TrueCombat: Platinum 0.38.1</span></span></a><a class="rp-pg rp-next" href="release-0-39-0" data-type="major"><img src="img/devlog/front-lines-teaser-clean-640.webp" alt="" width="640" height="360" loading="lazy" decoding="async"><span class="rp-pg-txt"><span class="rp-pg-k">Next release</span><b>v0.39.0</b><span class="rp-pg-m"><span class="kind">Major update</span><time datetime="2026-11-18">18 Nov 2026</time></span><span class="rp-pg-s">Smarter opponents, four classic community maps, a rebuilt launcher and a deeper layer of atmosphere on every…</span></span></a></nav>
+    </div>
   </div>
 </section>
 </main>
@@ -145,6 +158,6 @@
 </footer>
 <!--/footer-->
 
-<script src="js/site.js?v=7c5a76d7df"></script>
+<script src="js/site.js?v=6a2a8fc89e"></script>
 </body>
 </html>

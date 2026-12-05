@@ -26,7 +26,7 @@ var TCP_API = 'https://api.truecombat.eu';
       latest: 'Latest', kindSetupLong: 'Windows installer', kindSetup: 'Installer', kindZip: 'Full game, zip', offline: 'Master server offline', online: 'Online', loading: 'Checking…',
       noServersOffline: 'The live server list is unreachable right now. The Servers tab in the launcher shows the same list.',
       wkEye: 'Weekly highlights', wkTitle7: 'This week on the servers', wkTitle30: 'This month on the servers', wkSub7: 'Last 7 days. Verified matches against real players.', wkSub30: 'Last 30 days. Verified matches against real players.', wkMatches: 'Matches', wkPlayers: 'Players', wkNew: 'New players', wkKills: 'Kills', wkHs: 'Headshots', wkHours: 'Hours played', wkPotw: 'Player of the week', wkPotm: 'Player of the month', wkXp: '{n} XP from {m} matches', wkProfile: 'View profile', wkBest: 'Top performance', wkBestV: '{k} kills on {map}', wkReport: 'Match report', wkMostKills: 'Most kills', wkClimb: 'Biggest climb', wkClimbV: '+{n} rating', wkWins: 'Most wins', wkWinsV: '{n} wins', wkKillsV: '{n} kills', wkKd: 'Best K/D', wkActive: 'Most active', wkWeapon: 'Weapon of the week', wkWeaponM: 'Weapon of the month', wkWeaponV: '{k} kills · {h} headshots', wkMap: 'Busiest map', wkMatchesN: '{n} matches', wkBoards: 'Full leaderboards',
-      moreNotes: 'Show the full notes', topAll: 'All time', top30: 'Last 30 days', cmpAdd: 'Compare', cmpOn: 'Comparing', cmpTitle: 'Compare weapons', cmpHint: 'Pick up to three weapons to compare.', cmpClear: 'Clear', cmpDmg: 'Damage per hit', cmpRpm: 'Fire rate', cmpDps: 'Damage per second', cmpMag: 'Magazine', cmpEmpty: 'Time to empty', cmpReload: 'Full reload', cmpPellets: 'pellets', cmpNote: 'Body hits before range and armour. Shotguns count every pellet.', lessNotes: 'Show less', relMajor: 'Major update', relPatch: 'Patch', chg1: '{n} change', chgN: '{n} changes', rnTools: 'Search and filter the patch notes', rnSearch: 'Search the patch notes', rnClear: 'Clear the search', rnShow: 'Show', rnAll: 'All', rnFixes: 'Fixes', rnKnown: 'Known issues', rnMatch1: '1 match', rnMatchN: '{n} matches', rnIn1: 'in 1 release', rnInN: 'in {r} releases', rnNone: 'Nothing in the patch notes matches that.', rnJump: 'Jump to a version', rnVersions: 'Versions', rnExpand: 'Expand all', rnCollapse: 'Collapse all', liveNow: '{p} playing on {s} servers right now', liveIdle: '{s} servers online right now',
+      moreNotes: 'Show the full notes', topAll: 'All time', top30: 'Last 30 days', cmpAdd: 'Compare', cmpOn: 'Comparing', cmpTitle: 'Compare weapons', cmpHint: 'Pick up to three weapons to compare.', cmpClear: 'Clear', cmpDmg: 'Damage per hit', cmpRpm: 'Fire rate', cmpDps: 'Damage per second', cmpMag: 'Magazine', cmpEmpty: 'Time to empty', cmpReload: 'Full reload', cmpPellets: 'pellets', cmpNote: 'Body hits before range and armour. Shotguns count every pellet.', lessNotes: 'Show less', relMajor: 'Major update', relPatch: 'Patch', chg1: '{n} change', chgN: '{n} changes', rnTools: 'Search and filter the patch notes', rnSearch: 'Search the patch notes', rnClear: 'Clear the search', rnShow: 'Show', rnAll: 'All', rnFixes: 'Fixes', rnKnown: 'Known issues', rnMatch1: '1 match', rnMatchN: '{n} matches', rnIn1: 'in 1 release', rnInN: 'in {r} releases', rnNone: 'Nothing in the patch notes matches that.', rnJump: 'Jump to a version', rnVersions: 'Versions', rnExpand: 'Expand all', rnCollapse: 'Collapse all', relCopyLink: 'Copy link to this release', liveNow: '{p} playing on {s} servers right now', liveIdle: '{s} servers online right now',
       noServers: 'Nobody is hosting a public server right now. Host one from the launcher with List publicly switched on.',
       players: 'players', servers: 'servers', password: 'Password', ranked: 'Ranked', unranked: 'Unranked', rankedTip: 'Matches count toward the leaderboards', need1: 'Needs 1 player', needN: 'Needs {n} players', needTip: 'A player left mid-match. Fill in now and you cannot lose rating this match.', unrankedTip: 'Matches do not count toward the leaderboards', bot: 'bot', bots: 'bots', copy: 'Copy address', copied: 'Copied', verified: 'Verified', verifiedTip: 'Checked by the TrueCombat: Platinum team', eac: 'Anti-cheat', eacTip: 'Protected by Easy Anti-Cheat', eacReqTip: 'Protected by Easy Anti-Cheat. Required to join.', joinBtn: 'Join',
       updated: 'Updated', join: 'In the launcher: Servers → Join by address',
@@ -101,7 +101,7 @@ var TCP_API = 'https://api.truecombat.eu';
       latest: 'Nieuwste', kindSetupLong: 'Windows-installatieprogramma', kindSetup: 'Installatieprogramma', kindZip: 'Volledig spel, zip', offline: 'Masterserver offline', online: 'Online', loading: 'Bezig…',
       noServersOffline: 'De live serverlijst is nu niet bereikbaar. Het tabblad Servers in de launcher toont dezelfde lijst.',
       wkEye: 'Hoogtepunten van de week', wkTitle7: 'Deze week op de servers', wkTitle30: 'Deze maand op de servers', wkSub7: 'Laatste 7 dagen. Geverifieerde potjes tegen echte spelers.', wkSub30: 'Laatste 30 dagen. Geverifieerde potjes tegen echte spelers.', wkMatches: 'Potjes', wkPlayers: 'Spelers', wkNew: 'Nieuwe spelers', wkKills: 'Kills', wkHs: 'Headshots', wkHours: 'Uren gespeeld', wkPotw: 'Speler van de week', wkPotm: 'Speler van de maand', wkXp: '{n} XP uit {m} potjes', wkProfile: 'Bekijk profiel', wkBest: 'Topprestatie', wkBestV: '{k} kills op {map}', wkReport: 'Matchverslag', wkMostKills: 'Meeste kills', wkClimb: 'Grootste stijger', wkClimbV: '+{n} rating', wkWins: 'Meeste overwinningen', wkWinsV: '{n} overwinningen', wkKillsV: '{n} kills', wkKd: 'Beste K/D', wkActive: 'Meest actief', wkWeapon: 'Wapen van de week', wkWeaponM: 'Wapen van de maand', wkWeaponV: '{k} kills · {h} headshots', wkMap: 'Drukste map', wkMatchesN: '{n} potjes', wkBoards: 'Alle ranglijsten',
-      moreNotes: 'Toon alle notities', topAll: 'Altijd', top30: 'Laatste 30 dagen', cmpAdd: 'Vergelijk', cmpOn: 'Vergeleken', cmpTitle: 'Wapens vergelijken', cmpHint: 'Kies tot drie wapens om te vergelijken.', cmpClear: 'Wissen', cmpDmg: 'Schade per treffer', cmpRpm: 'Vuursnelheid', cmpDps: 'Schade per seconde', cmpMag: 'Magazijn', cmpEmpty: 'Tijd tot leeg', cmpReload: 'Volledig herladen', cmpPellets: 'hagels', cmpNote: 'Rompschoten, voor afstand en bepantsering. Bij hagelgeweren telt elke hagel mee.', lessNotes: 'Minder tonen', relMajor: 'Grote update', relPatch: 'Patch', chg1: '{n} wijziging', chgN: '{n} wijzigingen', rnTools: 'Patchnotes doorzoeken en filteren', rnSearch: 'Zoek in de patchnotes', rnClear: 'Zoekopdracht wissen', rnShow: 'Toon', rnAll: 'Alles', rnFixes: 'Oplossingen', rnKnown: 'Bekende problemen', rnMatch1: '1 resultaat', rnMatchN: '{n} resultaten', rnIn1: 'in 1 release', rnInN: 'in {r} releases', rnNone: 'Niets in de patchnotes komt overeen.', rnJump: 'Ga naar een versie', rnVersions: 'Versies', rnExpand: 'Alles openen', rnCollapse: 'Alles sluiten', liveNow: '{p} spelers op {s} servers op dit moment', liveIdle: '{s} servers nu online',
+      moreNotes: 'Toon alle notities', topAll: 'Altijd', top30: 'Laatste 30 dagen', cmpAdd: 'Vergelijk', cmpOn: 'Vergeleken', cmpTitle: 'Wapens vergelijken', cmpHint: 'Kies tot drie wapens om te vergelijken.', cmpClear: 'Wissen', cmpDmg: 'Schade per treffer', cmpRpm: 'Vuursnelheid', cmpDps: 'Schade per seconde', cmpMag: 'Magazijn', cmpEmpty: 'Tijd tot leeg', cmpReload: 'Volledig herladen', cmpPellets: 'hagels', cmpNote: 'Rompschoten, voor afstand en bepantsering. Bij hagelgeweren telt elke hagel mee.', lessNotes: 'Minder tonen', relMajor: 'Grote update', relPatch: 'Patch', chg1: '{n} wijziging', chgN: '{n} wijzigingen', rnTools: 'Patchnotes doorzoeken en filteren', rnSearch: 'Zoek in de patchnotes', rnClear: 'Zoekopdracht wissen', rnShow: 'Toon', rnAll: 'Alles', rnFixes: 'Oplossingen', rnKnown: 'Bekende problemen', rnMatch1: '1 resultaat', rnMatchN: '{n} resultaten', rnIn1: 'in 1 release', rnInN: 'in {r} releases', rnNone: 'Niets in de patchnotes komt overeen.', rnJump: 'Ga naar een versie', rnVersions: 'Versies', rnExpand: 'Alles openen', rnCollapse: 'Alles sluiten', relCopyLink: 'Link naar deze release kopiëren', liveNow: '{p} spelers op {s} servers op dit moment', liveIdle: '{s} servers nu online',
       noServers: 'Er host nu niemand een publieke server. Host er zelf een vanuit de launcher met Openbaar tonen aan.',
       players: 'spelers', servers: 'servers', password: 'Wachtwoord', ranked: 'Ranked', unranked: 'Unranked', rankedTip: 'Potjes tellen mee voor de ranglijsten', need1: 'Zoekt 1 speler', needN: 'Zoekt {n} spelers', needTip: 'Er is iemand vertrokken tijdens het potje. Val nu in en je kunt deze match geen rating verliezen.', unrankedTip: 'Potjes tellen niet mee voor de ranglijsten', bot: 'bot', bots: 'bots', copy: 'Adres kopiëren', copied: 'Gekopieerd', verified: 'Geverifieerd', verifiedTip: 'Gecontroleerd door het TrueCombat: Platinum-team', eac: 'Anti-cheat', eacTip: 'Beschermd door Easy Anti-Cheat', eacReqTip: 'Beschermd door Easy Anti-Cheat. Verplicht om te joinen.', joinBtn: 'Joinen',
       updated: 'Bijgewerkt', join: 'In de launcher: Servers → Verbinden met adres',
@@ -492,10 +492,10 @@ var TCP_API = 'https://api.truecombat.eu';
         count += g.items.length;
         return (g.label ? '<h4>' + inline(g.label) + '</h4>' : '') + '<ul>' + g.items.map(function (it) { return '<li>' + inline(it) + '</li>'; }).join('') + '</ul>';
       }).join('') || '<ul></ul>';
-      total += count;
+      if (cat !== 'known') total += count;
       return '<section' + (cat ? ' data-cat="' + cat + '"' : '') + '><h3>' + esc(sec.title) + '<span class="n" aria-hidden="true">' + count + '</span></h3>' + lists + '</section>';
     }).join('');
-    var bid = (n.num ? '#' + esc(n.num) + ' · ' : '') + esc(n.build || rel.tag_name);
+    var bid = /^\d+$/.test(n.num) ? '#' + n.num : '';   /* the notes number only: the build name is internal */
     var when = rel.published_at ? '<time datetime="' + esc(rel.published_at.slice(0, 10)) + '">' + fmtDate(rel.published_at) + '</time>' : '';
     var link = withLink && rel.html_url ? '<p class="rel-link"><a href="' + esc(rel.html_url) + '">GitHub ↗</a></p>' : '';
     return '<details class="release" id="' + ver + '" data-ver="' + ver + '" data-type="' + kind + '"' + (first ? ' open' : '') + '><summary><span class="ver">' + ver +
@@ -662,6 +662,60 @@ var TCP_API = 'https://api.truecombat.eu';
     };
     window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(st.spy); } }, { passive: true });
   }
+  /* ---------- release pages: contents rail that follows the reader, section links, Copy link ---------- */
+  (function () {
+    var toc = document.querySelector('.rp-toc');
+    if (!toc) return;
+    var layout = toc.closest('.rp-layout'), links = $all('a', toc), live = document.createElement('p');
+    var secs = links.map(function (a) { return document.getElementById(a.getAttribute('href').slice(1)); });
+    live.className = 'sr-only'; live.setAttribute('aria-live', 'polite'); layout.appendChild(live);
+    /* the chip row sticks just under the site's top bar on narrow screens */
+    var bar = document.querySelector('.nav.tb');
+    var top = function () { if (bar) layout.style.setProperty('--rp-top', Math.round(bar.getBoundingClientRect().height) + 'px'); };
+    top();
+    window.addEventListener('resize', top, { passive: true });
+    var narrow = window.matchMedia('(max-width: 1000px)'), current = null, ticking = false;
+    function spy() {
+      ticking = false;
+      var line = narrow.matches ? (parseFloat(getComputedStyle(layout).getPropertyValue('--rp-top')) || 60) + 120 : 140, cur = null;
+      secs.forEach(function (s, i) { if (s && (s.getBoundingClientRect().top <= line || cur === null)) cur = i; });
+      if (cur === current) return;
+      current = cur;
+      links.forEach(function (a, i) {
+        var on = i === cur;
+        a.classList.toggle('is-on', on);
+        if (on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+      });
+      /* keep the active chip in view in the sideways row, without moving the page */
+      var a = links[cur];
+      if (a && narrow.matches) {
+        var l = a.offsetLeft - 16, r = a.offsetLeft + a.offsetWidth + 16;
+        if (l < toc.scrollLeft) toc.scrollLeft = l; else if (r > toc.scrollLeft + toc.clientWidth) toc.scrollLeft = r - toc.clientWidth;
+      }
+    }
+    spy();
+    window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(spy); } }, { passive: true });
+    function copy(url, b, label) {
+      (navigator.clipboard ? navigator.clipboard.writeText(url) : Promise.reject()).then(function () {
+        live.textContent = L.linkCopied;
+        if (b && label) { b.textContent = L.linkCopied; setTimeout(function () { b.textContent = label; }, 1600); }
+      }).catch(function () { location.hash = url.split('#')[1] || ''; });
+    }
+    $all('.rp-anchor').forEach(function (a) {
+      a.addEventListener('click', function (e) {
+        e.preventDefault();
+        var id = a.getAttribute('href').slice(1);
+        history.replaceState(null, '', '#' + id);
+        copy(location.href.split('#')[0] + '#' + id);
+      });
+    });
+    var share = document.querySelector('[data-share]');
+    if (share && navigator.clipboard) {
+      share.hidden = false;
+      share.textContent = L.relCopyLink;
+      share.addEventListener('click', function () { copy(location.href.split('#')[0], share, L.relCopyLink); });
+    }
+  })();
   /* search and filters: hide what does not match, open releases that do, mark the words found */
   function rnApply(box, st) {
     var q = st.q.toLowerCase(), f = st.f, active = !!(q || f), hits = 0, rels = 0;

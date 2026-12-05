@@ -19,6 +19,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://truecombat.eu/img/og-news.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"TrueCombat: Platinum 0.39.6","description":"A full weapon balance pass, a cinematic kill cam, sharper aiming, real rain, and a long list of fixes you asked for.","image":"https://truecombat.eu/img/og-news.jpg","mainEntityOfPage":"https://truecombat.eu/release-0-39-6","inLanguage":"en","author":{"@type":"Organization","name":"Team Terminus","url":"https://truecombat.eu/studio"},"publisher":{"@type":"Organization","name":"Team Terminus","logo":{"@type":"ImageObject","url":"https://truecombat.eu/img/team-terminus.webp"}},"datePublished":"2026-11-20"}</script>
 <!--alt-->
 <link rel="preload" href="fonts/ibm-plex-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/saira-condensed-700-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -33,7 +34,7 @@
 <link rel="alternate" type="application/atom+xml" title="Patch notes (RSS)" href="https://github.com/Annoximeme/TrueCombat-Platinum/releases.atom">
 <!--/alt-->
 <link rel="icon" type="image/png" href="img/favicon.png">
-<link rel="stylesheet" href="style.css?v=65b0395341">
+<link rel="stylesheet" href="style.css?v=665845922b">
 </head>
 <body>
 <!--nav-->
@@ -74,78 +75,105 @@
 <!--/nav-->
 
 <main id="top">
-<section class="page-head rel-head">
-  <div class="head-art" style="--art: url(img/map-northport.webp); --art-s: url(img/map-northport-640.webp)" aria-hidden="true"></div>
-  <div class="wrap">
-    <a class="pf-back" href="news">← Patch notes</a>
-    <span class="eyebrow">Release · 20 Nov 2026</span>
-    <h1>TrueCombat: Platinum 0.39.6</h1>
+<section class="rp-hero" data-type="patch">
+  <img class="rp-art" src="img/map-northport-640.webp" srcset="img/map-northport-640.webp 640w, img/map-northport.webp 1280w" sizes="100vw" width="1280" height="720" alt="" fetchpriority="high" decoding="async">
+  <div class="wrap rp-hero-in">
+    <a class="back" href="news">Patch notes</a>
+    <p class="rp-tags"><span class="kind">Patch</span><time datetime="2026-11-20">20 Nov 2026</time><span class="rp-no">Patch notes #73</span></p>
+    <h1><span class="rp-game">TrueCombat: Platinum</span> <span class="rp-num">0.39.6</span></h1>
     <p class="lede">A full weapon balance pass, a cinematic kill cam, sharper aiming, real rain, and a long list of fixes you asked for.</p>
-    <p class="rel-facts"><span>26 changes</span><span>6 areas</span><span>#73 · 0.39.6-sandbox43 · 20 Nov 2026</span></p>
-    <div class="hero-cta"><a class="btn btn-ghost" href="https://github.com/Annoximeme/TrueCombat-Platinum/releases/tag/v0.39.6-sandbox43">Download this version</a><a class="btn btn-ghost" href="news#v0.39.6">All patch notes</a></div>
-    <div class="rel-scan"><a class="btn btn-ghost" href="https://www.virustotal.com/gui/file/dc9b172a848ef3e05e60d64b62fd5696804f84d70d341337bbea014534d91d6a" target="_blank" rel="noopener">VirusTotal report ↗</a><div class="sha-row" data-scan="v0.39.6-sandbox43"><span class="sha-label">SHA-256 checksum</span><code class="sha">dc9b172a848ef3e05e60d64b62fd5696804f84d70d341337bbea014534d91d6a</code><button type="button" class="btn btn-ghost sha-copy" data-copy="dc9b172a848ef3e05e60d64b62fd5696804f84d70d341337bbea014534d91d6a">Copy</button></div></div>
+    <div class="hero-cta"><a class="btn btn-play" href="https://github.com/Annoximeme/TrueCombat-Platinum/releases/tag/v0.39.6-sandbox43">Download v0.39.6 on GitHub</a><a class="btn btn-ghost" href="news#v0.39.6">All patch notes</a></div>
   </div>
 </section>
 
-<section class="band rel-glance">
-  <div class="wrap">
-    <h2 class="eyebrow">At a glance</h2>
-    <ul class="rel-cards">
-      <li><a href="#s-weapon-balance"><b>Weapon balance</b><span>10 changes</span><p>Rifles are deadlier up close: two body shots, and one head shot at normal fighting</p></a></li>
-      <li><a href="#s-kill-cam"><b>Kill cam</b><span>3 changes</span><p>The round-ending replay is now a short, cut edit: a wide shot when both players are in view, over the shoulder, then the</p></a></li>
-      <li><a href="#s-aiming"><b>Aiming</b><span>2 changes</span><p>Focus now zooms in further. Scopes are</p></a></li>
-      <li><a href="#s-sound"><b>Sound</b><span>3 changes</span><p>Real rain: a full stereo rain bed outdoors, and rain drumming on roofs and windows when you&#x27;re inside, rising and falling with the</p></a></li>
-      <li><a href="#s-gameplay"><b>Gameplay</b><span>3 changes</span><p>Sprinting tires you faster, and holding focus now drains stamina and lets go when you&#x27;re out of</p></a></li>
-      <li><a href="#s-fixes"><b>Fixes</b><span>5 changes</span><p>Bodies now stay for 30 seconds in every mode before sinking away, instead of vanishing on</p></a></li>
-    </ul>
-  </div>
+<section class="rp-stats-band" aria-label="This release in numbers">
+  <div class="wrap"><dl class="rp-stats"><div><dt>changes</dt><dd>26</dd></div><div><dt>areas</dt><dd>6</dd></div><div><dt>fixes</dt><dd>5</dd></div></dl></div>
 </section>
 
-<section class="band band-alt rel-notes">
-  <div class="wrap">
-    <section class="rel-sec" id="s-weapon-balance"><h2>Weapon balance</h2><ul>
-      <li>Rifles are deadlier up close: two body shots, and one head shot at normal fighting distances.</li>
-      <li>Pistols are sidearms again: three body shots up close, four at range. They are the fastest guns to raise and move with.</li>
-      <li>Damage now falls off with distance. SMGs and machine pistols rule doorways, shotguns rule rooms, rifles hold the street, and snipers barely lose a thing.</li>
-      <li>Each rifle kicks in its own way, from the light M4 to the heavy, climbing AK-47.</li>
-      <li>Aiming takes longer with heavier guns: 150 ms for pistols, around 250 ms for rifles, up to 420 ms for bolt-action snipers.</li>
-      <li>Taps and short bursts stay pinpoint. Hold the trigger past three rounds and your aimed spread opens up.</li>
-      <li>Walking while aiming widens your spread. Stand or crouch to win the long fight.</li>
-      <li>R93 and SR-8 still kill with one aimed hit, but a magazine reload now takes 3 seconds, so a miss costs more.</li>
-      <li>Matching Spec Ops and Terrorist weapons are within 8 percent of each other in time to kill at close range.</li>
-      <li>Server owners can return to the classic numbers with g_weaponBalance 0.</li>
-    </ul></section>
-    <section class="rel-sec" id="s-kill-cam"><h2>Kill cam</h2><ul>
-      <li>The round-ending replay is now a short, cut edit: a wide shot when both players are in view, over the shoulder, then the victim.</li>
-      <li>The killing shot slows to a crawl, with its tracers, muzzle flashes, impacts and gunfire replayed in time.</li>
-      <li>Sound muffles in and opens up on the shot, framed by letterbox bars, the round result and a lower third naming the killer, weapon and distance.</li>
-    </ul></section>
-    <section class="rel-sec" id="s-aiming"><h2>Aiming</h2><ul>
-      <li>Focus now zooms in further. Scopes are unchanged.</li>
-      <li>Aiming down sights and focus darken the edges of the screen and soften the periphery, on DX12 and OpenGL, the same for every player.</li>
-    </ul></section>
-    <section class="rel-sec" id="s-sound"><h2>Sound</h2><ul>
-      <li>Real rain: a full stereo rain bed outdoors, and rain drumming on roofs and windows when you're inside, rising and falling with the storm.</li>
-      <li>Dripping water only plays once the rain has stopped.</li>
-      <li>Running out of breath now ends in an audible gasp, and breathing is louder.</li>
-    </ul></section>
-    <section class="rel-sec" id="s-gameplay"><h2>Gameplay</h2><ul>
-      <li>Sprinting tires you faster, and holding focus now drains stamina and lets go when you're out of breath.</li>
-      <li>Reloading now ends aiming on every weapon. Scoped rifles drop the scope, iron sights return to the hip.</li>
-      <li>Bolt-action rifles (R93, SR-8) now play the full bolt cycle after each shot and after a reload.</li>
-    </ul></section>
-    <section class="rel-sec" id="s-fixes" data-cat="fixes"><h2>Fixes</h2><ul>
-      <li>Bodies now stay for 30 seconds in every mode before sinking away, instead of vanishing on respawn.</li>
-      <li>Pressing Use at a door opens the door, rather than picking up a weapon lying nearby.</li>
-      <li>The dropped magazine no longer pops up mid-screen during a reload, most noticeable on ultrawide displays.</li>
-      <li>Bullet holes and other decals no longer flicker.</li>
-      <li>Player and prop shadows no longer appear on indoor walls (DX12).</li>
-    </ul></section>
+<section class="band rp-body">
+  <div class="wrap rp-layout">
+    <aside class="rp-rail">
+      <nav class="rp-toc" aria-label="In this release">
+        <p class="rp-toc-h">In this release</p>
+        <ol>
+          <li><a href="#s-weapon-balance"><svg class="rp-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="7"/><path d="M12 2v5M12 17v5M2 12h5M17 12h5"/></svg><span>Weapon balance</span><b>10</b></a></li>
+          <li><a href="#s-kill-cam"><svg class="rp-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="7"/><path d="M12 2v5M12 17v5M2 12h5M17 12h5"/></svg><span>Kill cam</span><b>3</b></a></li>
+          <li><a href="#s-aiming"><svg class="rp-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="7"/><path d="M12 2v5M12 17v5M2 12h5M17 12h5"/></svg><span>Aiming</span><b>2</b></a></li>
+          <li><a href="#s-sound"><svg class="rp-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10v4h4l5 4V6L8 10H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg><span>Sound</span><b>3</b></a></li>
+          <li><a href="#s-gameplay"><svg class="rp-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg><span>Gameplay</span><b>3</b></a></li>
+          <li><a href="#s-fixes" data-cat="fixes"><svg class="rp-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 6.5a4 4 0 0 0-5.2 5.2L4 17l3 3 5.3-5.3a4 4 0 0 0 5.2-5.2l-2.6 2.6-2.4-.6-.6-2.4z"/></svg><span>Fixes</span><b>5</b></a></li>
+        </ol>
+      </nav>
+      <button type="button" class="btn btn-ghost rp-share" data-share hidden>Copy link to this release</button>
+    </aside>
+    <div class="rp-main">
+    <section class="rp-sec" id="s-weapon-balance">
+      <h2><svg class="rp-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="7"/><path d="M12 2v5M12 17v5M2 12h5M17 12h5"/></svg><span class="rp-t">Weapon balance</span><span class="rp-n">10</span><a class="rp-anchor" href="#s-weapon-balance" aria-label="Link to Weapon balance">#</a></h2>
+      <ul>
+        <li>Rifles are deadlier up close: two body shots, and one head shot at normal fighting distances.</li>
+        <li>Pistols are sidearms again: three body shots up close, four at range. They are the fastest guns to raise and move with.</li>
+        <li>Damage now falls off with distance. SMGs and machine pistols rule doorways, shotguns rule rooms, rifles hold the street, and snipers barely lose a thing.</li>
+        <li>Each rifle kicks in its own way, from the light M4 to the heavy, climbing AK-47.</li>
+        <li>Aiming takes longer with heavier guns: 150 ms for pistols, around 250 ms for rifles, up to 420 ms for bolt-action snipers.</li>
+        <li>Taps and short bursts stay pinpoint. Hold the trigger past three rounds and your aimed spread opens up.</li>
+        <li>Walking while aiming widens your spread. Stand or crouch to win the long fight.</li>
+        <li>R93 and SR-8 still kill with one aimed hit, but a magazine reload now takes 3 seconds, so a miss costs more.</li>
+        <li>Matching Spec Ops and Terrorist weapons are within 8 percent of each other in time to kill at close range.</li>
+        <li>Server owners can return to the classic numbers with g_weaponBalance 0.</li>
+      </ul>
+    </section>
+    <section class="rp-sec" id="s-kill-cam">
+      <h2><svg class="rp-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="7"/><path d="M12 2v5M12 17v5M2 12h5M17 12h5"/></svg><span class="rp-t">Kill cam</span><span class="rp-n">3</span><a class="rp-anchor" href="#s-kill-cam" aria-label="Link to Kill cam">#</a></h2>
+      <ul>
+        <li>The round-ending replay is now a short, cut edit: a wide shot when both players are in view, over the shoulder, then the victim.</li>
+        <li>The killing shot slows to a crawl, with its tracers, muzzle flashes, impacts and gunfire replayed in time.</li>
+        <li>Sound muffles in and opens up on the shot, framed by letterbox bars, the round result and a lower third naming the killer, weapon and distance.</li>
+      </ul>
+    </section>
+    <section class="rp-sec" id="s-aiming">
+      <h2><svg class="rp-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="7"/><path d="M12 2v5M12 17v5M2 12h5M17 12h5"/></svg><span class="rp-t">Aiming</span><span class="rp-n">2</span><a class="rp-anchor" href="#s-aiming" aria-label="Link to Aiming">#</a></h2>
+      <ul>
+        <li>Focus now zooms in further. Scopes are unchanged.</li>
+        <li>Aiming down sights and focus darken the edges of the screen and soften the periphery, on DX12 and OpenGL, the same for every player.</li>
+      </ul>
+    </section>
+    <section class="rp-sec" id="s-sound">
+      <h2><svg class="rp-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10v4h4l5 4V6L8 10H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg><span class="rp-t">Sound</span><span class="rp-n">3</span><a class="rp-anchor" href="#s-sound" aria-label="Link to Sound">#</a></h2>
+      <ul>
+        <li>Real rain: a full stereo rain bed outdoors, and rain drumming on roofs and windows when you're inside, rising and falling with the storm.</li>
+        <li>Dripping water only plays once the rain has stopped.</li>
+        <li>Running out of breath now ends in an audible gasp, and breathing is louder.</li>
+      </ul>
+    </section>
+    <section class="rp-sec" id="s-gameplay">
+      <h2><svg class="rp-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg><span class="rp-t">Gameplay</span><span class="rp-n">3</span><a class="rp-anchor" href="#s-gameplay" aria-label="Link to Gameplay">#</a></h2>
+      <ul>
+        <li>Sprinting tires you faster, and holding focus now drains stamina and lets go when you're out of breath.</li>
+        <li>Reloading now ends aiming on every weapon. Scoped rifles drop the scope, iron sights return to the hip.</li>
+        <li>Bolt-action rifles (R93, SR-8) now play the full bolt cycle after each shot and after a reload.</li>
+      </ul>
+    </section>
+    <section class="rp-sec" id="s-fixes" data-cat="fixes">
+      <h2><svg class="rp-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 6.5a4 4 0 0 0-5.2 5.2L4 17l3 3 5.3-5.3a4 4 0 0 0 5.2-5.2l-2.6 2.6-2.4-.6-.6-2.4z"/></svg><span class="rp-t">Fixes</span><span class="rp-n">5</span><a class="rp-anchor" href="#s-fixes" aria-label="Link to Fixes">#</a></h2>
+      <ul>
+        <li>Bodies now stay for 30 seconds in every mode before sinking away, instead of vanishing on respawn.</li>
+        <li>Pressing Use at a door opens the door, rather than picking up a weapon lying nearby.</li>
+        <li>The dropped magazine no longer pops up mid-screen during a reload, most noticeable on ultrawide displays.</li>
+        <li>Bullet holes and other decals no longer flicker.</li>
+        <li>Player and prop shadows no longer appear on indoor walls (DX12).</li>
+      </ul>
+    </section>
+    <section class="rp-get" aria-labelledby="rp-get-h">
+      <div class="rp-get-txt"><h2 id="rp-get-h">Download and verify</h2><p>Older versions stay on GitHub for testing and server hosts. To play online, use the latest version.</p></div>
+      <div class="rp-get-act"><a class="btn btn-play" href="https://github.com/Annoximeme/TrueCombat-Platinum/releases/tag/v0.39.6-sandbox43">Download v0.39.6</a></div>
+      <div class="rel-scan"><a class="btn btn-ghost" href="https://www.virustotal.com/gui/file/dc9b172a848ef3e05e60d64b62fd5696804f84d70d341337bbea014534d91d6a" target="_blank" rel="noopener">VirusTotal report ↗</a><div class="sha-row" data-scan="v0.39.6-sandbox43"><span class="sha-label">SHA-256 checksum</span><code class="sha">dc9b172a848ef3e05e60d64b62fd5696804f84d70d341337bbea014534d91d6a</code><button type="button" class="btn btn-ghost sha-copy" data-copy="dc9b172a848ef3e05e60d64b62fd5696804f84d70d341337bbea014534d91d6a">Copy</button></div></div>
+    </section>
     <aside class="post-sign rel-sign" aria-label="Team Terminus">
       <img src="img/team-terminus-horizontal.webp" alt="Team Terminus" width="900" height="257" loading="lazy">
       <div><span class="eyebrow">Released by Team Terminus</span><p>Built, tested and shipped by the studio behind TrueCombat: Platinum. Found a problem? Tell us on Discord.</p><a href="studio">Meet the team</a></div>
     </aside>
-    <nav class="rel-pager" aria-label="Other releases"><a class="rel-prev" href="release-0-39-5"><span>Previous release</span><b>v0.39.5</b></a><a class="rel-next" href="release-0-39-7"><span>Next release</span><b>v0.39.7</b></a></nav>
+    <nav class="rp-pager" aria-label="Other releases"><a class="rp-pg rp-prev" href="release-0-39-5" data-type="patch"><img src="img/hero-village-contact-640.webp" alt="" width="640" height="360" loading="lazy" decoding="async"><span class="rp-pg-txt"><span class="rp-pg-k">Previous release</span><b>v0.39.5</b><span class="rp-pg-m"><span class="kind">Patch</span><time datetime="2026-11-19">19 Nov 2026</time></span><span class="rp-pg-s">The weather, tracer and sound update: dry interiors, brighter rounds, and a sound engine you can actually…</span></span></a><a class="rp-pg rp-next" href="release-0-39-7" data-type="patch"><img src="img/hero-railhouse-south-640.webp" alt="" width="640" height="360" loading="lazy" decoding="async"><span class="rp-pg-txt"><span class="rp-pg-k">Next release</span><b>v0.39.7</b><span class="rp-pg-m"><span class="kind">Patch</span><time datetime="2026-11-20">20 Nov 2026</time></span><span class="rp-pg-s">A focused update: a proper bomb plant, a second chance at your loadout, and the first round of fixes after…</span></span></a></nav>
+    </div>
   </div>
 </section>
 </main>
@@ -182,6 +210,6 @@
 </footer>
 <!--/footer-->
 
-<script src="js/site.js?v=7c5a76d7df"></script>
+<script src="js/site.js?v=6a2a8fc89e"></script>
 </body>
 </html>

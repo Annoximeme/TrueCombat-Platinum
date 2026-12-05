@@ -14,11 +14,12 @@
 <meta property="og:locale" content="en_GB">
 <meta property="og:title" content="TrueCombat: Platinum v0.32.0 · Release notes">
 <meta property="og:description" content="A major update. Movement now runs at the original TC:E pace, and leaning, ladders, swimming and spectating are back. This release also brings a competitive match mode, smarter bots on every objective, a new-player welcome, a one-click installer, and a fix for the most common crash to desktop.">
-<meta property="og:image" content="https://truecombat.eu/img/og-news.jpg">
+<meta property="og:image" content="https://truecombat.eu/img/og-devlog-installer.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://truecombat.eu/img/og-news.jpg">
+<meta name="twitter:image" content="https://truecombat.eu/img/og-devlog-installer.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"TrueCombat: Platinum 0.32.0","description":"A major update. Movement now runs at the original TC:E pace, and leaning, ladders, swimming and spectating are back. This release also brings a competitive match mode, smarter bots on every objective, a new-player welcome, a one-click installer, and a fix for the most common crash to desktop.","image":"https://truecombat.eu/img/og-devlog-installer.jpg","mainEntityOfPage":"https://truecombat.eu/release-0-32-0","inLanguage":"en","author":{"@type":"Organization","name":"Team Terminus","url":"https://truecombat.eu/studio"},"publisher":{"@type":"Organization","name":"Team Terminus","logo":{"@type":"ImageObject","url":"https://truecombat.eu/img/team-terminus.webp"}},"datePublished":"2026-11-07"}</script>
 <!--alt-->
 <link rel="preload" href="fonts/ibm-plex-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/saira-condensed-700-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -33,7 +34,7 @@
 <link rel="alternate" type="application/atom+xml" title="Patch notes (RSS)" href="https://github.com/Annoximeme/TrueCombat-Platinum/releases.atom">
 <!--/alt-->
 <link rel="icon" type="image/png" href="img/favicon.png">
-<link rel="stylesheet" href="style.css?v=65b0395341">
+<link rel="stylesheet" href="style.css?v=665845922b">
 </head>
 <body>
 <!--nav-->
@@ -74,99 +75,146 @@
 <!--/nav-->
 
 <main id="top">
-<section class="page-head rel-head">
-  <div class="head-art" style="--art: url(img/launcher.webp); --art-s: url(img/launcher-640.webp)" aria-hidden="true"></div>
-  <div class="wrap">
-    <a class="pf-back" href="news">← Patch notes</a>
-    <span class="eyebrow">Release · 7 Nov 2026</span>
-    <h1>TrueCombat: Platinum 0.32.0</h1>
+<section class="rp-hero" data-type="major">
+  <img class="rp-art" src="img/launcher-640.webp" srcset="img/launcher-640.webp 640w, img/launcher.webp 1280w" sizes="100vw" width="1280" height="720" alt="" fetchpriority="high" decoding="async">
+  <div class="wrap rp-hero-in">
+    <a class="back" href="news">Patch notes</a>
+    <p class="rp-tags"><span class="kind">Major update</span><time datetime="2026-11-07">7 Nov 2026</time><span class="rp-no">Patch notes #53</span></p>
+    <h1><span class="rp-game">TrueCombat: Platinum</span> <span class="rp-num">0.32.0</span></h1>
     <p class="lede">A major update. Movement now runs at the original TC:E pace, and leaning, ladders, swimming and spectating are back. This release also brings a competitive match mode, smarter bots on every objective, a new-player welcome, a one-click installer, and a fix for the most common crash to desktop.</p>
-    <p class="rel-facts"><span>37 changes</span><span>11 areas</span><span>#53 · 0.32.0-sandbox23 · 7 Nov 2026</span></p>
-    <div class="hero-cta"><a class="btn btn-ghost" href="https://github.com/Annoximeme/TrueCombat-Platinum/releases/tag/v0.32.0-sandbox23">Download this version</a><a class="btn btn-ghost" href="devlog-installer">Read the devlog</a><a class="btn btn-ghost" href="news#v0.32.0">All patch notes</a></div>
-    <div class="rel-scan"><a class="btn btn-ghost" href="https://www.virustotal.com/gui/file/d5cf8864a0b8649aa2c25d3b71a31ba194d5298f8ffe444053ef2f1065767d0d" target="_blank" rel="noopener">VirusTotal report ↗</a><div class="sha-row" data-scan="v0.32.0-sandbox23"><span class="sha-label">SHA-256 checksum</span><code class="sha">d5cf8864a0b8649aa2c25d3b71a31ba194d5298f8ffe444053ef2f1065767d0d</code><button type="button" class="btn btn-ghost sha-copy" data-copy="d5cf8864a0b8649aa2c25d3b71a31ba194d5298f8ffe444053ef2f1065767d0d">Copy</button></div></div>
+    <div class="hero-cta"><a class="btn btn-play" href="https://github.com/Annoximeme/TrueCombat-Platinum/releases/tag/v0.32.0-sandbox23">Download v0.32.0 on GitHub</a><a class="btn btn-ghost" href="devlog-installer">Read the devlog</a></div>
   </div>
 </section>
 
-<section class="band rel-glance">
-  <div class="wrap">
-    <h2 class="eyebrow">At a glance</h2>
-    <ul class="rel-cards">
-      <li><a href="#s-movement-and-gunplay"><b>Movement and gunplay</b><span>5 changes</span><p>Movement speed matches the original TC:E. Running, sprinting, crouching and going prone all move at the original</p></a></li>
-      <li><a href="#s-new-original-content"><b>New original content</b><span>7 changes</span><p>Lean around corners with Q and</p></a></li>
-      <li><a href="#s-competitive-match-mode"><b>Competitive match mode</b><span>2 changes</span><p>Organised matches with ready-up, an optional knife round, side pick, halftime side swap, tactical timeouts and a final score</p></a></li>
-      <li><a href="#s-bots"><b>Bots</b><span>3 changes</span><p>Bots now play the objective. They plant and defuse the bomb, carry the flag home, and take and hold the capture point, with team callouts in chat…</p></a></li>
-      <li><a href="#s-new-players"><b>New players</b><span>3 changes</span><p>First launch now opens a three-step welcome: the basics, your controls, and how to start</p></a></li>
-      <li><a href="#s-install-and-updates"><b>Install and updates</b><span>3 changes</span><p>The download is now a small installer: TrueCombat-Platinum-Setup.exe. It installs the launcher, and the launcher downloads the</p></a></li>
-    </ul>
-  </div>
+<section class="rp-stats-band" aria-label="This release in numbers">
+  <div class="wrap"><dl class="rp-stats"><div><dt>changes</dt><dd>34</dd></div><div><dt>areas</dt><dd>10</dd></div><div><dt>fixes</dt><dd>6</dd></div><div class="is-known"><dt>known issues</dt><dd>3</dd></div></dl></div>
 </section>
 
-<section class="band band-alt rel-notes">
-  <div class="wrap">
-    <section class="rel-sec" id="s-movement-and-gunplay"><h2>Movement and gunplay</h2><ul>
-      <li>Movement speed matches the original TC:E. Running, sprinting, crouching and going prone all move at the original speeds.</li>
-      <li>Walk and run animations now switch at the original speed, so other players move the way you remember.</li>
-      <li>Stamina recovers when you walk, stand still, crouch or go prone, like the original.</li>
-      <li>Third-person animations now follow the original TC:E set: weapon-specific stances for rifles, pistols, knife and grenades, a raise animation on weapon switch, prone pistol poses, and death animations that react to how and where a player is hit.</li>
-      <li>Bullet tracer lines are gone. Muzzle flashes now show correctly on every player and light up their surroundings on DirectX 12 and OpenGL.</li>
-    </ul></section>
-    <section class="rel-sec" id="s-new-original-content"><h2>New original content</h2><ul>
-      <li>Lean around corners with Q and E.</li>
-      <li>Climb ladders. Bots use them too.</li>
-      <li>Swim, dive and drown. Northport's water is fully swimmable.</li>
-      <li>Glass, wood and metal now shatter into debris.</li>
-      <li>Defusing a bomb puts the pliers in your hands.</li>
-      <li>When you die, the camera follows a living teammate and shows their health and ammo.</li>
-      <li>Suppressors: the MAC-10, MP5, M4 and AKS-74U now have a Suppressor toggle in the Deployment Menu, using the original suppressed variants and their trade-offs.</li>
-    </ul></section>
-    <section class="rel-sec" id="s-competitive-match-mode"><h2>Competitive match mode</h2><ul>
-      <li>Organised matches with ready-up, an optional knife round, side pick, halftime side swap, tactical timeouts and a final score screen.</li>
-      <li>Server admins run it with the match rcon commands. Players use ready, notready, timeout, stay and swap.</li>
-    </ul></section>
-    <section class="rel-sec" id="s-bots"><h2>Bots</h2><ul>
-      <li>Bots now play the objective. They plant and defuse the bomb, carry the flag home, and take and hold the capture point, with team callouts in chat (bot_chat).</li>
-      <li>Point Capture is fairer. The point is now placed at an equal walking distance from both spawns, and it takes 30 seconds to capture (g_captureHoldMs).</li>
-      <li>Fixed: a single bomb detonation could award the round to the attackers more than once.</li>
-    </ul></section>
-    <section class="rel-sec" id="s-new-players"><h2>New players</h2><ul>
-      <li>First launch now opens a three-step welcome: the basics, your controls, and how to start playing.</li>
-      <li>New in the launcher: Practice offline with bots starts a Railhouse Team Deathmatch against bots in one click.</li>
-      <li>New players see nine short tips during their first matches. Turn them off with cg_tips 0, or bring them back with tips_reset.</li>
-    </ul></section>
-    <section class="rel-sec" id="s-install-and-updates"><h2>Install and updates</h2><ul>
-      <li>The download is now a small installer: TrueCombat-Platinum-Setup.exe. It installs the launcher, and the launcher downloads the game.</li>
-      <li>Choose your install folder, with desktop and Start menu shortcuts and a proper uninstaller.</li>
-      <li>New Versions button in the launcher: stay on an older release, or switch back to the latest at any time.</li>
-    </ul></section>
-    <section class="rel-sec" id="s-online"><h2>Online</h2><ul>
-      <li>The in-game server browser now lists official Platinum servers.</li>
-      <li>Ranked hosting: server owners can enter a ranked key in the launcher's Hosting tab, so their matches count towards the leaderboards.</li>
-      <li>Team Terminus staff now carry a verified emblem and an orange name on the scoreboard.</li>
-    </ul></section>
-    <section class="rel-sec" id="s-interface"><h2>Interface</h2><ul>
-      <li>The HUD, scoreboard, Deployment Menu, map vote and main menu now fit every screen shape, from 4:3 to 32:9 super-ultrawide. Nothing gets cut off at the edges any more.</li>
-    </ul></section>
-    <section class="rel-sec" id="s-performance"><h2>Performance</h2><ul>
-      <li>Removed the long freezes that happened the first time a weapon or explosion appeared in a match. Weapon and effect media now load with the map.</li>
-    </ul></section>
-    <section class="rel-sec" id="s-fixes" data-cat="fixes"><h2>Fixes</h2><ul>
-      <li>Fixed a crash to desktop when a player was kicked or banned, or the server restarted or shut down.</li>
-      <li>Your team, class and loadout are now kept after a map restart or map change.</li>
-      <li>The cheat detection no longer flags the game's own HD and interface files.</li>
-      <li>The speed check no longer misfires after a freeze or alt-tab.</li>
-      <li>Elimination rounds now last 5 minutes, like the original (server cvar tcp_roundtime).</li>
-      <li>Restored missing crosshairs and server-browser icons.</li>
-    </ul></section>
-    <section class="rel-sec" id="s-known-issues" data-cat="known"><h2>Known issues</h2><ul>
-      <li>Easy Anti-Cheat is prepared but not switched on yet.</li>
-      <li>Still to come: the first-person muzzle flash, a sniper scope overlay, ledge climbing, and the modern Ultra visuals.</li>
-      <li>In DirectX 12, water seen from above in third person can render black.</li>
-    </ul></section>
+<section class="band rp-body">
+  <div class="wrap rp-layout">
+    <aside class="rp-rail">
+      <nav class="rp-toc" aria-label="In this release">
+        <p class="rp-toc-h">In this release</p>
+        <ol>
+          <li><a href="#s-movement-and-gunplay"><svg class="rp-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="7"/><path d="M12 2v5M12 17v5M2 12h5M17 12h5"/></svg><span>Movement and gunplay</span><b>5</b></a></li>
+          <li><a href="#s-new-original-content"><svg class="rp-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.2 5.6L20 9.5l-4.5 3.9L17 19l-5-3-5 3 1.5-5.6L4 9.5l5.8-.9z"/></svg><span>New original content</span><b>7</b></a></li>
+          <li><a href="#s-competitive-match-mode"><svg class="rp-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg><span>Competitive match mode</span><b>2</b></a></li>
+          <li><a href="#s-bots"><svg class="rp-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="8" width="14" height="11" rx="2"/><path d="M12 4v4M9 13h.01M15 13h.01M9.5 16.5h5"/></svg><span>Bots</span><b>3</b></a></li>
+          <li><a href="#s-new-players"><svg class="rp-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 20a6 6 0 0 1 12 0"/><path d="M16 5.2a3 3 0 0 1 0 5.6M18 14.2a6 6 0 0 1 3 5.8"/></svg><span>New players</span><b>3</b></a></li>
+          <li><a href="#s-install-and-updates"><svg class="rp-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5"/><path d="M4 17v3h16v-3"/></svg><span>Install and updates</span><b>3</b></a></li>
+          <li><a href="#s-online"><svg class="rp-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="6" rx="1"/><rect x="4" y="14" width="16" height="6" rx="1"/><path d="M8 7h.01M8 17h.01"/></svg><span>Online</span><b>3</b></a></li>
+          <li><a href="#s-interface"><svg class="rp-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="1.5"/><path d="M3 9h18M9 9v11"/></svg><span>Interface</span><b>1</b></a></li>
+          <li><a href="#s-performance"><svg class="rp-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 16a8 8 0 1 1 16 0"/><path d="M12 16l4.5-5"/><circle cx="12" cy="16" r="1.4"/></svg><span>Performance</span><b>1</b></a></li>
+          <li><a href="#s-fixes" data-cat="fixes"><svg class="rp-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 6.5a4 4 0 0 0-5.2 5.2L4 17l3 3 5.3-5.3a4 4 0 0 0 5.2-5.2l-2.6 2.6-2.4-.6-.6-2.4z"/></svg><span>Fixes</span><b>6</b></a></li>
+          <li><a href="#s-known-issues" data-cat="known"><svg class="rp-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2 20h20L12 3z"/><path d="M12 10v4M12 17.2v.1"/></svg><span>Known issues</span><b>3</b></a></li>
+        </ol>
+      </nav>
+      <button type="button" class="btn btn-ghost rp-share" data-share hidden>Copy link to this release</button>
+    </aside>
+    <div class="rp-main">
+    <section class="rp-sec" id="s-movement-and-gunplay">
+      <h2><svg class="rp-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="7"/><path d="M12 2v5M12 17v5M2 12h5M17 12h5"/></svg><span class="rp-t">Movement and gunplay</span><span class="rp-n">5</span><a class="rp-anchor" href="#s-movement-and-gunplay" aria-label="Link to Movement and gunplay">#</a></h2>
+      <ul>
+        <li>Movement speed matches the original TC:E. Running, sprinting, crouching and going prone all move at the original speeds.</li>
+        <li>Walk and run animations now switch at the original speed, so other players move the way you remember.</li>
+        <li>Stamina recovers when you walk, stand still, crouch or go prone, like the original.</li>
+        <li>Third-person animations now follow the original TC:E set: weapon-specific stances for rifles, pistols, knife and grenades, a raise animation on weapon switch, prone pistol poses, and death animations that react to how and where a player is hit.</li>
+        <li>Bullet tracer lines are gone. Muzzle flashes now show correctly on every player and light up their surroundings on DirectX 12 and OpenGL.</li>
+      </ul>
+    </section>
+    <section class="rp-sec" id="s-new-original-content">
+      <h2><svg class="rp-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.2 5.6L20 9.5l-4.5 3.9L17 19l-5-3-5 3 1.5-5.6L4 9.5l5.8-.9z"/></svg><span class="rp-t">New original content</span><span class="rp-n">7</span><a class="rp-anchor" href="#s-new-original-content" aria-label="Link to New original content">#</a></h2>
+      <ul>
+        <li>Lean around corners with Q and E.</li>
+        <li>Climb ladders. Bots use them too.</li>
+        <li>Swim, dive and drown. Northport's water is fully swimmable.</li>
+        <li>Glass, wood and metal now shatter into debris.</li>
+        <li>Defusing a bomb puts the pliers in your hands.</li>
+        <li>When you die, the camera follows a living teammate and shows their health and ammo.</li>
+        <li>Suppressors: the MAC-10, MP5, M4 and AKS-74U now have a Suppressor toggle in the Deployment Menu, using the original suppressed variants and their trade-offs.</li>
+      </ul>
+    </section>
+    <section class="rp-sec" id="s-competitive-match-mode">
+      <h2><svg class="rp-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg><span class="rp-t">Competitive match mode</span><span class="rp-n">2</span><a class="rp-anchor" href="#s-competitive-match-mode" aria-label="Link to Competitive match mode">#</a></h2>
+      <ul>
+        <li>Organised matches with ready-up, an optional knife round, side pick, halftime side swap, tactical timeouts and a final score screen.</li>
+        <li>Server admins run it with the match rcon commands. Players use ready, notready, timeout, stay and swap.</li>
+      </ul>
+    </section>
+    <section class="rp-sec" id="s-bots">
+      <h2><svg class="rp-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="8" width="14" height="11" rx="2"/><path d="M12 4v4M9 13h.01M15 13h.01M9.5 16.5h5"/></svg><span class="rp-t">Bots</span><span class="rp-n">3</span><a class="rp-anchor" href="#s-bots" aria-label="Link to Bots">#</a></h2>
+      <ul>
+        <li>Bots now play the objective. They plant and defuse the bomb, carry the flag home, and take and hold the capture point, with team callouts in chat (bot_chat).</li>
+        <li>Point Capture is fairer. The point is now placed at an equal walking distance from both spawns, and it takes 30 seconds to capture (g_captureHoldMs).</li>
+        <li>Fixed: a single bomb detonation could award the round to the attackers more than once.</li>
+      </ul>
+    </section>
+    <section class="rp-sec" id="s-new-players">
+      <h2><svg class="rp-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 20a6 6 0 0 1 12 0"/><path d="M16 5.2a3 3 0 0 1 0 5.6M18 14.2a6 6 0 0 1 3 5.8"/></svg><span class="rp-t">New players</span><span class="rp-n">3</span><a class="rp-anchor" href="#s-new-players" aria-label="Link to New players">#</a></h2>
+      <ul>
+        <li>First launch now opens a three-step welcome: the basics, your controls, and how to start playing.</li>
+        <li>New in the launcher: Practice offline with bots starts a Railhouse Team Deathmatch against bots in one click.</li>
+        <li>New players see nine short tips during their first matches. Turn them off with cg_tips 0, or bring them back with tips_reset.</li>
+      </ul>
+    </section>
+    <section class="rp-sec" id="s-install-and-updates">
+      <h2><svg class="rp-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5"/><path d="M4 17v3h16v-3"/></svg><span class="rp-t">Install and updates</span><span class="rp-n">3</span><a class="rp-anchor" href="#s-install-and-updates" aria-label="Link to Install and updates">#</a></h2>
+      <ul>
+        <li>The download is now a small installer: TrueCombat-Platinum-Setup.exe. It installs the launcher, and the launcher downloads the game.</li>
+        <li>Choose your install folder, with desktop and Start menu shortcuts and a proper uninstaller.</li>
+        <li>New Versions button in the launcher: stay on an older release, or switch back to the latest at any time.</li>
+      </ul>
+    </section>
+    <section class="rp-sec" id="s-online">
+      <h2><svg class="rp-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="6" rx="1"/><rect x="4" y="14" width="16" height="6" rx="1"/><path d="M8 7h.01M8 17h.01"/></svg><span class="rp-t">Online</span><span class="rp-n">3</span><a class="rp-anchor" href="#s-online" aria-label="Link to Online">#</a></h2>
+      <ul>
+        <li>The in-game server browser now lists official Platinum servers.</li>
+        <li>Ranked hosting: server owners can enter a ranked key in the launcher's Hosting tab, so their matches count towards the leaderboards.</li>
+        <li>Team Terminus staff now carry a verified emblem and an orange name on the scoreboard.</li>
+      </ul>
+    </section>
+    <section class="rp-sec" id="s-interface">
+      <h2><svg class="rp-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="1.5"/><path d="M3 9h18M9 9v11"/></svg><span class="rp-t">Interface</span><span class="rp-n">1</span><a class="rp-anchor" href="#s-interface" aria-label="Link to Interface">#</a></h2>
+      <ul>
+        <li>The HUD, scoreboard, Deployment Menu, map vote and main menu now fit every screen shape, from 4:3 to 32:9 super-ultrawide. Nothing gets cut off at the edges any more.</li>
+      </ul>
+    </section>
+    <section class="rp-sec" id="s-performance">
+      <h2><svg class="rp-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 16a8 8 0 1 1 16 0"/><path d="M12 16l4.5-5"/><circle cx="12" cy="16" r="1.4"/></svg><span class="rp-t">Performance</span><span class="rp-n">1</span><a class="rp-anchor" href="#s-performance" aria-label="Link to Performance">#</a></h2>
+      <ul>
+        <li>Removed the long freezes that happened the first time a weapon or explosion appeared in a match. Weapon and effect media now load with the map.</li>
+      </ul>
+    </section>
+    <section class="rp-sec" id="s-fixes" data-cat="fixes">
+      <h2><svg class="rp-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 6.5a4 4 0 0 0-5.2 5.2L4 17l3 3 5.3-5.3a4 4 0 0 0 5.2-5.2l-2.6 2.6-2.4-.6-.6-2.4z"/></svg><span class="rp-t">Fixes</span><span class="rp-n">6</span><a class="rp-anchor" href="#s-fixes" aria-label="Link to Fixes">#</a></h2>
+      <ul>
+        <li>Fixed a crash to desktop when a player was kicked or banned, or the server restarted or shut down.</li>
+        <li>Your team, class and loadout are now kept after a map restart or map change.</li>
+        <li>The cheat detection no longer flags the game's own HD and interface files.</li>
+        <li>The speed check no longer misfires after a freeze or alt-tab.</li>
+        <li>Elimination rounds now last 5 minutes, like the original (server cvar tcp_roundtime).</li>
+        <li>Restored missing crosshairs and server-browser icons.</li>
+      </ul>
+    </section>
+    <section class="rp-sec" id="s-known-issues" data-cat="known">
+      <h2><svg class="rp-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2 20h20L12 3z"/><path d="M12 10v4M12 17.2v.1"/></svg><span class="rp-t">Known issues</span><span class="rp-n">3</span><a class="rp-anchor" href="#s-known-issues" aria-label="Link to Known issues">#</a></h2>
+      <ul>
+        <li>Easy Anti-Cheat is prepared but not switched on yet.</li>
+        <li>Still to come: the first-person muzzle flash, a sniper scope overlay, ledge climbing, and the modern Ultra visuals.</li>
+        <li>In DirectX 12, water seen from above in third person can render black.</li>
+      </ul>
+    </section>
+    <section class="rp-get" aria-labelledby="rp-get-h">
+      <div class="rp-get-txt"><h2 id="rp-get-h">Download and verify</h2><p>Older versions stay on GitHub for testing and server hosts. To play online, use the latest version.</p></div>
+      <div class="rp-get-act"><a class="btn btn-play" href="https://github.com/Annoximeme/TrueCombat-Platinum/releases/tag/v0.32.0-sandbox23">Download v0.32.0</a></div>
+      <div class="rel-scan"><a class="btn btn-ghost" href="https://www.virustotal.com/gui/file/d5cf8864a0b8649aa2c25d3b71a31ba194d5298f8ffe444053ef2f1065767d0d" target="_blank" rel="noopener">VirusTotal report ↗</a><div class="sha-row" data-scan="v0.32.0-sandbox23"><span class="sha-label">SHA-256 checksum</span><code class="sha">d5cf8864a0b8649aa2c25d3b71a31ba194d5298f8ffe444053ef2f1065767d0d</code><button type="button" class="btn btn-ghost sha-copy" data-copy="d5cf8864a0b8649aa2c25d3b71a31ba194d5298f8ffe444053ef2f1065767d0d">Copy</button></div></div>
+    </section>
     <aside class="post-sign rel-sign" aria-label="Team Terminus">
       <img src="img/team-terminus-horizontal.webp" alt="Team Terminus" width="900" height="257" loading="lazy">
       <div><span class="eyebrow">Released by Team Terminus</span><p>Built, tested and shipped by the studio behind TrueCombat: Platinum. Found a problem? Tell us on Discord.</p><a href="studio">Meet the team</a></div>
     </aside>
-    <nav class="rel-pager" aria-label="Other releases"><a class="rel-prev" href="release-0-31-0"><span>Previous release</span><b>v0.31.0</b></a><a class="rel-next" href="release-0-33-0"><span>Next release</span><b>v0.33.0</b></a></nav>
+    <nav class="rp-pager" aria-label="Other releases"><a class="rp-pg rp-prev" href="release-0-31-0" data-type="major"><img src="img/hero-railhouse-south-640.webp" alt="" width="640" height="360" loading="lazy" decoding="async"><span class="rp-pg-txt"><span class="rp-pg-k">Previous release</span><b>v0.31.0</b><span class="rp-pg-m"><span class="kind">Major update</span><time datetime="2026-11-07">7 Nov 2026</time></span><span class="rp-pg-s">The biggest update yet. The full TC:E arsenal, real recoil and penetration, three new game modes, bots, 3D…</span></span></a><a class="rp-pg rp-next" href="release-0-33-0" data-type="major"><img src="img/devlog/ultra-railhouse-ultra-640.webp" alt="" width="640" height="360" loading="lazy" decoding="async"><span class="rp-pg-txt"><span class="rp-pg-k">Next release</span><b>v0.33.0</b><span class="rp-pg-m"><span class="kind">Major update</span><time datetime="2026-11-08">8 Nov 2026</time></span><span class="rp-pg-s">Our biggest visual update yet. The new Ultra preset brings modern lighting, real surface materials and…</span></span></a></nav>
+    </div>
   </div>
 </section>
 </main>
@@ -203,6 +251,6 @@
 </footer>
 <!--/footer-->
 
-<script src="js/site.js?v=7c5a76d7df"></script>
+<script src="js/site.js?v=6a2a8fc89e"></script>
 </body>
 </html>

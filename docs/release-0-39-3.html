@@ -14,11 +14,12 @@
 <meta property="og:locale" content="en_GB">
 <meta property="og:title" content="TrueCombat: Platinum v0.39.3 · Release notes">
 <meta property="og:description" content="The sound update: remastered gunfire, a smarter sound engine, free aim and two-handed AKs again.">
-<meta property="og:image" content="https://truecombat.eu/img/og-news.jpg">
+<meta property="og:image" content="https://truecombat.eu/img/og-devlog-sound-update.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://truecombat.eu/img/og-news.jpg">
+<meta name="twitter:image" content="https://truecombat.eu/img/og-devlog-sound-update.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"TrueCombat: Platinum 0.39.3","description":"The sound update: remastered gunfire, a smarter sound engine, free aim and two-handed AKs again.","image":"https://truecombat.eu/img/og-devlog-sound-update.jpg","mainEntityOfPage":"https://truecombat.eu/release-0-39-3","inLanguage":"en","author":{"@type":"Organization","name":"Team Terminus","url":"https://truecombat.eu/studio"},"publisher":{"@type":"Organization","name":"Team Terminus","logo":{"@type":"ImageObject","url":"https://truecombat.eu/img/team-terminus.webp"}},"datePublished":"2026-11-19"}</script>
 <!--alt-->
 <link rel="preload" href="fonts/ibm-plex-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/saira-condensed-700-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -33,7 +34,7 @@
 <link rel="alternate" type="application/atom+xml" title="Patch notes (RSS)" href="https://github.com/Annoximeme/TrueCombat-Platinum/releases.atom">
 <!--/alt-->
 <link rel="icon" type="image/png" href="img/favicon.png">
-<link rel="stylesheet" href="style.css?v=65b0395341">
+<link rel="stylesheet" href="style.css?v=665845922b">
 </head>
 <body>
 <!--nav-->
@@ -74,54 +75,72 @@
 <!--/nav-->
 
 <main id="top">
-<section class="page-head rel-head">
-  <div class="head-art" style="--art: url(img/devlog/front-lines-blast-courtyard.webp); --art-s: url(img/devlog/front-lines-blast-courtyard-640.webp)" aria-hidden="true"></div>
-  <div class="wrap">
-    <a class="pf-back" href="news">← Patch notes</a>
-    <span class="eyebrow">Release · 19 Nov 2026</span>
-    <h1>TrueCombat: Platinum 0.39.3</h1>
+<section class="rp-hero" data-type="patch">
+  <img class="rp-art" src="img/devlog/front-lines-blast-courtyard-640.webp" srcset="img/devlog/front-lines-blast-courtyard-640.webp 640w, img/devlog/front-lines-blast-courtyard.webp 1280w" sizes="100vw" width="1280" height="720" alt="" fetchpriority="high" decoding="async">
+  <div class="wrap rp-hero-in">
+    <a class="back" href="news">Patch notes</a>
+    <p class="rp-tags"><span class="kind">Patch</span><time datetime="2026-11-19">19 Nov 2026</time><span class="rp-no">Patch notes #70</span></p>
+    <h1><span class="rp-game">TrueCombat: Platinum</span> <span class="rp-num">0.39.3</span></h1>
     <p class="lede">The sound update: remastered gunfire, a smarter sound engine, free aim and two-handed AKs again.</p>
-    <p class="rel-facts"><span>11 changes</span><span>3 areas</span><span>#70 · 0.39.3-sandbox40 · 19 Nov 2026</span></p>
-    <div class="hero-cta"><a class="btn btn-ghost" href="https://github.com/Annoximeme/TrueCombat-Platinum/releases/tag/v0.39.3-sandbox40">Download this version</a><a class="btn btn-ghost" href="devlog-sound-update">Read the devlog</a><a class="btn btn-ghost" href="news#v0.39.3">All patch notes</a></div>
-    <div class="rel-scan"><a class="btn btn-ghost" href="https://www.virustotal.com/gui/file/8e8fb44aba0fa64e57a44031782422a3a8b20d44ff706a253b14d3de1d2beff6" target="_blank" rel="noopener">VirusTotal report ↗</a><div class="sha-row" data-scan="v0.39.3-sandbox40"><span class="sha-label">SHA-256 checksum</span><code class="sha">8e8fb44aba0fa64e57a44031782422a3a8b20d44ff706a253b14d3de1d2beff6</code><button type="button" class="btn btn-ghost sha-copy" data-copy="8e8fb44aba0fa64e57a44031782422a3a8b20d44ff706a253b14d3de1d2beff6">Copy</button></div></div>
+    <div class="hero-cta"><a class="btn btn-play" href="https://github.com/Annoximeme/TrueCombat-Platinum/releases/tag/v0.39.3-sandbox40">Download v0.39.3 on GitHub</a><a class="btn btn-ghost" href="devlog-sound-update">Read the devlog</a></div>
   </div>
 </section>
 
-<section class="band rel-glance">
-  <div class="wrap">
-    <h2 class="eyebrow">At a glance</h2>
-    <ul class="rel-cards">
-      <li><a href="#s-weapon-sounds"><b>Weapon sounds</b><span>2 changes</span><p>Remastered weapon sounds: every gun gets its own louder, punchier shot with a real kick, and its echo now matches where it&#x27;s fired (room, hall,…</p></a></li>
-      <li><a href="#s-sound-engine"><b>Sound engine</b><span>7 changes</span><p>A gun fired inside a building now echoes in that building, even when you&#x27;re</p></a></li>
-      <li><a href="#s-aim-and-animation"><b>Aim and animation</b><span>2 changes</span><p>New free aim option (Options &gt; Mouse &amp; View, off by default): at the hip your gun moves inside a small deadzone before the view turns, and aiming…</p></a></li>
-    </ul>
-  </div>
+<section class="rp-stats-band" aria-label="This release in numbers">
+  <div class="wrap"><dl class="rp-stats"><div><dt>changes</dt><dd>11</dd></div><div><dt>areas</dt><dd>3</dd></div></dl></div>
 </section>
 
-<section class="band band-alt rel-notes">
-  <div class="wrap">
-    <section class="rel-sec" id="s-weapon-sounds"><h2>Weapon sounds</h2><ul>
-      <li>Remastered weapon sounds: every gun gets its own louder, punchier shot with a real kick, and its echo now matches where it's fired (room, hall, street or open snow). Prefer the classic sound? Options &gt; Audio &gt; Weapon sounds &gt; Original.</li>
-      <li>Bullet impacts get up to 12 variations per surface, and they never play the same sound twice in a row. Dirt, sand, snow and grass hits are now audible, ricochets whine off hard surfaces, and near-miss cracks have more variety.</li>
-    </ul></section>
-    <section class="rel-sec" id="s-sound-engine"><h2>Sound engine</h2><ul>
-      <li>A gun fired inside a building now echoes in that building, even when you're outside.</li>
-      <li>Sound finds its way through doors and windows, so you hear a fight from the doorway it's coming from.</li>
-      <li>In heavy firefights the loudest shots stay clear and quieter sounds step back a little.</li>
-      <li>Distant shots arrive a moment later, like real sound, the same for every player. Shots near walls slap back off them.</li>
-      <li>More sounds can play at once, at 48 kHz.</li>
-      <li>A gunshot right next to you briefly dulls your hearing.</li>
-      <li>Footsteps far away echo in the room they're in.</li>
-    </ul></section>
-    <section class="rel-sec" id="s-aim-and-animation"><h2>Aim and animation</h2><ul>
-      <li>New free aim option (Options &gt; Mouse &amp; View, off by default): at the hip your gun moves inside a small deadzone before the view turns, and aiming down the sights brings the sights to it. The TC:E classic mode is still there.</li>
-      <li>Fixed the AK-47 and G3 rifles being held with one hand in third person.</li>
-    </ul></section>
+<section class="band rp-body">
+  <div class="wrap rp-layout">
+    <aside class="rp-rail">
+      <nav class="rp-toc" aria-label="In this release">
+        <p class="rp-toc-h">In this release</p>
+        <ol>
+          <li><a href="#s-weapon-sounds"><svg class="rp-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10v4h4l5 4V6L8 10H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg><span>Weapon sounds</span><b>2</b></a></li>
+          <li><a href="#s-sound-engine"><svg class="rp-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10v4h4l5 4V6L8 10H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg><span>Sound engine</span><b>7</b></a></li>
+          <li><a href="#s-aim-and-animation"><svg class="rp-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="7"/><path d="M12 2v5M12 17v5M2 12h5M17 12h5"/></svg><span>Aim and animation</span><b>2</b></a></li>
+        </ol>
+      </nav>
+      <button type="button" class="btn btn-ghost rp-share" data-share hidden>Copy link to this release</button>
+    </aside>
+    <div class="rp-main">
+    <section class="rp-sec" id="s-weapon-sounds">
+      <h2><svg class="rp-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10v4h4l5 4V6L8 10H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg><span class="rp-t">Weapon sounds</span><span class="rp-n">2</span><a class="rp-anchor" href="#s-weapon-sounds" aria-label="Link to Weapon sounds">#</a></h2>
+      <ul>
+        <li>Remastered weapon sounds: every gun gets its own louder, punchier shot with a real kick, and its echo now matches where it's fired (room, hall, street or open snow). Prefer the classic sound? Options &gt; Audio &gt; Weapon sounds &gt; Original.</li>
+        <li>Bullet impacts get up to 12 variations per surface, and they never play the same sound twice in a row. Dirt, sand, snow and grass hits are now audible, ricochets whine off hard surfaces, and near-miss cracks have more variety.</li>
+      </ul>
+    </section>
+    <section class="rp-sec" id="s-sound-engine">
+      <h2><svg class="rp-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10v4h4l5 4V6L8 10H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg><span class="rp-t">Sound engine</span><span class="rp-n">7</span><a class="rp-anchor" href="#s-sound-engine" aria-label="Link to Sound engine">#</a></h2>
+      <ul>
+        <li>A gun fired inside a building now echoes in that building, even when you're outside.</li>
+        <li>Sound finds its way through doors and windows, so you hear a fight from the doorway it's coming from.</li>
+        <li>In heavy firefights the loudest shots stay clear and quieter sounds step back a little.</li>
+        <li>Distant shots arrive a moment later, like real sound, the same for every player. Shots near walls slap back off them.</li>
+        <li>More sounds can play at once, at 48 kHz.</li>
+        <li>A gunshot right next to you briefly dulls your hearing.</li>
+        <li>Footsteps far away echo in the room they're in.</li>
+      </ul>
+    </section>
+    <section class="rp-sec" id="s-aim-and-animation">
+      <h2><svg class="rp-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="7"/><path d="M12 2v5M12 17v5M2 12h5M17 12h5"/></svg><span class="rp-t">Aim and animation</span><span class="rp-n">2</span><a class="rp-anchor" href="#s-aim-and-animation" aria-label="Link to Aim and animation">#</a></h2>
+      <ul>
+        <li>New free aim option (Options &gt; Mouse &amp; View, off by default): at the hip your gun moves inside a small deadzone before the view turns, and aiming down the sights brings the sights to it. The TC:E classic mode is still there.</li>
+        <li>Fixed the AK-47 and G3 rifles being held with one hand in third person.</li>
+      </ul>
+    </section>
+    <section class="rp-get" aria-labelledby="rp-get-h">
+      <div class="rp-get-txt"><h2 id="rp-get-h">Download and verify</h2><p>Older versions stay on GitHub for testing and server hosts. To play online, use the latest version.</p></div>
+      <div class="rp-get-act"><a class="btn btn-play" href="https://github.com/Annoximeme/TrueCombat-Platinum/releases/tag/v0.39.3-sandbox40">Download v0.39.3</a></div>
+      <div class="rel-scan"><a class="btn btn-ghost" href="https://www.virustotal.com/gui/file/8e8fb44aba0fa64e57a44031782422a3a8b20d44ff706a253b14d3de1d2beff6" target="_blank" rel="noopener">VirusTotal report ↗</a><div class="sha-row" data-scan="v0.39.3-sandbox40"><span class="sha-label">SHA-256 checksum</span><code class="sha">8e8fb44aba0fa64e57a44031782422a3a8b20d44ff706a253b14d3de1d2beff6</code><button type="button" class="btn btn-ghost sha-copy" data-copy="8e8fb44aba0fa64e57a44031782422a3a8b20d44ff706a253b14d3de1d2beff6">Copy</button></div></div>
+    </section>
     <aside class="post-sign rel-sign" aria-label="Team Terminus">
       <img src="img/team-terminus-horizontal.webp" alt="Team Terminus" width="900" height="257" loading="lazy">
       <div><span class="eyebrow">Released by Team Terminus</span><p>Built, tested and shipped by the studio behind TrueCombat: Platinum. Found a problem? Tell us on Discord.</p><a href="studio">Meet the team</a></div>
     </aside>
-    <nav class="rel-pager" aria-label="Other releases"><a class="rel-prev" href="release-0-39-2"><span>Previous release</span><b>v0.39.2</b></a><a class="rel-next" href="release-0-39-4"><span>Next release</span><b>v0.39.4</b></a></nav>
+    <nav class="rp-pager" aria-label="Other releases"><a class="rp-pg rp-prev" href="release-0-39-2" data-type="patch"><img src="img/map-stadtrand-640.webp" alt="" width="640" height="360" loading="lazy" decoding="async"><span class="rp-pg-txt"><span class="rp-pg-k">Previous release</span><b>v0.39.2</b><span class="rp-pg-m"><span class="kind">Patch</span><time datetime="2026-11-19">19 Nov 2026</time></span><span class="rp-pg-s">Tracer rounds, steadier hands in third person and Chlite&#x27;s site B back in play.</span></span></a><a class="rp-pg rp-next" href="release-0-39-4" data-type="patch"><img src="img/map-snow-640.webp" alt="" width="640" height="360" loading="lazy" decoding="async"><span class="rp-pg-txt"><span class="rp-pg-k">Next release</span><b>v0.39.4</b><span class="rp-pg-m"><span class="kind">Patch</span><time datetime="2026-11-19">19 Nov 2026</time></span><span class="rp-pg-s">The weather update: storms, rain and snow roll in, tracers burn brighter, and the maps get real shadow.</span></span></a></nav>
+    </div>
   </div>
 </section>
 </main>
@@ -158,6 +177,6 @@
 </footer>
 <!--/footer-->
 
-<script src="js/site.js?v=7c5a76d7df"></script>
+<script src="js/site.js?v=6a2a8fc89e"></script>
 </body>
 </html>

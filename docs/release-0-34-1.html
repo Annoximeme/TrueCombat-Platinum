@@ -19,6 +19,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://truecombat.eu/img/og-news.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"TrueCombat: Platinum 0.34.1","description":"Instant replay clips, a per-life damage report, fairer teams in long matches and a fix for offline bot matches. Update through the launcher.","image":"https://truecombat.eu/img/og-news.jpg","mainEntityOfPage":"https://truecombat.eu/release-0-34-1","inLanguage":"en","author":{"@type":"Organization","name":"Team Terminus","url":"https://truecombat.eu/studio"},"publisher":{"@type":"Organization","name":"Team Terminus","logo":{"@type":"ImageObject","url":"https://truecombat.eu/img/team-terminus.webp"}},"datePublished":"2026-11-09"}</script>
 <!--alt-->
 <link rel="preload" href="fonts/ibm-plex-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/saira-condensed-700-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -33,7 +34,7 @@
 <link rel="alternate" type="application/atom+xml" title="Patch notes (RSS)" href="https://github.com/Annoximeme/TrueCombat-Platinum/releases.atom">
 <!--/alt-->
 <link rel="icon" type="image/png" href="img/favicon.png">
-<link rel="stylesheet" href="style.css?v=65b0395341">
+<link rel="stylesheet" href="style.css?v=665845922b">
 </head>
 <body>
 <!--nav-->
@@ -74,49 +75,67 @@
 <!--/nav-->
 
 <main id="top">
-<section class="page-head rel-head">
-  <div class="head-art" style="--art: url(img/hero-snow-warehouse.webp); --art-s: url(img/hero-snow-warehouse-640.webp)" aria-hidden="true"></div>
-  <div class="wrap">
-    <a class="pf-back" href="news">← Patch notes</a>
-    <span class="eyebrow">Release · 9 Nov 2026</span>
-    <h1>TrueCombat: Platinum 0.34.1</h1>
+<section class="rp-hero" data-type="patch">
+  <img class="rp-art" src="img/hero-snow-warehouse-640.webp" srcset="img/hero-snow-warehouse-640.webp 640w, img/hero-snow-warehouse.webp 1280w" sizes="100vw" width="1280" height="720" alt="" fetchpriority="high" decoding="async">
+  <div class="wrap rp-hero-in">
+    <a class="back" href="news">Patch notes</a>
+    <p class="rp-tags"><span class="kind">Patch</span><time datetime="2026-11-09">9 Nov 2026</time><span class="rp-no">Patch notes #56</span></p>
+    <h1><span class="rp-game">TrueCombat: Platinum</span> <span class="rp-num">0.34.1</span></h1>
     <p class="lede">Instant replay clips, a per-life damage report, fairer teams in long matches and a fix for offline bot matches. Update through the launcher.</p>
-    <p class="rel-facts"><span>6 changes</span><span>3 areas</span><span>#56 · 0.34.1-sandbox26 · 9 Nov 2026</span></p>
-    <div class="hero-cta"><a class="btn btn-ghost" href="https://github.com/Annoximeme/TrueCombat-Platinum/releases/tag/v0.34.1-sandbox26">Download this version</a><a class="btn btn-ghost" href="news#v0.34.1">All patch notes</a></div>
-    <div class="rel-scan"><a class="btn btn-ghost" href="https://www.virustotal.com/gui/file/1de6be5c36a123a35d8fb8012db654d1f4d7846b359d918d515b74d53a852e06" target="_blank" rel="noopener">VirusTotal report ↗</a><div class="sha-row" data-scan="v0.34.1-sandbox26"><span class="sha-label">SHA-256 checksum</span><code class="sha">1de6be5c36a123a35d8fb8012db654d1f4d7846b359d918d515b74d53a852e06</code><button type="button" class="btn btn-ghost sha-copy" data-copy="1de6be5c36a123a35d8fb8012db654d1f4d7846b359d918d515b74d53a852e06">Copy</button></div></div>
+    <div class="hero-cta"><a class="btn btn-play" href="https://github.com/Annoximeme/TrueCombat-Platinum/releases/tag/v0.34.1-sandbox26">Download v0.34.1 on GitHub</a><a class="btn btn-ghost" href="news#v0.34.1">All patch notes</a></div>
   </div>
 </section>
 
-<section class="band rel-glance">
-  <div class="wrap">
-    <h2 class="eyebrow">At a glance</h2>
-    <ul class="rel-cards">
-      <li><a href="#s-new"><b>New</b><span>2 changes</span><p>Instant replay: press F8 (or type /clip) to save the last 30 seconds of play as a clip in demos/clips. Watch it with /demo clips/&lt;name&gt;. Clip length…</p></a></li>
-      <li><a href="#s-online-play"><b>Online play</b><span>2 changes</span><p>Team balance during the match: in Team Deathmatch and Flag Capture, when one team is two or more players larger for 15 seconds, one player on the…</p></a></li>
-      <li><a href="#s-fixes"><b>Fixes</b><span>2 changes</span><p>Fixed offline bot matches appearing to freeze after two minutes: the away-from-keyboard check moved you to spectator. It now only runs on dedicated…</p></a></li>
-    </ul>
-  </div>
+<section class="rp-stats-band" aria-label="This release in numbers">
+  <div class="wrap"><dl class="rp-stats"><div><dt>changes</dt><dd>6</dd></div><div><dt>areas</dt><dd>3</dd></div><div><dt>fixes</dt><dd>2</dd></div></dl></div>
 </section>
 
-<section class="band band-alt rel-notes">
-  <div class="wrap">
-    <section class="rel-sec" id="s-new"><h2>New</h2><ul>
-      <li>Instant replay: press F8 (or type /clip) to save the last 30 seconds of play as a clip in demos/clips. Watch it with /demo clips/&lt;name&gt;. Clip length is set with cl_replaySeconds; cl_replay 0 turns the feature off.</li>
-      <li>Damage report: when you die, a DAMAGE THIS LIFE panel under the killed-by card shows the damage you dealt to and took from each opponent. Survive a round and you get the ROUND DAMAGE summary instead. Turn it off with cg_damageReport 0; server hosts can disable it with g_damageReport 0.</li>
-    </ul></section>
-    <section class="rel-sec" id="s-online-play"><h2>Online play</h2><ul>
-      <li>Team balance during the match: in Team Deathmatch and Flag Capture, when one team is two or more players larger for 15 seconds, one player on the bigger team is moved while waiting to respawn. Each player is moved at most once every five minutes, and never during competitive matches. Server hosts: g_autoBalance and g_autoBalanceDelay.</li>
-      <li>Fill-in players: when someone leaves a match that is under way, the server now reports the open place to server lists. Players who join the short team are thanked and cannot lose rating in that match. Server hosts: g_backfill and g_backfillTime.</li>
-    </ul></section>
-    <section class="rel-sec" id="s-fixes" data-cat="fixes"><h2>Fixes</h2><ul>
-      <li>Fixed offline bot matches appearing to freeze after two minutes: the away-from-keyboard check moved you to spectator. It now only runs on dedicated servers.</li>
-      <li>DLSS Frame Generation: added safeguards that switch it off for the rest of the session if it starts toggling on and off or a frame takes longer than one second to appear. If the game still freezes with Frame Generation on, turn it off in Options and report it.</li>
-    </ul></section>
+<section class="band rp-body">
+  <div class="wrap rp-layout">
+    <aside class="rp-rail">
+      <nav class="rp-toc" aria-label="In this release">
+        <p class="rp-toc-h">In this release</p>
+        <ol>
+          <li><a href="#s-new"><svg class="rp-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.2 5.6L20 9.5l-4.5 3.9L17 19l-5-3-5 3 1.5-5.6L4 9.5l5.8-.9z"/></svg><span>New</span><b>2</b></a></li>
+          <li><a href="#s-online-play"><svg class="rp-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="6" rx="1"/><rect x="4" y="14" width="16" height="6" rx="1"/><path d="M8 7h.01M8 17h.01"/></svg><span>Online play</span><b>2</b></a></li>
+          <li><a href="#s-fixes" data-cat="fixes"><svg class="rp-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 6.5a4 4 0 0 0-5.2 5.2L4 17l3 3 5.3-5.3a4 4 0 0 0 5.2-5.2l-2.6 2.6-2.4-.6-.6-2.4z"/></svg><span>Fixes</span><b>2</b></a></li>
+        </ol>
+      </nav>
+      <button type="button" class="btn btn-ghost rp-share" data-share hidden>Copy link to this release</button>
+    </aside>
+    <div class="rp-main">
+    <section class="rp-sec" id="s-new">
+      <h2><svg class="rp-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.2 5.6L20 9.5l-4.5 3.9L17 19l-5-3-5 3 1.5-5.6L4 9.5l5.8-.9z"/></svg><span class="rp-t">New</span><span class="rp-n">2</span><a class="rp-anchor" href="#s-new" aria-label="Link to New">#</a></h2>
+      <ul>
+        <li>Instant replay: press F8 (or type /clip) to save the last 30 seconds of play as a clip in demos/clips. Watch it with /demo clips/&lt;name&gt;. Clip length is set with cl_replaySeconds; cl_replay 0 turns the feature off.</li>
+        <li>Damage report: when you die, a DAMAGE THIS LIFE panel under the killed-by card shows the damage you dealt to and took from each opponent. Survive a round and you get the ROUND DAMAGE summary instead. Turn it off with cg_damageReport 0; server hosts can disable it with g_damageReport 0.</li>
+      </ul>
+    </section>
+    <section class="rp-sec" id="s-online-play">
+      <h2><svg class="rp-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="6" rx="1"/><rect x="4" y="14" width="16" height="6" rx="1"/><path d="M8 7h.01M8 17h.01"/></svg><span class="rp-t">Online play</span><span class="rp-n">2</span><a class="rp-anchor" href="#s-online-play" aria-label="Link to Online play">#</a></h2>
+      <ul>
+        <li>Team balance during the match: in Team Deathmatch and Flag Capture, when one team is two or more players larger for 15 seconds, one player on the bigger team is moved while waiting to respawn. Each player is moved at most once every five minutes, and never during competitive matches. Server hosts: g_autoBalance and g_autoBalanceDelay.</li>
+        <li>Fill-in players: when someone leaves a match that is under way, the server now reports the open place to server lists. Players who join the short team are thanked and cannot lose rating in that match. Server hosts: g_backfill and g_backfillTime.</li>
+      </ul>
+    </section>
+    <section class="rp-sec" id="s-fixes" data-cat="fixes">
+      <h2><svg class="rp-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 6.5a4 4 0 0 0-5.2 5.2L4 17l3 3 5.3-5.3a4 4 0 0 0 5.2-5.2l-2.6 2.6-2.4-.6-.6-2.4z"/></svg><span class="rp-t">Fixes</span><span class="rp-n">2</span><a class="rp-anchor" href="#s-fixes" aria-label="Link to Fixes">#</a></h2>
+      <ul>
+        <li>Fixed offline bot matches appearing to freeze after two minutes: the away-from-keyboard check moved you to spectator. It now only runs on dedicated servers.</li>
+        <li>DLSS Frame Generation: added safeguards that switch it off for the rest of the session if it starts toggling on and off or a frame takes longer than one second to appear. If the game still freezes with Frame Generation on, turn it off in Options and report it.</li>
+      </ul>
+    </section>
+    <section class="rp-get" aria-labelledby="rp-get-h">
+      <div class="rp-get-txt"><h2 id="rp-get-h">Download and verify</h2><p>Older versions stay on GitHub for testing and server hosts. To play online, use the latest version.</p></div>
+      <div class="rp-get-act"><a class="btn btn-play" href="https://github.com/Annoximeme/TrueCombat-Platinum/releases/tag/v0.34.1-sandbox26">Download v0.34.1</a></div>
+      <div class="rel-scan"><a class="btn btn-ghost" href="https://www.virustotal.com/gui/file/1de6be5c36a123a35d8fb8012db654d1f4d7846b359d918d515b74d53a852e06" target="_blank" rel="noopener">VirusTotal report ↗</a><div class="sha-row" data-scan="v0.34.1-sandbox26"><span class="sha-label">SHA-256 checksum</span><code class="sha">1de6be5c36a123a35d8fb8012db654d1f4d7846b359d918d515b74d53a852e06</code><button type="button" class="btn btn-ghost sha-copy" data-copy="1de6be5c36a123a35d8fb8012db654d1f4d7846b359d918d515b74d53a852e06">Copy</button></div></div>
+    </section>
     <aside class="post-sign rel-sign" aria-label="Team Terminus">
       <img src="img/team-terminus-horizontal.webp" alt="Team Terminus" width="900" height="257" loading="lazy">
       <div><span class="eyebrow">Released by Team Terminus</span><p>Built, tested and shipped by the studio behind TrueCombat: Platinum. Found a problem? Tell us on Discord.</p><a href="studio">Meet the team</a></div>
     </aside>
-    <nav class="rel-pager" aria-label="Other releases"><a class="rel-prev" href="release-0-34-0"><span>Previous release</span><b>v0.34.0</b></a><a class="rel-next" href="release-0-35-0"><span>Next release</span><b>v0.35.0</b></a></nav>
+    <nav class="rp-pager" aria-label="Other releases"><a class="rp-pg rp-prev" href="release-0-34-0" data-type="major"><img src="img/hero-northport-gashouse-640.webp" alt="" width="640" height="360" loading="lazy" decoding="async"><span class="rp-pg-txt"><span class="rp-pg-k">Previous release</span><b>v0.34.0</b><span class="rp-pg-m"><span class="kind">Major update</span><time datetime="2026-11-09">9 Nov 2026</time></span><span class="rp-pg-s">A redesigned launcher, a Custom graphics preset, weapons that feel alive, the original voice commands…</span></span></a><a class="rp-pg rp-next" href="release-0-35-0" data-type="major"><img src="img/hero-village-rooftop-640.webp" alt="" width="640" height="360" loading="lazy" decoding="async"><span class="rp-pg-txt"><span class="rp-pg-k">Next release</span><b>v0.35.0</b><span class="rp-pg-m"><span class="kind">Major update</span><time datetime="2026-11-12">12 Nov 2026</time></span><span class="rp-pg-s">Easy Anti-Cheat, a rebuilt launcher, an in-game server browser, a proper warm-up, grenade cooking and a long…</span></span></a></nav>
+    </div>
   </div>
 </section>
 </main>
@@ -153,6 +172,6 @@
 </footer>
 <!--/footer-->
 
-<script src="js/site.js?v=7c5a76d7df"></script>
+<script src="js/site.js?v=6a2a8fc89e"></script>
 </body>
 </html>

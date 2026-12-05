@@ -14,11 +14,12 @@
 <meta property="og:locale" content="en_GB">
 <meta property="og:title" content="TrueCombat: Platinum v0.36.0 · Release notes">
 <meta property="og:description" content="0.36.0 adds voice chat, team pings, smarter bots, a full audio overhaul and a name colour picker. It sharpens online shooting, keeps the install folder from growing and sends F12 bug reports straight to the development team. Update through the launcher, or install fresh with TrueCombat-Platinum-Setup.exe.">
-<meta property="og:image" content="https://truecombat.eu/img/og-news.jpg">
+<meta property="og:image" content="https://truecombat.eu/img/og-devlog-inside-036.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://truecombat.eu/img/og-news.jpg">
+<meta name="twitter:image" content="https://truecombat.eu/img/og-devlog-inside-036.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"TrueCombat: Platinum 0.36.0","description":"0.36.0 adds voice chat, team pings, smarter bots, a full audio overhaul and a name colour picker. It sharpens online shooting, keeps the install folder from growing and sends F12 bug reports straight to the development team. Update through the launcher, or install fresh with TrueCombat-Platinum-Setup.exe.","image":"https://truecombat.eu/img/og-devlog-inside-036.jpg","mainEntityOfPage":"https://truecombat.eu/release-0-36-0","inLanguage":"en","author":{"@type":"Organization","name":"Team Terminus","url":"https://truecombat.eu/studio"},"publisher":{"@type":"Organization","name":"Team Terminus","logo":{"@type":"ImageObject","url":"https://truecombat.eu/img/team-terminus.webp"}},"datePublished":"2026-11-13"}</script>
 <!--alt-->
 <link rel="preload" href="fonts/ibm-plex-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/saira-condensed-700-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -33,7 +34,7 @@
 <link rel="alternate" type="application/atom+xml" title="Patch notes (RSS)" href="https://github.com/Annoximeme/TrueCombat-Platinum/releases.atom">
 <!--/alt-->
 <link rel="icon" type="image/png" href="img/favicon.png">
-<link rel="stylesheet" href="style.css?v=65b0395341">
+<link rel="stylesheet" href="style.css?v=665845922b">
 </head>
 <body>
 <!--nav-->
@@ -74,122 +75,177 @@
 <!--/nav-->
 
 <main id="top">
-<section class="page-head rel-head">
-  <div class="head-art" style="--art: url(img/hero-village-contact.webp); --art-s: url(img/hero-village-contact-640.webp)" aria-hidden="true"></div>
-  <div class="wrap">
-    <a class="pf-back" href="news">← Patch notes</a>
-    <span class="eyebrow">Release · 13 Nov 2026</span>
-    <h1>TrueCombat: Platinum 0.36.0</h1>
+<section class="rp-hero" data-type="major">
+  <img class="rp-art" src="img/hero-village-contact-640.webp" srcset="img/hero-village-contact-640.webp 640w, img/hero-village-contact.webp 1280w" sizes="100vw" width="1280" height="720" alt="" fetchpriority="high" decoding="async">
+  <div class="wrap rp-hero-in">
+    <a class="back" href="news">Patch notes</a>
+    <p class="rp-tags"><span class="kind">Major update</span><time datetime="2026-11-13">13 Nov 2026</time><span class="rp-no">Patch notes #58</span></p>
+    <h1><span class="rp-game">TrueCombat: Platinum</span> <span class="rp-num">0.36.0</span></h1>
     <p class="lede">0.36.0 adds voice chat, team pings, smarter bots, a full audio overhaul and a name colour picker. It sharpens online shooting, keeps the install folder from growing and sends F12 bug reports straight to the development team. Update through the launcher, or install fresh with TrueCombat-Platinum-Setup.exe.</p>
-    <p class="rel-facts"><span>56 changes</span><span>13 areas</span><span>#58 · 0.36.0-sandbox28 · 13 Nov 2026</span></p>
-    <div class="hero-cta"><a class="btn btn-ghost" href="https://github.com/Annoximeme/TrueCombat-Platinum/releases/tag/v0.36.0-sandbox28">Download this version</a><a class="btn btn-ghost" href="devlog-inside-036">Read the devlog</a><a class="btn btn-ghost" href="news#v0.36.0">All patch notes</a></div>
-    <div class="rel-scan"><a class="btn btn-ghost" href="https://www.virustotal.com/gui/file/f205f4a2b083ba41baa3c2d80eed8ed31abf05290f7f540e7630f6369e6fb60f" target="_blank" rel="noopener">VirusTotal report ↗</a><div class="sha-row" data-scan="v0.36.0-sandbox28"><span class="sha-label">SHA-256 checksum</span><code class="sha">f205f4a2b083ba41baa3c2d80eed8ed31abf05290f7f540e7630f6369e6fb60f</code><button type="button" class="btn btn-ghost sha-copy" data-copy="f205f4a2b083ba41baa3c2d80eed8ed31abf05290f7f540e7630f6369e6fb60f">Copy</button></div></div>
+    <div class="hero-cta"><a class="btn btn-play" href="https://github.com/Annoximeme/TrueCombat-Platinum/releases/tag/v0.36.0-sandbox28">Download v0.36.0 on GitHub</a><a class="btn btn-ghost" href="devlog-inside-036">Read the devlog</a></div>
   </div>
 </section>
 
-<section class="band rel-glance">
-  <div class="wrap">
-    <h2 class="eyebrow">At a glance</h2>
-    <ul class="rel-cards">
-      <li><a href="#s-new-voice-chat"><b>New: voice chat</b><span>7 changes</span><p>Team radio: hold H to talk to your team. Enemies never hear</p></a></li>
-      <li><a href="#s-new-team-pings"><b>New: team pings</b><span>2 changes</span><p>Press middle mouse to mark a position, or point at an enemy to call them out. Your team sees a marker for 5 seconds with a short</p></a></li>
-      <li><a href="#s-new-bots"><b>New: bots</b><span>7 changes</span><p>Bots now read the map. They spread across multiple routes, take doorways one at a time, slow down and check corners, and aim down sights when holding…</p></a></li>
-      <li><a href="#s-new-audio-overhaul"><b>New: audio overhaul</b><span>7 changes</span><p>More sounds at once: the game now plays twice as many sounds at the same time. In a full firefight, enemy footsteps and gunfire take priority over…</p></a></li>
-      <li><a href="#s-new-name-colours"><b>New: name colours</b><span>2 changes</span><p>Colour each letter of your name in the launcher: Settings &gt; Controls &gt; Player &gt; Name colours. It includes a live preview, click-and-drag selection…</p></a></li>
-      <li><a href="#s-online-play-and-hit-registration"><b>Online play and hit registration</b><span>8 changes</span><p>Smoother updates: the launcher now asks servers for 64 updates per second instead of 40, so movement and hits update more smoothly on 128-tick…</p></a></li>
-    </ul>
-  </div>
+<section class="rp-stats-band" aria-label="This release in numbers">
+  <div class="wrap"><dl class="rp-stats"><div><dt>changes</dt><dd>56</dd></div><div><dt>areas</dt><dd>13</dd></div><div><dt>fixes</dt><dd>8</dd></div></dl></div>
 </section>
 
-<section class="band band-alt rel-notes">
-  <div class="wrap">
-    <section class="rel-sec" id="s-new-voice-chat"><h2>New: voice chat</h2><ul>
-      <li><b>Team radio:</b> hold <b>H</b> to talk to your team. Enemies never hear it.</li>
-      <li><b>Local voice:</b> hold <b>N</b> to speak out loud. Everyone nearby hears you, enemies included.</li>
-      <li><b>Options &gt; Voice:</b> voice on/off, volume, microphone gain and input device, push to talk or voice activation (with an adjustable level), radio effect, mute the enemy team, and an on-screen list of who is talking.</li>
-      <li><b>Microphone test:</b> hear yourself without sending anything.</li>
-      <li><b>Mute players:</b> mute single players from the mute menu.</li>
-      <li><b>Keys:</b> both voice keys can be rebound in game and in the launcher's Controls. B stays the radio menu.</li>
-      <li>Voice works on servers that enable it.</li>
-    </ul></section>
-    <section class="rel-sec" id="s-new-team-pings"><h2>New: team pings</h2><ul>
-      <li>Press <b>middle mouse</b> to mark a position, or point at an enemy to call them out. Your team sees a marker for 5 seconds with a short notice.</li>
-      <li>Team modes only. Pings are rate-limited to keep the screen clean, and <code>cg_pings 0</code> hides other players' marks.</li>
-    </ul></section>
-    <section class="rel-sec" id="s-new-bots"><h2>New: bots</h2><ul>
-      <li><b>Bots now read the map.</b> They spread across multiple routes, take doorways one at a time, slow down and check corners, and aim down sights when holding an angle.</li>
-      <li><b>Bots take a moment to spot you.</b> Distance, lighting, movement and stance all count, so instant snap reactions are gone.</li>
-      <li>Bots no longer camp spawn exits.</li>
-      <li><b>Personalities:</b> each bot now has a name and a personality from a 32-strong roster. Some play aggressively, others play it safe, and each has its own preferred weapons.</li>
-      <li><b>Callouts:</b> bots call out enemy positions by map location on team chat and report bomb and flag events (adjust with <code>bot_chat</code>).</li>
-      <li><b>Team orders:</b> bots respond to typed team orders such as "follow me", "hold here" and "push", and always confirm they are bots when asked.</li>
-      <li><b>Adaptive difficulty:</b> with humans in the game, bots adjust their skill to keep matches close (disable with <code>bot_adaptive 0</code>).</li>
-    </ul></section>
-    <section class="rel-sec" id="s-new-audio-overhaul"><h2>New: audio overhaul</h2><ul>
-      <li><b>More sounds at once:</b> the game now plays twice as many sounds at the same time. In a full firefight, enemy footsteps and gunfire take priority over ambience and shell casings instead of being dropped.</li>
-      <li><b>Balanced mix:</b> every sound in the game has been levelled for loudness, category by category, and a master limiter stops loud moments from clipping.</li>
-      <li><b>Gunfire takes the stage:</b> nearby shots and explosions briefly lower the rest of the mix so they cut through.</li>
-      <li><b>Natural variation:</b> footsteps, gunfire, impacts and casings vary slightly in pitch, so repeated sounds no longer sound identical.</li>
-      <li><b>Bullet crack and whizz:</b> rounds passing close to you crack and whizz by.</li>
-      <li><b>Explosion aftermath:</b> a nearby blast muffles your hearing for a moment and lands with a low thump. The ringing in your ears is now a softer tone (the original beep is still available).</li>
-      <li><b>Options &gt; Audio:</b> a new page for the new sound settings, including the bullet crack, the ringing tone and how strongly gunfire lowers the rest of the mix.</li>
-    </ul></section>
-    <section class="rel-sec" id="s-new-name-colours"><h2>New: name colours</h2><ul>
-      <li>Colour each letter of your name in the launcher: Settings &gt; Controls &gt; Player &gt; Name colours. It includes a live preview, click-and-drag selection and 26 colours.</li>
-      <li>Coloured names now show correctly on the scoreboard, in chat and in the Deployment Menu with every ET colour, not just the first ten.</li>
-    </ul></section>
-    <section class="rel-sec" id="s-online-play-and-hit-registration"><h2>Online play and hit registration</h2><ul>
-      <li><b>Smoother updates:</b> the launcher now asks servers for 64 updates per second instead of 40, so movement and hits update more smoothly on 128-tick servers.</li>
-      <li><b>Hit marks match the server:</b> your game now uses the server's exact rules to decide whether a shot hit, so hit marks and the server agree.</li>
-      <li><b>Heads and legs register:</b> shots at heads and legs that stick out past a player's hitbox now count. Before, these sometimes missed at certain angles and stances.</li>
-      <li><b>Steadier on poor connections:</b> your input is resent until the server confirms it, and packet duplication adapts on its own to unstable connections.</li>
-      <li><b>128 updates per second:</b> a new Options &gt; System &gt; Network updates setting lets you receive 128 updates per second on 128-tick servers. 64 stays the default and uses about half the bandwidth.</li>
-      <li><b>Steadier at high update rates:</b> the game now keeps a longer history of server updates, so packet loss and lag spikes no longer force full resyncs at 128 updates per second.</li>
-      <li><b>Fairer for low-ping players:</b> lag compensation now rewinds at most 250 ms (was 400 ms).</li>
-      <li><b>New net graph:</b> <code>cg_netGraph 3</code> shows ping, packet loss in both directions, updates per second, snapshot gaps, prediction corrections and packet duplication.</li>
-    </ul></section>
-    <section class="rel-sec" id="s-storage"><h2>Storage</h2><ul>
-      <li><b>The install folder no longer grows:</b> the DX12 shader cache used to save a fresh copy on every map change, which could add up to several gigabytes. It now keeps a single copy that is reused across servers and maps.</li>
-      <li><b>Size limits:</b> the launcher keeps caches, replays, screenshots and bug reports under a size limit, removing the oldest files first. Settings &gt; Storage shows how much space replays and caches use.</li>
-      <li>The first start of launcher 2.1.0 clears any oversized cache left by earlier versions.</li>
-      <li>Updates no longer clear the shader cache twice, so your first match after an update loads faster.</li>
-    </ul></section>
-    <section class="rel-sec" id="s-bug-reports-f12"><h2>Bug reports (f12)</h2><ul>
-      <li>F12 reports now go straight to the development team: description, map, position, server, match, build, renderer, ping, frame rate, recent console lines and a screenshot. Hardware info is optional.</li>
-      <li>Every report is still saved on your PC. If sending fails, the game tells you and keeps the report.</li>
-      <li><code>cg_bugReportUpload 0</code> keeps reports on your PC only.</li>
-      <li><code>bugreport &lt;text&gt;</code> in the console files a report straight away.</li>
-    </ul></section>
-    <section class="rel-sec" id="s-security"><h2>Security</h2><ul>
-      <li>We've tightened and expanded our security measures.</li>
-    </ul></section>
-    <section class="rel-sec" id="s-launcher-2-1-0"><h2>Launcher 2.1.0</h2><ul>
-      <li><b>Player count:</b> the Play button shows how many people are playing and your ping ("12 playing · 38 ms").</li>
-      <li><b>New options:</b> name colour picker and voice keys in Controls, in English, German, French and Polish.</li>
-    </ul></section>
-    <section class="rel-sec" id="s-weapons-and-visuals"><h2>Weapons and visuals</h2><ul>
-      <li><b>M4 SOPMOD red dot:</b> the M68 sight now shows a crisp red dot when aimed. The reticle no longer shows as a blurry square.</li>
-      <li><b>DLSS:</b> if a DLSS override in the NVIDIA App takes over, the game now says so instead of failing silently.</li>
-    </ul></section>
-    <section class="rel-sec" id="s-fixes" data-cat="fixes"><h2>Fixes</h2><ul>
-      <li>Hit markers on edge shots (head and leg grazes) now always match what the server counts.</li>
-      <li>Options &gt; System &gt; Calibrate Brightness opens correctly again.</li>
-      <li>Your own predicted shots now play the correct sound for the weapon you are holding.</li>
-      <li>Spectators stay spectators after a map change or restart instead of being put into a team.</li>
-      <li>Footsteps and view bob now follow toggled walk and sprint correctly (<code>cg_toggleWalk</code> / <code>cg_toggleSprint</code>).</li>
-      <li>Server browser: after "Invalid password", Reconnect now reconnects to that server. Joining from the in-game browser also works mid-match.</li>
-      <li>Local voice and quick voice chat (V menu) now work in Practice and free-for-all modes.</li>
-      <li>F8 replays: clips need at least 5 seconds of play, and the "Clip saved" notice shows the real clip length.</li>
-    </ul></section>
-    <section class="rel-sec" id="s-behind-the-scenes"><h2>Behind the scenes</h2><ul>
-      <li>Every round is now recorded (winner, kills, objectives) for match history and leaderboards. No personal data is stored.</li>
-      <li>Opus voice codec added, with its licence included under Licences.</li>
-    </ul></section>
+<section class="band rp-body">
+  <div class="wrap rp-layout">
+    <aside class="rp-rail">
+      <nav class="rp-toc" aria-label="In this release">
+        <p class="rp-toc-h">In this release</p>
+        <ol>
+          <li><a href="#s-new-voice-chat"><svg class="rp-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10v4h4l5 4V6L8 10H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg><span>New: voice chat</span><b>7</b></a></li>
+          <li><a href="#s-new-team-pings"><svg class="rp-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg><span>New: team pings</span><b>2</b></a></li>
+          <li><a href="#s-new-bots"><svg class="rp-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="8" width="14" height="11" rx="2"/><path d="M12 4v4M9 13h.01M15 13h.01M9.5 16.5h5"/></svg><span>New: bots</span><b>7</b></a></li>
+          <li><a href="#s-new-audio-overhaul"><svg class="rp-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10v4h4l5 4V6L8 10H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg><span>New: audio overhaul</span><b>7</b></a></li>
+          <li><a href="#s-new-name-colours"><svg class="rp-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 20a6 6 0 0 1 12 0"/><path d="M16 5.2a3 3 0 0 1 0 5.6M18 14.2a6 6 0 0 1 3 5.8"/></svg><span>New: name colours</span><b>2</b></a></li>
+          <li><a href="#s-online-play-and-hit-registration"><svg class="rp-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="6" rx="1"/><rect x="4" y="14" width="16" height="6" rx="1"/><path d="M8 7h.01M8 17h.01"/></svg><span>Online play and hit registration</span><b>8</b></a></li>
+          <li><a href="#s-storage"><svg class="rp-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5"/><path d="M4 17v3h16v-3"/></svg><span>Storage</span><b>4</b></a></li>
+          <li><a href="#s-bug-reports-f12"><svg class="rp-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 20a6 6 0 0 1 12 0"/><path d="M16 5.2a3 3 0 0 1 0 5.6M18 14.2a6 6 0 0 1 3 5.8"/></svg><span>Bug reports (f12)</span><b>4</b></a></li>
+          <li><a href="#s-security"><svg class="rp-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6l-8-3z"/><path d="m9 12 2 2 4-4"/></svg><span>Security</span><b>1</b></a></li>
+          <li><a href="#s-launcher-2-1-0"><svg class="rp-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5"/><path d="M4 17v3h16v-3"/></svg><span>Launcher 2.1.0</span><b>2</b></a></li>
+          <li><a href="#s-weapons-and-visuals"><svg class="rp-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></svg><span>Weapons and visuals</span><b>2</b></a></li>
+          <li><a href="#s-fixes" data-cat="fixes"><svg class="rp-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 6.5a4 4 0 0 0-5.2 5.2L4 17l3 3 5.3-5.3a4 4 0 0 0 5.2-5.2l-2.6 2.6-2.4-.6-.6-2.4z"/></svg><span>Fixes</span><b>8</b></a></li>
+          <li><a href="#s-behind-the-scenes"><svg class="rp-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.2 5.6L20 9.5l-4.5 3.9L17 19l-5-3-5 3 1.5-5.6L4 9.5l5.8-.9z"/></svg><span>Behind the scenes</span><b>2</b></a></li>
+        </ol>
+      </nav>
+      <button type="button" class="btn btn-ghost rp-share" data-share hidden>Copy link to this release</button>
+    </aside>
+    <div class="rp-main">
+    <section class="rp-sec" id="s-new-voice-chat">
+      <h2><svg class="rp-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10v4h4l5 4V6L8 10H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg><span class="rp-t">New: voice chat</span><span class="rp-n">7</span><a class="rp-anchor" href="#s-new-voice-chat" aria-label="Link to New: voice chat">#</a></h2>
+      <ul>
+        <li><b>Team radio:</b> hold <b>H</b> to talk to your team. Enemies never hear it.</li>
+        <li><b>Local voice:</b> hold <b>N</b> to speak out loud. Everyone nearby hears you, enemies included.</li>
+        <li><b>Options &gt; Voice:</b> voice on/off, volume, microphone gain and input device, push to talk or voice activation (with an adjustable level), radio effect, mute the enemy team, and an on-screen list of who is talking.</li>
+        <li><b>Microphone test:</b> hear yourself without sending anything.</li>
+        <li><b>Mute players:</b> mute single players from the mute menu.</li>
+        <li><b>Keys:</b> both voice keys can be rebound in game and in the launcher's Controls. B stays the radio menu.</li>
+        <li>Voice works on servers that enable it.</li>
+      </ul>
+    </section>
+    <section class="rp-sec" id="s-new-team-pings">
+      <h2><svg class="rp-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg><span class="rp-t">New: team pings</span><span class="rp-n">2</span><a class="rp-anchor" href="#s-new-team-pings" aria-label="Link to New: team pings">#</a></h2>
+      <ul>
+        <li>Press <b>middle mouse</b> to mark a position, or point at an enemy to call them out. Your team sees a marker for 5 seconds with a short notice.</li>
+        <li>Team modes only. Pings are rate-limited to keep the screen clean, and <code>cg_pings 0</code> hides other players' marks.</li>
+      </ul>
+    </section>
+    <section class="rp-sec" id="s-new-bots">
+      <h2><svg class="rp-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="8" width="14" height="11" rx="2"/><path d="M12 4v4M9 13h.01M15 13h.01M9.5 16.5h5"/></svg><span class="rp-t">New: bots</span><span class="rp-n">7</span><a class="rp-anchor" href="#s-new-bots" aria-label="Link to New: bots">#</a></h2>
+      <ul>
+        <li><b>Bots now read the map.</b> They spread across multiple routes, take doorways one at a time, slow down and check corners, and aim down sights when holding an angle.</li>
+        <li><b>Bots take a moment to spot you.</b> Distance, lighting, movement and stance all count, so instant snap reactions are gone.</li>
+        <li>Bots no longer camp spawn exits.</li>
+        <li><b>Personalities:</b> each bot now has a name and a personality from a 32-strong roster. Some play aggressively, others play it safe, and each has its own preferred weapons.</li>
+        <li><b>Callouts:</b> bots call out enemy positions by map location on team chat and report bomb and flag events (adjust with <code>bot_chat</code>).</li>
+        <li><b>Team orders:</b> bots respond to typed team orders such as "follow me", "hold here" and "push", and always confirm they are bots when asked.</li>
+        <li><b>Adaptive difficulty:</b> with humans in the game, bots adjust their skill to keep matches close (disable with <code>bot_adaptive 0</code>).</li>
+      </ul>
+    </section>
+    <section class="rp-sec" id="s-new-audio-overhaul">
+      <h2><svg class="rp-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10v4h4l5 4V6L8 10H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg><span class="rp-t">New: audio overhaul</span><span class="rp-n">7</span><a class="rp-anchor" href="#s-new-audio-overhaul" aria-label="Link to New: audio overhaul">#</a></h2>
+      <ul>
+        <li><b>More sounds at once:</b> the game now plays twice as many sounds at the same time. In a full firefight, enemy footsteps and gunfire take priority over ambience and shell casings instead of being dropped.</li>
+        <li><b>Balanced mix:</b> every sound in the game has been levelled for loudness, category by category, and a master limiter stops loud moments from clipping.</li>
+        <li><b>Gunfire takes the stage:</b> nearby shots and explosions briefly lower the rest of the mix so they cut through.</li>
+        <li><b>Natural variation:</b> footsteps, gunfire, impacts and casings vary slightly in pitch, so repeated sounds no longer sound identical.</li>
+        <li><b>Bullet crack and whizz:</b> rounds passing close to you crack and whizz by.</li>
+        <li><b>Explosion aftermath:</b> a nearby blast muffles your hearing for a moment and lands with a low thump. The ringing in your ears is now a softer tone (the original beep is still available).</li>
+        <li><b>Options &gt; Audio:</b> a new page for the new sound settings, including the bullet crack, the ringing tone and how strongly gunfire lowers the rest of the mix.</li>
+      </ul>
+    </section>
+    <section class="rp-sec" id="s-new-name-colours">
+      <h2><svg class="rp-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 20a6 6 0 0 1 12 0"/><path d="M16 5.2a3 3 0 0 1 0 5.6M18 14.2a6 6 0 0 1 3 5.8"/></svg><span class="rp-t">New: name colours</span><span class="rp-n">2</span><a class="rp-anchor" href="#s-new-name-colours" aria-label="Link to New: name colours">#</a></h2>
+      <ul>
+        <li>Colour each letter of your name in the launcher: Settings &gt; Controls &gt; Player &gt; Name colours. It includes a live preview, click-and-drag selection and 26 colours.</li>
+        <li>Coloured names now show correctly on the scoreboard, in chat and in the Deployment Menu with every ET colour, not just the first ten.</li>
+      </ul>
+    </section>
+    <section class="rp-sec" id="s-online-play-and-hit-registration">
+      <h2><svg class="rp-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="6" rx="1"/><rect x="4" y="14" width="16" height="6" rx="1"/><path d="M8 7h.01M8 17h.01"/></svg><span class="rp-t">Online play and hit registration</span><span class="rp-n">8</span><a class="rp-anchor" href="#s-online-play-and-hit-registration" aria-label="Link to Online play and hit registration">#</a></h2>
+      <ul>
+        <li><b>Smoother updates:</b> the launcher now asks servers for 64 updates per second instead of 40, so movement and hits update more smoothly on 128-tick servers.</li>
+        <li><b>Hit marks match the server:</b> your game now uses the server's exact rules to decide whether a shot hit, so hit marks and the server agree.</li>
+        <li><b>Heads and legs register:</b> shots at heads and legs that stick out past a player's hitbox now count. Before, these sometimes missed at certain angles and stances.</li>
+        <li><b>Steadier on poor connections:</b> your input is resent until the server confirms it, and packet duplication adapts on its own to unstable connections.</li>
+        <li><b>128 updates per second:</b> a new Options &gt; System &gt; Network updates setting lets you receive 128 updates per second on 128-tick servers. 64 stays the default and uses about half the bandwidth.</li>
+        <li><b>Steadier at high update rates:</b> the game now keeps a longer history of server updates, so packet loss and lag spikes no longer force full resyncs at 128 updates per second.</li>
+        <li><b>Fairer for low-ping players:</b> lag compensation now rewinds at most 250 ms (was 400 ms).</li>
+        <li><b>New net graph:</b> <code>cg_netGraph 3</code> shows ping, packet loss in both directions, updates per second, snapshot gaps, prediction corrections and packet duplication.</li>
+      </ul>
+    </section>
+    <section class="rp-sec" id="s-storage">
+      <h2><svg class="rp-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5"/><path d="M4 17v3h16v-3"/></svg><span class="rp-t">Storage</span><span class="rp-n">4</span><a class="rp-anchor" href="#s-storage" aria-label="Link to Storage">#</a></h2>
+      <ul>
+        <li><b>The install folder no longer grows:</b> the DX12 shader cache used to save a fresh copy on every map change, which could add up to several gigabytes. It now keeps a single copy that is reused across servers and maps.</li>
+        <li><b>Size limits:</b> the launcher keeps caches, replays, screenshots and bug reports under a size limit, removing the oldest files first. Settings &gt; Storage shows how much space replays and caches use.</li>
+        <li>The first start of launcher 2.1.0 clears any oversized cache left by earlier versions.</li>
+        <li>Updates no longer clear the shader cache twice, so your first match after an update loads faster.</li>
+      </ul>
+    </section>
+    <section class="rp-sec" id="s-bug-reports-f12">
+      <h2><svg class="rp-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 20a6 6 0 0 1 12 0"/><path d="M16 5.2a3 3 0 0 1 0 5.6M18 14.2a6 6 0 0 1 3 5.8"/></svg><span class="rp-t">Bug reports (f12)</span><span class="rp-n">4</span><a class="rp-anchor" href="#s-bug-reports-f12" aria-label="Link to Bug reports (f12)">#</a></h2>
+      <ul>
+        <li>F12 reports now go straight to the development team: description, map, position, server, match, build, renderer, ping, frame rate, recent console lines and a screenshot. Hardware info is optional.</li>
+        <li>Every report is still saved on your PC. If sending fails, the game tells you and keeps the report.</li>
+        <li><code>cg_bugReportUpload 0</code> keeps reports on your PC only.</li>
+        <li><code>bugreport &lt;text&gt;</code> in the console files a report straight away.</li>
+      </ul>
+    </section>
+    <section class="rp-sec" id="s-security">
+      <h2><svg class="rp-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6l-8-3z"/><path d="m9 12 2 2 4-4"/></svg><span class="rp-t">Security</span><span class="rp-n">1</span><a class="rp-anchor" href="#s-security" aria-label="Link to Security">#</a></h2>
+      <ul>
+        <li>We've tightened and expanded our security measures.</li>
+      </ul>
+    </section>
+    <section class="rp-sec" id="s-launcher-2-1-0">
+      <h2><svg class="rp-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5"/><path d="M4 17v3h16v-3"/></svg><span class="rp-t">Launcher 2.1.0</span><span class="rp-n">2</span><a class="rp-anchor" href="#s-launcher-2-1-0" aria-label="Link to Launcher 2.1.0">#</a></h2>
+      <ul>
+        <li><b>Player count:</b> the Play button shows how many people are playing and your ping ("12 playing · 38 ms").</li>
+        <li><b>New options:</b> name colour picker and voice keys in Controls, in English, German, French and Polish.</li>
+      </ul>
+    </section>
+    <section class="rp-sec" id="s-weapons-and-visuals">
+      <h2><svg class="rp-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></svg><span class="rp-t">Weapons and visuals</span><span class="rp-n">2</span><a class="rp-anchor" href="#s-weapons-and-visuals" aria-label="Link to Weapons and visuals">#</a></h2>
+      <ul>
+        <li><b>M4 SOPMOD red dot:</b> the M68 sight now shows a crisp red dot when aimed. The reticle no longer shows as a blurry square.</li>
+        <li><b>DLSS:</b> if a DLSS override in the NVIDIA App takes over, the game now says so instead of failing silently.</li>
+      </ul>
+    </section>
+    <section class="rp-sec" id="s-fixes" data-cat="fixes">
+      <h2><svg class="rp-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 6.5a4 4 0 0 0-5.2 5.2L4 17l3 3 5.3-5.3a4 4 0 0 0 5.2-5.2l-2.6 2.6-2.4-.6-.6-2.4z"/></svg><span class="rp-t">Fixes</span><span class="rp-n">8</span><a class="rp-anchor" href="#s-fixes" aria-label="Link to Fixes">#</a></h2>
+      <ul>
+        <li>Hit markers on edge shots (head and leg grazes) now always match what the server counts.</li>
+        <li>Options &gt; System &gt; Calibrate Brightness opens correctly again.</li>
+        <li>Your own predicted shots now play the correct sound for the weapon you are holding.</li>
+        <li>Spectators stay spectators after a map change or restart instead of being put into a team.</li>
+        <li>Footsteps and view bob now follow toggled walk and sprint correctly (<code>cg_toggleWalk</code> / <code>cg_toggleSprint</code>).</li>
+        <li>Server browser: after "Invalid password", Reconnect now reconnects to that server. Joining from the in-game browser also works mid-match.</li>
+        <li>Local voice and quick voice chat (V menu) now work in Practice and free-for-all modes.</li>
+        <li>F8 replays: clips need at least 5 seconds of play, and the "Clip saved" notice shows the real clip length.</li>
+      </ul>
+    </section>
+    <section class="rp-sec" id="s-behind-the-scenes">
+      <h2><svg class="rp-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.2 5.6L20 9.5l-4.5 3.9L17 19l-5-3-5 3 1.5-5.6L4 9.5l5.8-.9z"/></svg><span class="rp-t">Behind the scenes</span><span class="rp-n">2</span><a class="rp-anchor" href="#s-behind-the-scenes" aria-label="Link to Behind the scenes">#</a></h2>
+      <ul>
+        <li>Every round is now recorded (winner, kills, objectives) for match history and leaderboards. No personal data is stored.</li>
+        <li>Opus voice codec added, with its licence included under Licences.</li>
+      </ul>
+    </section>
+    <section class="rp-get" aria-labelledby="rp-get-h">
+      <div class="rp-get-txt"><h2 id="rp-get-h">Download and verify</h2><p>Older versions stay on GitHub for testing and server hosts. To play online, use the latest version.</p></div>
+      <div class="rp-get-act"><a class="btn btn-play" href="https://github.com/Annoximeme/TrueCombat-Platinum/releases/tag/v0.36.0-sandbox28">Download v0.36.0</a></div>
+      <div class="rel-scan"><a class="btn btn-ghost" href="https://www.virustotal.com/gui/file/f205f4a2b083ba41baa3c2d80eed8ed31abf05290f7f540e7630f6369e6fb60f" target="_blank" rel="noopener">VirusTotal report ↗</a><div class="sha-row" data-scan="v0.36.0-sandbox28"><span class="sha-label">SHA-256 checksum</span><code class="sha">f205f4a2b083ba41baa3c2d80eed8ed31abf05290f7f540e7630f6369e6fb60f</code><button type="button" class="btn btn-ghost sha-copy" data-copy="f205f4a2b083ba41baa3c2d80eed8ed31abf05290f7f540e7630f6369e6fb60f">Copy</button></div></div>
+    </section>
     <aside class="post-sign rel-sign" aria-label="Team Terminus">
       <img src="img/team-terminus-horizontal.webp" alt="Team Terminus" width="900" height="257" loading="lazy">
       <div><span class="eyebrow">Released by Team Terminus</span><p>Built, tested and shipped by the studio behind TrueCombat: Platinum. Found a problem? Tell us on Discord.</p><a href="studio">Meet the team</a></div>
     </aside>
-    <nav class="rel-pager" aria-label="Other releases"><a class="rel-prev" href="release-0-35-0"><span>Previous release</span><b>v0.35.0</b></a><a class="rel-next" href="release-0-36-1"><span>Next release</span><b>v0.36.1</b></a></nav>
+    <nav class="rp-pager" aria-label="Other releases"><a class="rp-pg rp-prev" href="release-0-35-0" data-type="major"><img src="img/hero-village-rooftop-640.webp" alt="" width="640" height="360" loading="lazy" decoding="async"><span class="rp-pg-txt"><span class="rp-pg-k">Previous release</span><b>v0.35.0</b><span class="rp-pg-m"><span class="kind">Major update</span><time datetime="2026-11-12">12 Nov 2026</time></span><span class="rp-pg-s">Easy Anti-Cheat, a rebuilt launcher, an in-game server browser, a proper warm-up, grenade cooking and a long…</span></span></a><a class="rp-pg rp-next" href="release-0-36-1" data-type="patch"><img src="img/map-delta-640.webp" alt="" width="640" height="360" loading="lazy" decoding="async"><span class="rp-pg-txt"><span class="rp-pg-k">Next release</span><b>v0.36.1</b><span class="rp-pg-m"><span class="kind">Patch</span><time datetime="2026-11-14">14 Nov 2026</time></span><span class="rp-pg-s">A focused hotfix for the issues you reported after 0.36.0. Thank you to everyone who played and sent in…</span></span></a></nav>
+    </div>
   </div>
 </section>
 </main>
@@ -226,6 +282,6 @@
 </footer>
 <!--/footer-->
 
-<script src="js/site.js?v=7c5a76d7df"></script>
+<script src="js/site.js?v=6a2a8fc89e"></script>
 </body>
 </html>

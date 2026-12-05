@@ -363,7 +363,7 @@ def crumbs(lang, page, html):
     elif page.startswith("release-"):
         items.append((LABELS[lang]["news"], url(lang, "news")))
         m = re.search(r"<h1>(.*?)</h1>", html, re.S)
-        items.append((htmlmod.unescape(m.group(1)) if m else page, url(lang, page)))
+        items.append((re.sub(r"\s+", " ", htmlmod.unescape(re.sub(r"<[^>]+>", "", m.group(1)))).strip() if m else page, url(lang, page)))
     elif page.startswith(("map-", "weapon-")):
         parent = "maps" if page.startswith("map-") else "weapons"
         items.append((LABELS[lang][parent], url(lang, parent)))
@@ -2089,8 +2089,16 @@ def main():
     details = [page for page, _ in detail_pages("en")]
     rels = releases.parse(unbust((DOCS / "news.html").read_text(encoding="utf-8")))
     for rel in rels:
-        title, desc, body = releases.page_body(rel, rels, posts["en"], GITHUB)
-        write("en", rel["page"], shell("en", rel["page"], title + " · TrueCombat: Platinum", desc, desc, "og-news.jpg", body))
+        title, desc, body, share = releases.page_body(rel, rels, posts["en"], GITHUB)
+        if not (DOCS / "img" / share).exists():
+            share = "og-news.jpg"
+        article = {"@context": "https://schema.org", "@type": "Article", "headline": "TrueCombat: Platinum %s" % rel["ver"].lstrip("v"),
+                   "description": desc, "image": SITE + "img/" + share, "mainEntityOfPage": url("en", rel["page"]), "inLanguage": "en",
+                   "author": {"@type": "Organization", "name": "Team Terminus", "url": SITE + "studio.html"},
+                   "publisher": {"@type": "Organization", "name": "Team Terminus", "logo": {"@type": "ImageObject", "url": SITE + "img/team-terminus.webp"}}}
+        if rel["iso"]:
+            article["datePublished"] = rel["iso"]
+        write("en", rel["page"], shell("en", rel["page"], title + " · TrueCombat: Platinum", desc, desc, share, body, ld(article)))
     details += [r["page"] for r in rels]
 
     template = unbust((DOCS / "devlog.html").read_text(encoding="utf-8"))

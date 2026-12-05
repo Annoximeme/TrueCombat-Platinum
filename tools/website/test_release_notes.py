@@ -8,6 +8,8 @@
 2. releases.parse() reads every block back: titles, labelled Known issues lists, change counts.
 3. releases.upgrade() turns a block in the previous markup into the current one, and is idempotent.
 4. Labels such as "Being worked on:" become lists of their own; comments and sign-offs stay out.
+5. Every release page (releases.page_body) from docs/news.html: no build name, the contents rail
+   matches the areas, and the change count leaves out Known issues.
 
 Uses docs/releases.json plus tools/website/testdata/release-mock.json; pass other GitHub API
 release lists to test those too. Needs node on PATH for check 1.
@@ -83,7 +85,9 @@ def main():
         got = next(p for p in parsed if p["ver"] == release_sync.version(r))
         want = sum(len(g["items"]) for s in n["sections"] for g in s["groups"])
         check(sum(len(s["items"]) for s in got["sections"]) == want, "%s: item count" % r["tag_name"])
-        check(re.search(r'<span class="cnt"><b>%d</b> ' % want, b) is not None, "%s: change count in summary" % r["tag_name"])
+        changes = sum(len(g["items"]) for s in n["sections"] for g in s["groups"] if releases.category(releases.strip(s["title"])) != "known")
+        check(re.search(r'<span class="cnt"><b>%d</b> ' % changes, b) is not None, "%s: change count in summary leaves out Known issues" % r["tag_name"])
+        check("sandbox" not in releases.strip(b), "%s: no build name in the visible text" % r["tag_name"])
         check([s["title"] for s in got["sections"]] == [release_sync.html.escape(s["title"]) for s in n["sections"]], "%s: section titles" % r["tag_name"])
         check(got["date"] == release_sync.fmt_date(r["published_at"]), "%s: date" % r["tag_name"])
         check(got["iso"] == r["published_at"][:10], "%s: iso date" % r["tag_name"])
@@ -100,7 +104,7 @@ def main():
     check("Never shown" not in py[0] and "Thank you for playing" not in py[0] and "chips:" not in py[0], "development, sign-off and comments stay out")
     check("<b>bold</b>" in mock["summary"] and "<code>code</code>" in mock["summary"], "summary markup")
     check("&lt;b&gt;are&lt;/b&gt;" in py[0], "raw HTML in notes is escaped")
-    check(mock["meta"] == "#99 · 9.9.1-sandbox99 · 5 Dec 2026", "meta text for release pages: %r" % mock["meta"])
+    check(mock["meta"] == "#99 · 5 Dec 2026", "meta text for release pages: %r" % mock["meta"])
 
     # 4. upgrade(): the previous markup in, the current markup out, twice the same
     old = ('      <details class="release" id="v0.1.0" data-ver="v0.1.0" open>\n'
@@ -112,14 +116,33 @@ def main():
     check(up == releases.upgrade(up), "upgrade() is idempotent")
     check(' open' not in up.split("\n")[0] and 'class="latest"' not in up, "upgrade() closes the block and drops Latest")
     u = releases.parse(up)[0]
-    check(u["meta"] == "#1 · 0.1.0-sandbox1 · 3 Feb 2026" and u["iso"] == "2026-02-03", "upgrade() keeps build and date: %r" % u["meta"])
+    check(u["meta"] == "#1 · 3 Feb 2026" and u["iso"] == "2026-02-03", "upgrade() keeps the notes number and date, drops the build name: %r" % u["meta"])
     check(u["sections"][0]["cat"] == "fixes" and len(u["sections"][0]["items"]) == 2, "upgrade() keeps sections")
-    check(releases.parse(old)[0]["meta"] == u["meta"], "parse() reads the previous markup")
+    o = releases.parse(old)[0]
+    check(releases.notes_no(o["build"]) == "#1" and o["date"] == u["date"], "parse() reads the previous markup")
     bare = releases.upgrade(old.replace(' id="v0.1.0"', "").replace(" · 3 Feb 2026", ""))
     check(' id=' not in bare.split("\n")[0] and 'data-ver="v0.1.0"' in bare and "<time" not in bare, "upgrade() keeps a block without id or date that way")
     check(bare == releases.upgrade(bare), "upgrade() is idempotent without id")
 
-    # 5. the label rule
+    # 5. release pages: built from news.html, no build name, rail and notes agree, Known issues are not changes
+    news = (DOCS / "news.html").read_text(encoding="utf-8")
+    real = releases.parse(news)
+    check(len(real) > 0, "news.html has releases")
+    for r in real:
+        title, desc, body, share = releases.page_body(r, real, [], "https://github.com/x/y")
+        text = releases.strip(body)
+        check("sandbox" not in text, "%s page: no build name" % r["ver"])
+        toc = re.findall(r'<li><a href="#([^"]+)"', body)
+        ids = re.findall(r'<section class="rp-sec" id="([^"]+)"', body)
+        check(toc == ids and len(ids) == len(set(ids)) == len(r["sections"]), "%s page: rail links match the areas" % r["ver"])
+        stats = dict((k, int(v)) for v, k in [(m[1], m[0]) for m in re.findall(r"<dt>([a-z ]+)</dt><dd>(\d+)</dd>", body)])
+        want = sum(len(s["items"]) for s in releases.counted(r["sections"]))
+        check(stats.get("changes", stats.get("change", 0)) == want, "%s page: change count %r, want %d" % (r["ver"], stats, want))
+        known = sum(len(s["items"]) for s in r["sections"] if s["cat"] == "known")
+        check(stats.get("known issues", stats.get("known issue", 0)) == known, "%s page: known issues count" % r["ver"])
+        check(body.count("<h1>") == 1 and "fetchpriority" in body, "%s page: one h1, hero image first" % r["ver"])
+
+    # 6. the label rule
     for line, want in (("Being worked on:", True), ("Already fixed for the next update:", True), ("<!-- discord", False),
                        ("summary: Fixes | Wet ground", False), ("### Platinum Engine: Phase 2", False), ("*Thanks:*", False), ("x" * 80 + ":", False)):
         check(release_sync.is_label(line) == want, "is_label(%r)" % line)

@@ -19,6 +19,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://truecombat.eu/img/og-news.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"TrueCombat: Platinum 0.39.1","description":"A fix update for 0.39.0: working voice chat, steadier shadows, cleaner competitive matches and muzzle flashes that sit where they should.","image":"https://truecombat.eu/img/og-news.jpg","mainEntityOfPage":"https://truecombat.eu/release-0-39-1","inLanguage":"en","author":{"@type":"Organization","name":"Team Terminus","url":"https://truecombat.eu/studio"},"publisher":{"@type":"Organization","name":"Team Terminus","logo":{"@type":"ImageObject","url":"https://truecombat.eu/img/team-terminus.webp"}},"datePublished":"2026-11-18"}</script>
 <!--alt-->
 <link rel="preload" href="fonts/ibm-plex-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/saira-condensed-700-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -33,7 +34,7 @@
 <link rel="alternate" type="application/atom+xml" title="Patch notes (RSS)" href="https://github.com/Annoximeme/TrueCombat-Platinum/releases.atom">
 <!--/alt-->
 <link rel="icon" type="image/png" href="img/favicon.png">
-<link rel="stylesheet" href="style.css?v=65b0395341">
+<link rel="stylesheet" href="style.css?v=665845922b">
 </head>
 <body>
 <!--nav-->
@@ -74,70 +75,94 @@
 <!--/nav-->
 
 <main id="top">
-<section class="page-head rel-head">
-  <div class="head-art" style="--art: url(img/hero-village-rooftop.webp); --art-s: url(img/hero-village-rooftop-640.webp)" aria-hidden="true"></div>
-  <div class="wrap">
-    <a class="pf-back" href="news">← Patch notes</a>
-    <span class="eyebrow">Release · 18 Nov 2026</span>
-    <h1>TrueCombat: Platinum 0.39.1</h1>
+<section class="rp-hero" data-type="patch">
+  <img class="rp-art" src="img/hero-village-rooftop-640.webp" srcset="img/hero-village-rooftop-640.webp 640w, img/hero-village-rooftop.webp 1280w" sizes="100vw" width="1280" height="720" alt="" fetchpriority="high" decoding="async">
+  <div class="wrap rp-hero-in">
+    <a class="back" href="news">Patch notes</a>
+    <p class="rp-tags"><span class="kind">Patch</span><time datetime="2026-11-18">18 Nov 2026</time><span class="rp-no">Patch notes #68</span></p>
+    <h1><span class="rp-game">TrueCombat: Platinum</span> <span class="rp-num">0.39.1</span></h1>
     <p class="lede">A fix update for 0.39.0: working voice chat, steadier shadows, cleaner competitive matches and muzzle flashes that sit where they should.</p>
-    <p class="rel-facts"><span>21 changes</span><span>5 areas</span><span>#68 · 0.39.1-sandbox38 · 18 Nov 2026</span></p>
-    <div class="hero-cta"><a class="btn btn-ghost" href="https://github.com/Annoximeme/TrueCombat-Platinum/releases/tag/v0.39.1-sandbox38">Download this version</a><a class="btn btn-ghost" href="news#v0.39.1">All patch notes</a></div>
-    <div class="rel-scan"><a class="btn btn-ghost" href="https://www.virustotal.com/gui/file/58c36f4a64132e3a9ada03f3fa6b8484935a195d793fdb1f792ed07b5a49896e" target="_blank" rel="noopener">VirusTotal report ↗</a><div class="sha-row" data-scan="v0.39.1-sandbox38"><span class="sha-label">SHA-256 checksum</span><code class="sha">58c36f4a64132e3a9ada03f3fa6b8484935a195d793fdb1f792ed07b5a49896e</code><button type="button" class="btn btn-ghost sha-copy" data-copy="58c36f4a64132e3a9ada03f3fa6b8484935a195d793fdb1f792ed07b5a49896e">Copy</button></div></div>
+    <div class="hero-cta"><a class="btn btn-play" href="https://github.com/Annoximeme/TrueCombat-Platinum/releases/tag/v0.39.1-sandbox38">Download v0.39.1 on GitHub</a><a class="btn btn-ghost" href="news#v0.39.1">All patch notes</a></div>
   </div>
 </section>
 
-<section class="band rel-glance">
-  <div class="wrap">
-    <h2 class="eyebrow">At a glance</h2>
-    <ul class="rel-cards">
-      <li><a href="#s-graphics"><b>Graphics</b><span>7 changes</span><p>Brightness now defaults to 1.0 for a darker, more defined image (your own brightness setting is</p></a></li>
-      <li><a href="#s-gameplay"><b>Gameplay</b><span>6 changes</span><p>The M4 SOPMOD&#x27;s red dot no longer hangs in the air when you push the gun against a</p></a></li>
-      <li><a href="#s-voice-chat"><b>Voice chat</b><span>2 changes</span><p>Fixed voice activation never transmitting on real microphones, and the push-to-talk keys now always</p></a></li>
-      <li><a href="#s-matches-and-interface"><b>Matches and interface</b><span>4 changes</span><p>Voice and callout icons over heads now only show over your own teammates, so they no longer give away an enemy&#x27;s position through walls. Servers can…</p></a></li>
-      <li><a href="#s-launcher-3-0-3"><b>Launcher 3.0.3</b><span>2 changes</span><p>Patch notes cards now show the update number (&quot;Update 0.39.0&quot;) instead of the same cut-off title three</p></a></li>
-    </ul>
-  </div>
+<section class="rp-stats-band" aria-label="This release in numbers">
+  <div class="wrap"><dl class="rp-stats"><div><dt>changes</dt><dd>21</dd></div><div><dt>areas</dt><dd>5</dd></div></dl></div>
 </section>
 
-<section class="band band-alt rel-notes">
-  <div class="wrap">
-    <section class="rel-sec" id="s-graphics"><h2>Graphics</h2><ul>
-      <li>Brightness now defaults to 1.0 for a darker, more defined image (your own brightness setting is kept).</li>
-      <li>Fixed sky flicker around the sun on Ultra.</li>
-      <li>Your shadow no longer stays on screen after you die or while spectating a teammate.</li>
-      <li>Fixed: flickering shadows on grass and fences (DX12).</li>
-      <li>Fixed: player shadows sometimes started away from the player (DX12).</li>
-      <li>Fixed: a rare one-frame flicker when a frame needed a lot of geometry (DX12).</li>
-      <li>Crash reports now include more detail to help us fix graphics driver crashes.</li>
-    </ul></section>
-    <section class="rel-sec" id="s-gameplay"><h2>Gameplay</h2><ul>
-      <li>The M4 SOPMOD's red dot no longer hangs in the air when you push the gun against a wall.</li>
-      <li>Running out of breath while holding sprint no longer makes your view stutter.</li>
-      <li>Standing, crouching and going prone now look smoother, in first and third person.</li>
-      <li>You can no longer fire while your weapon is pulled back against a wall.</li>
-      <li>Small steps and thresholds under low ceilings and door frames no longer stop you.</li>
-      <li>Muzzle flashes now sit at the end of the barrel and follow the gun on every weapon, in first and third person, including both guns when firing akimbo.</li>
-    </ul></section>
-    <section class="rel-sec" id="s-voice-chat"><h2>Voice chat</h2><ul>
-      <li>Fixed voice activation never transmitting on real microphones, and the push-to-talk keys now always transmit.</li>
-      <li>Options &gt; Voice now lets you pick your microphone and output device, with a live microphone level meter.</li>
-    </ul></section>
-    <section class="rel-sec" id="s-matches-and-interface"><h2>Matches and interface</h2><ul>
-      <li>Voice and callout icons over heads now only show over your own teammates, so they no longer give away an enemy's position through walls. Servers can turn them off, and players can hide them with cg_voiceSprites 0.</li>
-      <li>Changing team now tells you on screen when the switch happens, or why it was refused.</li>
-      <li>Competitive matches: round numbers, round results and the scoreboard now follow the match, and side swaps no longer flood the feed or put the whole team on one spawn spot.</li>
-      <li>Community map names now read properly on the tactical map, scoreboard and map vote (for example "Villa 2.1").</li>
-    </ul></section>
-    <section class="rel-sec" id="s-launcher-3-0-3"><h2>Launcher 3.0.3</h2><ul>
-      <li>Patch notes cards now show the update number ("Update 0.39.0") instead of the same cut-off title three times.</li>
-      <li>Changing the featured story no longer leaves the old headline showing through the new one.</li>
-    </ul></section>
+<section class="band rp-body">
+  <div class="wrap rp-layout">
+    <aside class="rp-rail">
+      <nav class="rp-toc" aria-label="In this release">
+        <p class="rp-toc-h">In this release</p>
+        <ol>
+          <li><a href="#s-graphics"><svg class="rp-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></svg><span>Graphics</span><b>7</b></a></li>
+          <li><a href="#s-gameplay"><svg class="rp-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg><span>Gameplay</span><b>6</b></a></li>
+          <li><a href="#s-voice-chat"><svg class="rp-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10v4h4l5 4V6L8 10H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg><span>Voice chat</span><b>2</b></a></li>
+          <li><a href="#s-matches-and-interface"><svg class="rp-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="1.5"/><path d="M3 9h18M9 9v11"/></svg><span>Matches and interface</span><b>4</b></a></li>
+          <li><a href="#s-launcher-3-0-3"><svg class="rp-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5"/><path d="M4 17v3h16v-3"/></svg><span>Launcher 3.0.3</span><b>2</b></a></li>
+        </ol>
+      </nav>
+      <button type="button" class="btn btn-ghost rp-share" data-share hidden>Copy link to this release</button>
+    </aside>
+    <div class="rp-main">
+    <section class="rp-sec" id="s-graphics">
+      <h2><svg class="rp-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></svg><span class="rp-t">Graphics</span><span class="rp-n">7</span><a class="rp-anchor" href="#s-graphics" aria-label="Link to Graphics">#</a></h2>
+      <ul>
+        <li>Brightness now defaults to 1.0 for a darker, more defined image (your own brightness setting is kept).</li>
+        <li>Fixed sky flicker around the sun on Ultra.</li>
+        <li>Your shadow no longer stays on screen after you die or while spectating a teammate.</li>
+        <li>Fixed: flickering shadows on grass and fences (DX12).</li>
+        <li>Fixed: player shadows sometimes started away from the player (DX12).</li>
+        <li>Fixed: a rare one-frame flicker when a frame needed a lot of geometry (DX12).</li>
+        <li>Crash reports now include more detail to help us fix graphics driver crashes.</li>
+      </ul>
+    </section>
+    <section class="rp-sec" id="s-gameplay">
+      <h2><svg class="rp-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg><span class="rp-t">Gameplay</span><span class="rp-n">6</span><a class="rp-anchor" href="#s-gameplay" aria-label="Link to Gameplay">#</a></h2>
+      <ul>
+        <li>The M4 SOPMOD's red dot no longer hangs in the air when you push the gun against a wall.</li>
+        <li>Running out of breath while holding sprint no longer makes your view stutter.</li>
+        <li>Standing, crouching and going prone now look smoother, in first and third person.</li>
+        <li>You can no longer fire while your weapon is pulled back against a wall.</li>
+        <li>Small steps and thresholds under low ceilings and door frames no longer stop you.</li>
+        <li>Muzzle flashes now sit at the end of the barrel and follow the gun on every weapon, in first and third person, including both guns when firing akimbo.</li>
+      </ul>
+    </section>
+    <section class="rp-sec" id="s-voice-chat">
+      <h2><svg class="rp-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10v4h4l5 4V6L8 10H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg><span class="rp-t">Voice chat</span><span class="rp-n">2</span><a class="rp-anchor" href="#s-voice-chat" aria-label="Link to Voice chat">#</a></h2>
+      <ul>
+        <li>Fixed voice activation never transmitting on real microphones, and the push-to-talk keys now always transmit.</li>
+        <li>Options &gt; Voice now lets you pick your microphone and output device, with a live microphone level meter.</li>
+      </ul>
+    </section>
+    <section class="rp-sec" id="s-matches-and-interface">
+      <h2><svg class="rp-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="1.5"/><path d="M3 9h18M9 9v11"/></svg><span class="rp-t">Matches and interface</span><span class="rp-n">4</span><a class="rp-anchor" href="#s-matches-and-interface" aria-label="Link to Matches and interface">#</a></h2>
+      <ul>
+        <li>Voice and callout icons over heads now only show over your own teammates, so they no longer give away an enemy's position through walls. Servers can turn them off, and players can hide them with cg_voiceSprites 0.</li>
+        <li>Changing team now tells you on screen when the switch happens, or why it was refused.</li>
+        <li>Competitive matches: round numbers, round results and the scoreboard now follow the match, and side swaps no longer flood the feed or put the whole team on one spawn spot.</li>
+        <li>Community map names now read properly on the tactical map, scoreboard and map vote (for example "Villa 2.1").</li>
+      </ul>
+    </section>
+    <section class="rp-sec" id="s-launcher-3-0-3">
+      <h2><svg class="rp-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5"/><path d="M4 17v3h16v-3"/></svg><span class="rp-t">Launcher 3.0.3</span><span class="rp-n">2</span><a class="rp-anchor" href="#s-launcher-3-0-3" aria-label="Link to Launcher 3.0.3">#</a></h2>
+      <ul>
+        <li>Patch notes cards now show the update number ("Update 0.39.0") instead of the same cut-off title three times.</li>
+        <li>Changing the featured story no longer leaves the old headline showing through the new one.</li>
+      </ul>
+    </section>
+    <section class="rp-get" aria-labelledby="rp-get-h">
+      <div class="rp-get-txt"><h2 id="rp-get-h">Download and verify</h2><p>Older versions stay on GitHub for testing and server hosts. To play online, use the latest version.</p></div>
+      <div class="rp-get-act"><a class="btn btn-play" href="https://github.com/Annoximeme/TrueCombat-Platinum/releases/tag/v0.39.1-sandbox38">Download v0.39.1</a></div>
+      <div class="rel-scan"><a class="btn btn-ghost" href="https://www.virustotal.com/gui/file/58c36f4a64132e3a9ada03f3fa6b8484935a195d793fdb1f792ed07b5a49896e" target="_blank" rel="noopener">VirusTotal report ↗</a><div class="sha-row" data-scan="v0.39.1-sandbox38"><span class="sha-label">SHA-256 checksum</span><code class="sha">58c36f4a64132e3a9ada03f3fa6b8484935a195d793fdb1f792ed07b5a49896e</code><button type="button" class="btn btn-ghost sha-copy" data-copy="58c36f4a64132e3a9ada03f3fa6b8484935a195d793fdb1f792ed07b5a49896e">Copy</button></div></div>
+    </section>
     <aside class="post-sign rel-sign" aria-label="Team Terminus">
       <img src="img/team-terminus-horizontal.webp" alt="Team Terminus" width="900" height="257" loading="lazy">
       <div><span class="eyebrow">Released by Team Terminus</span><p>Built, tested and shipped by the studio behind TrueCombat: Platinum. Found a problem? Tell us on Discord.</p><a href="studio">Meet the team</a></div>
     </aside>
-    <nav class="rel-pager" aria-label="Other releases"><a class="rel-prev" href="release-0-39-0"><span>Previous release</span><b>v0.39.0</b></a><a class="rel-next" href="release-0-39-2"><span>Next release</span><b>v0.39.2</b></a></nav>
+    <nav class="rp-pager" aria-label="Other releases"><a class="rp-pg rp-prev" href="release-0-39-0" data-type="major"><img src="img/devlog/front-lines-teaser-clean-640.webp" alt="" width="640" height="360" loading="lazy" decoding="async"><span class="rp-pg-txt"><span class="rp-pg-k">Previous release</span><b>v0.39.0</b><span class="rp-pg-m"><span class="kind">Major update</span><time datetime="2026-11-18">18 Nov 2026</time></span><span class="rp-pg-s">Smarter opponents, four classic community maps, a rebuilt launcher and a deeper layer of atmosphere on every…</span></span></a><a class="rp-pg rp-next" href="release-0-39-2" data-type="patch"><img src="img/map-stadtrand-640.webp" alt="" width="640" height="360" loading="lazy" decoding="async"><span class="rp-pg-txt"><span class="rp-pg-k">Next release</span><b>v0.39.2</b><span class="rp-pg-m"><span class="kind">Patch</span><time datetime="2026-11-19">19 Nov 2026</time></span><span class="rp-pg-s">Tracer rounds, steadier hands in third person and Chlite&#x27;s site B back in play.</span></span></a></nav>
+    </div>
   </div>
 </section>
 </main>
@@ -174,6 +199,6 @@
 </footer>
 <!--/footer-->
 
-<script src="js/site.js?v=7c5a76d7df"></script>
+<script src="js/site.js?v=6a2a8fc89e"></script>
 </body>
 </html>

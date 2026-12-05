@@ -19,6 +19,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://truecombat.eu/img/og-news.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"TrueCombat: Platinum 0.39.7","description":"A focused update: a proper bomb plant, a second chance at your loadout, and the first round of fixes after 0.39.6.","image":"https://truecombat.eu/img/og-news.jpg","mainEntityOfPage":"https://truecombat.eu/release-0-39-7","inLanguage":"en","author":{"@type":"Organization","name":"Team Terminus","url":"https://truecombat.eu/studio"},"publisher":{"@type":"Organization","name":"Team Terminus","logo":{"@type":"ImageObject","url":"https://truecombat.eu/img/team-terminus.webp"}},"datePublished":"2026-11-20"}</script>
 <!--alt-->
 <link rel="preload" href="fonts/ibm-plex-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/saira-condensed-700-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -33,7 +34,7 @@
 <link rel="alternate" type="application/atom+xml" title="Patch notes (RSS)" href="https://github.com/Annoximeme/TrueCombat-Platinum/releases.atom">
 <!--/alt-->
 <link rel="icon" type="image/png" href="img/favicon.png">
-<link rel="stylesheet" href="style.css?v=65b0395341">
+<link rel="stylesheet" href="style.css?v=665845922b">
 </head>
 <body>
 <!--nav-->
@@ -74,63 +75,87 @@
 <!--/nav-->
 
 <main id="top">
-<section class="page-head rel-head">
-  <div class="head-art" style="--art: url(img/hero-railhouse-south.webp); --art-s: url(img/hero-railhouse-south-640.webp)" aria-hidden="true"></div>
-  <div class="wrap">
-    <a class="pf-back" href="news">← Patch notes</a>
-    <span class="eyebrow">Release · 20 Nov 2026</span>
-    <h1>TrueCombat: Platinum 0.39.7</h1>
+<section class="rp-hero" data-type="patch">
+  <img class="rp-art" src="img/hero-railhouse-south-640.webp" srcset="img/hero-railhouse-south-640.webp 640w, img/hero-railhouse-south.webp 1280w" sizes="100vw" width="1280" height="720" alt="" fetchpriority="high" decoding="async">
+  <div class="wrap rp-hero-in">
+    <a class="back" href="news">Patch notes</a>
+    <p class="rp-tags"><span class="kind">Patch</span><time datetime="2026-11-20">20 Nov 2026</time><span class="rp-no">Patch notes #74</span></p>
+    <h1><span class="rp-game">TrueCombat: Platinum</span> <span class="rp-num">0.39.7</span></h1>
     <p class="lede">A focused update: a proper bomb plant, a second chance at your loadout, and the first round of fixes after 0.39.6.</p>
-    <p class="rel-facts"><span>14 changes</span><span>5 areas</span><span>#74 · 0.39.7-sandbox44 · 20 Nov 2026</span></p>
-    <div class="hero-cta"><a class="btn btn-ghost" href="https://github.com/Annoximeme/TrueCombat-Platinum/releases/tag/v0.39.7-sandbox44">Download this version</a><a class="btn btn-ghost" href="news#v0.39.7">All patch notes</a></div>
-    <div class="rel-scan"><a class="btn btn-ghost" href="https://www.virustotal.com/gui/file/6bd50dcbce223f163af9dd96a040cabbc85d61d7d53c7feca210322bc7d5176e" target="_blank" rel="noopener">VirusTotal report ↗</a><div class="sha-row" data-scan="v0.39.7-sandbox44"><span class="sha-label">SHA-256 checksum</span><code class="sha">6bd50dcbce223f163af9dd96a040cabbc85d61d7d53c7feca210322bc7d5176e</code><button type="button" class="btn btn-ghost sha-copy" data-copy="6bd50dcbce223f163af9dd96a040cabbc85d61d7d53c7feca210322bc7d5176e">Copy</button></div></div>
+    <div class="hero-cta"><a class="btn btn-play" href="https://github.com/Annoximeme/TrueCombat-Platinum/releases/tag/v0.39.7-sandbox44">Download v0.39.7 on GitHub</a><a class="btn btn-ghost" href="news#v0.39.7">All patch notes</a></div>
   </div>
 </section>
 
-<section class="band rel-glance">
-  <div class="wrap">
-    <h2 class="eyebrow">At a glance</h2>
-    <ul class="rel-cards">
-      <li><a href="#s-bomb-planting"><b>Bomb planting</b><span>3 changes</span><p>Planting is now a deliberate action: hold Use, or hold fire with the C4, inside a bomb site for three</p></a></li>
-      <li><a href="#s-deployment"><b>Deployment</b><span>2 changes</span><p>Changed your mind after spawning? Pick new weapons in Deployment and they are issued on the spot, as long as you have not moved, fired or taken…</p></a></li>
-      <li><a href="#s-sound"><b>Sound</b><span>1 change</span><p>Stereo speakers is now the default sound output. 3D headphone audio is still available under Options &gt; Audio &gt; Sound</p></a></li>
-      <li><a href="#s-security"><b>Security</b><span>2 changes</span><p>We&#x27;ve tightened and expanded our security</p></a></li>
-      <li><a href="#s-fixes"><b>Fixes</b><span>6 changes</span><p>Wet ground now follows the real roof cover: streets no longer dry out and soak again as you walk through a doorway, and puddles follow the shape of…</p></a></li>
-    </ul>
-  </div>
+<section class="rp-stats-band" aria-label="This release in numbers">
+  <div class="wrap"><dl class="rp-stats"><div><dt>changes</dt><dd>14</dd></div><div><dt>areas</dt><dd>5</dd></div><div><dt>fixes</dt><dd>6</dd></div></dl></div>
 </section>
 
-<section class="band band-alt rel-notes">
-  <div class="wrap">
-    <section class="rel-sec" id="s-bomb-planting"><h2>Bomb planting</h2><ul>
-      <li>Planting is now a deliberate action: hold Use, or hold fire with the C4, inside a bomb site for three seconds.</li>
-      <li>Your soldier kneels and arms the charge, and every player nearby sees and hears it happen.</li>
-      <li>The charge is set down at your feet instead of being thrown. Let go early and the plant is cancelled.</li>
-    </ul></section>
-    <section class="rel-sec" id="s-deployment"><h2>Deployment</h2><ul>
-      <li>Changed your mind after spawning? Pick new weapons in Deployment and they are issued on the spot, as long as you have not moved, fired or taken damage.</li>
-      <li>Fixed the Deployment menu opening on the Terrorists after joining or a map change, which could move Spec Ops players to the other team.</li>
-    </ul></section>
-    <section class="rel-sec" id="s-sound"><h2>Sound</h2><ul>
-      <li>Stereo speakers is now the default sound output. 3D headphone audio is still available under Options &gt; Audio &gt; Sound output.</li>
-    </ul></section>
-    <section class="rel-sec" id="s-security"><h2>Security</h2><ul>
-      <li>We've tightened and expanded our security measures.</li>
-      <li>TrueCombat: Platinum now needs an internet connection to start.</li>
-    </ul></section>
-    <section class="rel-sec" id="s-fixes" data-cat="fixes"><h2>Fixes</h2><ul>
-      <li>Wet ground now follows the real roof cover: streets no longer dry out and soak again as you walk through a doorway, and puddles follow the shape of the ground (DX12).</li>
-      <li>Other players stay on their sights in third person while firing aimed, instead of dropping to the hip-fire pose.</li>
-      <li>Night maps: player and object shadows now follow the moon's real brightness, so shadows no longer float on moonlit streets (DX12).</li>
-      <li>Players who respawn mid-fall no longer leave a body frozen half-standing; the body finishes its fall and lies down.</li>
-      <li>The AK-74M Spetsnaz red dot sight shows its dot again.</li>
-      <li>Fixed the arm holding the C4 drawing in flat orange on OpenGL while planting.</li>
-    </ul></section>
+<section class="band rp-body">
+  <div class="wrap rp-layout">
+    <aside class="rp-rail">
+      <nav class="rp-toc" aria-label="In this release">
+        <p class="rp-toc-h">In this release</p>
+        <ol>
+          <li><a href="#s-bomb-planting"><svg class="rp-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="7"/><path d="M12 2v5M12 17v5M2 12h5M17 12h5"/></svg><span>Bomb planting</span><b>3</b></a></li>
+          <li><a href="#s-deployment"><svg class="rp-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="1.5"/><path d="M3 9h18M9 9v11"/></svg><span>Deployment</span><b>2</b></a></li>
+          <li><a href="#s-sound"><svg class="rp-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10v4h4l5 4V6L8 10H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg><span>Sound</span><b>1</b></a></li>
+          <li><a href="#s-security"><svg class="rp-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6l-8-3z"/><path d="m9 12 2 2 4-4"/></svg><span>Security</span><b>2</b></a></li>
+          <li><a href="#s-fixes" data-cat="fixes"><svg class="rp-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 6.5a4 4 0 0 0-5.2 5.2L4 17l3 3 5.3-5.3a4 4 0 0 0 5.2-5.2l-2.6 2.6-2.4-.6-.6-2.4z"/></svg><span>Fixes</span><b>6</b></a></li>
+        </ol>
+      </nav>
+      <button type="button" class="btn btn-ghost rp-share" data-share hidden>Copy link to this release</button>
+    </aside>
+    <div class="rp-main">
+    <section class="rp-sec" id="s-bomb-planting">
+      <h2><svg class="rp-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="7"/><path d="M12 2v5M12 17v5M2 12h5M17 12h5"/></svg><span class="rp-t">Bomb planting</span><span class="rp-n">3</span><a class="rp-anchor" href="#s-bomb-planting" aria-label="Link to Bomb planting">#</a></h2>
+      <ul>
+        <li>Planting is now a deliberate action: hold Use, or hold fire with the C4, inside a bomb site for three seconds.</li>
+        <li>Your soldier kneels and arms the charge, and every player nearby sees and hears it happen.</li>
+        <li>The charge is set down at your feet instead of being thrown. Let go early and the plant is cancelled.</li>
+      </ul>
+    </section>
+    <section class="rp-sec" id="s-deployment">
+      <h2><svg class="rp-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="1.5"/><path d="M3 9h18M9 9v11"/></svg><span class="rp-t">Deployment</span><span class="rp-n">2</span><a class="rp-anchor" href="#s-deployment" aria-label="Link to Deployment">#</a></h2>
+      <ul>
+        <li>Changed your mind after spawning? Pick new weapons in Deployment and they are issued on the spot, as long as you have not moved, fired or taken damage.</li>
+        <li>Fixed the Deployment menu opening on the Terrorists after joining or a map change, which could move Spec Ops players to the other team.</li>
+      </ul>
+    </section>
+    <section class="rp-sec" id="s-sound">
+      <h2><svg class="rp-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10v4h4l5 4V6L8 10H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg><span class="rp-t">Sound</span><span class="rp-n">1</span><a class="rp-anchor" href="#s-sound" aria-label="Link to Sound">#</a></h2>
+      <ul>
+        <li>Stereo speakers is now the default sound output. 3D headphone audio is still available under Options &gt; Audio &gt; Sound output.</li>
+      </ul>
+    </section>
+    <section class="rp-sec" id="s-security">
+      <h2><svg class="rp-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6l-8-3z"/><path d="m9 12 2 2 4-4"/></svg><span class="rp-t">Security</span><span class="rp-n">2</span><a class="rp-anchor" href="#s-security" aria-label="Link to Security">#</a></h2>
+      <ul>
+        <li>We've tightened and expanded our security measures.</li>
+        <li>TrueCombat: Platinum now needs an internet connection to start.</li>
+      </ul>
+    </section>
+    <section class="rp-sec" id="s-fixes" data-cat="fixes">
+      <h2><svg class="rp-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 6.5a4 4 0 0 0-5.2 5.2L4 17l3 3 5.3-5.3a4 4 0 0 0 5.2-5.2l-2.6 2.6-2.4-.6-.6-2.4z"/></svg><span class="rp-t">Fixes</span><span class="rp-n">6</span><a class="rp-anchor" href="#s-fixes" aria-label="Link to Fixes">#</a></h2>
+      <ul>
+        <li>Wet ground now follows the real roof cover: streets no longer dry out and soak again as you walk through a doorway, and puddles follow the shape of the ground (DX12).</li>
+        <li>Other players stay on their sights in third person while firing aimed, instead of dropping to the hip-fire pose.</li>
+        <li>Night maps: player and object shadows now follow the moon's real brightness, so shadows no longer float on moonlit streets (DX12).</li>
+        <li>Players who respawn mid-fall no longer leave a body frozen half-standing; the body finishes its fall and lies down.</li>
+        <li>The AK-74M Spetsnaz red dot sight shows its dot again.</li>
+        <li>Fixed the arm holding the C4 drawing in flat orange on OpenGL while planting.</li>
+      </ul>
+    </section>
+    <section class="rp-get" aria-labelledby="rp-get-h">
+      <div class="rp-get-txt"><h2 id="rp-get-h">Download and verify</h2><p>Older versions stay on GitHub for testing and server hosts. To play online, use the latest version.</p></div>
+      <div class="rp-get-act"><a class="btn btn-play" href="https://github.com/Annoximeme/TrueCombat-Platinum/releases/tag/v0.39.7-sandbox44">Download v0.39.7</a></div>
+      <div class="rel-scan"><a class="btn btn-ghost" href="https://www.virustotal.com/gui/file/6bd50dcbce223f163af9dd96a040cabbc85d61d7d53c7feca210322bc7d5176e" target="_blank" rel="noopener">VirusTotal report ↗</a><div class="sha-row" data-scan="v0.39.7-sandbox44"><span class="sha-label">SHA-256 checksum</span><code class="sha">6bd50dcbce223f163af9dd96a040cabbc85d61d7d53c7feca210322bc7d5176e</code><button type="button" class="btn btn-ghost sha-copy" data-copy="6bd50dcbce223f163af9dd96a040cabbc85d61d7d53c7feca210322bc7d5176e">Copy</button></div></div>
+    </section>
     <aside class="post-sign rel-sign" aria-label="Team Terminus">
       <img src="img/team-terminus-horizontal.webp" alt="Team Terminus" width="900" height="257" loading="lazy">
       <div><span class="eyebrow">Released by Team Terminus</span><p>Built, tested and shipped by the studio behind TrueCombat: Platinum. Found a problem? Tell us on Discord.</p><a href="studio">Meet the team</a></div>
     </aside>
-    <nav class="rel-pager" aria-label="Other releases"><a class="rel-prev" href="release-0-39-6"><span>Previous release</span><b>v0.39.6</b></a><a class="rel-next" href="release-0-40-0"><span>Next release</span><b>v0.40.0</b></a></nav>
+    <nav class="rp-pager" aria-label="Other releases"><a class="rp-pg rp-prev" href="release-0-39-6" data-type="patch"><img src="img/map-northport-640.webp" alt="" width="640" height="360" loading="lazy" decoding="async"><span class="rp-pg-txt"><span class="rp-pg-k">Previous release</span><b>v0.39.6</b><span class="rp-pg-m"><span class="kind">Patch</span><time datetime="2026-11-20">20 Nov 2026</time></span><span class="rp-pg-s">A full weapon balance pass, a cinematic kill cam, sharper aiming, real rain, and a long list of fixes you…</span></span></a><a class="rp-pg rp-next" href="release-0-40-0" data-type="major"><img src="img/devlog/ground-up-teaser-clean-640.webp" alt="" width="640" height="360" loading="lazy" decoding="async"><span class="rp-pg-txt"><span class="rp-pg-k">Next release</span><b>v0.40.0</b><span class="rp-pg-m"><span class="kind">Major update</span><time datetime="2026-11-26">26 Nov 2026</time></span><span class="rp-pg-s">Our biggest update yet. A new map, a rebuilt interface, a new generation of lighting and effects, remastered…</span></span></a></nav>
+    </div>
   </div>
 </section>
 </main>
@@ -167,6 +192,6 @@
 </footer>
 <!--/footer-->
 
-<script src="js/site.js?v=7c5a76d7df"></script>
+<script src="js/site.js?v=6a2a8fc89e"></script>
 </body>
 </html>

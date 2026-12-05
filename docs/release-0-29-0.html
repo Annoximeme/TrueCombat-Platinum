@@ -19,6 +19,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://truecombat.eu/img/og-news.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"TrueCombat: Platinum 0.29.0","description":"The launcher becomes a full hub with a living map header, a server list and in-launcher news, and movement looks smoother online.","image":"https://truecombat.eu/img/og-news.jpg","mainEntityOfPage":"https://truecombat.eu/release-0-29-0","inLanguage":"en","author":{"@type":"Organization","name":"Team Terminus","url":"https://truecombat.eu/studio"},"publisher":{"@type":"Organization","name":"Team Terminus","logo":{"@type":"ImageObject","url":"https://truecombat.eu/img/team-terminus.webp"}},"datePublished":"2026-11-05"}</script>
 <!--alt-->
 <link rel="preload" href="fonts/ibm-plex-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/saira-condensed-700-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -33,7 +34,7 @@
 <link rel="alternate" type="application/atom+xml" title="Patch notes (RSS)" href="https://github.com/Annoximeme/TrueCombat-Platinum/releases.atom">
 <!--/alt-->
 <link rel="icon" type="image/png" href="img/favicon.png">
-<link rel="stylesheet" href="style.css?v=65b0395341">
+<link rel="stylesheet" href="style.css?v=665845922b">
 </head>
 <body>
 <!--nav-->
@@ -74,62 +75,83 @@
 <!--/nav-->
 
 <main id="top">
-<section class="page-head rel-head">
-  <div class="head-art" style="--art: url(img/map-northport.webp); --art-s: url(img/map-northport-640.webp)" aria-hidden="true"></div>
-  <div class="wrap">
-    <a class="pf-back" href="news">← Patch notes</a>
-    <span class="eyebrow">Release · 5 Nov 2026</span>
-    <h1>TrueCombat: Platinum 0.29.0</h1>
+<section class="rp-hero" data-type="major">
+  <img class="rp-art" src="img/map-northport-640.webp" srcset="img/map-northport-640.webp 640w, img/map-northport.webp 1280w" sizes="100vw" width="1280" height="720" alt="" fetchpriority="high" decoding="async">
+  <div class="wrap rp-hero-in">
+    <a class="back" href="news">Patch notes</a>
+    <p class="rp-tags"><span class="kind">Major update</span><time datetime="2026-11-05">5 Nov 2026</time><span class="rp-no">Patch notes #50</span></p>
+    <h1><span class="rp-game">TrueCombat: Platinum</span> <span class="rp-num">0.29.0</span></h1>
     <p class="lede">The launcher becomes a full hub with a living map header, a server list and in-launcher news, and movement looks smoother online.</p>
-    <p class="rel-facts"><span>16 changes</span><span>4 areas</span><span>#50 · 0.29.0-sandbox20 · 5 Nov 2026</span></p>
-    <div class="hero-cta"><a class="btn btn-ghost" href="https://github.com/Annoximeme/TrueCombat-Platinum/releases/tag/v0.29.0-sandbox20">Download this version</a><a class="btn btn-ghost" href="news#v0.29.0">All patch notes</a></div>
-    
+    <div class="hero-cta"><a class="btn btn-play" href="https://github.com/Annoximeme/TrueCombat-Platinum/releases/tag/v0.29.0-sandbox20">Download v0.29.0 on GitHub</a><a class="btn btn-ghost" href="news#v0.29.0">All patch notes</a></div>
   </div>
 </section>
 
-<section class="band rel-glance">
-  <div class="wrap">
-    <h2 class="eyebrow">At a glance</h2>
-    <ul class="rel-cards">
-      <li><a href="#s-launcher"><b>Launcher</b><span>6 changes</span><p>The header now moves slowly through real in-game shots of all six maps and cross-fades between</p></a></li>
-      <li><a href="#s-updates"><b>Updates</b><span>2 changes</span><p>Updates are now signed by Team Terminus. The launcher only installs updates that carry a valid</p></a></li>
-      <li><a href="#s-multiplayer"><b>Multiplayer</b><span>4 changes</span><p>Fewer camera jolts from small movement corrections when packets arrive late or go</p></a></li>
-      <li><a href="#s-known-issues"><b>Known issues</b><span>4 changes</span><p>Still unfinished: recoil, spread, penetration, leaning, ladders, swimming, aiming down sights and the original round</p></a></li>
-    </ul>
-  </div>
+<section class="rp-stats-band" aria-label="This release in numbers">
+  <div class="wrap"><dl class="rp-stats"><div><dt>changes</dt><dd>12</dd></div><div><dt>areas</dt><dd>3</dd></div><div class="is-known"><dt>known issues</dt><dd>4</dd></div></dl></div>
 </section>
 
-<section class="band band-alt rel-notes">
-  <div class="wrap">
-    <section class="rel-sec" id="s-launcher"><h2>Launcher</h2><ul>
-      <li>The header now moves slowly through real in-game shots of all six maps and cross-fades between them.</li>
-      <li>New Play, Servers and News tabs.</li>
-      <li>Servers shows your favorite and recent servers and your own server as cards with a map picture, player count and ping. Click a card to pick it, double-click or press JOIN to play, and use the star to save a favorite.</li>
-      <li>News shows the latest patch notes inside the launcher.</li>
-      <li>Hosting &amp; favorites (formerly Servers &amp; hosting) now lets you pick the starting map from picture cards.</li>
-      <li>Smoother hover effects, rounded window corners on Windows 11, a larger window on high-resolution screens and dark drop-down lists.</li>
-    </ul></section>
-    <section class="rel-sec" id="s-updates"><h2>Updates</h2><ul>
-      <li>Updates are now signed by Team Terminus. The launcher only installs updates that carry a valid signature.</li>
-      <li>While an update downloads you can see its speed and time left, cancel it, or open What's new.</li>
-    </ul></section>
-    <section class="rel-sec" id="s-multiplayer"><h2>Multiplayer</h2><ul>
-      <li>Fewer camera jolts from small movement corrections when packets arrive late or go missing.</li>
-      <li>Respawns and practice resets stay instant, without a camera slide.</li>
-      <li>Respawning players no longer slide between their old and new positions.</li>
-      <li>Movement-correction smoothing can be adjusted or turned off through the console.</li>
-    </ul></section>
-    <section class="rel-sec" id="s-known-issues" data-cat="known"><h2>Known issues</h2><ul>
-      <li>Still unfinished: recoil, spread, penetration, leaning, ladders, swimming, aiming down sights and the original round rules.</li>
-      <li>There is no public server list yet. The Servers tab shows servers you have saved or joined before.</li>
-      <li>Tested on one PC over local connections. Separate PCs and the internet are not verified yet.</li>
-      <li>Use the separate RC8 download for complete TC:E matches.</li>
-    </ul></section>
+<section class="band rp-body">
+  <div class="wrap rp-layout">
+    <aside class="rp-rail">
+      <nav class="rp-toc" aria-label="In this release">
+        <p class="rp-toc-h">In this release</p>
+        <ol>
+          <li><a href="#s-launcher"><svg class="rp-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5"/><path d="M4 17v3h16v-3"/></svg><span>Launcher</span><b>6</b></a></li>
+          <li><a href="#s-updates"><svg class="rp-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5"/><path d="M4 17v3h16v-3"/></svg><span>Updates</span><b>2</b></a></li>
+          <li><a href="#s-multiplayer"><svg class="rp-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="6" rx="1"/><rect x="4" y="14" width="16" height="6" rx="1"/><path d="M8 7h.01M8 17h.01"/></svg><span>Multiplayer</span><b>4</b></a></li>
+          <li><a href="#s-known-issues" data-cat="known"><svg class="rp-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2 20h20L12 3z"/><path d="M12 10v4M12 17.2v.1"/></svg><span>Known issues</span><b>4</b></a></li>
+        </ol>
+      </nav>
+      <button type="button" class="btn btn-ghost rp-share" data-share hidden>Copy link to this release</button>
+    </aside>
+    <div class="rp-main">
+    <section class="rp-sec" id="s-launcher">
+      <h2><svg class="rp-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5"/><path d="M4 17v3h16v-3"/></svg><span class="rp-t">Launcher</span><span class="rp-n">6</span><a class="rp-anchor" href="#s-launcher" aria-label="Link to Launcher">#</a></h2>
+      <ul>
+        <li>The header now moves slowly through real in-game shots of all six maps and cross-fades between them.</li>
+        <li>New Play, Servers and News tabs.</li>
+        <li>Servers shows your favorite and recent servers and your own server as cards with a map picture, player count and ping. Click a card to pick it, double-click or press JOIN to play, and use the star to save a favorite.</li>
+        <li>News shows the latest patch notes inside the launcher.</li>
+        <li>Hosting &amp; favorites (formerly Servers &amp; hosting) now lets you pick the starting map from picture cards.</li>
+        <li>Smoother hover effects, rounded window corners on Windows 11, a larger window on high-resolution screens and dark drop-down lists.</li>
+      </ul>
+    </section>
+    <section class="rp-sec" id="s-updates">
+      <h2><svg class="rp-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5"/><path d="M4 17v3h16v-3"/></svg><span class="rp-t">Updates</span><span class="rp-n">2</span><a class="rp-anchor" href="#s-updates" aria-label="Link to Updates">#</a></h2>
+      <ul>
+        <li>Updates are now signed by Team Terminus. The launcher only installs updates that carry a valid signature.</li>
+        <li>While an update downloads you can see its speed and time left, cancel it, or open What's new.</li>
+      </ul>
+    </section>
+    <section class="rp-sec" id="s-multiplayer">
+      <h2><svg class="rp-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="6" rx="1"/><rect x="4" y="14" width="16" height="6" rx="1"/><path d="M8 7h.01M8 17h.01"/></svg><span class="rp-t">Multiplayer</span><span class="rp-n">4</span><a class="rp-anchor" href="#s-multiplayer" aria-label="Link to Multiplayer">#</a></h2>
+      <ul>
+        <li>Fewer camera jolts from small movement corrections when packets arrive late or go missing.</li>
+        <li>Respawns and practice resets stay instant, without a camera slide.</li>
+        <li>Respawning players no longer slide between their old and new positions.</li>
+        <li>Movement-correction smoothing can be adjusted or turned off through the console.</li>
+      </ul>
+    </section>
+    <section class="rp-sec" id="s-known-issues" data-cat="known">
+      <h2><svg class="rp-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2 20h20L12 3z"/><path d="M12 10v4M12 17.2v.1"/></svg><span class="rp-t">Known issues</span><span class="rp-n">4</span><a class="rp-anchor" href="#s-known-issues" aria-label="Link to Known issues">#</a></h2>
+      <ul>
+        <li>Still unfinished: recoil, spread, penetration, leaning, ladders, swimming, aiming down sights and the original round rules.</li>
+        <li>There is no public server list yet. The Servers tab shows servers you have saved or joined before.</li>
+        <li>Tested on one PC over local connections. Separate PCs and the internet are not verified yet.</li>
+        <li>Use the separate RC8 download for complete TC:E matches.</li>
+      </ul>
+    </section>
+    <section class="rp-get" aria-labelledby="rp-get-h">
+      <div class="rp-get-txt"><h2 id="rp-get-h">Download and verify</h2><p>Older versions stay on GitHub for testing and server hosts. To play online, use the latest version.</p></div>
+      <div class="rp-get-act"><a class="btn btn-play" href="https://github.com/Annoximeme/TrueCombat-Platinum/releases/tag/v0.29.0-sandbox20">Download v0.29.0</a></div>
+      
+    </section>
     <aside class="post-sign rel-sign" aria-label="Team Terminus">
       <img src="img/team-terminus-horizontal.webp" alt="Team Terminus" width="900" height="257" loading="lazy">
       <div><span class="eyebrow">Released by Team Terminus</span><p>Built, tested and shipped by the studio behind TrueCombat: Platinum. Found a problem? Tell us on Discord.</p><a href="studio">Meet the team</a></div>
     </aside>
-    <nav class="rel-pager" aria-label="Other releases"><a class="rel-prev" href="release-0-28-0"><span>Previous release</span><b>v0.28.0</b></a><a class="rel-next" href="release-0-31-0"><span>Next release</span><b>v0.31.0</b></a></nav>
+    <nav class="rp-pager" aria-label="Other releases"><a class="rp-pg rp-prev" href="release-0-28-0" data-type="major"><img src="img/hero-village-contact-640.webp" alt="" width="640" height="360" loading="lazy" decoding="async"><span class="rp-pg-txt"><span class="rp-pg-k">Previous release</span><b>v0.28.0</b><span class="rp-pg-m"><span class="kind">Major update</span><time datetime="2026-11-05">5 Nov 2026</time></span><span class="rp-pg-s">It brings the restyled launcher with a built-in update bar, optional DLSS/DLAA, steadier startup and a new…</span></span></a><a class="rp-pg rp-next" href="release-0-31-0" data-type="major"><img src="img/hero-railhouse-south-640.webp" alt="" width="640" height="360" loading="lazy" decoding="async"><span class="rp-pg-txt"><span class="rp-pg-k">Next release</span><b>v0.31.0</b><span class="rp-pg-m"><span class="kind">Major update</span><time datetime="2026-11-07">7 Nov 2026</time></span><span class="rp-pg-s">The biggest update yet. The full TC:E arsenal, real recoil and penetration, three new game modes, bots, 3D…</span></span></a></nav>
+    </div>
   </div>
 </section>
 </main>
@@ -166,6 +188,6 @@
 </footer>
 <!--/footer-->
 
-<script src="js/site.js?v=7c5a76d7df"></script>
+<script src="js/site.js?v=6a2a8fc89e"></script>
 </body>
 </html>

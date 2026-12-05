@@ -19,6 +19,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://truecombat.eu/img/og-news.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"TrueCombat: Platinum 0.39.2","description":"Tracer rounds, steadier hands in third person and Chlite's site B back in play.","image":"https://truecombat.eu/img/og-news.jpg","mainEntityOfPage":"https://truecombat.eu/release-0-39-2","inLanguage":"en","author":{"@type":"Organization","name":"Team Terminus","url":"https://truecombat.eu/studio"},"publisher":{"@type":"Organization","name":"Team Terminus","logo":{"@type":"ImageObject","url":"https://truecombat.eu/img/team-terminus.webp"}},"datePublished":"2026-11-19"}</script>
 <!--alt-->
 <link rel="preload" href="fonts/ibm-plex-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/saira-condensed-700-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -33,7 +34,7 @@
 <link rel="alternate" type="application/atom+xml" title="Patch notes (RSS)" href="https://github.com/Annoximeme/TrueCombat-Platinum/releases.atom">
 <!--/alt-->
 <link rel="icon" type="image/png" href="img/favicon.png">
-<link rel="stylesheet" href="style.css?v=65b0395341">
+<link rel="stylesheet" href="style.css?v=665845922b">
 </head>
 <body>
 <!--nav-->
@@ -74,49 +75,67 @@
 <!--/nav-->
 
 <main id="top">
-<section class="page-head rel-head">
-  <div class="head-art" style="--art: url(img/map-stadtrand.webp); --art-s: url(img/map-stadtrand-640.webp)" aria-hidden="true"></div>
-  <div class="wrap">
-    <a class="pf-back" href="news">← Patch notes</a>
-    <span class="eyebrow">Release · 19 Nov 2026</span>
-    <h1>TrueCombat: Platinum 0.39.2</h1>
+<section class="rp-hero" data-type="patch">
+  <img class="rp-art" src="img/map-stadtrand-640.webp" srcset="img/map-stadtrand-640.webp 640w, img/map-stadtrand.webp 1280w" sizes="100vw" width="1280" height="720" alt="" fetchpriority="high" decoding="async">
+  <div class="wrap rp-hero-in">
+    <a class="back" href="news">Patch notes</a>
+    <p class="rp-tags"><span class="kind">Patch</span><time datetime="2026-11-19">19 Nov 2026</time><span class="rp-no">Patch notes #69</span></p>
+    <h1><span class="rp-game">TrueCombat: Platinum</span> <span class="rp-num">0.39.2</span></h1>
     <p class="lede">Tracer rounds, steadier hands in third person and Chlite's site B back in play.</p>
-    <p class="rel-facts"><span>6 changes</span><span>3 areas</span><span>#69 · 0.39.2-sandbox39 · 19 Nov 2026</span></p>
-    <div class="hero-cta"><a class="btn btn-ghost" href="https://github.com/Annoximeme/TrueCombat-Platinum/releases/tag/v0.39.2-sandbox39">Download this version</a><a class="btn btn-ghost" href="news#v0.39.2">All patch notes</a></div>
-    <div class="rel-scan"><a class="btn btn-ghost" href="https://www.virustotal.com/gui/file/662186f65b2a474e15f0c467ddae0a889472108be06b52803d52413fc3d5a8a8" target="_blank" rel="noopener">VirusTotal report ↗</a><div class="sha-row" data-scan="v0.39.2-sandbox39"><span class="sha-label">SHA-256 checksum</span><code class="sha">662186f65b2a474e15f0c467ddae0a889472108be06b52803d52413fc3d5a8a8</code><button type="button" class="btn btn-ghost sha-copy" data-copy="662186f65b2a474e15f0c467ddae0a889472108be06b52803d52413fc3d5a8a8">Copy</button></div></div>
+    <div class="hero-cta"><a class="btn btn-play" href="https://github.com/Annoximeme/TrueCombat-Platinum/releases/tag/v0.39.2-sandbox39">Download v0.39.2 on GitHub</a><a class="btn btn-ghost" href="news#v0.39.2">All patch notes</a></div>
   </div>
 </section>
 
-<section class="band rel-glance">
-  <div class="wrap">
-    <h2 class="eyebrow">At a glance</h2>
-    <ul class="rel-cards">
-      <li><a href="#s-combat"><b>Combat</b><span>2 changes</span><p>Every gun now fires an occasional tracer round, about one in five, the same for every player. Tracers light up just past the muzzle, glow on the…</p></a></li>
-      <li><a href="#s-movement-and-maps"><b>Movement and maps</b><span>2 changes</span><p>Walking up stairs and onto curbs and pavements works at every frame rate again. At high frame rates players could get stuck at the edge and had to…</p></a></li>
-      <li><a href="#s-community"><b>Community</b><span>2 changes</span><p>New Discord invite link in the launcher, the installer and the error screen&#x27;s &quot;Report on Discord&quot;</p></a></li>
-    </ul>
-  </div>
+<section class="rp-stats-band" aria-label="This release in numbers">
+  <div class="wrap"><dl class="rp-stats"><div><dt>changes</dt><dd>6</dd></div><div><dt>areas</dt><dd>3</dd></div></dl></div>
 </section>
 
-<section class="band band-alt rel-notes">
-  <div class="wrap">
-    <section class="rel-sec" id="s-combat"><h2>Combat</h2><ul>
-      <li>Every gun now fires an occasional tracer round, about one in five, the same for every player. Tracers light up just past the muzzle, glow on the walls they pass and sometimes ricochet off hard surfaces at a shallow angle.</li>
-      <li>Fixed other players' support hand slipping off the rifle in third person while strafing, walking backwards and crouch-walking.</li>
-    </ul></section>
-    <section class="rel-sec" id="s-movement-and-maps"><h2>Movement and maps</h2><ul>
-      <li>Walking up stairs and onto curbs and pavements works at every frame rate again. At high frame rates players could get stuck at the edge and had to jump.</li>
-      <li>Chlite: the roll-up shutters at bomb site B now open, so site B can be attacked again.</li>
-    </ul></section>
-    <section class="rel-sec" id="s-community"><h2>Community</h2><ul>
-      <li>New Discord invite link in the launcher, the installer and the error screen's "Report on Discord" button.</li>
-      <li>Launcher 3.0.4.</li>
-    </ul></section>
+<section class="band rp-body">
+  <div class="wrap rp-layout">
+    <aside class="rp-rail">
+      <nav class="rp-toc" aria-label="In this release">
+        <p class="rp-toc-h">In this release</p>
+        <ol>
+          <li><a href="#s-combat"><svg class="rp-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="7"/><path d="M12 2v5M12 17v5M2 12h5M17 12h5"/></svg><span>Combat</span><b>2</b></a></li>
+          <li><a href="#s-movement-and-maps"><svg class="rp-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6.5 9 4l6 2.5L21 4v13.5L15 20l-6-2.5L3 20z"/><path d="M9 4v13.5M15 6.5V20"/></svg><span>Movement and maps</span><b>2</b></a></li>
+          <li><a href="#s-community"><svg class="rp-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 20a6 6 0 0 1 12 0"/><path d="M16 5.2a3 3 0 0 1 0 5.6M18 14.2a6 6 0 0 1 3 5.8"/></svg><span>Community</span><b>2</b></a></li>
+        </ol>
+      </nav>
+      <button type="button" class="btn btn-ghost rp-share" data-share hidden>Copy link to this release</button>
+    </aside>
+    <div class="rp-main">
+    <section class="rp-sec" id="s-combat">
+      <h2><svg class="rp-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="7"/><path d="M12 2v5M12 17v5M2 12h5M17 12h5"/></svg><span class="rp-t">Combat</span><span class="rp-n">2</span><a class="rp-anchor" href="#s-combat" aria-label="Link to Combat">#</a></h2>
+      <ul>
+        <li>Every gun now fires an occasional tracer round, about one in five, the same for every player. Tracers light up just past the muzzle, glow on the walls they pass and sometimes ricochet off hard surfaces at a shallow angle.</li>
+        <li>Fixed other players' support hand slipping off the rifle in third person while strafing, walking backwards and crouch-walking.</li>
+      </ul>
+    </section>
+    <section class="rp-sec" id="s-movement-and-maps">
+      <h2><svg class="rp-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6.5 9 4l6 2.5L21 4v13.5L15 20l-6-2.5L3 20z"/><path d="M9 4v13.5M15 6.5V20"/></svg><span class="rp-t">Movement and maps</span><span class="rp-n">2</span><a class="rp-anchor" href="#s-movement-and-maps" aria-label="Link to Movement and maps">#</a></h2>
+      <ul>
+        <li>Walking up stairs and onto curbs and pavements works at every frame rate again. At high frame rates players could get stuck at the edge and had to jump.</li>
+        <li>Chlite: the roll-up shutters at bomb site B now open, so site B can be attacked again.</li>
+      </ul>
+    </section>
+    <section class="rp-sec" id="s-community">
+      <h2><svg class="rp-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 20a6 6 0 0 1 12 0"/><path d="M16 5.2a3 3 0 0 1 0 5.6M18 14.2a6 6 0 0 1 3 5.8"/></svg><span class="rp-t">Community</span><span class="rp-n">2</span><a class="rp-anchor" href="#s-community" aria-label="Link to Community">#</a></h2>
+      <ul>
+        <li>New Discord invite link in the launcher, the installer and the error screen's "Report on Discord" button.</li>
+        <li>Launcher 3.0.4.</li>
+      </ul>
+    </section>
+    <section class="rp-get" aria-labelledby="rp-get-h">
+      <div class="rp-get-txt"><h2 id="rp-get-h">Download and verify</h2><p>Older versions stay on GitHub for testing and server hosts. To play online, use the latest version.</p></div>
+      <div class="rp-get-act"><a class="btn btn-play" href="https://github.com/Annoximeme/TrueCombat-Platinum/releases/tag/v0.39.2-sandbox39">Download v0.39.2</a></div>
+      <div class="rel-scan"><a class="btn btn-ghost" href="https://www.virustotal.com/gui/file/662186f65b2a474e15f0c467ddae0a889472108be06b52803d52413fc3d5a8a8" target="_blank" rel="noopener">VirusTotal report ↗</a><div class="sha-row" data-scan="v0.39.2-sandbox39"><span class="sha-label">SHA-256 checksum</span><code class="sha">662186f65b2a474e15f0c467ddae0a889472108be06b52803d52413fc3d5a8a8</code><button type="button" class="btn btn-ghost sha-copy" data-copy="662186f65b2a474e15f0c467ddae0a889472108be06b52803d52413fc3d5a8a8">Copy</button></div></div>
+    </section>
     <aside class="post-sign rel-sign" aria-label="Team Terminus">
       <img src="img/team-terminus-horizontal.webp" alt="Team Terminus" width="900" height="257" loading="lazy">
       <div><span class="eyebrow">Released by Team Terminus</span><p>Built, tested and shipped by the studio behind TrueCombat: Platinum. Found a problem? Tell us on Discord.</p><a href="studio">Meet the team</a></div>
     </aside>
-    <nav class="rel-pager" aria-label="Other releases"><a class="rel-prev" href="release-0-39-1"><span>Previous release</span><b>v0.39.1</b></a><a class="rel-next" href="release-0-39-3"><span>Next release</span><b>v0.39.3</b></a></nav>
+    <nav class="rp-pager" aria-label="Other releases"><a class="rp-pg rp-prev" href="release-0-39-1" data-type="patch"><img src="img/hero-village-rooftop-640.webp" alt="" width="640" height="360" loading="lazy" decoding="async"><span class="rp-pg-txt"><span class="rp-pg-k">Previous release</span><b>v0.39.1</b><span class="rp-pg-m"><span class="kind">Patch</span><time datetime="2026-11-18">18 Nov 2026</time></span><span class="rp-pg-s">A fix update for 0.39.0: working voice chat, steadier shadows, cleaner competitive matches and muzzle flashes…</span></span></a><a class="rp-pg rp-next" href="release-0-39-3" data-type="patch"><img src="img/devlog/front-lines-blast-courtyard-640.webp" alt="" width="640" height="360" loading="lazy" decoding="async"><span class="rp-pg-txt"><span class="rp-pg-k">Next release</span><b>v0.39.3</b><span class="rp-pg-m"><span class="kind">Patch</span><time datetime="2026-11-19">19 Nov 2026</time></span><span class="rp-pg-s">The sound update: remastered gunfire, a smarter sound engine, free aim and two-handed AKs again.</span></span></a></nav>
+    </div>
   </div>
 </section>
 </main>
@@ -153,6 +172,6 @@
 </footer>
 <!--/footer-->
 
-<script src="js/site.js?v=7c5a76d7df"></script>
+<script src="js/site.js?v=6a2a8fc89e"></script>
 </body>
 </html>
