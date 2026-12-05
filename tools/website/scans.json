@@ -1632,8 +1632,8 @@
    "engines": 68,
    "analysed": "2026-12-05T08:47:43Z",
    "flagged_by": [],
-   "checked": "2026-12-05T08:54:46Z",
-   "settle": true
+   "checked": "2026-12-05T15:56:52Z",
+   "settle": false
   },
   "9b366989fff1ab27a35f926099817eb46674f2c28aac0eac38ab1e8d570a63d3": {
    "name": "qagame_mp_x64.dll",
@@ -1866,8 +1866,8 @@
    "flagged_by": [
     "Bkav: W32.Malware.DFD14D1C"
    ],
-   "checked": "2026-12-05T08:54:30Z",
-   "settle": true
+   "checked": "2026-12-05T15:56:36Z",
+   "settle": false
   },
   "af0c868eabec7ff1b1c9e0fb97be1bf2962b90f070acc18c70b2cb6347a4736c": {
    "name": "OpenAL64.dll",
