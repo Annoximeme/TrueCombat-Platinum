@@ -93,9 +93,9 @@ In derde persoon hing de steunhand van een soldaat vaak onder het geweer in plaa
 
 [SHOT: greep in derde persoon, voor/na]
 
-## Licht en de renderer
+## Warmere lampen 's nachts
 
-Straatlampen verlichten 's nachts muren en bestrating nu met een warmere, natuurlijkere kleur. Onder de motorkap gebruikt de DirectX 12-renderer het nieuwste shadermodel dat je grafische kaart ondersteunt, met een terugvaloptie voor oudere kaarten.
+Straatlampen verlichten 's nachts muren en bestrating nu met een warmere, natuurlijkere kleur.
 
 ## Instellingen op één plek
 
