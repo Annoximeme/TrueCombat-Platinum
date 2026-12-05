@@ -433,7 +433,7 @@ PAIRS = {'join.html#truecombat.eu:27960">Join now</a>': '../join.html#truecombat
                                                                                                                                                                                                       'jeu '
                                                                                                                                                                                                       'à '
                                                                                                                                                                                                       'jour.',
- 'href="#patch-notes">Patch notes</a>': 'href="#patch-notes">Notes de version</a>',
+ 'class="hero-notes" href="news.html">Patch notes</a>': 'class="hero-notes" href="news.html">Notes de version</a>',
  '<span>DirectX 12 with OpenGL fallback</span>': '<span>DirectX 12 avec repli sur OpenGL</span>',
  '<span>Optional NVIDIA DLSS / DLAA</span>': '<span>NVIDIA DLSS / DLAA en option</span>',
  '<span>Developed by RaziC* · Team Terminus</span>': '<span>Développé par RaziC* · Team Terminus</span>',
