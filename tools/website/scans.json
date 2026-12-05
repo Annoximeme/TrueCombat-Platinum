@@ -2741,8 +2741,8 @@
  },
  "releases": {
   "v0.41.1-sandbox47": {
-   "published": "",
-   "draft": true,
+   "published": "2026-12-05T09:01:00Z",
+   "draft": false,
    "setup": "ade2eb2fa1bb242ec9e108f53f43fdccf4776e2d43c1e280ba9c4e8a53aeb91b",
    "files": {
     "TrueCombat-Platinum-Setup.exe": "ade2eb2fa1bb242ec9e108f53f43fdccf4776e2d43c1e280ba9c4e8a53aeb91b",
