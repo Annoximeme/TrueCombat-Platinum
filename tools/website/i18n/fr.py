@@ -2537,6 +2537,7 @@ TABLES = {'LABELS': {'banners': 'Bannières serveur', 'maps': 'Maps',
                        'Y a-t-il un mode pour les matchs de clan ?',
                        'Oui. Le <a href="competitive.html">mode match</a> ajoute le ready-up, un round au couteau pour les côtés, la mi-temps et des temps morts tactiques qui figent tout le match. '
                        'Il est intégré à chaque serveur.'),
+                      ('anticheat', "Un serveur exige l'anti-triche. Comment l'activer ?", "Les serveurs officiels exigent Easy Anti-Cheat. Lancez le jeu avec <b>PLAY</b> dans le launcher, qui le démarre avec l'anti-triche, plutôt qu'en ouvrant directement le fichier du jeu. La première fois, Windows demande une seule fois l'autorisation d'installer le service anti-triche : acceptez. Si cela ne fonctionne toujours pas, ouvrez <b>Paramètres &gt; Mises à jour</b> dans le launcher pour vérifier et réparer les fichiers du jeu, et vérifiez que <code>Enabled</code> sous <code>[AntiCheat]</code> dans <code>player.ini</code> n'est pas à 0. Les serveurs communautaires sans le bouclier vert dans la liste fonctionnent sans."),
                       ('offline', 'Peut-on jouer hors ligne ?', 'Oui. <b>Practice offline with bots</b>, dans le launcher, lance un match en un clic, sans aucune connexion.'),
                       ('players',
                        'Où trouver des joueurs ?',
@@ -2573,8 +2574,8 @@ TABLES = {'LABELS': {'banners': 'Bannières serveur', 'maps': 'Maps',
                        "versions sont annoncées d'abord sur Discord. Le devlog et les notes de version sont en anglais."),
                       ('support',
                        'Comment soutenir le projet ?',
-                       'Jouer et amener un ami, c\'est ce qui aide le plus. Si vous souhaitez participer aux frais des serveurs, la <a href="support.html">page de soutien</a> montre où va chaque '
-                       "euro. Rien n'est vendu dans le jeu."),
+                       "Jouer et amener un ami, c'est ce qui aide le plus. Si vous souhaitez soutenir l'équipe, la <a href=\"support.html\">page de soutien</a> explique le fonctionnement des dons "
+                       "et montre où va chaque euro. Un don ne débloque jamais le jeu ni quoi que ce soit dans le jeu, et rien n'y est vendu."),
                       ('press', 'Je veux écrire à ce sujet', 'Récupérez le <a href="press.html">kit presse</a> avec les logos, des captures non retouchées et une fiche d\'information.')])]},
  'ELITE_T': {'title': 'TrueCombat: Elite en 2026 · Jouer à TC:E sur Windows 10 et 11',
              'desc': 'TrueCombat: Elite (TC:E) était le FPS tactique réaliste bâti sur Enemy Territory. TrueCombat: Platinum amène ses maps, ses armes et ses déplacements sur Windows 10 et 11 sous '

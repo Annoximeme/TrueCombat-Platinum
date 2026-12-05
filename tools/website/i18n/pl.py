@@ -2271,6 +2271,7 @@ TABLES = {'LABELS': {'banners': 'Banery serwerów', 'maps': 'Mapy',
                        'Czy jest tryb do meczów klanowych?',
                        'Tak. <a href="competitive.html">Tryb meczowy</a> dodaje ready-up, rundę na noże o strony, przerwę w połowie i taktyczne timeouty, które zamrażają cały mecz. Jest wbudowany w '
                        'każdy serwer.'),
+                      ('anticheat', 'Serwer wymaga anty-cheata. Jak go włączyć?', 'Oficjalne serwery wymagają Easy Anti-Cheat. Uruchamiaj grę przyciskiem <b>PLAY</b> w launcherze, który startuje ją z anty-cheatem, zamiast otwierać plik gry bezpośrednio. Za pierwszym razem Windows raz poprosi o zgodę na instalację usługi anty-cheat: zezwól na to. Jeśli nadal nie działa, w launcherze otwórz <b>Ustawienia &gt; Aktualizacje</b> i sprawdź oraz napraw pliki gry, a także upewnij się, że <code>Enabled</code> w sekcji <code>[AntiCheat]</code> w pliku <code>player.ini</code> nie jest ustawione na 0. Serwery społeczności bez zielonej tarczy na liście serwerów działają bez niego.'),
                       ('offline', 'Czy mogę grać offline?', 'Tak. <b>Practice offline with bots</b> w launcherze uruchamia mecz jednym kliknięciem, bez żadnego połączenia.'),
                       ('players',
                        'Gdzie znajdę graczy?',
@@ -2303,8 +2304,8 @@ TABLES = {'LABELS': {'banners': 'Banery serwerów', 'maps': 'Mapy',
                        'na Discordzie. Devlog i informacje o wersjach są po angielsku.'),
                       ('support',
                        'Jak mogę wesprzeć projekt?',
-                       'Najbardziej pomaga granie i przyprowadzenie znajomego. Jeśli chcesz dorzucić się do serwerów, <a href="support.html">strona wsparcia</a> pokazuje, na co idzie każde euro. W '
-                       'grze nic nie jest sprzedawane.'),
+                       'Najbardziej pomaga granie i przyprowadzenie znajomego. Jeśli chcesz wesprzeć zespół, <a href="support.html">strona wsparcia</a> wyjaśnia, jak działają darowizny, i pokazuje, '
+                       'na co idzie każde euro. Darowizna nigdy nie odblokowuje gry ani niczego w grze, a w grze nic nie jest sprzedawane.'),
                       ('press', 'Chcę o tym napisać', 'Pobierz <a href="press.html">pakiet prasowy</a> z logotypami, nieretuszowanymi zrzutami ekranu i zestawieniem faktów.')])]},
  'ELITE_T': {'title': 'TrueCombat: Elite w 2026 roku · Zagraj w TC:E na Windows 10 i 11',
              'desc': 'TrueCombat: Elite (TC:E) było realistyczną strzelanką taktyczną zbudowaną na Enemy Territory. TrueCombat: Platinum przenosi jego mapy, broń i ruch na Windows 10 i 11 jako '

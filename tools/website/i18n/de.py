@@ -2326,6 +2326,7 @@ TABLES = {'LABELS': {'banners': 'Server-Banner', 'maps': 'Maps',
                        'Gibt es einen Modus für Clan-Matches?',
                        'Ja. Der <a href="competitive.html">Match-Modus</a> bringt Ready-up, eine Messerrunde um die Seiten, Halbzeit und taktische Auszeiten, die das ganze Match einfrieren. Er '
                        'steckt in jedem Server.'),
+                      ('anticheat', 'Ein Server verlangt Anti-Cheat. Wie schalte ich es ein?', 'Offizielle Server verlangen Easy Anti-Cheat. Starte das Spiel mit <b>PLAY</b> im Launcher, der es mit Anti-Cheat startet, und öffne nicht direkt die Spieldatei. Beim ersten Mal fragt Windows einmal nach der Erlaubnis, den Anti-Cheat-Dienst zu installieren: Erlaube es. Klappt es dann noch nicht, lass im Launcher unter <b>Einstellungen &gt; Updates</b> die Spieldateien prüfen und reparieren, und prüfe, dass <code>Enabled</code> unter <code>[AntiCheat]</code> in <code>player.ini</code> nicht auf 0 steht. Community-Server ohne das grüne Schild in der Serverliste funktionieren auch ohne.'),
                       ('offline', 'Kann ich offline spielen?', 'Ja. <b>Practice offline with bots</b> im Launcher startet ein Match mit einem Klick, ganz ohne Verbindung.'),
                       ('players',
                        'Wo finde ich Mitspieler?',
@@ -2361,8 +2362,8 @@ TABLES = {'LABELS': {'banners': 'Server-Banner', 'maps': 'Maps',
                        'Discord angekündigt. Devlog und Patchnotes sind auf Englisch.'),
                       ('support',
                        'Wie kann ich das Projekt unterstützen?',
-                       'Am meisten hilft es, zu spielen und einen Freund mitzubringen. Wenn du etwas zu den Servern beisteuern möchtest, zeigt die <a href="support.html">Support-Seite</a>, wohin '
-                       'jeder Euro geht. Im Spiel wird nichts verkauft.'),
+                       'Am meisten hilft es, zu spielen und einen Freund mitzubringen. Wenn du das Team unterstützen möchtest, erklärt die <a href="support.html">Support-Seite</a>, wie Spenden '
+                       'funktionieren und wohin jeder Euro geht. Eine Spende schaltet nie das Spiel oder etwas darin frei, und im Spiel wird nichts verkauft.'),
                       ('press', 'Ich möchte darüber schreiben', 'Hol dir das <a href="press.html">Pressekit</a> mit Logos, unbearbeiteten Screenshots und einem Faktenblatt.')])]},
  'ELITE_T': {'title': 'TrueCombat: Elite im Jahr 2026 · TC:E auf Windows 10 und 11 spielen',
              'desc': 'TrueCombat: Elite (TC:E) war der realistische Taktik-Shooter auf Basis von Enemy Territory. TrueCombat: Platinum bringt seine Maps, Waffen und Bewegung als kostenloses '
