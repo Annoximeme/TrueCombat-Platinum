@@ -1,6 +1,6 @@
 ---
 title: Hear them coming
-date: 2026-12-05
+date: 2026-12-06
 summary: Voice that comes from the player who's talking, a radio that behaves like a real one, footsteps through the floor above, cloth you can shoot and debris that stays. Update 0.42.0 is about a world that answers back.
 image: img/devlog/hc-teaser-clean.webp
 tag: Update
@@ -28,8 +28,6 @@ You choose how loud you speak. There are three levels, each with its own key: **
 Team radio is a separate channel from your voice, and it now behaves like the real thing. One person talks on a net at a time. If someone's already transmitting, you hear a short busy tone and wait your turn. Signal quality drops with distance and with the walls between you, so a call from deep inside a building comes through with static and the odd dropout. Radio sounds like radio: band-limited and a little crushed, while your voice out loud stays full quality.
 
 And an enemy standing close to you can hear your radio. Keep your transmissions short when you're holding an angle.
-
-[SHOT: radio transmit tag on the HUD + hand-signal wheel open, Village day]
 
 ### Hand signals
 
@@ -63,8 +61,6 @@ Grass, bushes and leaves rustle when someone moves through them, so the field yo
 
 On the Remastered maps, trees now cast their own sun shadows, and those shadows move with the leaves. Flares, muzzle flashes, weapon lights and explosions light up the trees, grass and flowers around them. In the rain, grass, leaves and bark turn dark and glossy, then dry out again afterwards, and storms push the grass flat in the gusts and swing the tree crowns harder.
 
-[SHOT: Village trees in rain, tree shadows visible]
-
 ## Uniforms that get dirty
 
 Uniforms now get wet, muddy and dusty with the weather. After a long round in the rain, you can see who's been lying in the mud.
@@ -83,15 +79,11 @@ Cloth, debris and the air itself have a lot more to do in 0.42.0.
 
 **Litter.** Litter lies around the maps. You kick it as you walk through, blasts throw it, and the wind lifts paper and leaves. Cans and bottles knock when you kick them or a blast throws them.
 
-[SHOT/CLIP: cloth in wind + a blast, Village or Delta]
-
 Every new effect in this post has its own setting. All of them are on by default, and each one can be turned off.
 
 ## Hands on the gun
 
 In third person, a soldier's support hand often hung below the rifle instead of holding it. We traced it back to one grip position that every weapon shared. In 0.42.0 each weapon has its own grip, and the left arm reaches for it in every stance and animation. A teammate holding an M4 now actually holds it.
-
-[SHOT: third-person grip before/after]
 
 ## Light and the renderer
 

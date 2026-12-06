@@ -1,6 +1,6 @@
 ---
 title: Je hoort ze komen
-date: 2026-12-05
+date: 2026-12-06
 summary: Stemmen die komen van de speler die praat, een radio die werkt als een echte, voetstappen door de vloer boven je, doeken die je kapotschiet en puin dat blijft liggen. Update 0.42.0 gaat over een wereld die terugpraat.
 image: img/devlog/hc-teaser-clean.webp
 tag: Update
@@ -28,8 +28,6 @@ Jij kiest hoe luid je praat. Er zijn drie niveaus, elk met een eigen toets: **fl
 De teamradio is een apart kanaal naast je stem, en werkt nu als het echte werk. Er praat telkens één persoon op een net. Is iemand al aan het zenden, dan hoor je een korte bezettoon en wacht je je beurt af. De signaalkwaliteit daalt met de afstand en met de muren tussen jullie, dus een oproep van diep in een gebouw komt door met ruis en af en toe een wegval. Radio klinkt als radio: smal en wat platgedrukt, terwijl je stem hardop gewoon in volle kwaliteit blijft.
 
 En een vijand die dicht bij je staat, kan je radio horen. Hou je oproepen kort als je een hoek bewaakt.
-
-[SHOT: radio-zendtag op de HUD + handsignaalwiel open, Village overdag]
 
 ### Handsignalen
 
@@ -63,8 +61,6 @@ Gras, struiken en bladeren ritselen als iemand erdoor beweegt, dus het veld dat 
 
 Op de Remastered-maps werpen bomen nu hun eigen zonschaduw, en die schaduw beweegt mee met de bladeren. Fakkels, mondingsvuur, wapenlampen en explosies verlichten de bomen, het gras en de bloemen rondom. In de regen worden gras, bladeren en schors donker en glanzend, en daarna drogen ze weer op, en stormen drukken het gras plat in de windstoten en doen de boomkruinen harder zwaaien.
 
-[SHOT: bomen op Village in de regen, boomschaduwen zichtbaar]
-
 ## Uniformen die vuil worden
 
 Uniformen worden nu nat, modderig en stoffig met het weer. Na een lange ronde in de regen zie je wie in de modder heeft gelegen.
@@ -83,15 +79,11 @@ Doeken, puin en zelfs de lucht hebben in 0.42.0 veel meer te doen.
 
 **Zwerfvuil.** Op de maps ligt zwerfvuil. Je schopt het weg als je erdoor loopt, explosies gooien het op en de wind tilt papier en bladeren op. Blikjes en flessen rinkelen als je ertegen schopt of een explosie ze wegslingert.
 
-[SHOT/CLIP: doek in de wind + een explosie, Village of Delta]
-
 Elk nieuw effect in deze post heeft een eigen instelling. Ze staan allemaal standaard aan, en je kunt ze elk apart uitzetten.
 
 ## Handen aan het wapen
 
 In derde persoon hing de steunhand van een soldaat vaak onder het geweer in plaats van het vast te houden. De oorzaak was één greeppositie die elk wapen deelde. In 0.42.0 heeft elk wapen een eigen greep, en de linkerarm reikt ernaar in elke houding en animatie. Een teamgenoot met een M4 houdt die nu echt vast.
-
-[SHOT: greep in derde persoon, voor/na]
 
 ## Licht en de renderer
 

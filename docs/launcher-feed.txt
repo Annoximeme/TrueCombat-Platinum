@@ -8,10 +8,10 @@ button=Read patch notes
 url=https://truecombat.eu/news.html
 [slide]
 eyebrow=Devlog
-title=The Platinum|Engine.
-text=A living sky, real-time sunlight, nights that are actually dark, glass that breaks where you shoot it, a rebuilt graphics menu, smarter netcode, parties and much more.
+title=Hear them|coming.
+text=Voice that comes from the player who's talking, a radio that behaves like a real one, footsteps through the floor above, cloth you can shoot and debris that stays.
 button=Read the devlog
-url=https://truecombat.eu/devlog-platinum-engine.html
+url=https://truecombat.eu/devlog-hear-them-coming.html
 [slide]
 eyebrow=Ranked
 title=Climb the|ladder.
@@ -26,9 +26,9 @@ button=Join Discord
 url=https://discord.gg/7Dg4yhhvGF
 [news]
 tag=Devlog
-title=The Platinum Engine
-text=A living sky, real-time sunlight, nights that are actually dark, glass that breaks where you shoot it, a rebuilt graphics menu, smarter netcode…
-url=https://truecombat.eu/devlog-platinum-engine.html
+title=Hear them coming
+text=Voice that comes from the player who's talking, a radio that behaves like a real one, footsteps through the floor above, cloth you can shoot and…
+url=https://truecombat.eu/devlog-hear-them-coming.html
 [news]
 tag=Community
 title=Weekend ranked ladder
