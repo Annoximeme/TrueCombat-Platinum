@@ -38,7 +38,7 @@
 <link rel="alternate" type="application/atom+xml" title="Patchnotes (RSS)" href="https://github.com/Annoximeme/TrueCombat-Platinum/releases.atom">
 <!--/alt-->
 <link rel="icon" type="image/png" href="../img/favicon.png">
-<link rel="stylesheet" href="../style.css?v=665845922b">
+<link rel="stylesheet" href="../style.css?v=4f9bc116cc">
 </head>
 <body>
 <!--nav-->
@@ -80,6 +80,7 @@
 
 <main id="top">
 <article class="post" data-post="ground-up" data-min="16">
+  <div class="read-bar" aria-hidden="true"><i></i></div>
   <header class="page-head post-head cine-post">
     <div class="head-art" style="--art: url(../img/devlog/ground-up-teaser-clean-1920.webp); --art-s: url(../img/devlog/ground-up-teaser-clean-640.webp)" aria-hidden="true"></div>
     <div class="wrap">
@@ -91,26 +92,28 @@
     </div>
   </header>
   <div class="band">
-    <div class="wrap post-body">
-      <nav class="post-toc" aria-label="In dit artikel">
-        <span class="eyebrow">In dit artikel</span>
-        <ol>
-          <li><a href="#een-interface-gemaakt-voor-dit-spel">Een interface gemaakt voor dit spel</a></li>
-          <li><a href="#een-nieuwe-generatie-licht">Een nieuwe generatie licht</a></li>
-          <li><a href="#remastered-of-classic-jij-kiest">Remastered of Classic: jij kiest</a></li>
-          <li><a href="#season-1">Season 1</a></li>
-          <li><a href="#locatiepings">Locatiepings</a></li>
-          <li><a href="#cqb-wordt-deel-van-het-spel">CQB wordt deel van het spel</a></li>
-          <li><a href="#jullie-feedback">Jullie feedback</a></li>
-          <li><a href="#een-nieuwe-map-lockgate">Een nieuwe map: Lockgate</a></li>
-          <li><a href="#geluid">Geluid</a></li>
-          <li><a href="#bots">Bots</a></li>
-          <li><a href="#nieuwe-spelers">Nieuwe spelers</a></li>
-          <li><a href="#launcher-3-2">Launcher 3.2</a></li>
-          <li><a href="#credits">Credits</a></li>
-          <li><a href="#servers-en-beveiliging">Servers en beveiliging</a></li>
-          <li><a href="#wat-volgt">Wat volgt</a></li>
-        </ol>
+    <div class="wrap post-body has-toc" data-zoom="Volledig formaat bekijken" data-close="Sluiten">
+      <nav class="post-toc" aria-label="In dit artikel" data-toc>
+        <details open>
+          <summary><span class="eyebrow">In dit artikel</span><small>15 hoofdstukken</small></summary>
+          <ol>
+            <li><a href="#een-interface-gemaakt-voor-dit-spel">Een interface gemaakt voor dit spel</a></li>
+            <li><a href="#een-nieuwe-generatie-licht">Een nieuwe generatie licht</a></li>
+            <li><a href="#remastered-of-classic-jij-kiest">Remastered of Classic: jij kiest</a></li>
+            <li><a href="#season-1">Season 1</a></li>
+            <li><a href="#locatiepings">Locatiepings</a></li>
+            <li><a href="#cqb-wordt-deel-van-het-spel">CQB wordt deel van het spel</a></li>
+            <li><a href="#jullie-feedback">Jullie feedback</a></li>
+            <li><a href="#een-nieuwe-map-lockgate">Een nieuwe map: Lockgate</a></li>
+            <li><a href="#geluid">Geluid</a></li>
+            <li><a href="#bots">Bots</a></li>
+            <li><a href="#nieuwe-spelers">Nieuwe spelers</a></li>
+            <li><a href="#launcher-3-2">Launcher 3.2</a></li>
+            <li><a href="#credits">Credits</a></li>
+            <li><a href="#servers-en-beveiliging">Servers en beveiliging</a></li>
+            <li><a href="#wat-volgt">Wat volgt</a></li>
+          </ol>
+        </details>
       </nav>
       <div class="prose">
 <figure class="wide">
@@ -284,34 +287,40 @@
         </div>
       </div>
       <section class="cmt" id="comments" data-cmt="ground-up" data-comments="on" aria-label="Reacties" hidden></section>
-      <nav class="post-pager">
-        <a class="prev" href="devlog-sound-update"><small>Vorig artikel</small>Hoor het gevecht</a>
-        <a class="next" href="devlog-platinum-engine"><small>Volgend artikel</small>De Platinum Engine</a>
+      <nav class="post-pager post-steps" aria-label="Lees verder">
+        <a class="prev" href="devlog-sound-update"><img src="../img/devlog/front-lines-blast-courtyard-640.webp" alt="" width="640" height="360" loading="lazy"><span><small>Vorig artikel</small>Hoor het gevecht</span></a>
+        <a class="next" href="devlog-platinum-engine"><img src="../img/devlog/pe-teaser-clean-640.webp" alt="" width="640" height="360" loading="lazy"><span><small>Volgend artikel</small>De Platinum Engine</span></a>
       </nav>
     </div>
   </div>
 </article>
 
-<section class="band">
+<section class="band post-more">
   <div class="wrap">
-    <div class="section-head"><span class="eyebrow">Meer uit de devlog</span></div>
-    <div class="post-list">
-      <article class="post-card" data-tag="Update">
-        <a class="post-art" href="devlog-platinum-engine" tabindex="-1" aria-hidden="true"><img src="../img/devlog/pe-teaser-clean-640.webp" alt="" width="640" height="360" loading="lazy"></a>
-        <div>
-          <p class="post-meta"><span class="tag">Update</span><span class="state shipped">Uitgebracht in v0.41.0</span><time datetime="2026-12-04">4 dec 2026</time><span>24 min lezen</span><span class="post-stat" data-post-stat="platinum-engine" hidden></span><span class="post-cmts" data-post-cmts="platinum-engine" hidden></span></p>
-          <h2><a href="devlog-platinum-engine">De Platinum Engine</a></h2>
+    <div class="section-head"><h2 class="eyebrow">Meer uit de devlog</h2></div>
+    <div class="arc-grid">
+      <article class="arc-card" data-tag="Update" data-q="de platinum engine een levende lucht, zonlicht in realtime, nachten die echt donker zijn, glas dat breekt waar je schiet, een vernieuwd grafisch menu, slimmere netcode, party&#x27;s en nog veel meer. update 0.41.0 bundelt alles wat we voor 0.40.1, 0.41 en 0.42 gepland hadden in één release. update update 0.41.0">
+        <a class="arc-art" href="devlog-platinum-engine" tabindex="-1" aria-hidden="true"><img src="../img/devlog/pe-teaser-clean-640.webp" alt="" width="640" height="360" loading="lazy"><span class="arc-ver shipped">Uitgebracht in v0.41.0</span></a>
+        <div class="arc-body">
+          <p class="arc-meta"><span class="arc-tag">Update</span><time datetime="2026-12-04">4 dec 2026</time><span>24 min lezen</span><span class="post-stat" data-post-stat="platinum-engine" hidden></span><span class="post-cmts" data-post-cmts="platinum-engine" hidden></span></p>
+          <h3><a href="devlog-platinum-engine">De Platinum Engine</a></h3>
           <p>Een levende lucht, zonlicht in realtime, nachten die echt donker zijn, glas dat breekt waar je schiet, een vernieuwd grafisch menu, slimmere netcode, party&#x27;s en nog veel meer. Update 0.41.0 bundelt alles wat we voor 0.40.1, 0.41 en 0.42 gepland hadden in één release.</p>
-          <a class="more" href="devlog-platinum-engine">Lees het artikel</a>
         </div>
       </article>
-      <article class="post-card" data-tag="Update">
-        <a class="post-art" href="devlog-sound-update" tabindex="-1" aria-hidden="true"><img src="../img/devlog/front-lines-blast-courtyard-640.webp" alt="" width="640" height="360" loading="lazy"></a>
-        <div>
-          <p class="post-meta"><span class="tag">Update</span><span class="state shipped">Uitgebracht in v0.39.3</span><time datetime="2026-11-19">19 nov 2026</time><span>8 min lezen</span><span class="post-stat" data-post-stat="sound-update" hidden></span><span class="post-cmts" data-post-cmts="sound-update" hidden></span></p>
-          <h2><a href="devlog-sound-update">Hoor het gevecht</a></h2>
+      <article class="arc-card" data-tag="Update" data-q="hoor het gevecht elk wapen krijgt een eigen stem, inslagen krijgen twaalf variaties per oppervlak en de geluidsengine leert over kamers, deuropeningen en afstand. plus free aim en ak&#x27;s weer met twee handen. het volledige verhaal van update 0.39.3. update update 0.39.3">
+        <a class="arc-art" href="devlog-sound-update" tabindex="-1" aria-hidden="true"><img src="../img/devlog/front-lines-blast-courtyard-640.webp" alt="" width="640" height="360" loading="lazy"><span class="arc-ver shipped">Uitgebracht in v0.39.3</span></a>
+        <div class="arc-body">
+          <p class="arc-meta"><span class="arc-tag">Update</span><time datetime="2026-11-19">19 nov 2026</time><span>8 min lezen</span><span class="post-stat" data-post-stat="sound-update" hidden></span><span class="post-cmts" data-post-cmts="sound-update" hidden></span></p>
+          <h3><a href="devlog-sound-update">Hoor het gevecht</a></h3>
           <p>Elk wapen krijgt een eigen stem, inslagen krijgen twaalf variaties per oppervlak en de geluidsengine leert over kamers, deuropeningen en afstand. Plus free aim en AK&#x27;s weer met twee handen. Het volledige verhaal van update 0.39.3.</p>
-          <a class="more" href="devlog-sound-update">Lees het artikel</a>
+        </div>
+      </article>
+      <article class="arc-card" data-tag="Update" data-q="aan het front bots die luisteren, plannen en samen terugnemen, vier klassieke community-maps, een volledig vernieuwde launcher met vrienden, en een nieuwe laag licht, weer, geluid en lichaamstaal op elke map. het volledige verhaal van update 0.39.0. update update 0.39.0">
+        <a class="arc-art" href="devlog-front-lines" tabindex="-1" aria-hidden="true"><img src="../img/devlog/front-lines-teaser-clean-640.webp" alt="" width="640" height="360" loading="lazy"><span class="arc-ver shipped">Uitgebracht in v0.39.0</span></a>
+        <div class="arc-body">
+          <p class="arc-meta"><span class="arc-tag">Update</span><time datetime="2026-11-18">18 nov 2026</time><span>19 min lezen</span><span class="post-stat" data-post-stat="front-lines" hidden></span><span class="post-cmts" data-post-cmts="front-lines" hidden></span></p>
+          <h3><a href="devlog-front-lines">Aan het front</a></h3>
+          <p>Bots die luisteren, plannen en samen terugnemen, vier klassieke community-maps, een volledig vernieuwde launcher met vrienden, en een nieuwe laag licht, weer, geluid en lichaamstaal op elke map. Het volledige verhaal van update 0.39.0.</p>
         </div>
       </article>
     </div>
@@ -350,6 +359,6 @@
 </footer>
 <!--/footer-->
 
-<script src="../js/site.js?v=6a2a8fc89e"></script>
+<script src="../js/site.js?v=ed1128bdc5"></script>
 </body>
 </html>

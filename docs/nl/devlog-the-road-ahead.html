@@ -38,7 +38,7 @@
 <link rel="alternate" type="application/atom+xml" title="Patchnotes (RSS)" href="https://github.com/Annoximeme/TrueCombat-Platinum/releases.atom">
 <!--/alt-->
 <link rel="icon" type="image/png" href="../img/favicon.png">
-<link rel="stylesheet" href="../style.css?v=665845922b">
+<link rel="stylesheet" href="../style.css?v=4f9bc116cc">
 </head>
 <body>
 <!--nav-->
@@ -80,6 +80,7 @@
 
 <main id="top">
 <article class="post" data-post="the-road-ahead" data-min="17">
+  <div class="read-bar" aria-hidden="true"><i></i></div>
   <header class="page-head post-head">
     <div class="head-art" style="--art: url(../img/map-delta.webp); --art-s: url(../img/map-delta-640.webp)" aria-hidden="true"></div>
     <div class="wrap">
@@ -90,22 +91,24 @@
     </div>
   </header>
   <div class="band">
-    <div class="wrap post-body">
-      <nav class="post-toc" aria-label="In dit artikel">
-        <span class="eyebrow">In dit artikel</span>
-        <ol>
-          <li><a href="#hoe-het-werk-is-ingedeeld">Hoe het werk is ingedeeld</a></li>
-          <li><a href="#update-0-35-wat-het-onderzoek-opleverde">Update 0.35: wat het onderzoek opleverde</a></li>
-          <li><a href="#het-matchverslag">Het matchverslag</a></li>
-          <li><a href="#ook-nieuw-in-0-35">Ook nieuw in 0.35</a></li>
-          <li><a href="#bots-herbouwd-vanaf-de-zintuigen">Bots, herbouwd vanaf de zintuigen</a></li>
-          <li><a href="#online-spelen-en-launcher-1-5-0">Online spelen en launcher 1.5.0</a></li>
-          <li><a href="#discord-pick-ups-en-meldingen">Discord: pick-ups en meldingen</a></li>
-          <li><a href="#easy-anti-cheat">Easy Anti-Cheat</a></li>
-          <li><a href="#dlss-5">DLSS 5</a></li>
-          <li><a href="#daarna">Daarna</a></li>
-          <li><a href="#wat-jij-kunt-doen">Wat jij kunt doen</a></li>
-        </ol>
+    <div class="wrap post-body has-toc" data-zoom="Volledig formaat bekijken" data-close="Sluiten">
+      <nav class="post-toc" aria-label="In dit artikel" data-toc>
+        <details open>
+          <summary><span class="eyebrow">In dit artikel</span><small>11 hoofdstukken</small></summary>
+          <ol>
+            <li><a href="#hoe-het-werk-is-ingedeeld">Hoe het werk is ingedeeld</a></li>
+            <li><a href="#update-0-35-wat-het-onderzoek-opleverde">Update 0.35: wat het onderzoek opleverde</a></li>
+            <li><a href="#het-matchverslag">Het matchverslag</a></li>
+            <li><a href="#ook-nieuw-in-0-35">Ook nieuw in 0.35</a></li>
+            <li><a href="#bots-herbouwd-vanaf-de-zintuigen">Bots, herbouwd vanaf de zintuigen</a></li>
+            <li><a href="#online-spelen-en-launcher-1-5-0">Online spelen en launcher 1.5.0</a></li>
+            <li><a href="#discord-pick-ups-en-meldingen">Discord: pick-ups en meldingen</a></li>
+            <li><a href="#easy-anti-cheat">Easy Anti-Cheat</a></li>
+            <li><a href="#dlss-5">DLSS 5</a></li>
+            <li><a href="#daarna">Daarna</a></li>
+            <li><a href="#wat-jij-kunt-doen">Wat jij kunt doen</a></li>
+          </ol>
+        </details>
       </nav>
       <div class="prose">
 <p>Twee dagen geleden publiceerden we <a href="devlog-whats-next">Waar we hierna aan werken</a> en <a href="devlog-playtest-fixes">Wat de playtests ons leerden</a>. Sindsdien is het plan van een lijst een werkvolgorde geworden: we weten wat in de volgende update zit, wat in die daarna, en hoe de grotere projecten erachter eruitzien.</p>
@@ -276,34 +279,40 @@
         </div>
       </div>
       <section class="cmt" id="comments" data-cmt="the-road-ahead" data-comments="on" aria-label="Reacties" hidden></section>
-      <nav class="post-pager">
-        <a class="prev" href="devlog-reads-and-ratings"><small>Vorig artikel</small>Lezers tellen zonder iemand te volgen</a>
-        <a class="next" href="devlog-every-fight-counts"><small>Volgend artikel</small>Elk gevecht in de boeken</a>
+      <nav class="post-pager post-steps" aria-label="Lees verder">
+        <a class="prev" href="devlog-reads-and-ratings"><img src="../img/map-northport-640.webp" alt="" width="640" height="360" loading="lazy"><span><small>Vorig artikel</small>Lezers tellen zonder iemand te volgen</span></a>
+        <a class="next" href="devlog-every-fight-counts"><img src="../img/map-stadtrand-640.webp" alt="" width="640" height="360" loading="lazy"><span><small>Volgend artikel</small>Elk gevecht in de boeken</span></a>
       </nav>
     </div>
   </div>
 </article>
 
-<section class="band">
+<section class="band post-more">
   <div class="wrap">
-    <div class="section-head"><span class="eyebrow">Meer uit de devlog</span></div>
-    <div class="post-list">
-      <article class="post-card" data-tag="Roadmap">
-        <a class="post-art" href="devlog-whats-next" tabindex="-1" aria-hidden="true"><img src="../img/hero-village-rooftop-640.webp" alt="" width="640" height="360" loading="lazy"></a>
-        <div>
-          <p class="post-meta"><span class="tag">Roadmap</span><time datetime="2026-11-09">9 nov 2026</time><span>4 min lezen</span><span class="post-stat" data-post-stat="whats-next" hidden></span><span class="post-cmts" data-post-cmts="whats-next" hidden></span></p>
-          <h2><a href="devlog-whats-next">Waar we hierna aan werken</a></h2>
+    <div class="section-head"><h2 class="eyebrow">Meer uit de devlog</h2></div>
+    <div class="arc-grid">
+      <article class="arc-card" data-tag="Roadmap" data-q="waar we hierna aan werken nu 0.34.0 uit is, een open blik op het werk dat erachter klaarstaat: beter online spelen, pick-ups via discord, met één klik meedoen en een reeks nieuwe functies op basis van een gedeeld matchverslag. plannen, geen beloftes. roadmap ">
+        <a class="arc-art" href="devlog-whats-next" tabindex="-1" aria-hidden="true"><img src="../img/hero-village-rooftop-640.webp" alt="" width="640" height="360" loading="lazy"></a>
+        <div class="arc-body">
+          <p class="arc-meta"><span class="arc-tag">Roadmap</span><time datetime="2026-11-09">9 nov 2026</time><span>4 min lezen</span><span class="post-stat" data-post-stat="whats-next" hidden></span><span class="post-cmts" data-post-cmts="whats-next" hidden></span></p>
+          <h3><a href="devlog-whats-next">Waar we hierna aan werken</a></h3>
           <p>Nu 0.34.0 uit is, een open blik op het werk dat erachter klaarstaat: beter online spelen, pick-ups via Discord, met één klik meedoen en een reeks nieuwe functies op basis van een gedeeld matchverslag. Plannen, geen beloftes.</p>
-          <a class="more" href="devlog-whats-next">Lees het artikel</a>
         </div>
       </article>
-      <article class="post-card" data-tag="Roadmap">
-        <a class="post-art" href="devlog-playtest-fixes" tabindex="-1" aria-hidden="true"><img src="../img/hero-railhouse-south-640.webp" alt="" width="640" height="360" loading="lazy"></a>
-        <div>
-          <p class="post-meta"><span class="tag">Roadmap</span><time datetime="2026-11-09">9 nov 2026</time><span>7 min lezen</span><span class="post-stat" data-post-stat="playtest-fixes" hidden></span><span class="post-cmts" data-post-cmts="playtest-fixes" hidden></span></p>
-          <h2><a href="devlog-playtest-fixes">Wat de playtests ons leerden</a></h2>
+      <article class="arc-card" data-tag="Roadmap" data-q="wat de playtests ons leerden onze laatste communityplaytests leverden een duidelijke lijst problemen op, met de gunplay voorop. een grote reeks fixes staat klaar voor de volgende patch. hier staat alles wat we vonden, in welke volgorde we het oplossen en hoe het past bij de rest van het werk dat eraan komt. roadmap ">
+        <a class="arc-art" href="devlog-playtest-fixes" tabindex="-1" aria-hidden="true"><img src="../img/hero-railhouse-south-640.webp" alt="" width="640" height="360" loading="lazy"></a>
+        <div class="arc-body">
+          <p class="arc-meta"><span class="arc-tag">Roadmap</span><time datetime="2026-11-09">9 nov 2026</time><span>7 min lezen</span><span class="post-stat" data-post-stat="playtest-fixes" hidden></span><span class="post-cmts" data-post-cmts="playtest-fixes" hidden></span></p>
+          <h3><a href="devlog-playtest-fixes">Wat de playtests ons leerden</a></h3>
           <p>Onze laatste communityplaytests leverden een duidelijke lijst problemen op, met de gunplay voorop. Een grote reeks fixes staat klaar voor de volgende patch. Hier staat alles wat we vonden, in welke volgorde we het oplossen en hoe het past bij de rest van het werk dat eraan komt.</p>
-          <a class="more" href="devlog-playtest-fixes">Lees het artikel</a>
+        </div>
+      </article>
+      <article class="arc-card" data-tag="Update" data-q="de platinum engine een levende lucht, zonlicht in realtime, nachten die echt donker zijn, glas dat breekt waar je schiet, een vernieuwd grafisch menu, slimmere netcode, party&#x27;s en nog veel meer. update 0.41.0 bundelt alles wat we voor 0.40.1, 0.41 en 0.42 gepland hadden in één release. update update 0.41.0">
+        <a class="arc-art" href="devlog-platinum-engine" tabindex="-1" aria-hidden="true"><img src="../img/devlog/pe-teaser-clean-640.webp" alt="" width="640" height="360" loading="lazy"><span class="arc-ver shipped">Uitgebracht in v0.41.0</span></a>
+        <div class="arc-body">
+          <p class="arc-meta"><span class="arc-tag">Update</span><time datetime="2026-12-04">4 dec 2026</time><span>24 min lezen</span><span class="post-stat" data-post-stat="platinum-engine" hidden></span><span class="post-cmts" data-post-cmts="platinum-engine" hidden></span></p>
+          <h3><a href="devlog-platinum-engine">De Platinum Engine</a></h3>
+          <p>Een levende lucht, zonlicht in realtime, nachten die echt donker zijn, glas dat breekt waar je schiet, een vernieuwd grafisch menu, slimmere netcode, party&#x27;s en nog veel meer. Update 0.41.0 bundelt alles wat we voor 0.40.1, 0.41 en 0.42 gepland hadden in één release.</p>
         </div>
       </article>
     </div>
@@ -342,6 +351,6 @@
 </footer>
 <!--/footer-->
 
-<script src="../js/site.js?v=6a2a8fc89e"></script>
+<script src="../js/site.js?v=ed1128bdc5"></script>
 </body>
 </html>

@@ -38,7 +38,7 @@
 <link rel="alternate" type="application/atom+xml" title="Patch notes (RSS)" href="https://github.com/Annoximeme/TrueCombat-Platinum/releases.atom">
 <!--/alt-->
 <link rel="icon" type="image/png" href="img/favicon.png">
-<link rel="stylesheet" href="style.css?v=665845922b">
+<link rel="stylesheet" href="style.css?v=4f9bc116cc">
 </head>
 <body>
 <!--nav-->
@@ -80,6 +80,7 @@
 
 <main id="top">
 <article class="post" data-post="every-shot" data-min="2">
+  <div class="read-bar" aria-hidden="true"><i></i></div>
   <header class="page-head post-head">
     <div class="head-art" style="--art: url(img/devlog/impacts-warehouse.webp); --art-s: url(img/devlog/impacts-warehouse-640.webp)" aria-hidden="true"></div>
     <div class="wrap">
@@ -90,16 +91,18 @@
     </div>
   </header>
   <div class="band">
-    <div class="wrap post-body">
-      <nav class="post-toc" aria-label="In this post">
-        <span class="eyebrow">In this post</span>
-        <ol>
-          <li><a href="#gunfire-that-stays-in-the-world">Gunfire that stays in the world</a></li>
-          <li><a href="#the-view-model-rebuilt">The view model, rebuilt</a></li>
-          <li><a href="#ledges-not-just-ladders">Ledges, not just ladders</a></li>
-          <li><a href="#how-we-tested-it">How we tested it</a></li>
-          <li><a href="#still-to-come">Still to come</a></li>
-        </ol>
+    <div class="wrap post-body has-toc" data-zoom="View full size" data-close="Close">
+      <nav class="post-toc" aria-label="In this post" data-toc>
+        <details open>
+          <summary><span class="eyebrow">In this post</span><small>5 sections</small></summary>
+          <ol>
+            <li><a href="#gunfire-that-stays-in-the-world">Gunfire that stays in the world</a></li>
+            <li><a href="#the-view-model-rebuilt">The view model, rebuilt</a></li>
+            <li><a href="#ledges-not-just-ladders">Ledges, not just ladders</a></li>
+            <li><a href="#how-we-tested-it">How we tested it</a></li>
+            <li><a href="#still-to-come">Still to come</a></li>
+          </ol>
+        </details>
       </nav>
       <div class="prose">
 <p>Ask a TC:E veteran what a firefight felt like and you rarely hear about damage numbers. You hear about plaster bursting off a wall next to your head, the snap of a round that just missed, and the slide locking back on an empty pistol at the worst possible moment. Platinum already had the numbers right. The next update is about everything around them.</p>
@@ -156,34 +159,40 @@
         </div>
       </div>
       <section class="cmt" id="comments" data-cmt="every-shot" data-comments="on" aria-label="Comments" hidden></section>
-      <nav class="post-pager">
-        <a class="prev" href="devlog-match-mode"><small>Older post</small>Match mode, built for clan nights</a>
-        <a class="next" href="devlog-installer"><small>Newer post</small>One small installer, every version</a>
+      <nav class="post-pager post-steps" aria-label="Read next">
+        <a class="prev" href="devlog-match-mode"><img src="img/hero-stadtrand-canal-640.webp" alt="" width="640" height="360" loading="lazy"><span><small>Older post</small>Match mode, built for clan nights</span></a>
+        <a class="next" href="devlog-installer"><img src="img/launcher-640.webp" alt="" width="640" height="360" loading="lazy"><span><small>Newer post</small>One small installer, every version</span></a>
       </nav>
     </div>
   </div>
 </article>
 
-<section class="band">
+<section class="band post-more">
   <div class="wrap">
-    <div class="section-head"><span class="eyebrow">More from the devlog</span></div>
-    <div class="post-list">
-      <article class="post-card" data-tag="Gameplay">
-        <a class="post-art" href="devlog-close-quarters" tabindex="-1" aria-hidden="true"><img src="img/devlog/cqb-teaser-clean-640.webp" alt="" width="640" height="360" loading="lazy"></a>
-        <div>
-          <p class="post-meta"><span class="tag">Gameplay</span><span class="state shipped">Shipped in v0.38.0</span><time datetime="2026-11-17">17 Nov 2026</time><span>9 min read</span><span class="post-stat" data-post-stat="close-quarters" hidden></span><span class="post-cmts" data-post-cmts="close-quarters" hidden></span></p>
-          <h2><a href="devlog-close-quarters">Close quarters, together</a></h2>
+    <div class="section-head"><h2 class="eyebrow">More from the devlog</h2></div>
+    <div class="arc-grid">
+      <article class="arc-card" data-tag="Gameplay" data-q="close quarters, together cqb took tc:e into close quarters with new weapons, detailed models and fresh ideas. we are bringing all of it into platinum, starting as an experimental playlist you can try long before anything touches ranked. gameplay update 0.38.0">
+        <a class="arc-art" href="devlog-close-quarters" tabindex="-1" aria-hidden="true"><img src="img/devlog/cqb-teaser-clean-640.webp" alt="" width="640" height="360" loading="lazy"><span class="arc-ver shipped">Shipped in v0.38.0</span></a>
+        <div class="arc-body">
+          <p class="arc-meta"><span class="arc-tag">Gameplay</span><time datetime="2026-11-17">17 Nov 2026</time><span>9 min read</span><span class="post-stat" data-post-stat="close-quarters" hidden></span><span class="post-cmts" data-post-cmts="close-quarters" hidden></span></p>
+          <h3><a href="devlog-close-quarters">Close quarters, together</a></h3>
           <p>CQB took TC:E into close quarters with new weapons, detailed models and fresh ideas. We are bringing all of it into Platinum, starting as an experimental playlist you can try long before anything touches Ranked.</p>
-          <a class="more" href="devlog-close-quarters">Read the post</a>
         </div>
       </article>
-      <article class="post-card" data-tag="Gameplay">
-        <a class="post-art" href="devlog-full-speed" tabindex="-1" aria-hidden="true"><img src="img/map-railhouse-640.webp" alt="" width="640" height="360" loading="lazy"></a>
-        <div>
-          <p class="post-meta"><span class="tag">Gameplay</span><span class="state shipped">Shipped in v0.32.0</span><time datetime="2026-11-07">7 Nov 2026</time><span>2 min read</span><span class="post-stat" data-post-stat="full-speed" hidden></span><span class="post-cmts" data-post-cmts="full-speed" hidden></span></p>
-          <h2><a href="devlog-full-speed">Back to full speed</a></h2>
+      <article class="arc-card" data-tag="Gameplay" data-q="back to full speed for months platinum felt a step slower than the game we remember. the cause turned out to be a single scaling factor, applied in the wrong place. gameplay ">
+        <a class="arc-art" href="devlog-full-speed" tabindex="-1" aria-hidden="true"><img src="img/map-railhouse-640.webp" alt="" width="640" height="360" loading="lazy"><span class="arc-ver shipped">Shipped in v0.32.0</span></a>
+        <div class="arc-body">
+          <p class="arc-meta"><span class="arc-tag">Gameplay</span><time datetime="2026-11-07">7 Nov 2026</time><span>2 min read</span><span class="post-stat" data-post-stat="full-speed" hidden></span><span class="post-cmts" data-post-cmts="full-speed" hidden></span></p>
+          <h3><a href="devlog-full-speed">Back to full speed</a></h3>
           <p>For months Platinum felt a step slower than the game we remember. The cause turned out to be a single scaling factor, applied in the wrong place.</p>
-          <a class="more" href="devlog-full-speed">Read the post</a>
+        </div>
+      </article>
+      <article class="arc-card" data-tag="Update" data-q="the platinum engine a living sky, real-time sunlight, nights that are actually dark, glass that breaks where you shoot it, a rebuilt graphics menu, smarter netcode, parties and much more. update 0.41.0 brings everything we planned for 0.40.1, 0.41 and 0.42 in one release. update update 0.41.0">
+        <a class="arc-art" href="devlog-platinum-engine" tabindex="-1" aria-hidden="true"><img src="img/devlog/pe-teaser-clean-640.webp" alt="" width="640" height="360" loading="lazy"><span class="arc-ver shipped">Shipped in v0.41.0</span></a>
+        <div class="arc-body">
+          <p class="arc-meta"><span class="arc-tag">Update</span><time datetime="2026-12-04">4 Dec 2026</time><span>25 min read</span><span class="post-stat" data-post-stat="platinum-engine" hidden></span><span class="post-cmts" data-post-cmts="platinum-engine" hidden></span></p>
+          <h3><a href="devlog-platinum-engine">The Platinum Engine</a></h3>
+          <p>A living sky, real-time sunlight, nights that are actually dark, glass that breaks where you shoot it, a rebuilt graphics menu, smarter netcode, parties and much more. Update 0.41.0 brings everything we planned for 0.40.1, 0.41 and 0.42 in one release.</p>
         </div>
       </article>
     </div>
@@ -222,6 +231,6 @@
 </footer>
 <!--/footer-->
 
-<script src="js/site.js?v=6a2a8fc89e"></script>
+<script src="js/site.js?v=ed1128bdc5"></script>
 </body>
 </html>

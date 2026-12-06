@@ -38,7 +38,7 @@
 <link rel="alternate" type="application/atom+xml" title="Patch notes (RSS)" href="https://github.com/Annoximeme/TrueCombat-Platinum/releases.atom">
 <!--/alt-->
 <link rel="icon" type="image/png" href="img/favicon.png">
-<link rel="stylesheet" href="style.css?v=665845922b">
+<link rel="stylesheet" href="style.css?v=4f9bc116cc">
 </head>
 <body>
 <!--nav-->
@@ -80,6 +80,7 @@
 
 <main id="top">
 <article class="post" data-post="playtest-fixes" data-min="7">
+  <div class="read-bar" aria-hidden="true"><i></i></div>
   <header class="page-head post-head">
     <div class="head-art" style="--art: url(img/hero-railhouse-south.webp); --art-s: url(img/hero-railhouse-south-640.webp)" aria-hidden="true"></div>
     <div class="wrap">
@@ -90,19 +91,21 @@
     </div>
   </header>
   <div class="band">
-    <div class="wrap post-body">
-      <nav class="post-toc" aria-label="In this post">
-        <span class="eyebrow">In this post</span>
-        <ol>
-          <li><a href="#gunplay">Gunplay</a></li>
-          <li><a href="#maps">Maps</a></li>
-          <li><a href="#movement-and-sound">Movement and sound</a></li>
-          <li><a href="#menus-and-match-flow">Menus and match flow</a></li>
-          <li><a href="#bots">Bots</a></li>
-          <li><a href="#smaller-items">Smaller items</a></li>
-          <li><a href="#alongside-this">Alongside this</a></li>
-          <li><a href="#thank-you">Thank you</a></li>
-        </ol>
+    <div class="wrap post-body has-toc" data-zoom="View full size" data-close="Close">
+      <nav class="post-toc" aria-label="In this post" data-toc>
+        <details open>
+          <summary><span class="eyebrow">In this post</span><small>8 sections</small></summary>
+          <ol>
+            <li><a href="#gunplay">Gunplay</a></li>
+            <li><a href="#maps">Maps</a></li>
+            <li><a href="#movement-and-sound">Movement and sound</a></li>
+            <li><a href="#menus-and-match-flow">Menus and match flow</a></li>
+            <li><a href="#bots">Bots</a></li>
+            <li><a href="#smaller-items">Smaller items</a></li>
+            <li><a href="#alongside-this">Alongside this</a></li>
+            <li><a href="#thank-you">Thank you</a></li>
+          </ol>
+        </details>
       </nav>
       <div class="prose">
 <p>The best test of a shooter is a full server of people who know how it is supposed to feel. Our most recent community playtests gave us exactly that, and the verdict was honest: the foundations are there, but too many small things still feel wrong next to the original. This post lists every issue that came out of those sessions, the order we will tackle them in, and where they sit next to the work we described in <a href="devlog-whats-next">What we are working on next</a>.</p>
@@ -179,34 +182,40 @@
         </div>
       </div>
       <section class="cmt" id="comments" data-cmt="playtest-fixes" data-comments="on" aria-label="Comments" hidden></section>
-      <nav class="post-pager">
-        <a class="prev" href="devlog-linux-servers"><small>Older post</small>The official servers now run on Linux</a>
-        <a class="next" href="devlog-support"><small>Newer post</small>Free means free: how support works</a>
+      <nav class="post-pager post-steps" aria-label="Read next">
+        <a class="prev" href="devlog-linux-servers"><img src="img/hero-northport-gashouse-640.webp" alt="" width="640" height="360" loading="lazy"><span><small>Older post</small>The official servers now run on Linux</span></a>
+        <a class="next" href="devlog-support"><img src="img/map-snow-640.webp" alt="" width="640" height="360" loading="lazy"><span><small>Newer post</small>Free means free: how support works</span></a>
       </nav>
     </div>
   </div>
 </article>
 
-<section class="band">
+<section class="band post-more">
   <div class="wrap">
-    <div class="section-head"><span class="eyebrow">More from the devlog</span></div>
-    <div class="post-list">
-      <article class="post-card" data-tag="Roadmap">
-        <a class="post-art" href="devlog-the-road-ahead" tabindex="-1" aria-hidden="true"><img src="img/map-delta-640.webp" alt="" width="640" height="360" loading="lazy"></a>
-        <div>
-          <p class="post-meta"><span class="tag">Roadmap</span><time datetime="2026-11-11">11 Nov 2026</time><span>17 min read</span><span class="post-stat" data-post-stat="the-road-ahead" hidden></span><span class="post-cmts" data-post-cmts="the-road-ahead" hidden></span></p>
-          <h2><a href="devlog-the-road-ahead">The road ahead, in full</a></h2>
+    <div class="section-head"><h2 class="eyebrow">More from the devlog</h2></div>
+    <div class="arc-grid">
+      <article class="arc-card" data-tag="Roadmap" data-q="the road ahead, in full the next two updates are planned, and so is the work behind them. a rebuilt movement core, a match record that powers replays and coaching, bots that have to look and listen like you do, pickup games on discord and more. here&#x27;s how each piece works and why we are building it this way. roadmap ">
+        <a class="arc-art" href="devlog-the-road-ahead" tabindex="-1" aria-hidden="true"><img src="img/map-delta-640.webp" alt="" width="640" height="360" loading="lazy"></a>
+        <div class="arc-body">
+          <p class="arc-meta"><span class="arc-tag">Roadmap</span><time datetime="2026-11-11">11 Nov 2026</time><span>17 min read</span><span class="post-stat" data-post-stat="the-road-ahead" hidden></span><span class="post-cmts" data-post-cmts="the-road-ahead" hidden></span></p>
+          <h3><a href="devlog-the-road-ahead">The road ahead, in full</a></h3>
           <p>The next two updates are planned, and so is the work behind them. A rebuilt movement core, a match record that powers replays and coaching, bots that have to look and listen like you do, pickup games on Discord and more. Here&#x27;s how each piece works and why we are building it this way.</p>
-          <a class="more" href="devlog-the-road-ahead">Read the post</a>
         </div>
       </article>
-      <article class="post-card" data-tag="Roadmap">
-        <a class="post-art" href="devlog-whats-next" tabindex="-1" aria-hidden="true"><img src="img/hero-village-rooftop-640.webp" alt="" width="640" height="360" loading="lazy"></a>
-        <div>
-          <p class="post-meta"><span class="tag">Roadmap</span><time datetime="2026-11-09">9 Nov 2026</time><span>4 min read</span><span class="post-stat" data-post-stat="whats-next" hidden></span><span class="post-cmts" data-post-cmts="whats-next" hidden></span></p>
-          <h2><a href="devlog-whats-next">What we are working on next</a></h2>
+      <article class="arc-card" data-tag="Roadmap" data-q="what we are working on next with 0.34.0 out, here is an open look at the work lined up behind it: better online play, discord pickups, one-click joining, and a set of new features built on a shared match record. plans, not promises. roadmap ">
+        <a class="arc-art" href="devlog-whats-next" tabindex="-1" aria-hidden="true"><img src="img/hero-village-rooftop-640.webp" alt="" width="640" height="360" loading="lazy"></a>
+        <div class="arc-body">
+          <p class="arc-meta"><span class="arc-tag">Roadmap</span><time datetime="2026-11-09">9 Nov 2026</time><span>4 min read</span><span class="post-stat" data-post-stat="whats-next" hidden></span><span class="post-cmts" data-post-cmts="whats-next" hidden></span></p>
+          <h3><a href="devlog-whats-next">What we are working on next</a></h3>
           <p>With 0.34.0 out, here is an open look at the work lined up behind it: better online play, Discord pickups, one-click joining, and a set of new features built on a shared match record. Plans, not promises.</p>
-          <a class="more" href="devlog-whats-next">Read the post</a>
+        </div>
+      </article>
+      <article class="arc-card" data-tag="Update" data-q="the platinum engine a living sky, real-time sunlight, nights that are actually dark, glass that breaks where you shoot it, a rebuilt graphics menu, smarter netcode, parties and much more. update 0.41.0 brings everything we planned for 0.40.1, 0.41 and 0.42 in one release. update update 0.41.0">
+        <a class="arc-art" href="devlog-platinum-engine" tabindex="-1" aria-hidden="true"><img src="img/devlog/pe-teaser-clean-640.webp" alt="" width="640" height="360" loading="lazy"><span class="arc-ver shipped">Shipped in v0.41.0</span></a>
+        <div class="arc-body">
+          <p class="arc-meta"><span class="arc-tag">Update</span><time datetime="2026-12-04">4 Dec 2026</time><span>25 min read</span><span class="post-stat" data-post-stat="platinum-engine" hidden></span><span class="post-cmts" data-post-cmts="platinum-engine" hidden></span></p>
+          <h3><a href="devlog-platinum-engine">The Platinum Engine</a></h3>
+          <p>A living sky, real-time sunlight, nights that are actually dark, glass that breaks where you shoot it, a rebuilt graphics menu, smarter netcode, parties and much more. Update 0.41.0 brings everything we planned for 0.40.1, 0.41 and 0.42 in one release.</p>
         </div>
       </article>
     </div>
@@ -245,6 +254,6 @@
 </footer>
 <!--/footer-->
 
-<script src="js/site.js?v=6a2a8fc89e"></script>
+<script src="js/site.js?v=ed1128bdc5"></script>
 </body>
 </html>

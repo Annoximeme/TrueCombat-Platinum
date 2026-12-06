@@ -38,7 +38,7 @@
 <link rel="alternate" type="application/atom+xml" title="Patchnotes (RSS)" href="https://github.com/Annoximeme/TrueCombat-Platinum/releases.atom">
 <!--/alt-->
 <link rel="icon" type="image/png" href="../img/favicon.png">
-<link rel="stylesheet" href="../style.css?v=665845922b">
+<link rel="stylesheet" href="../style.css?v=4f9bc116cc">
 </head>
 <body>
 <!--nav-->
@@ -80,6 +80,7 @@
 
 <main id="top">
 <article class="post" data-post="crash-reports" data-min="2">
+  <div class="read-bar" aria-hidden="true"><i></i></div>
   <header class="page-head post-head">
     <div class="head-art" style="--art: url(../img/devlog/launcher-2-play.webp); --art-s: url(../img/devlog/launcher-2-play-640.webp)" aria-hidden="true"></div>
     <div class="wrap">
@@ -90,15 +91,17 @@
     </div>
   </header>
   <div class="band">
-    <div class="wrap post-body">
-      <nav class="post-toc" aria-label="In dit artikel">
-        <span class="eyebrow">In dit artikel</span>
-        <ol>
-          <li><a href="#e-n-vraag-n-keer">Eén vraag, één keer</a></li>
-          <li><a href="#wat-een-rapport-bevat">Wat een rapport bevat</a></li>
-          <li><a href="#wat-er-nooit-in-staat">Wat er nooit in staat</a></li>
-          <li><a href="#wat-we-ermee-doen">Wat we ermee doen</a></li>
-        </ol>
+    <div class="wrap post-body has-toc" data-zoom="Volledig formaat bekijken" data-close="Sluiten">
+      <nav class="post-toc" aria-label="In dit artikel" data-toc>
+        <details open>
+          <summary><span class="eyebrow">In dit artikel</span><small>4 hoofdstukken</small></summary>
+          <ol>
+            <li><a href="#e-n-vraag-n-keer">Eén vraag, één keer</a></li>
+            <li><a href="#wat-een-rapport-bevat">Wat een rapport bevat</a></li>
+            <li><a href="#wat-er-nooit-in-staat">Wat er nooit in staat</a></li>
+            <li><a href="#wat-we-ermee-doen">Wat we ermee doen</a></li>
+          </ol>
+        </details>
       </nav>
       <div class="prose">
 <p>Als de game op jouw pc crasht, horen wij daar meestal niets van. De launcher bewaart al een crashrapport naast de game en biedt aan om het in een probleemrapport te stoppen, maar dat komt alleen bij ons als je het inpakt en opstuurt. De meeste mensen starten de game, heel begrijpelijk, gewoon opnieuw.</p>
@@ -144,34 +147,40 @@
         </div>
       </div>
       <section class="cmt" id="comments" data-cmt="crash-reports" data-comments="on" aria-label="Reacties" hidden></section>
-      <nav class="post-pager">
-        <a class="prev" href="devlog-inside-0372"><small>Vorig artikel</small>Inside 0.37.2, ogen open</a>
-        <a class="next" href="devlog-close-quarters"><small>Volgend artikel</small>Close quarters, samen</a>
+      <nav class="post-pager post-steps" aria-label="Lees verder">
+        <a class="prev" href="devlog-inside-0372"><img src="../img/hero-snow-warehouse-640.webp" alt="" width="640" height="360" loading="lazy"><span><small>Vorig artikel</small>Inside 0.37.2, ogen open</span></a>
+        <a class="next" href="devlog-close-quarters"><img src="../img/devlog/cqb-teaser-clean-640.webp" alt="" width="640" height="360" loading="lazy"><span><small>Volgend artikel</small>Close quarters, samen</span></a>
       </nav>
     </div>
   </div>
 </article>
 
-<section class="band">
+<section class="band post-more">
   <div class="wrap">
-    <div class="section-head"><span class="eyebrow">Meer uit de devlog</span></div>
-    <div class="post-list">
-      <article class="post-card" data-tag="Launcher">
-        <a class="post-art" href="devlog-installer" tabindex="-1" aria-hidden="true"><img src="../img/launcher-640.webp" alt="" width="640" height="360" loading="lazy"></a>
-        <div>
-          <p class="post-meta"><span class="tag">Launcher</span><span class="state shipped">Uitgebracht in v0.32.0</span><time datetime="2026-11-08">8 nov 2026</time><span>2 min lezen</span><span class="post-stat" data-post-stat="installer" hidden></span><span class="post-cmts" data-post-cmts="installer" hidden></span></p>
-          <h2><a href="devlog-installer">Eén klein installatieprogramma, elke versie</a></h2>
+    <div class="section-head"><h2 class="eyebrow">Meer uit de devlog</h2></div>
+    <div class="arc-grid">
+      <article class="arc-card" data-tag="Launcher" data-q="eén klein installatieprogramma, elke versie platinum was ooit een zip van bijna 800 mb. nu is het een installatieprogramma van 7 mb, een launcher die alleen downloadt wat veranderd is, en een knop die je terugbrengt naar elke eerdere release. launcher ">
+        <a class="arc-art" href="devlog-installer" tabindex="-1" aria-hidden="true"><img src="../img/launcher-640.webp" alt="" width="640" height="360" loading="lazy"><span class="arc-ver shipped">Uitgebracht in v0.32.0</span></a>
+        <div class="arc-body">
+          <p class="arc-meta"><span class="arc-tag">Launcher</span><time datetime="2026-11-08">8 nov 2026</time><span>2 min lezen</span><span class="post-stat" data-post-stat="installer" hidden></span><span class="post-cmts" data-post-cmts="installer" hidden></span></p>
+          <h3><a href="devlog-installer">Eén klein installatieprogramma, elke versie</a></h3>
           <p>Platinum was ooit een zip van bijna 800 MB. Nu is het een installatieprogramma van 7 MB, een launcher die alleen downloadt wat veranderd is, en een knop die je terugbrengt naar elke eerdere release.</p>
-          <a class="more" href="devlog-installer">Lees het artikel</a>
         </div>
       </article>
-      <article class="post-card" data-tag="Update">
-        <a class="post-art" href="devlog-platinum-engine" tabindex="-1" aria-hidden="true"><img src="../img/devlog/pe-teaser-clean-640.webp" alt="" width="640" height="360" loading="lazy"></a>
-        <div>
-          <p class="post-meta"><span class="tag">Update</span><span class="state shipped">Uitgebracht in v0.41.0</span><time datetime="2026-12-04">4 dec 2026</time><span>24 min lezen</span><span class="post-stat" data-post-stat="platinum-engine" hidden></span><span class="post-cmts" data-post-cmts="platinum-engine" hidden></span></p>
-          <h2><a href="devlog-platinum-engine">De Platinum Engine</a></h2>
+      <article class="arc-card" data-tag="Update" data-q="de platinum engine een levende lucht, zonlicht in realtime, nachten die echt donker zijn, glas dat breekt waar je schiet, een vernieuwd grafisch menu, slimmere netcode, party&#x27;s en nog veel meer. update 0.41.0 bundelt alles wat we voor 0.40.1, 0.41 en 0.42 gepland hadden in één release. update update 0.41.0">
+        <a class="arc-art" href="devlog-platinum-engine" tabindex="-1" aria-hidden="true"><img src="../img/devlog/pe-teaser-clean-640.webp" alt="" width="640" height="360" loading="lazy"><span class="arc-ver shipped">Uitgebracht in v0.41.0</span></a>
+        <div class="arc-body">
+          <p class="arc-meta"><span class="arc-tag">Update</span><time datetime="2026-12-04">4 dec 2026</time><span>24 min lezen</span><span class="post-stat" data-post-stat="platinum-engine" hidden></span><span class="post-cmts" data-post-cmts="platinum-engine" hidden></span></p>
+          <h3><a href="devlog-platinum-engine">De Platinum Engine</a></h3>
           <p>Een levende lucht, zonlicht in realtime, nachten die echt donker zijn, glas dat breekt waar je schiet, een vernieuwd grafisch menu, slimmere netcode, party&#x27;s en nog veel meer. Update 0.41.0 bundelt alles wat we voor 0.40.1, 0.41 en 0.42 gepland hadden in één release.</p>
-          <a class="more" href="devlog-platinum-engine">Lees het artikel</a>
+        </div>
+      </article>
+      <article class="arc-card" data-tag="Update" data-q="van de grond af een volledig nieuwe interface, een nieuwe generatie licht en effecten, de keuze tussen remastered en classic, season 1, locatiepings, cqb in de kern van het spel, een gloednieuwe map genaamd lockgate en een lange lijst wijzigingen op basis van jullie feedback. het volledige verhaal van update 0.40.0, onze grootste tot nu toe. update update 0.40.0">
+        <a class="arc-art" href="devlog-ground-up" tabindex="-1" aria-hidden="true"><img src="../img/devlog/ground-up-teaser-clean-640.webp" alt="" width="640" height="360" loading="lazy"><span class="arc-ver shipped">Uitgebracht in v0.40.0</span></a>
+        <div class="arc-body">
+          <p class="arc-meta"><span class="arc-tag">Update</span><time datetime="2026-11-25">25 nov 2026</time><span>16 min lezen</span><span class="post-stat" data-post-stat="ground-up" hidden></span><span class="post-cmts" data-post-cmts="ground-up" hidden></span></p>
+          <h3><a href="devlog-ground-up">Van de grond af</a></h3>
+          <p>Een volledig nieuwe interface, een nieuwe generatie licht en effecten, de keuze tussen Remastered en Classic, Season 1, locatiepings, CQB in de kern van het spel, een gloednieuwe map genaamd Lockgate en een lange lijst wijzigingen op basis van jullie feedback. Het volledige verhaal van update 0.40.0, onze grootste tot nu toe.</p>
         </div>
       </article>
     </div>
@@ -210,6 +219,6 @@
 </footer>
 <!--/footer-->
 
-<script src="../js/site.js?v=6a2a8fc89e"></script>
+<script src="../js/site.js?v=ed1128bdc5"></script>
 </body>
 </html>

@@ -38,7 +38,7 @@
 <link rel="alternate" type="application/atom+xml" title="Patchnotes (RSS)" href="https://github.com/Annoximeme/TrueCombat-Platinum/releases.atom">
 <!--/alt-->
 <link rel="icon" type="image/png" href="../img/favicon.png">
-<link rel="stylesheet" href="../style.css?v=665845922b">
+<link rel="stylesheet" href="../style.css?v=4f9bc116cc">
 </head>
 <body>
 <!--nav-->
@@ -80,6 +80,7 @@
 
 <main id="top">
 <article class="post" data-post="remodelled" data-min="11">
+  <div class="read-bar" aria-hidden="true"><i></i></div>
   <header class="page-head post-head cine-post">
     <div class="head-art" style="--art: url(../img/devlog/models-teaser-clean-1920.webp); --art-s: url(../img/devlog/models-teaser-clean-640.webp)" aria-hidden="true"></div>
     <div class="wrap">
@@ -91,17 +92,19 @@
     </div>
   </header>
   <div class="band">
-    <div class="wrap post-body">
-      <nav class="post-toc" aria-label="In dit artikel">
-        <span class="eyebrow">In dit artikel</span>
-        <ol>
-          <li><a href="#nieuwe-modellen-vanaf-nul-gebouwd">Nieuwe modellen, vanaf nul gebouwd</a></li>
-          <li><a href="#elk-wapen-in-de-studio">Elk wapen in de studio</a></li>
-          <li><a href="#een-nieuwe-interface-command">Een nieuwe interface: Command</a></li>
-          <li><a href="#nieuw-licht">Nieuw licht</a></li>
-          <li><a href="#hoe-het-getest-wordt">Hoe het getest wordt</a></li>
-          <li><a href="#wat-je-mag-verwachten">Wat je mag verwachten</a></li>
-        </ol>
+    <div class="wrap post-body has-toc" data-zoom="Volledig formaat bekijken" data-close="Sluiten">
+      <nav class="post-toc" aria-label="In dit artikel" data-toc>
+        <details open>
+          <summary><span class="eyebrow">In dit artikel</span><small>6 hoofdstukken</small></summary>
+          <ol>
+            <li><a href="#nieuwe-modellen-vanaf-nul-gebouwd">Nieuwe modellen, vanaf nul gebouwd</a></li>
+            <li><a href="#elk-wapen-in-de-studio">Elk wapen in de studio</a></li>
+            <li><a href="#een-nieuwe-interface-command">Een nieuwe interface: Command</a></li>
+            <li><a href="#nieuw-licht">Nieuw licht</a></li>
+            <li><a href="#hoe-het-getest-wordt">Hoe het getest wordt</a></li>
+            <li><a href="#wat-je-mag-verwachten">Wat je mag verwachten</a></li>
+          </ol>
+        </details>
       </nav>
       <div class="prose">
 <figure class="wide">
@@ -441,34 +444,40 @@
         </div>
       </div>
       <section class="cmt" id="comments" data-cmt="remodelled" data-comments="on" aria-label="Reacties" hidden></section>
-      <nav class="post-pager">
-        <a class="prev" href="devlog-close-quarters"><small>Vorig artikel</small>Close quarters, samen</a>
-        <a class="next" href="devlog-front-lines"><small>Volgend artikel</small>Aan het front</a>
+      <nav class="post-pager post-steps" aria-label="Lees verder">
+        <a class="prev" href="devlog-close-quarters"><img src="../img/devlog/cqb-teaser-clean-640.webp" alt="" width="640" height="360" loading="lazy"><span><small>Vorig artikel</small>Close quarters, samen</span></a>
+        <a class="next" href="devlog-front-lines"><img src="../img/devlog/front-lines-teaser-clean-640.webp" alt="" width="640" height="360" loading="lazy"><span><small>Volgend artikel</small>Aan het front</span></a>
       </nav>
     </div>
   </div>
 </article>
 
-<section class="band">
+<section class="band post-more">
   <div class="wrap">
-    <div class="section-head"><span class="eyebrow">Meer uit de devlog</span></div>
-    <div class="post-list">
-      <article class="post-card" data-tag="Graphics">
-        <a class="post-art" href="devlog-a-new-look" tabindex="-1" aria-hidden="true"><img src="../img/devlog/a-new-look-640.webp" alt="" width="640" height="360" loading="lazy"></a>
-        <div>
-          <p class="post-meta"><span class="tag">Graphics</span><span class="state shipped">Uitgebracht in v0.37.0</span><time datetime="2026-11-13">13 nov 2026</time><span>3 min lezen</span><span class="post-stat" data-post-stat="a-new-look" hidden></span><span class="post-cmts" data-post-cmts="a-new-look" hidden></span></p>
-          <h2><a href="devlog-a-new-look">Een nieuwe look, van laadscherm tot kill feed</a></h2>
+    <div class="section-head"><h2 class="eyebrow">Meer uit de devlog</h2></div>
+    <div class="arc-grid">
+      <article class="arc-card" data-tag="Graphics" data-q="een nieuwe look, van laadscherm tot kill feed laadschermen die de map uitleggen, een tactische kaart, een podium na de match, een fotomodus, hdr-uitvoer, duidelijke foutschermen en een launcher die je met een controller bedient. dit komt eraan, en zo is het gebouwd. graphics ">
+        <a class="arc-art" href="devlog-a-new-look" tabindex="-1" aria-hidden="true"><img src="../img/devlog/a-new-look-640.webp" alt="" width="640" height="360" loading="lazy"><span class="arc-ver shipped">Uitgebracht in v0.37.0</span></a>
+        <div class="arc-body">
+          <p class="arc-meta"><span class="arc-tag">Graphics</span><time datetime="2026-11-13">13 nov 2026</time><span>3 min lezen</span><span class="post-stat" data-post-stat="a-new-look" hidden></span><span class="post-cmts" data-post-cmts="a-new-look" hidden></span></p>
+          <h3><a href="devlog-a-new-look">Een nieuwe look, van laadscherm tot kill feed</a></h3>
           <p>Laadschermen die de map uitleggen, een tactische kaart, een podium na de match, een fotomodus, HDR-uitvoer, duidelijke foutschermen en een launcher die je met een controller bedient. Dit komt eraan, en zo is het gebouwd.</p>
-          <a class="more" href="devlog-a-new-look">Lees het artikel</a>
         </div>
       </article>
-      <article class="post-card" data-tag="Graphics">
-        <a class="post-art" href="devlog-ultra-visuals" tabindex="-1" aria-hidden="true"><img src="../img/devlog/ultra-railhouse-ultra-640.webp" alt="" width="640" height="360" loading="lazy"></a>
-        <div>
-          <p class="post-meta"><span class="tag">Graphics</span><span class="state shipped">Uitgebracht in v0.33.0</span><time datetime="2026-11-08">8 nov 2026</time><span>3 min lezen</span><span class="post-stat" data-post-stat="ultra-visuals" hidden></span><span class="post-cmts" data-post-cmts="ultra-visuals" hidden></span></p>
-          <h2><a href="devlog-ultra-visuals">Nieuw licht voor oude maps</a></h2>
+      <article class="arc-card" data-tag="Graphics" data-q="nieuw licht voor oude maps de ultra-preset brengt moderne belichting, echte oppervlaktematerialen en zonneschaduwen naar elke map op directx 12. zo hebben we dat gebouwd zonder te veranderen hoe tc:e speelt. graphics ">
+        <a class="arc-art" href="devlog-ultra-visuals" tabindex="-1" aria-hidden="true"><img src="../img/devlog/ultra-railhouse-ultra-640.webp" alt="" width="640" height="360" loading="lazy"><span class="arc-ver shipped">Uitgebracht in v0.33.0</span></a>
+        <div class="arc-body">
+          <p class="arc-meta"><span class="arc-tag">Graphics</span><time datetime="2026-11-08">8 nov 2026</time><span>3 min lezen</span><span class="post-stat" data-post-stat="ultra-visuals" hidden></span><span class="post-cmts" data-post-cmts="ultra-visuals" hidden></span></p>
+          <h3><a href="devlog-ultra-visuals">Nieuw licht voor oude maps</a></h3>
           <p>De Ultra-preset brengt moderne belichting, echte oppervlaktematerialen en zonneschaduwen naar elke map op DirectX 12. Zo hebben we dat gebouwd zonder te veranderen hoe TC:E speelt.</p>
-          <a class="more" href="devlog-ultra-visuals">Lees het artikel</a>
+        </div>
+      </article>
+      <article class="arc-card" data-tag="Update" data-q="de platinum engine een levende lucht, zonlicht in realtime, nachten die echt donker zijn, glas dat breekt waar je schiet, een vernieuwd grafisch menu, slimmere netcode, party&#x27;s en nog veel meer. update 0.41.0 bundelt alles wat we voor 0.40.1, 0.41 en 0.42 gepland hadden in één release. update update 0.41.0">
+        <a class="arc-art" href="devlog-platinum-engine" tabindex="-1" aria-hidden="true"><img src="../img/devlog/pe-teaser-clean-640.webp" alt="" width="640" height="360" loading="lazy"><span class="arc-ver shipped">Uitgebracht in v0.41.0</span></a>
+        <div class="arc-body">
+          <p class="arc-meta"><span class="arc-tag">Update</span><time datetime="2026-12-04">4 dec 2026</time><span>24 min lezen</span><span class="post-stat" data-post-stat="platinum-engine" hidden></span><span class="post-cmts" data-post-cmts="platinum-engine" hidden></span></p>
+          <h3><a href="devlog-platinum-engine">De Platinum Engine</a></h3>
+          <p>Een levende lucht, zonlicht in realtime, nachten die echt donker zijn, glas dat breekt waar je schiet, een vernieuwd grafisch menu, slimmere netcode, party&#x27;s en nog veel meer. Update 0.41.0 bundelt alles wat we voor 0.40.1, 0.41 en 0.42 gepland hadden in één release.</p>
         </div>
       </article>
     </div>
@@ -507,6 +516,6 @@
 </footer>
 <!--/footer-->
 
-<script src="../js/site.js?v=6a2a8fc89e"></script>
+<script src="../js/site.js?v=ed1128bdc5"></script>
 </body>
 </html>

@@ -747,7 +747,11 @@ DL = {
            "rateThanks": "Thanks for rating. You can change your rating until the end of the day.", "rateFail": "Your rating could not be sent. Please try again later.",
            "ratePriv": "Anonymous. No account, no cookies.", "comments": "Comments",
            "sign": "Written by the studio", "signBody": "Team Terminus is the independent studio behind TrueCombat: Platinum. We are TrueCombat: Elite veterans, rebuilding the game on the Platinum Engine.",
-           "signLink": "Meet the team"},
+           "signLink": "Meet the team",
+           "updates": "Major updates", "updatesLede": "Every big release, explained by the team that built it.",
+           "search": "Search the devlog", "empty": "No posts match. Try another topic or search term.", "sections": "{n} sections",
+           "prevRail": "Previous updates", "nextRail": "Next updates", "readNext": "Read next", "also": "Also new",
+           "zoom": "View full size", "close": "Close"},
     "nl": {"read": "Lees het artikel", "feed": "TrueCombat: Platinum devlog", "back": "Alle devlogartikelen", "by": "Team Terminus", "more": "Meer uit de devlog",
            "months": "jan feb mrt apr mei jun jul aug sep okt nov dec".split(), "min": "{n} min lezen", "toc": "In dit artikel",
            "shipped": "Uitgebracht in v{v}", "testing": "Volgende update · in test", "all": "Alle artikelen", "filter": "Filter artikelen op onderwerp",
@@ -757,7 +761,11 @@ DL = {
            "rateThanks": "Bedankt voor je beoordeling. Je kunt ze tot het einde van de dag nog aanpassen.", "rateFail": "Je beoordeling kon niet worden verzonden. Probeer het later opnieuw.",
            "ratePriv": "Anoniem. Geen account, geen cookies.", "comments": "Reacties",
            "sign": "Geschreven door de studio", "signBody": "Team Terminus is de onafhankelijke studio achter TrueCombat: Platinum. Wij zijn veteranen van TrueCombat: Elite en bouwen het spel opnieuw op de Platinum Engine.",
-           "signLink": "Maak kennis met het team"},
+           "signLink": "Maak kennis met het team",
+           "updates": "Grote updates", "updatesLede": "Elke grote release, uitgelegd door het team dat hem bouwde.",
+           "search": "Zoek in de devlog", "empty": "Geen artikelen gevonden. Probeer een ander onderwerp of zoekwoord.", "sections": "{n} hoofdstukken",
+           "prevRail": "Vorige updates", "nextRail": "Volgende updates", "readNext": "Lees verder", "also": "Ook nieuw",
+           "zoom": "Volledig formaat bekijken", "close": "Sluiten"},
 }
 DISCORD = "https://discord.gg/7Dg4yhhvGF"
 LATEST = None  # newest released version on the site, read from index.html
@@ -884,19 +892,13 @@ def post_meta(lang, p, by=False):
             f'<span class="post-cmts" data-post-cmts="{p["slug"]}" hidden></span></p>')
 
 
-def post_cards(lang, posts, feature=False, h="h2", lead=None):
+def post_cards(lang, posts, h="h2"):
+    """Devlog cards for the studio page."""
     T = DL[lang]
     cards = []
-    for i, p in enumerate(posts):
-        big = feature and i == 0
-        art = p["image"] if big else p["image"].replace(".webp", "-640.webp")
-        size = 'width="1280" height="720"' if big else 'width="640" height="360"'
-        small = p["image"].replace(".webp", "-640.webp")
-        # the featured card is full width on phones and about 60% wide on desktop: let the browser pick the size
-        srcset = (' srcset="%s 640w, %s 1280w" sizes="(max-width: 860px) 100vw, 60vw"' % (small, p["image"])) if big and (DOCS / small).exists() else ""
-        cls = " featured" if big else " is-lead" if p["slug"] == lead else ""
-        cards.append(f"""      <article class="post-card{cls}" data-tag="{htmlmod.escape(p['tag'])}">
-        <a class="post-art" href="devlog-{p['slug']}.html" tabindex="-1" aria-hidden="true"><img src="{art}"{srcset} alt="" {size} loading="{'eager' if big else 'lazy'}"></a>
+    for p in posts:
+        cards.append(f"""      <article class="post-card" data-tag="{htmlmod.escape(p['tag'])}">
+        <a class="post-art" href="devlog-{p['slug']}.html" tabindex="-1" aria-hidden="true"><img src="{small(p['image'])}" alt="" width="640" height="360" loading="lazy"></a>
         <div>
           {post_meta(lang, p)}
           <{h}><a href="devlog-{p['slug']}.html">{htmlmod.escape(p['title'])}</a></{h}>
@@ -907,13 +909,42 @@ def post_cards(lang, posts, feature=False, h="h2", lead=None):
     return "\n".join(cards)
 
 
+def search_text(p):
+    """What the devlog search matches a post on: its title, summary, topic and update label, lower case."""
+    return htmlmod.escape(" ".join((p["title"], p["summary"], p["tag"], p.get("kicker", ""))).lower(), quote=True)
+
+
+def arc_cards(lang, posts, h="h3"):
+    """Devlog archive cards: art with the release on it, one meta line, title and summary.
+    The archive on devlog.html and "More from the devlog" under every post use them."""
+    T = DL[lang]
+    cards = []
+    for p in posts:
+        v = p.get("version")
+        ver = ""
+        if v:
+            st = "shipped" if vkey(v) <= vkey(latest_version()) else "testing"
+            label = T["shipped"].format(v=v) if st == "shipped" else T["testing"]
+            ver = f'<span class="arc-ver {st}">{htmlmod.escape(label)}</span>'
+        cards.append(f"""      <article class="arc-card" data-tag="{htmlmod.escape(p['tag'])}" data-q="{search_text(p)}">
+        <a class="arc-art" href="devlog-{p['slug']}.html" tabindex="-1" aria-hidden="true"><img src="{small(p['image'])}" alt="" width="640" height="360" loading="lazy">{ver}</a>
+        <div class="arc-body">
+          <p class="arc-meta"><span class="arc-tag">{htmlmod.escape(p['tag'])}</span><time datetime="{p['date']}">{nice_date(lang, p['date'])}</time><span>{T['min'].format(n=p['minutes'])}</span><span class="post-stat" data-post-stat="{p['slug']}" hidden></span><span class="post-cmts" data-post-cmts="{p['slug']}" hidden></span></p>
+          <{h}><a href="devlog-{p['slug']}.html">{htmlmod.escape(p['title'])}</a></{h}>
+          <p>{htmlmod.escape(p['summary'])}</p>
+        </div>
+      </article>""")
+    return "\n".join(cards)
+
+
 def devlog_list(lang, posts):
-    """Every post as a grid card. The feature post already opens the page, so its card only shows while a topic filter is on."""
-    return "<!--devlog-->\n" + post_cards(lang, posts, lead=feature_post(posts)["slug"]) + "\n<!--/devlog-->"
+    """The archive: every post as a card, newest first."""
+    return (f'<!--devlog-->\n      <h2 class="sr-only">{DL[lang]["all"]}</h2>\n      <div class="arc-grid">\n'
+            + arc_cards(lang, posts) + "\n      </div>\n<!--/devlog-->")
 
 
 def devlog_tags(lang, posts):
-    """Topic filter above the post list. Hidden until site.js wires it up."""
+    """Topic filter and search above the archive. Hidden until site.js wires them up."""
     T = DL[lang]
     counts = {}
     for p in posts:
@@ -921,8 +952,34 @@ def devlog_tags(lang, posts):
     btns = [f'<button type="button" data-tag="" aria-pressed="true">{T["all"]} <small>{len(posts)}</small></button>']
     for tag in sorted(counts):
         btns.append(f'<button type="button" data-tag="{htmlmod.escape(tag)}" aria-pressed="false">{htmlmod.escape(tag)} <small>{counts[tag]}</small></button>')
-    return (f'<!--devlog-tags-->\n    <div class="post-filter" data-post-filter role="group" aria-label="{T["filter"]}" hidden>\n      '
-            + "\n      ".join(btns) + "\n    </div>\n<!--/devlog-tags-->")
+    return (f'<!--devlog-tags-->\n    <div class="post-tools" data-post-filter hidden>\n'
+            f'      <div class="post-filter" role="group" aria-label="{T["filter"]}">\n        ' + "\n        ".join(btns) + "\n      </div>\n"
+            f'      <label class="post-search">{SEARCH_SVG}<input type="search" data-post-search placeholder="{T["search"]}" aria-label="{T["search"]}" autocomplete="off" spellcheck="false"></label>\n'
+            f'    </div>\n    <p class="post-empty" data-post-empty role="status" hidden>{T["empty"]}</p>\n<!--/devlog-tags-->')
+
+
+def devlog_updates(lang, posts):
+    """Devlog page: every update post (front matter `kicker:`) as a poster in a sideways rail, newest first."""
+    T = DL[lang]
+    ups = [p for p in posts if p.get("kicker")]
+    if len(ups) < 2:
+        return "<!--devlog-updates--><!--/devlog-updates-->"
+    cards = "\n".join(
+        f"""        <a class="upd-card" href="devlog-{p['slug']}.html"><img src="{small(p['image'])}" alt="" width="640" height="360" loading="lazy">"""
+        f"""<span class="upd-k">{htmlmod.escape(p['kicker'])}</span><span class="upd-t">{htmlmod.escape(p['title'])}</span>"""
+        f"""<time datetime="{p['date']}">{nice_date(lang, p['date'])}</time></a>""" for p in ups)
+    arrow = lambda d: f'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="{d}"/></svg>'
+    return f"""<!--devlog-updates-->
+    <section class="upd-rail" aria-labelledby="upd-h">
+      <div class="upd-head">
+        <div><h2 id="upd-h">{T['updates']}</h2><p>{T['updatesLede']}</p></div>
+        <div class="upd-nav" data-rail-nav hidden><button type="button" data-rail-step="-1" aria-label="{T['prevRail']}">{arrow('M15 6l-6 6 6 6')}</button><button type="button" data-rail-step="1" aria-label="{T['nextRail']}">{arrow('M9 6l6 6-6 6')}</button></div>
+      </div>
+      <div class="upd-track" data-rail role="region" tabindex="0" aria-label="{T['updates']}">
+{cards}
+      </div>
+    </section>
+<!--/devlog-updates-->"""
 
 
 def devlog_latest(lang, posts):
@@ -1048,18 +1105,31 @@ def devlog_home(lang, posts):
 
 
 def devlog_lead(lang, posts):
-    """Devlog page: the feature post opens the page as a full-width header."""
+    """Devlog page: the feature post opens the page as a full-width header, the two newest other posts beside it."""
     T = DEVREACH[lang]
     f = feature_post(posts)
+    others = [p for p in posts if p["slug"] != f["slug"]][:2]
+    side = ""
+    if others:
+        minis = "\n".join(
+            f"""        <a class="lead-mini" href="devlog-{p['slug']}.html"><img src="{small(p['image'])}" alt="" width="640" height="360" loading="lazy">"""
+            f"""<span><small>{htmlmod.escape(p['tag'])} · <time datetime="{p['date']}">{nice_date(lang, p['date'])}</time></small>{htmlmod.escape(p['title'])}</span></a>"""
+            for p in others)
+        side = f"""
+    <div class="lead-side"><span class="lead-side-k">{DL[lang]['also']}</span>
+{minis}
+    </div>"""
     return f"""<!--devlog-lead-->
 <section class="page-head cine-head" aria-labelledby="lead-h">
   <div class="cine-art" style="--art: url({large(f['image'])}); --art-s: url({small(f['image'])})" aria-hidden="true"></div>
-  <div class="wrap">
+  <div class="wrap lead-grid">
+    <div class="lead-copy">
     <span class="cine-kicker">{kicker(lang, f, T['latest'])}</span>
     {post_meta(lang, f)}
     <h2 id="lead-h" class="cine-title"><a href="devlog-{f['slug']}.html">{htmlmod.escape(f['title'])}</a></h2>
     <p class="lede">{htmlmod.escape(f['summary'])}</p>
     <div class="hero-cta"><a class="btn btn-play cine-read" href="devlog-{f['slug']}.html">{T['read']} {ARROW_SVG}</a></div>
+    </div>{side}
   </div>
 </section>
 <!--/devlog-lead-->"""
@@ -1138,9 +1208,11 @@ def devlog_page(lang, post, posts, template):
     body_html, toc = markdown(post["body"], lang)
     toc_html = ""
     if len(toc) >= 3:
-        toc_html = (f'\n      <nav class="post-toc" aria-label="{T["toc"]}">\n        <span class="eyebrow">{T["toc"]}</span>\n        <ol>\n'
-                    + "\n".join(f'          <li><a href="#{hid}">{inline(t)}</a></li>' for hid, t in toc)
-                    + "\n        </ol>\n      </nav>")
+        # a <details> so phones can fold a long contents list away; site.js opens it on wide screens
+        toc_html = (f'\n      <nav class="post-toc" aria-label="{T["toc"]}" data-toc>\n        <details open>\n          <summary><span class="eyebrow">{T["toc"]}</span>'
+                    f'<small>{T["sections"].format(n=len(toc))}</small></summary>\n          <ol>\n'
+                    + "\n".join(f'            <li><a href="#{hid}">{inline(t)}</a></li>' for hid, t in toc)
+                    + "\n          </ol>\n        </details>\n      </nav>")
 
     i = [p["slug"] for p in posts].index(post["slug"])
     newer = posts[i - 1] if i > 0 else None
@@ -1148,24 +1220,25 @@ def devlog_page(lang, post, posts, template):
     def step(p, label, cls):
         if not p:
             return '<span></span>'
-        return f'<a class="{cls}" href="devlog-{p["slug"]}.html"><small>{label}</small>{htmlmod.escape(p["title"])}</a>'
+        return (f'<a class="{cls}" href="devlog-{p["slug"]}.html"><img src="{small(p["image"])}" alt="" width="640" height="360" loading="lazy">'
+                f'<span><small>{label}</small>{htmlmod.escape(p["title"])}</span></a>')
     pager = f"""
-      <nav class="post-pager">
+      <nav class="post-pager post-steps" aria-label="{T['readNext']}">
         {step(older, T['older'], 'prev')}
         {step(newer, T['newer'], 'next')}
       </nav>"""
 
     # related: same topic first, then the newest others
     others = [p for p in posts if p["slug"] != post["slug"]]
-    others = sorted(others, key=lambda p: p["tag"] != post["tag"])[:2]
+    others = sorted(others, key=lambda p: p["tag"] != post["tag"])[:3]
     more = ""
     if others:
         more = f"""
-<section class="band">
+<section class="band post-more">
   <div class="wrap">
-    <div class="section-head"><span class="eyebrow">{T['more']}</span></div>
-    <div class="post-list">
-{post_cards(lang, others)}
+    <div class="section-head"><h2 class="eyebrow">{T['more']}</h2></div>
+    <div class="arc-grid">
+{arc_cards(lang, others)}
     </div>
   </div>
 </section>
@@ -1186,6 +1259,7 @@ def devlog_page(lang, post, posts, template):
 
 <main id="top">
 <article class="post" data-post="{post['slug']}" data-min="{post['minutes']}">
+  <div class="read-bar" aria-hidden="true"><i></i></div>
   <header class="page-head post-head{cine}">
     <div class="head-art" style="--art: url({art}); --art-s: url({post['image'].replace('.webp', '-640.webp')})" aria-hidden="true"></div>
     <div class="wrap">
@@ -1196,7 +1270,7 @@ def devlog_page(lang, post, posts, template):
     </div>
   </header>
   <div class="band">
-    <div class="wrap post-body">{toc_html}
+    <div class="wrap post-body{' has-toc' if toc_html else ''}" data-zoom="{T['zoom']}" data-close="{T['close']}">{toc_html}
       <div class="prose">
 {body_html}
       </div>
@@ -2036,6 +2110,7 @@ def main():
             html = put(html, "devlog", devlog_list(lang, posts[lang]), path)
             html = put(html, "devlog-tags", devlog_tags(lang, posts[lang]), path)
             html = put(html, "devlog-lead", devlog_lead(lang, posts[lang]), path)
+            html = put(html, "devlog-updates", devlog_updates(lang, posts[lang]), path)
         if page == "maps":
             # the explanation of the plan is the same for every map, so the maps page says it once
             for i, name in enumerate(MAPLIST):
