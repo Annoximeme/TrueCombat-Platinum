@@ -7,13 +7,13 @@ tag: Update
 kicker: Update 0.42.0
 version: 0.42.0
 ---
-Je houdt een kamer op [MAP: kies een plek met twee verdiepingen op een officiële map na de PC-luistertest]. Niemand zegt iets op de radio. Dan hoor je het: laarzen op de vloer boven je, twee paar, traag, en een gefluister dat je net niet verstaat. Je zag ze niet. Je hoorde ze.
+Je houdt een kamer op de benedenverdieping. Niemand zegt iets op de radio. Dan hoor je het: laarzen op de vloer boven je, twee paar, traag, en een gefluister dat je net niet verstaat. Je zag ze niet. Je hoorde ze.
 
 [SHOT: hc-teaser, hero shot, officiële map, Ultra]
 
 0.41.0 ging over wat je ziet. 0.42.0 begint bij wat je hoort, en laat de wereld daarna terugpraten. De update volgt vlak na de Platinum Engine-update. Er is een nieuw stem- en radiosysteem, foley voor spelers en geluid dat per materiaal door vloeren gaat. Gebladerte dat je hoort, uniformen die nat en modderig worden, doeken die scheuren, puin dat blijft liggen, en een lange ronde fixes.
 
-> **Voor je speelt.** Update 0.42.0 komt vandaag via de launcher. [GROOTTE: update-download, MB] Nieuwe toetsen voor fluisteren en roepen staan in Opties > Stem, en vier toetsen voor nachtacties hebben nu een standaardwaarde (zie Besturing hieronder). Demo's van voor 0.42.0 spelen standaard zonder stemmen af. Medium is nu de standaardpreset: High en Ultra worden nog geoptimaliseerd en staan zo aangeduid in de launcher en in Opties > Graphics, en Auto-detect raadt voorlopig Medium of lager aan. Speel je al op High of Ultra, dan blijft je instelling zoals ze is.
+> **Voor je speelt.** Update 0.42.0 komt vandaag via de launcher. Nieuwe toetsen voor fluisteren en roepen staan in Opties > Stem, en vier toetsen voor nachtacties hebben nu een standaardwaarde (zie Besturing hieronder). Demo's van voor 0.42.0 spelen standaard zonder stemmen af. Medium is nu de standaardpreset: High en Ultra worden nog geoptimaliseerd en staan zo aangeduid in de launcher en in Opties > Graphics, en Auto-detect raadt voorlopig Medium of lager aan. Speel je al op High of Ultra, dan blijft je instelling zoals ze is.
 
 ## Stemmen die ergens vandaan komen
 
@@ -47,7 +47,7 @@ Niets daarvan is luid. Het is bedoeld voor het moment dat de ronde stil valt en 
 
 ## Geluid door vloeren
 
-Geluid gaat nu per materiaal door vloeren en plafonds. Voetstappen op een houten vloer boven je klinken als hout door een plafond: dof, hol, dichtbij. Een metalen rooster laat veel meer door. Beton houdt bijna alles tegen. Geweervuur op de verdieping boven je heeft hetzelfde karakter. Op maps met kamers boven elkaar, zoals [MAP: bevestigen na PC-luistertest], hoor je nu aan de vloer waar iemand staat.
+Geluid gaat nu per materiaal door vloeren en plafonds. Voetstappen op een houten vloer boven je klinken als hout door een plafond: dof, hol, dichtbij. Een metalen rooster laat veel meer door. Beton houdt bijna alles tegen. Geweervuur op de verdieping boven je heeft hetzelfde karakter. In een gebouw met kamers boven elkaar hoor je nu aan de vloer waar iemand staat.
 
 ### Het moeilijkste deel
 
@@ -61,7 +61,7 @@ De bomen en het gras die we voor 0.41.0 opnieuw maakten, gedragen zich nu alsof 
 
 Gras, struiken en bladeren ritselen als iemand erdoor beweegt, dus het veld dat je oversteekt is niet langer stil.
 
-Op de Remastered-maps werpen bomen nu hun eigen zonschaduw, en die schaduw beweegt mee met de bladeren. Fakkels, mondingsvuur, wapenlampen en explosies verlichten de bomen, het gras en de bloemen rondom. In de regen worden gras, bladeren en schors donker en glanzend, en daarna drogen ze weer op, en stormen drukken het gras plat in de windstoten en doen de boomkruinen harder zwaaien. Onkruid, mos en droog gras groeien langs muren, stoepranden en hekken, en op Snow steekt dood gras langs de muren uit de sneeuw.
+Op de Remastered-maps werpen bomen nu hun eigen zonschaduw, en die schaduw beweegt mee met de bladeren. Fakkels, mondingsvuur, wapenlampen en explosies verlichten de bomen, het gras en de bloemen rondom. In de regen worden gras, bladeren en schors donker en glanzend, en daarna drogen ze weer op, en stormen drukken het gras plat in de windstoten en doen de boomkruinen harder zwaaien.
 
 [SHOT: bomen op Village in de regen, boomschaduwen zichtbaar]
 

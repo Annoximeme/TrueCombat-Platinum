@@ -7,13 +7,13 @@ tag: Update
 kicker: Update 0.42.0
 version: 0.42.0
 ---
-You're holding a room on [MAP: pick a two-storey spot on an official map after the PC listening pass]. Nobody's on the radio. Then you hear it: boots on the floor above you, two sets, moving slowly, and a whisper you can't quite make out. You didn't see them. You heard them.
+You're holding a room on the ground floor. Nobody's on the radio. Then you hear it: boots on the floor above you, two sets, moving slowly, and a whisper you can't quite make out. You didn't see them. You heard them.
 
 [SHOT: hc-teaser, hero shot, official map, Ultra]
 
 0.41.0 was about what you see. 0.42.0 starts with what you hear, and then makes the world answer back. It follows right behind the Platinum Engine update. There's a new voice and radio system, player foley and sound that travels through floors by material. Foliage you can hear, uniforms that get wet and muddy, cloth that tears, debris that stays, and a long round of fixes.
 
-> **Before you play.** Update 0.42.0 arrives through the launcher today. [SIZE: update download, MB] New voice keys for whisper and shout are in Options > Voice, and four night-action keys now have defaults (see Controls below). Demos recorded before 0.42.0 play back without voice by default. Medium is now the default graphics preset: High and Ultra are still being optimised and are marked that way in the launcher and in Options > Graphics, and Auto-detect recommends Medium or lower for now. If you already play on High or Ultra, your setting stays as it is.
+> **Before you play.** Update 0.42.0 arrives through the launcher today. New voice keys for whisper and shout are in Options > Voice, and four night-action keys now have defaults (see Controls below). Demos recorded before 0.42.0 play back without voice by default. Medium is now the default graphics preset: High and Ultra are still being optimised and are marked that way in the launcher and in Options > Graphics, and Auto-detect recommends Medium or lower for now. If you already play on High or Ultra, your setting stays as it is.
 
 ## Voice that comes from somewhere
 
@@ -47,7 +47,7 @@ None of it is loud. It's meant for the moment the round goes quiet and you're tr
 
 ## Sound through floors
 
-Sound now passes through floors and ceilings by material. Footsteps on a wooden floor above you sound like wood through a ceiling: dull, boomy, close. Metal grating lets far more through. Concrete hides almost everything. Gunfire upstairs carries the same character. On maps with stacked rooms, like [MAP: confirm on PC listening pass], you can now tell where someone is by how the floor sounds.
+Sound now passes through floors and ceilings by material. Footsteps on a wooden floor above you sound like wood through a ceiling: dull, boomy, close. Metal grating lets far more through. Concrete hides almost everything. Gunfire upstairs carries the same character. In a building with rooms stacked on top of each other, you can now tell where someone is by how the floor sounds.
 
 ### The hard part
 
@@ -61,7 +61,7 @@ The trees and grass we rebuilt for 0.41.0 now behave like they belong in a firef
 
 Grass, bushes and leaves rustle when someone moves through them, so the field you're crossing is no longer silent.
 
-On the Remastered maps, trees now cast their own sun shadows, and those shadows move with the leaves. Flares, muzzle flashes, weapon lights and explosions light up the trees, grass and flowers around them. In the rain, grass, leaves and bark turn dark and glossy, then dry out again afterwards, and storms push the grass flat in the gusts and swing the tree crowns harder. Weeds, moss and dry grass grow along walls, kerbs and fences, and on Snow dead grass sticks out of the snow along the walls.
+On the Remastered maps, trees now cast their own sun shadows, and those shadows move with the leaves. Flares, muzzle flashes, weapon lights and explosions light up the trees, grass and flowers around them. In the rain, grass, leaves and bark turn dark and glossy, then dry out again afterwards, and storms push the grass flat in the gusts and swing the tree crowns harder.
 
 [SHOT: Village trees in rain, tree shadows visible]
 
