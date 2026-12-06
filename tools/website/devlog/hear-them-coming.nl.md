@@ -9,7 +9,7 @@ version: 0.42.0
 ---
 Je houdt een kamer op de benedenverdieping. Niemand zegt iets op de radio. Dan hoor je het: laarzen op de vloer boven je, twee paar, traag, en een gefluister dat je net niet verstaat. Je zag ze niet. Je hoorde ze.
 
-[SHOT: hc-teaser, hero shot, officiële map, Ultra]
+![Gouden uur op Village](img/devlog/hc-teaser.webp "Gouden uur op Village, natte bestrating na de regen. De screenshots komen uit de definitieve build van 0.42.0, op Ultra met DirectX 12.")
 
 0.41.0 ging over wat je ziet. 0.42.0 begint bij wat je hoort, en laat de wereld daarna terugpraten. De update volgt vlak na de Platinum Engine-update. Er is een nieuw stem- en radiosysteem, foley voor spelers en geluid dat per materiaal door vloeren gaat. Gebladerte dat je hoort, uniformen die nat en modderig worden, doeken die scheuren, puin dat blijft liggen, en een lange ronde fixes.
 
@@ -96,6 +96,8 @@ In derde persoon hing de steunhand van een soldaat vaak onder het geweer in plaa
 ## Licht en de renderer
 
 Straatlampen verlichten 's nachts muren en bestrating nu met een warmere, natuurlijkere kleur. Onder de motorkap gebruikt de DirectX 12-renderer het nieuwste shadermodel dat je grafische kaart ondersteunt, met een terugvaloptie voor oudere kaarten.
+
+![Nacht op Stadtrand](img/devlog/hc-lamps.webp "Nacht op Stadtrand: de straatlampen verlichten bestrating en muren met een warmere kleur.")
 
 ## Instellingen op één plek
 

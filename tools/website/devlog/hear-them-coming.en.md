@@ -9,7 +9,7 @@ version: 0.42.0
 ---
 You're holding a room on the ground floor. Nobody's on the radio. Then you hear it: boots on the floor above you, two sets, moving slowly, and a whisper you can't quite make out. You didn't see them. You heard them.
 
-[SHOT: hc-teaser, hero shot, official map, Ultra]
+![Golden hour on Village](img/devlog/hc-teaser.webp "Golden hour on Village, wet paving after rain. Screenshots come from the final 0.42.0 build on Ultra with DirectX 12.")
 
 0.41.0 was about what you see. 0.42.0 starts with what you hear, and then makes the world answer back. It follows right behind the Platinum Engine update. There's a new voice and radio system, player foley and sound that travels through floors by material. Foliage you can hear, uniforms that get wet and muddy, cloth that tears, debris that stays, and a long round of fixes.
 
@@ -96,6 +96,8 @@ In third person, a soldier's support hand often hung below the rifle instead of 
 ## Light and the renderer
 
 Street lamps at night now light walls and paving with a warmer, more natural colour. Under the hood, the DirectX 12 renderer uses the newest shader model your graphics card supports, with a fallback for older cards.
+
+![Night on Stadtrand](img/devlog/hc-lamps.webp "Night on Stadtrand: the street lamps light the paving and walls with a warmer colour.")
 
 ## Settings in one place
 
