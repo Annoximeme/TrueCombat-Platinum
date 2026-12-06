@@ -191,10 +191,10 @@
    "bytes": 422016,
    "malicious": 0,
    "suspicious": 0,
-   "engines": 65,
-   "analysed": "2026-12-02T19:27:47Z",
-   "checked": "2026-12-03T08:19:07Z",
-   "settle": false,
+   "engines": 69,
+   "analysed": "2026-12-06T10:39:54Z",
+   "checked": "2026-12-06T15:59:35Z",
+   "settle": true,
    "flagged_by": []
   },
   "18f8b418fc01a262c6128252a5cfde4291b59de3f222df07eb0f967a9bbc8091": {
@@ -475,9 +475,9 @@
    "malicious": 0,
    "suspicious": 0,
    "engines": 69,
-   "analysed": "2026-12-02T19:27:54Z",
-   "checked": "2026-12-03T08:18:51Z",
-   "settle": false,
+   "analysed": "2026-12-06T10:39:48Z",
+   "checked": "2026-12-06T15:59:19Z",
+   "settle": true,
    "flagged_by": []
   },
   "3913a3896035fcf783b61882dfbcb513826ef3ee45dcc7b5f633f29eedf9f3a2": {
@@ -527,9 +527,9 @@
    "bytes": 57792,
    "malicious": 0,
    "suspicious": 0,
-   "engines": 67,
-   "analysed": "2026-12-02T20:15:46Z",
-   "checked": "2026-12-03T08:18:19Z",
+   "engines": 69,
+   "analysed": "2026-12-06T02:24:16Z",
+   "checked": "2026-12-06T15:58:47Z",
    "settle": false,
    "flagged_by": []
   },
@@ -539,9 +539,9 @@
    "malicious": 0,
    "suspicious": 0,
    "engines": 69,
-   "analysed": "2026-12-02T19:28:00Z",
-   "checked": "2026-12-03T08:19:24Z",
-   "settle": false,
+   "analysed": "2026-12-06T10:39:52Z",
+   "checked": "2026-12-06T15:59:51Z",
+   "settle": true,
    "flagged_by": []
   },
   "40767558e318537fba176efffce940f37c27d921d129cde8e070db1b7e14cdb0": {
@@ -616,9 +616,9 @@
    "malicious": 0,
    "suspicious": 0,
    "engines": 69,
-   "analysed": "2026-12-02T19:27:56Z",
-   "checked": "2026-12-03T08:20:11Z",
-   "settle": false,
+   "analysed": "2026-12-06T10:40:00Z",
+   "checked": "2026-12-06T16:00:39Z",
+   "settle": true,
    "flagged_by": []
   },
   "4554ae35d85d6073a6fa2ef5da99e5d84adf37b268a46f6fe29f0e56af293ad3": {
@@ -834,10 +834,10 @@
    "bytes": 360064,
    "malicious": 0,
    "suspicious": 0,
-   "engines": 63,
-   "analysed": "2026-12-02T19:27:49Z",
-   "checked": "2026-12-03T08:19:55Z",
-   "settle": false,
+   "engines": 69,
+   "analysed": "2026-12-06T10:39:56Z",
+   "checked": "2026-12-06T16:00:24Z",
+   "settle": true,
    "flagged_by": []
   },
   "58c36f4a64132e3a9ada03f3fa6b8484935a195d793fdb1f792ed07b5a49896e": {
@@ -1491,10 +1491,10 @@
    "bytes": 7506544,
    "malicious": 0,
    "suspicious": 0,
-   "engines": 68,
-   "analysed": "2026-12-02T19:27:45Z",
-   "checked": "2026-12-03T08:18:35Z",
-   "settle": false,
+   "engines": 69,
+   "analysed": "2026-12-06T15:19:39Z",
+   "checked": "2026-12-06T15:59:03Z",
+   "settle": true,
    "flagged_by": []
   },
   "8e8fb44aba0fa64e57a44031782422a3a8b20d44ff706a253b14d3de1d2beff6": {
@@ -1830,7 +1830,7 @@
    "suspicious": 0,
    "engines": 68,
    "analysed": "2026-11-30T01:28:26Z",
-   "checked": "2026-12-03T08:17:15Z",
+   "checked": "2026-12-06T15:57:59Z",
    "settle": false,
    "flagged_by": []
   },
@@ -1874,12 +1874,12 @@
    "bytes": 3366912,
    "malicious": 1,
    "suspicious": 0,
-   "engines": 69,
-   "analysed": "2026-12-02T09:54:07Z",
+   "engines": 68,
+   "analysed": "2026-12-05T09:02:43Z",
    "flagged_by": [
     "Skyhigh: BehavesLike.Win64.Dropper.wh"
    ],
-   "checked": "2026-12-03T08:17:31Z",
+   "checked": "2026-12-06T15:58:15Z",
    "settle": false
   },
   "b1d7395aebd7b9722841d64dcf7433680020b6a8e421f851c16d5ba0c2182edf": {
@@ -1888,9 +1888,9 @@
    "malicious": 0,
    "suspicious": 0,
    "engines": 69,
-   "analysed": "2026-12-02T19:27:51Z",
-   "checked": "2026-12-03T08:19:39Z",
-   "settle": false,
+   "analysed": "2026-12-06T10:39:58Z",
+   "checked": "2026-12-06T16:00:07Z",
+   "settle": true,
    "flagged_by": []
   },
   "b1ec65685308117bfb6bb4d491f2f0a82d63fbd67869971c3ead699be2589184": {
@@ -2312,7 +2312,7 @@
    "suspicious": 0,
    "engines": 68,
    "analysed": "2026-11-28T15:40:47Z",
-   "checked": "2026-12-03T08:18:03Z",
+   "checked": "2026-12-06T15:58:31Z",
    "settle": false,
    "flagged_by": []
   },
