@@ -38,7 +38,7 @@
 <link rel="alternate" type="application/atom+xml" title="Patch notes (RSS)" href="https://github.com/Annoximeme/TrueCombat-Platinum/releases.atom">
 <!--/alt-->
 <link rel="icon" type="image/png" href="img/favicon.png">
-<link rel="stylesheet" href="style.css?v=665845922b">
+<link rel="stylesheet" href="style.css?v=43f19ed5c5">
 </head>
 <body>
 <!--nav-->
@@ -80,6 +80,7 @@
 
 <main id="top">
 <article class="post" data-post="crash-reports" data-min="2">
+  <div class="read-bar" aria-hidden="true"><i></i></div>
   <header class="page-head post-head">
     <div class="head-art" style="--art: url(img/devlog/launcher-2-play.webp); --art-s: url(img/devlog/launcher-2-play-640.webp)" aria-hidden="true"></div>
     <div class="wrap">
@@ -90,15 +91,17 @@
     </div>
   </header>
   <div class="band">
-    <div class="wrap post-body">
-      <nav class="post-toc" aria-label="In this post">
-        <span class="eyebrow">In this post</span>
-        <ol>
-          <li><a href="#one-question-asked-once">One question, asked once</a></li>
-          <li><a href="#what-a-report-contains">What a report contains</a></li>
-          <li><a href="#what-it-never-contains">What it never contains</a></li>
-          <li><a href="#what-we-do-with-it">What we do with it</a></li>
-        </ol>
+    <div class="wrap post-body has-toc" data-zoom="View full size" data-close="Close">
+      <nav class="post-toc" aria-label="In this post" data-toc>
+        <details open>
+          <summary><span class="eyebrow">In this post</span><small>4 sections</small></summary>
+          <ol>
+            <li><a href="#one-question-asked-once">One question, asked once</a></li>
+            <li><a href="#what-a-report-contains">What a report contains</a></li>
+            <li><a href="#what-it-never-contains">What it never contains</a></li>
+            <li><a href="#what-we-do-with-it">What we do with it</a></li>
+          </ol>
+        </details>
       </nav>
       <div class="prose">
 <p>When the game crashes on your PC, we usually never hear about it. The launcher already saves a crash report next to the game and offers to put it in a problem report, but that only reaches us if you zip it up and send it. Most people, understandably, just start the game again.</p>
@@ -144,34 +147,40 @@
         </div>
       </div>
       <section class="cmt" id="comments" data-cmt="crash-reports" data-comments="on" aria-label="Comments" hidden></section>
-      <nav class="post-pager">
-        <a class="prev" href="devlog-inside-0372"><small>Older post</small>Inside 0.37.2, eyes up</a>
-        <a class="next" href="devlog-close-quarters"><small>Newer post</small>Close quarters, together</a>
+      <nav class="post-pager post-steps" aria-label="Read next">
+        <a class="prev" href="devlog-inside-0372"><img src="img/hero-snow-warehouse-640.webp" alt="" width="640" height="360" loading="lazy"><span><small>Older post</small>Inside 0.37.2, eyes up</span></a>
+        <a class="next" href="devlog-close-quarters"><img src="img/devlog/cqb-teaser-clean-640.webp" alt="" width="640" height="360" loading="lazy"><span><small>Newer post</small>Close quarters, together</span></a>
       </nav>
     </div>
   </div>
 </article>
 
-<section class="band">
+<section class="band post-more">
   <div class="wrap">
-    <div class="section-head"><span class="eyebrow">More from the devlog</span></div>
-    <div class="post-list">
-      <article class="post-card" data-tag="Launcher">
-        <a class="post-art" href="devlog-installer" tabindex="-1" aria-hidden="true"><img src="img/launcher-640.webp" alt="" width="640" height="360" loading="lazy"></a>
-        <div>
-          <p class="post-meta"><span class="tag">Launcher</span><span class="state shipped">Shipped in v0.32.0</span><time datetime="2026-11-08">8 Nov 2026</time><span>2 min read</span><span class="post-stat" data-post-stat="installer" hidden></span><span class="post-cmts" data-post-cmts="installer" hidden></span></p>
-          <h2><a href="devlog-installer">One small installer, every version</a></h2>
+    <div class="section-head"><h2 class="eyebrow">More from the devlog</h2></div>
+    <div class="arc-grid">
+      <article class="arc-card" data-tag="Launcher" data-q="one small installer, every version platinum used to be a zip of almost 800 mb. now it is a 7 mb installer, a launcher that only downloads what changed, and a button that takes you back to any earlier release. launcher ">
+        <a class="arc-art" href="devlog-installer" tabindex="-1" aria-hidden="true"><img src="img/launcher-640.webp" alt="" width="640" height="360" loading="lazy"><span class="arc-ver shipped">Shipped in v0.32.0</span></a>
+        <div class="arc-body">
+          <p class="arc-meta"><span class="arc-tag">Launcher</span><time datetime="2026-11-08">8 Nov 2026</time><span>2 min read</span><span class="post-stat" data-post-stat="installer" hidden></span><span class="post-cmts" data-post-cmts="installer" hidden></span></p>
+          <h3><a href="devlog-installer">One small installer, every version</a></h3>
           <p>Platinum used to be a zip of almost 800 MB. Now it is a 7 MB installer, a launcher that only downloads what changed, and a button that takes you back to any earlier release.</p>
-          <a class="more" href="devlog-installer">Read the post</a>
         </div>
       </article>
-      <article class="post-card" data-tag="Update">
-        <a class="post-art" href="devlog-platinum-engine" tabindex="-1" aria-hidden="true"><img src="img/devlog/pe-teaser-clean-640.webp" alt="" width="640" height="360" loading="lazy"></a>
-        <div>
-          <p class="post-meta"><span class="tag">Update</span><span class="state shipped">Shipped in v0.41.0</span><time datetime="2026-12-04">4 Dec 2026</time><span>25 min read</span><span class="post-stat" data-post-stat="platinum-engine" hidden></span><span class="post-cmts" data-post-cmts="platinum-engine" hidden></span></p>
-          <h2><a href="devlog-platinum-engine">The Platinum Engine</a></h2>
+      <article class="arc-card" data-tag="Update" data-q="the platinum engine a living sky, real-time sunlight, nights that are actually dark, glass that breaks where you shoot it, a rebuilt graphics menu, smarter netcode, parties and much more. update 0.41.0 brings everything we planned for 0.40.1, 0.41 and 0.42 in one release. update update 0.41.0">
+        <a class="arc-art" href="devlog-platinum-engine" tabindex="-1" aria-hidden="true"><img src="img/devlog/pe-teaser-clean-640.webp" alt="" width="640" height="360" loading="lazy"><span class="arc-ver shipped">Shipped in v0.41.0</span></a>
+        <div class="arc-body">
+          <p class="arc-meta"><span class="arc-tag">Update</span><time datetime="2026-12-04">4 Dec 2026</time><span>25 min read</span><span class="post-stat" data-post-stat="platinum-engine" hidden></span><span class="post-cmts" data-post-cmts="platinum-engine" hidden></span></p>
+          <h3><a href="devlog-platinum-engine">The Platinum Engine</a></h3>
           <p>A living sky, real-time sunlight, nights that are actually dark, glass that breaks where you shoot it, a rebuilt graphics menu, smarter netcode, parties and much more. Update 0.41.0 brings everything we planned for 0.40.1, 0.41 and 0.42 in one release.</p>
-          <a class="more" href="devlog-platinum-engine">Read the post</a>
+        </div>
+      </article>
+      <article class="arc-card" data-tag="Update" data-q="ground up a rebuilt interface, a new generation of light and effects, the choice between remastered and classic, season 1, location pings, cqb in the core game, a brand-new map called lockgate and a long list of changes shaped by your feedback. the full story of update 0.40.0, our biggest yet. update update 0.40.0">
+        <a class="arc-art" href="devlog-ground-up" tabindex="-1" aria-hidden="true"><img src="img/devlog/ground-up-teaser-clean-640.webp" alt="" width="640" height="360" loading="lazy"><span class="arc-ver shipped">Shipped in v0.40.0</span></a>
+        <div class="arc-body">
+          <p class="arc-meta"><span class="arc-tag">Update</span><time datetime="2026-11-25">25 Nov 2026</time><span>16 min read</span><span class="post-stat" data-post-stat="ground-up" hidden></span><span class="post-cmts" data-post-cmts="ground-up" hidden></span></p>
+          <h3><a href="devlog-ground-up">Ground up</a></h3>
+          <p>A rebuilt interface, a new generation of light and effects, the choice between Remastered and Classic, Season 1, location pings, CQB in the core game, a brand-new map called Lockgate and a long list of changes shaped by your feedback. The full story of update 0.40.0, our biggest yet.</p>
         </div>
       </article>
     </div>
@@ -210,6 +219,6 @@
 </footer>
 <!--/footer-->
 
-<script src="js/site.js?v=6a2a8fc89e"></script>
+<script src="js/site.js?v=ed1128bdc5"></script>
 </body>
 </html>

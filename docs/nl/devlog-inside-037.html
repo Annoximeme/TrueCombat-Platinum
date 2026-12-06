@@ -38,7 +38,7 @@
 <link rel="alternate" type="application/atom+xml" title="Patchnotes (RSS)" href="https://github.com/Annoximeme/TrueCombat-Platinum/releases.atom">
 <!--/alt-->
 <link rel="icon" type="image/png" href="../img/favicon.png">
-<link rel="stylesheet" href="../style.css?v=665845922b">
+<link rel="stylesheet" href="../style.css?v=43f19ed5c5">
 </head>
 <body>
 <!--nav-->
@@ -80,6 +80,7 @@
 
 <main id="top">
 <article class="post" data-post="inside-037" data-min="5">
+  <div class="read-bar" aria-hidden="true"><i></i></div>
   <header class="page-head post-head cine-post">
     <div class="head-art" style="--art: url(../img/devlog/a-new-look.webp); --art-s: url(../img/devlog/a-new-look-640.webp)" aria-hidden="true"></div>
     <div class="wrap">
@@ -91,20 +92,22 @@
     </div>
   </header>
   <div class="band">
-    <div class="wrap post-body">
-      <nav class="post-toc" aria-label="In dit artikel">
-        <span class="eyebrow">In dit artikel</span>
-        <ol>
-          <li><a href="#een-nieuwe-interface">Een nieuwe interface</a></li>
-          <li><a href="#meer-van-het-gevecht-zien">Meer van het gevecht zien</a></li>
-          <li><a href="#optionele-spelersaccounts">Optionele spelersaccounts</a></li>
-          <li><a href="#gameplay-en-fixes">Gameplay en fixes</a></li>
-          <li><a href="#bots">Bots</a></li>
-          <li><a href="#servers-en-stemmen">Servers en stemmen</a></li>
-          <li><a href="#de-launcher">De launcher</a></li>
-          <li><a href="#hoe-we-het-getest-hebben">Hoe we het getest hebben</a></li>
-          <li><a href="#wat-het-niet-gehaald-heeft">Wat het niet gehaald heeft</a></li>
-        </ol>
+    <div class="wrap post-body has-toc" data-zoom="Volledig formaat bekijken" data-close="Sluiten">
+      <nav class="post-toc" aria-label="In dit artikel" data-toc>
+        <details open>
+          <summary><span class="eyebrow">In dit artikel</span><small>9 hoofdstukken</small></summary>
+          <ol>
+            <li><a href="#een-nieuwe-interface">Een nieuwe interface</a></li>
+            <li><a href="#meer-van-het-gevecht-zien">Meer van het gevecht zien</a></li>
+            <li><a href="#optionele-spelersaccounts">Optionele spelersaccounts</a></li>
+            <li><a href="#gameplay-en-fixes">Gameplay en fixes</a></li>
+            <li><a href="#bots">Bots</a></li>
+            <li><a href="#servers-en-stemmen">Servers en stemmen</a></li>
+            <li><a href="#de-launcher">De launcher</a></li>
+            <li><a href="#hoe-we-het-getest-hebben">Hoe we het getest hebben</a></li>
+            <li><a href="#wat-het-niet-gehaald-heeft">Wat het niet gehaald heeft</a></li>
+          </ol>
+        </details>
       </nav>
       <div class="prose">
 <p>Versie 0.37.0 is uit, een dag na de 0.36.1-hotfix. Het is de grootste update die TrueCombat: Platinum tot nu toe gehad heeft. Zes afzonderlijke stukken werk, elk apart gebouwd en getest, komen samen in één release: een nieuwe interface, een reeks visuele en gebruiksvriendelijke functies, optionele spelersaccounts, een vernieuwde studio-intro, slimmere bots en een flinke lading fixes uit jullie playtestmeldingen.</p>
@@ -189,34 +192,40 @@
         </div>
       </div>
       <section class="cmt" id="comments" data-cmt="inside-037" data-comments="on" aria-label="Reacties" hidden></section>
-      <nav class="post-pager">
-        <a class="prev" href="devlog-inside-036"><small>Vorig artikel</small>Achter de schermen van 0.36.0, de update die je hoort</a>
-        <a class="next" href="devlog-performance-audit"><small>Volgend artikel</small>Elke milliseconde gemeten</a>
+      <nav class="post-pager post-steps" aria-label="Lees verder">
+        <a class="prev" href="devlog-inside-036"><img src="../img/hero-village-contact-640.webp" alt="" width="640" height="360" loading="lazy"><span><small>Vorig artikel</small>Achter de schermen van 0.36.0, de update die je hoort</span></a>
+        <a class="next" href="devlog-performance-audit"><img src="../img/devlog/performance-audit-640.webp" alt="" width="640" height="360" loading="lazy"><span><small>Volgend artikel</small>Elke milliseconde gemeten</span></a>
       </nav>
     </div>
   </div>
 </article>
 
-<section class="band">
+<section class="band post-more">
   <div class="wrap">
-    <div class="section-head"><span class="eyebrow">Meer uit de devlog</span></div>
-    <div class="post-list">
-      <article class="post-card" data-tag="Release">
-        <a class="post-art" href="devlog-inside-0372" tabindex="-1" aria-hidden="true"><img src="../img/hero-snow-warehouse-640.webp" alt="" width="640" height="360" loading="lazy"></a>
-        <div>
-          <p class="post-meta"><span class="tag">Release</span><span class="state shipped">Uitgebracht in v0.37.2</span><time datetime="2026-11-16">16 nov 2026</time><span>4 min lezen</span><span class="post-stat" data-post-stat="inside-0372" hidden></span><span class="post-cmts" data-post-cmts="inside-0372" hidden></span></p>
-          <h2><a href="devlog-inside-0372">Inside 0.37.2, ogen open</a></h2>
+    <div class="section-head"><h2 class="eyebrow">Meer uit de devlog</h2></div>
+    <div class="arc-grid">
+      <article class="arc-card" data-tag="Release" data-q="inside 0.37.2, ogen open een live minimap, treffers die je voelt, friendly fire, en een spel dat van de taakbalk tot het eerste beeld als platinum oogt. dit is wat er in 0.37.2 veranderd is, en waarom. release update 0.37.2">
+        <a class="arc-art" href="devlog-inside-0372" tabindex="-1" aria-hidden="true"><img src="../img/hero-snow-warehouse-640.webp" alt="" width="640" height="360" loading="lazy"><span class="arc-ver shipped">Uitgebracht in v0.37.2</span></a>
+        <div class="arc-body">
+          <p class="arc-meta"><span class="arc-tag">Release</span><time datetime="2026-11-16">16 nov 2026</time><span>4 min lezen</span><span class="post-stat" data-post-stat="inside-0372" hidden></span><span class="post-cmts" data-post-cmts="inside-0372" hidden></span></p>
+          <h3><a href="devlog-inside-0372">Inside 0.37.2, ogen open</a></h3>
           <p>Een live minimap, treffers die je voelt, friendly fire, en een spel dat van de taakbalk tot het eerste beeld als Platinum oogt. Dit is wat er in 0.37.2 veranderd is, en waarom.</p>
-          <a class="more" href="devlog-inside-0372">Lees het artikel</a>
         </div>
       </article>
-      <article class="post-card" data-tag="Release">
-        <a class="post-art" href="devlog-inside-0371" tabindex="-1" aria-hidden="true"><img src="../img/hero-snow-warehouse-640.webp" alt="" width="640" height="360" loading="lazy"></a>
-        <div>
-          <p class="post-meta"><span class="tag">Release</span><span class="state shipped">Uitgebracht in v0.37.1</span><time datetime="2026-11-15">15 nov 2026</time><span>6 min lezen</span><span class="post-stat" data-post-stat="inside-0371" hidden></span><span class="post-cmts" data-post-cmts="inside-0371" hidden></span></p>
-          <h2><a href="devlog-inside-0371">Inside 0.37.1, bijgesteld op jullie meldingen</a></h2>
+      <article class="arc-card" data-tag="Release" data-q="inside 0.37.1, bijgesteld op jullie meldingen een hud die je op je scherm afstemt, een magazijn- en gezondheidsweergave in de geest van het origineel, wapens weer op hun echte vuursnelheid, soepeler laden van kaarten en optionele hd-texturen. dit is wat er in 0.37.1 veranderd is, en waarom. release update 0.37.1">
+        <a class="arc-art" href="devlog-inside-0371" tabindex="-1" aria-hidden="true"><img src="../img/hero-snow-warehouse-640.webp" alt="" width="640" height="360" loading="lazy"><span class="arc-ver shipped">Uitgebracht in v0.37.1</span></a>
+        <div class="arc-body">
+          <p class="arc-meta"><span class="arc-tag">Release</span><time datetime="2026-11-15">15 nov 2026</time><span>6 min lezen</span><span class="post-stat" data-post-stat="inside-0371" hidden></span><span class="post-cmts" data-post-cmts="inside-0371" hidden></span></p>
+          <h3><a href="devlog-inside-0371">Inside 0.37.1, bijgesteld op jullie meldingen</a></h3>
           <p>Een HUD die je op je scherm afstemt, een magazijn- en gezondheidsweergave in de geest van het origineel, wapens weer op hun echte vuursnelheid, soepeler laden van kaarten en optionele HD-texturen. Dit is wat er in 0.37.1 veranderd is, en waarom.</p>
-          <a class="more" href="devlog-inside-0371">Lees het artikel</a>
+        </div>
+      </article>
+      <article class="arc-card" data-tag="Release" data-q="achter de schermen van 0.36.0, de update die je hoort voicechat, teampings, bots die de map lezen, een volledig vernieuwde audio en optioneel 128 updates per seconde. wat er veranderde, waarom we het zo bouwden, hoe we het testten en wat er nog komt. release update 0.36.0">
+        <a class="arc-art" href="devlog-inside-036" tabindex="-1" aria-hidden="true"><img src="../img/hero-village-contact-640.webp" alt="" width="640" height="360" loading="lazy"><span class="arc-ver shipped">Uitgebracht in v0.36.0</span></a>
+        <div class="arc-body">
+          <p class="arc-meta"><span class="arc-tag">Release</span><time datetime="2026-11-13">13 nov 2026</time><span>13 min lezen</span><span class="post-stat" data-post-stat="inside-036" hidden></span><span class="post-cmts" data-post-cmts="inside-036" hidden></span></p>
+          <h3><a href="devlog-inside-036">Achter de schermen van 0.36.0, de update die je hoort</a></h3>
+          <p>Voicechat, teampings, bots die de map lezen, een volledig vernieuwde audio en optioneel 128 updates per seconde. Wat er veranderde, waarom we het zo bouwden, hoe we het testten en wat er nog komt.</p>
         </div>
       </article>
     </div>
@@ -255,6 +264,6 @@
 </footer>
 <!--/footer-->
 
-<script src="../js/site.js?v=6a2a8fc89e"></script>
+<script src="../js/site.js?v=ed1128bdc5"></script>
 </body>
 </html>

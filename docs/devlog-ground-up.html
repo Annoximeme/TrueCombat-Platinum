@@ -38,7 +38,7 @@
 <link rel="alternate" type="application/atom+xml" title="Patch notes (RSS)" href="https://github.com/Annoximeme/TrueCombat-Platinum/releases.atom">
 <!--/alt-->
 <link rel="icon" type="image/png" href="img/favicon.png">
-<link rel="stylesheet" href="style.css?v=665845922b">
+<link rel="stylesheet" href="style.css?v=43f19ed5c5">
 </head>
 <body>
 <!--nav-->
@@ -80,6 +80,7 @@
 
 <main id="top">
 <article class="post" data-post="ground-up" data-min="16">
+  <div class="read-bar" aria-hidden="true"><i></i></div>
   <header class="page-head post-head cine-post">
     <div class="head-art" style="--art: url(img/devlog/ground-up-teaser-clean-1920.webp); --art-s: url(img/devlog/ground-up-teaser-clean-640.webp)" aria-hidden="true"></div>
     <div class="wrap">
@@ -91,26 +92,28 @@
     </div>
   </header>
   <div class="band">
-    <div class="wrap post-body">
-      <nav class="post-toc" aria-label="In this post">
-        <span class="eyebrow">In this post</span>
-        <ol>
-          <li><a href="#an-interface-built-for-this-game">An interface built for this game</a></li>
-          <li><a href="#a-new-generation-of-light">A new generation of light</a></li>
-          <li><a href="#remastered-or-classic-your-choice">Remastered or Classic: your choice</a></li>
-          <li><a href="#season-1">Season 1</a></li>
-          <li><a href="#location-pings">Location pings</a></li>
-          <li><a href="#cqb-joins-the-core-game">CQB joins the core game</a></li>
-          <li><a href="#your-feedback">Your feedback</a></li>
-          <li><a href="#a-new-map-lockgate">A new map: Lockgate</a></li>
-          <li><a href="#sound">Sound</a></li>
-          <li><a href="#bots">Bots</a></li>
-          <li><a href="#new-players">New players</a></li>
-          <li><a href="#launcher-3-2">Launcher 3.2</a></li>
-          <li><a href="#credits">Credits</a></li>
-          <li><a href="#servers-and-security">Servers and security</a></li>
-          <li><a href="#what-is-next">What is next</a></li>
-        </ol>
+    <div class="wrap post-body has-toc" data-zoom="View full size" data-close="Close">
+      <nav class="post-toc" aria-label="In this post" data-toc>
+        <details open>
+          <summary><span class="eyebrow">In this post</span><small>15 sections</small></summary>
+          <ol>
+            <li><a href="#an-interface-built-for-this-game">An interface built for this game</a></li>
+            <li><a href="#a-new-generation-of-light">A new generation of light</a></li>
+            <li><a href="#remastered-or-classic-your-choice">Remastered or Classic: your choice</a></li>
+            <li><a href="#season-1">Season 1</a></li>
+            <li><a href="#location-pings">Location pings</a></li>
+            <li><a href="#cqb-joins-the-core-game">CQB joins the core game</a></li>
+            <li><a href="#your-feedback">Your feedback</a></li>
+            <li><a href="#a-new-map-lockgate">A new map: Lockgate</a></li>
+            <li><a href="#sound">Sound</a></li>
+            <li><a href="#bots">Bots</a></li>
+            <li><a href="#new-players">New players</a></li>
+            <li><a href="#launcher-3-2">Launcher 3.2</a></li>
+            <li><a href="#credits">Credits</a></li>
+            <li><a href="#servers-and-security">Servers and security</a></li>
+            <li><a href="#what-is-next">What is next</a></li>
+          </ol>
+        </details>
       </nav>
       <div class="prose">
 <figure class="wide">
@@ -284,34 +287,40 @@
         </div>
       </div>
       <section class="cmt" id="comments" data-cmt="ground-up" data-comments="on" aria-label="Comments" hidden></section>
-      <nav class="post-pager">
-        <a class="prev" href="devlog-sound-update"><small>Older post</small>Hear the fight</a>
-        <a class="next" href="devlog-platinum-engine"><small>Newer post</small>The Platinum Engine</a>
+      <nav class="post-pager post-steps" aria-label="Read next">
+        <a class="prev" href="devlog-sound-update"><img src="img/devlog/front-lines-blast-courtyard-640.webp" alt="" width="640" height="360" loading="lazy"><span><small>Older post</small>Hear the fight</span></a>
+        <a class="next" href="devlog-platinum-engine"><img src="img/devlog/pe-teaser-clean-640.webp" alt="" width="640" height="360" loading="lazy"><span><small>Newer post</small>The Platinum Engine</span></a>
       </nav>
     </div>
   </div>
 </article>
 
-<section class="band">
+<section class="band post-more">
   <div class="wrap">
-    <div class="section-head"><span class="eyebrow">More from the devlog</span></div>
-    <div class="post-list">
-      <article class="post-card" data-tag="Update">
-        <a class="post-art" href="devlog-platinum-engine" tabindex="-1" aria-hidden="true"><img src="img/devlog/pe-teaser-clean-640.webp" alt="" width="640" height="360" loading="lazy"></a>
-        <div>
-          <p class="post-meta"><span class="tag">Update</span><span class="state shipped">Shipped in v0.41.0</span><time datetime="2026-12-04">4 Dec 2026</time><span>25 min read</span><span class="post-stat" data-post-stat="platinum-engine" hidden></span><span class="post-cmts" data-post-cmts="platinum-engine" hidden></span></p>
-          <h2><a href="devlog-platinum-engine">The Platinum Engine</a></h2>
+    <div class="section-head"><h2 class="eyebrow">More from the devlog</h2></div>
+    <div class="arc-grid">
+      <article class="arc-card" data-tag="Update" data-q="the platinum engine a living sky, real-time sunlight, nights that are actually dark, glass that breaks where you shoot it, a rebuilt graphics menu, smarter netcode, parties and much more. update 0.41.0 brings everything we planned for 0.40.1, 0.41 and 0.42 in one release. update update 0.41.0">
+        <a class="arc-art" href="devlog-platinum-engine" tabindex="-1" aria-hidden="true"><img src="img/devlog/pe-teaser-clean-640.webp" alt="" width="640" height="360" loading="lazy"><span class="arc-ver shipped">Shipped in v0.41.0</span></a>
+        <div class="arc-body">
+          <p class="arc-meta"><span class="arc-tag">Update</span><time datetime="2026-12-04">4 Dec 2026</time><span>25 min read</span><span class="post-stat" data-post-stat="platinum-engine" hidden></span><span class="post-cmts" data-post-cmts="platinum-engine" hidden></span></p>
+          <h3><a href="devlog-platinum-engine">The Platinum Engine</a></h3>
           <p>A living sky, real-time sunlight, nights that are actually dark, glass that breaks where you shoot it, a rebuilt graphics menu, smarter netcode, parties and much more. Update 0.41.0 brings everything we planned for 0.40.1, 0.41 and 0.42 in one release.</p>
-          <a class="more" href="devlog-platinum-engine">Read the post</a>
         </div>
       </article>
-      <article class="post-card" data-tag="Update">
-        <a class="post-art" href="devlog-sound-update" tabindex="-1" aria-hidden="true"><img src="img/devlog/front-lines-blast-courtyard-640.webp" alt="" width="640" height="360" loading="lazy"></a>
-        <div>
-          <p class="post-meta"><span class="tag">Update</span><span class="state shipped">Shipped in v0.39.3</span><time datetime="2026-11-19">19 Nov 2026</time><span>8 min read</span><span class="post-stat" data-post-stat="sound-update" hidden></span><span class="post-cmts" data-post-cmts="sound-update" hidden></span></p>
-          <h2><a href="devlog-sound-update">Hear the fight</a></h2>
+      <article class="arc-card" data-tag="Update" data-q="hear the fight every gun gets its own voice, impacts get twelve variations per surface, and the sound engine learns about rooms, doorways and distance. plus free aim and two-handed aks. the full story of update 0.39.3. update update 0.39.3">
+        <a class="arc-art" href="devlog-sound-update" tabindex="-1" aria-hidden="true"><img src="img/devlog/front-lines-blast-courtyard-640.webp" alt="" width="640" height="360" loading="lazy"><span class="arc-ver shipped">Shipped in v0.39.3</span></a>
+        <div class="arc-body">
+          <p class="arc-meta"><span class="arc-tag">Update</span><time datetime="2026-11-19">19 Nov 2026</time><span>8 min read</span><span class="post-stat" data-post-stat="sound-update" hidden></span><span class="post-cmts" data-post-cmts="sound-update" hidden></span></p>
+          <h3><a href="devlog-sound-update">Hear the fight</a></h3>
           <p>Every gun gets its own voice, impacts get twelve variations per surface, and the sound engine learns about rooms, doorways and distance. Plus free aim and two-handed AKs. The full story of update 0.39.3.</p>
-          <a class="more" href="devlog-sound-update">Read the post</a>
+        </div>
+      </article>
+      <article class="arc-card" data-tag="Update" data-q="front lines bots that listen, plan and retake together, four classic community maps, a rebuilt launcher with friends, and a new layer of light, weather, sound and body language across every map. the full story of update 0.39.0. update update 0.39.0">
+        <a class="arc-art" href="devlog-front-lines" tabindex="-1" aria-hidden="true"><img src="img/devlog/front-lines-teaser-clean-640.webp" alt="" width="640" height="360" loading="lazy"><span class="arc-ver shipped">Shipped in v0.39.0</span></a>
+        <div class="arc-body">
+          <p class="arc-meta"><span class="arc-tag">Update</span><time datetime="2026-11-18">18 Nov 2026</time><span>20 min read</span><span class="post-stat" data-post-stat="front-lines" hidden></span><span class="post-cmts" data-post-cmts="front-lines" hidden></span></p>
+          <h3><a href="devlog-front-lines">Front lines</a></h3>
+          <p>Bots that listen, plan and retake together, four classic community maps, a rebuilt launcher with friends, and a new layer of light, weather, sound and body language across every map. The full story of update 0.39.0.</p>
         </div>
       </article>
     </div>
@@ -350,6 +359,6 @@
 </footer>
 <!--/footer-->
 
-<script src="js/site.js?v=6a2a8fc89e"></script>
+<script src="js/site.js?v=ed1128bdc5"></script>
 </body>
 </html>

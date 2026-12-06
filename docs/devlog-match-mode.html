@@ -38,7 +38,7 @@
 <link rel="alternate" type="application/atom+xml" title="Patch notes (RSS)" href="https://github.com/Annoximeme/TrueCombat-Platinum/releases.atom">
 <!--/alt-->
 <link rel="icon" type="image/png" href="img/favicon.png">
-<link rel="stylesheet" href="style.css?v=665845922b">
+<link rel="stylesheet" href="style.css?v=43f19ed5c5">
 </head>
 <body>
 <!--nav-->
@@ -80,6 +80,7 @@
 
 <main id="top">
 <article class="post" data-post="match-mode" data-min="2">
+  <div class="read-bar" aria-hidden="true"><i></i></div>
   <header class="page-head post-head">
     <div class="head-art" style="--art: url(img/hero-stadtrand-canal.webp); --art-s: url(img/hero-stadtrand-canal-640.webp)" aria-hidden="true"></div>
     <div class="wrap">
@@ -90,15 +91,17 @@
     </div>
   </header>
   <div class="band">
-    <div class="wrap post-body">
-      <nav class="post-toc" aria-label="In this post">
-        <span class="eyebrow">In this post</span>
-        <ol>
-          <li><a href="#the-flow">The flow</a></li>
-          <li><a href="#a-pause-that-really-pauses">A pause that really pauses</a></li>
-          <li><a href="#built-to-be-tested">Built to be tested</a></li>
-          <li><a href="#run-your-own">Run your own</a></li>
-        </ol>
+    <div class="wrap post-body has-toc" data-zoom="View full size" data-close="Close">
+      <nav class="post-toc" aria-label="In this post" data-toc>
+        <details open>
+          <summary><span class="eyebrow">In this post</span><small>4 sections</small></summary>
+          <ol>
+            <li><a href="#the-flow">The flow</a></li>
+            <li><a href="#a-pause-that-really-pauses">A pause that really pauses</a></li>
+            <li><a href="#built-to-be-tested">Built to be tested</a></li>
+            <li><a href="#run-your-own">Run your own</a></li>
+          </ol>
+        </details>
       </nav>
       <div class="prose">
 <p>Ask anyone who played TC:E seriously what they remember, and it is rarely a public server. It is a clan match: two tags, a booked server, and a round decided by one well-held corner. Platinum 0.32 brings that format back as a built-in match mode, ready on every server with a single command.</p>
@@ -138,34 +141,40 @@
         </div>
       </div>
       <section class="cmt" id="comments" data-cmt="match-mode" data-comments="on" aria-label="Comments" hidden></section>
-      <nav class="post-pager">
-        <a class="prev" href="devlog-full-speed"><small>Older post</small>Back to full speed</a>
-        <a class="next" href="devlog-every-shot"><small>Newer post</small>Every shot leaves a mark</a>
+      <nav class="post-pager post-steps" aria-label="Read next">
+        <a class="prev" href="devlog-full-speed"><img src="img/map-railhouse-640.webp" alt="" width="640" height="360" loading="lazy"><span><small>Older post</small>Back to full speed</span></a>
+        <a class="next" href="devlog-every-shot"><img src="img/devlog/impacts-warehouse-640.webp" alt="" width="640" height="360" loading="lazy"><span><small>Newer post</small>Every shot leaves a mark</span></a>
       </nav>
     </div>
   </div>
 </article>
 
-<section class="band">
+<section class="band post-more">
   <div class="wrap">
-    <div class="section-head"><span class="eyebrow">More from the devlog</span></div>
-    <div class="post-list">
-      <article class="post-card" data-tag="Competitive">
-        <a class="post-art" href="devlog-every-fight-counts" tabindex="-1" aria-hidden="true"><img src="img/map-stadtrand-640.webp" alt="" width="640" height="360" loading="lazy"></a>
-        <div>
-          <p class="post-meta"><span class="tag">Competitive</span><span class="state shipped">Shipped in v0.35.0</span><time datetime="2026-11-11">11 Nov 2026</time><span>3 min read</span><span class="post-stat" data-post-stat="every-fight-counts" hidden></span><span class="post-cmts" data-post-cmts="every-fight-counts" hidden></span></p>
-          <h2><a href="devlog-every-fight-counts">Every fight on the record</a></h2>
+    <div class="section-head"><h2 class="eyebrow">More from the devlog</h2></div>
+    <div class="arc-grid">
+      <article class="arc-card" data-tag="Competitive" data-q="every fight on the record player profiles are about to get a lot deeper, and unranked servers count too. here is what we track, and the rules that keep every number honest. competitive ">
+        <a class="arc-art" href="devlog-every-fight-counts" tabindex="-1" aria-hidden="true"><img src="img/map-stadtrand-640.webp" alt="" width="640" height="360" loading="lazy"><span class="arc-ver shipped">Shipped in v0.35.0</span></a>
+        <div class="arc-body">
+          <p class="arc-meta"><span class="arc-tag">Competitive</span><time datetime="2026-11-11">11 Nov 2026</time><span>3 min read</span><span class="post-stat" data-post-stat="every-fight-counts" hidden></span><span class="post-cmts" data-post-cmts="every-fight-counts" hidden></span></p>
+          <h3><a href="devlog-every-fight-counts">Every fight on the record</a></h3>
           <p>Player profiles are about to get a lot deeper, and unranked servers count too. Here is what we track, and the rules that keep every number honest.</p>
-          <a class="more" href="devlog-every-fight-counts">Read the post</a>
         </div>
       </article>
-      <article class="post-card" data-tag="Update">
-        <a class="post-art" href="devlog-platinum-engine" tabindex="-1" aria-hidden="true"><img src="img/devlog/pe-teaser-clean-640.webp" alt="" width="640" height="360" loading="lazy"></a>
-        <div>
-          <p class="post-meta"><span class="tag">Update</span><span class="state shipped">Shipped in v0.41.0</span><time datetime="2026-12-04">4 Dec 2026</time><span>25 min read</span><span class="post-stat" data-post-stat="platinum-engine" hidden></span><span class="post-cmts" data-post-cmts="platinum-engine" hidden></span></p>
-          <h2><a href="devlog-platinum-engine">The Platinum Engine</a></h2>
+      <article class="arc-card" data-tag="Update" data-q="the platinum engine a living sky, real-time sunlight, nights that are actually dark, glass that breaks where you shoot it, a rebuilt graphics menu, smarter netcode, parties and much more. update 0.41.0 brings everything we planned for 0.40.1, 0.41 and 0.42 in one release. update update 0.41.0">
+        <a class="arc-art" href="devlog-platinum-engine" tabindex="-1" aria-hidden="true"><img src="img/devlog/pe-teaser-clean-640.webp" alt="" width="640" height="360" loading="lazy"><span class="arc-ver shipped">Shipped in v0.41.0</span></a>
+        <div class="arc-body">
+          <p class="arc-meta"><span class="arc-tag">Update</span><time datetime="2026-12-04">4 Dec 2026</time><span>25 min read</span><span class="post-stat" data-post-stat="platinum-engine" hidden></span><span class="post-cmts" data-post-cmts="platinum-engine" hidden></span></p>
+          <h3><a href="devlog-platinum-engine">The Platinum Engine</a></h3>
           <p>A living sky, real-time sunlight, nights that are actually dark, glass that breaks where you shoot it, a rebuilt graphics menu, smarter netcode, parties and much more. Update 0.41.0 brings everything we planned for 0.40.1, 0.41 and 0.42 in one release.</p>
-          <a class="more" href="devlog-platinum-engine">Read the post</a>
+        </div>
+      </article>
+      <article class="arc-card" data-tag="Update" data-q="ground up a rebuilt interface, a new generation of light and effects, the choice between remastered and classic, season 1, location pings, cqb in the core game, a brand-new map called lockgate and a long list of changes shaped by your feedback. the full story of update 0.40.0, our biggest yet. update update 0.40.0">
+        <a class="arc-art" href="devlog-ground-up" tabindex="-1" aria-hidden="true"><img src="img/devlog/ground-up-teaser-clean-640.webp" alt="" width="640" height="360" loading="lazy"><span class="arc-ver shipped">Shipped in v0.40.0</span></a>
+        <div class="arc-body">
+          <p class="arc-meta"><span class="arc-tag">Update</span><time datetime="2026-11-25">25 Nov 2026</time><span>16 min read</span><span class="post-stat" data-post-stat="ground-up" hidden></span><span class="post-cmts" data-post-cmts="ground-up" hidden></span></p>
+          <h3><a href="devlog-ground-up">Ground up</a></h3>
+          <p>A rebuilt interface, a new generation of light and effects, the choice between Remastered and Classic, Season 1, location pings, CQB in the core game, a brand-new map called Lockgate and a long list of changes shaped by your feedback. The full story of update 0.40.0, our biggest yet.</p>
         </div>
       </article>
     </div>
@@ -204,6 +213,6 @@
 </footer>
 <!--/footer-->
 
-<script src="js/site.js?v=6a2a8fc89e"></script>
+<script src="js/site.js?v=ed1128bdc5"></script>
 </body>
 </html>

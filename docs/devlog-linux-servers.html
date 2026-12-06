@@ -38,7 +38,7 @@
 <link rel="alternate" type="application/atom+xml" title="Patch notes (RSS)" href="https://github.com/Annoximeme/TrueCombat-Platinum/releases.atom">
 <!--/alt-->
 <link rel="icon" type="image/png" href="img/favicon.png">
-<link rel="stylesheet" href="style.css?v=665845922b">
+<link rel="stylesheet" href="style.css?v=43f19ed5c5">
 </head>
 <body>
 <!--nav-->
@@ -80,6 +80,7 @@
 
 <main id="top">
 <article class="post" data-post="linux-servers" data-min="3">
+  <div class="read-bar" aria-hidden="true"><i></i></div>
   <header class="page-head post-head">
     <div class="head-art" style="--art: url(img/hero-northport-gashouse.webp); --art-s: url(img/hero-northport-gashouse-640.webp)" aria-hidden="true"></div>
     <div class="wrap">
@@ -90,15 +91,17 @@
     </div>
   </header>
   <div class="band">
-    <div class="wrap post-body">
-      <nav class="post-toc" aria-label="In this post">
-        <span class="eyebrow">In this post</span>
-        <ol>
-          <li><a href="#what-you-will-notice">What you will notice</a></li>
-          <li><a href="#why-it-matters">Why it matters</a></li>
-          <li><a href="#how-the-move-was-done">How the move was done</a></li>
-          <li><a href="#what-comes-next">What comes next</a></li>
-        </ol>
+    <div class="wrap post-body has-toc" data-zoom="View full size" data-close="Close">
+      <nav class="post-toc" aria-label="In this post" data-toc>
+        <details open>
+          <summary><span class="eyebrow">In this post</span><small>4 sections</small></summary>
+          <ol>
+            <li><a href="#what-you-will-notice">What you will notice</a></li>
+            <li><a href="#why-it-matters">Why it matters</a></li>
+            <li><a href="#how-the-move-was-done">How the move was done</a></li>
+            <li><a href="#what-comes-next">What comes next</a></li>
+          </ol>
+        </details>
       </nav>
       <div class="prose">
 <p>Until this week, the official servers ran the Windows version of the game server on a Linux machine, through a compatibility layer that translates every Windows call as it happens. It worked, and it carried us through every update so far. But it was never the long-term plan. Since the early hours of 9 November, both Official #1 Ranked and Official #2 Unranked run a native Linux build of the 0.34.0 server.</p>
@@ -140,34 +143,40 @@
         </div>
       </div>
       <section class="cmt" id="comments" data-cmt="linux-servers" data-comments="on" aria-label="Comments" hidden></section>
-      <nav class="post-pager">
-        <a class="prev" href="devlog-ultra-visuals"><small>Older post</small>New light for old maps</a>
-        <a class="next" href="devlog-playtest-fixes"><small>Newer post</small>What the playtests told us</a>
+      <nav class="post-pager post-steps" aria-label="Read next">
+        <a class="prev" href="devlog-ultra-visuals"><img src="img/devlog/ultra-railhouse-ultra-640.webp" alt="" width="640" height="360" loading="lazy"><span><small>Older post</small>New light for old maps</span></a>
+        <a class="next" href="devlog-playtest-fixes"><img src="img/hero-railhouse-south-640.webp" alt="" width="640" height="360" loading="lazy"><span><small>Newer post</small>What the playtests told us</span></a>
       </nav>
     </div>
   </div>
 </article>
 
-<section class="band">
+<section class="band post-more">
   <div class="wrap">
-    <div class="section-head"><span class="eyebrow">More from the devlog</span></div>
-    <div class="post-list">
-      <article class="post-card" data-tag="Servers">
-        <a class="post-art" href="devlog-official-servers" tabindex="-1" aria-hidden="true"><img src="img/map-northport-640.webp" alt="" width="640" height="360" loading="lazy"></a>
-        <div>
-          <p class="post-meta"><span class="tag">Servers</span><time datetime="2026-11-08">8 Nov 2026</time><span>2 min read</span><span class="post-stat" data-post-stat="official-servers" hidden></span><span class="post-cmts" data-post-cmts="official-servers" hidden></span></p>
-          <h2><a href="devlog-official-servers">What keeps the official servers running</a></h2>
+    <div class="section-head"><h2 class="eyebrow">More from the devlog</h2></div>
+    <div class="arc-grid">
+      <article class="arc-card" data-tag="Servers" data-q="what keeps the official servers running two official servers, a master list, live leaderboards and this website all run around the clock. here is what happens behind the scenes when nobody is watching. servers ">
+        <a class="arc-art" href="devlog-official-servers" tabindex="-1" aria-hidden="true"><img src="img/map-northport-640.webp" alt="" width="640" height="360" loading="lazy"></a>
+        <div class="arc-body">
+          <p class="arc-meta"><span class="arc-tag">Servers</span><time datetime="2026-11-08">8 Nov 2026</time><span>2 min read</span><span class="post-stat" data-post-stat="official-servers" hidden></span><span class="post-cmts" data-post-cmts="official-servers" hidden></span></p>
+          <h3><a href="devlog-official-servers">What keeps the official servers running</a></h3>
           <p>Two official servers, a master list, live leaderboards and this website all run around the clock. Here is what happens behind the scenes when nobody is watching.</p>
-          <a class="more" href="devlog-official-servers">Read the post</a>
         </div>
       </article>
-      <article class="post-card" data-tag="Update">
-        <a class="post-art" href="devlog-platinum-engine" tabindex="-1" aria-hidden="true"><img src="img/devlog/pe-teaser-clean-640.webp" alt="" width="640" height="360" loading="lazy"></a>
-        <div>
-          <p class="post-meta"><span class="tag">Update</span><span class="state shipped">Shipped in v0.41.0</span><time datetime="2026-12-04">4 Dec 2026</time><span>25 min read</span><span class="post-stat" data-post-stat="platinum-engine" hidden></span><span class="post-cmts" data-post-cmts="platinum-engine" hidden></span></p>
-          <h2><a href="devlog-platinum-engine">The Platinum Engine</a></h2>
+      <article class="arc-card" data-tag="Update" data-q="the platinum engine a living sky, real-time sunlight, nights that are actually dark, glass that breaks where you shoot it, a rebuilt graphics menu, smarter netcode, parties and much more. update 0.41.0 brings everything we planned for 0.40.1, 0.41 and 0.42 in one release. update update 0.41.0">
+        <a class="arc-art" href="devlog-platinum-engine" tabindex="-1" aria-hidden="true"><img src="img/devlog/pe-teaser-clean-640.webp" alt="" width="640" height="360" loading="lazy"><span class="arc-ver shipped">Shipped in v0.41.0</span></a>
+        <div class="arc-body">
+          <p class="arc-meta"><span class="arc-tag">Update</span><time datetime="2026-12-04">4 Dec 2026</time><span>25 min read</span><span class="post-stat" data-post-stat="platinum-engine" hidden></span><span class="post-cmts" data-post-cmts="platinum-engine" hidden></span></p>
+          <h3><a href="devlog-platinum-engine">The Platinum Engine</a></h3>
           <p>A living sky, real-time sunlight, nights that are actually dark, glass that breaks where you shoot it, a rebuilt graphics menu, smarter netcode, parties and much more. Update 0.41.0 brings everything we planned for 0.40.1, 0.41 and 0.42 in one release.</p>
-          <a class="more" href="devlog-platinum-engine">Read the post</a>
+        </div>
+      </article>
+      <article class="arc-card" data-tag="Update" data-q="ground up a rebuilt interface, a new generation of light and effects, the choice between remastered and classic, season 1, location pings, cqb in the core game, a brand-new map called lockgate and a long list of changes shaped by your feedback. the full story of update 0.40.0, our biggest yet. update update 0.40.0">
+        <a class="arc-art" href="devlog-ground-up" tabindex="-1" aria-hidden="true"><img src="img/devlog/ground-up-teaser-clean-640.webp" alt="" width="640" height="360" loading="lazy"><span class="arc-ver shipped">Shipped in v0.40.0</span></a>
+        <div class="arc-body">
+          <p class="arc-meta"><span class="arc-tag">Update</span><time datetime="2026-11-25">25 Nov 2026</time><span>16 min read</span><span class="post-stat" data-post-stat="ground-up" hidden></span><span class="post-cmts" data-post-cmts="ground-up" hidden></span></p>
+          <h3><a href="devlog-ground-up">Ground up</a></h3>
+          <p>A rebuilt interface, a new generation of light and effects, the choice between Remastered and Classic, Season 1, location pings, CQB in the core game, a brand-new map called Lockgate and a long list of changes shaped by your feedback. The full story of update 0.40.0, our biggest yet.</p>
         </div>
       </article>
     </div>
@@ -206,6 +215,6 @@
 </footer>
 <!--/footer-->
 
-<script src="js/site.js?v=6a2a8fc89e"></script>
+<script src="js/site.js?v=ed1128bdc5"></script>
 </body>
 </html>

@@ -38,7 +38,7 @@
 <link rel="alternate" type="application/atom+xml" title="Patchnotes (RSS)" href="https://github.com/Annoximeme/TrueCombat-Platinum/releases.atom">
 <!--/alt-->
 <link rel="icon" type="image/png" href="../img/favicon.png">
-<link rel="stylesheet" href="../style.css?v=665845922b">
+<link rel="stylesheet" href="../style.css?v=43f19ed5c5">
 </head>
 <body>
 <!--nav-->
@@ -80,6 +80,7 @@
 
 <main id="top">
 <article class="post" data-post="platinum-engine" data-min="24">
+  <div class="read-bar" aria-hidden="true"><i></i></div>
   <header class="page-head post-head cine-post">
     <div class="head-art" style="--art: url(../img/devlog/pe-teaser-clean-1920.webp); --art-s: url(../img/devlog/pe-teaser-clean-640.webp)" aria-hidden="true"></div>
     <div class="wrap">
@@ -91,35 +92,37 @@
     </div>
   </header>
   <div class="band">
-    <div class="wrap post-body">
-      <nav class="post-toc" aria-label="In dit artikel">
-        <span class="eyebrow">In dit artikel</span>
-        <ol>
-          <li><a href="#de-platinum-engine">De Platinum Engine</a></li>
-          <li><a href="#een-lucht-die-beweegt">Een lucht die beweegt</a></li>
-          <li><a href="#zonlicht-in-realtime">Zonlicht in realtime</a></li>
-          <li><a href="#licht-dat-een-kamer-vult">Licht dat een kamer vult</a></li>
-          <li><a href="#oppervlakken-water-en-regen">Oppervlakken, water en regen</a></li>
-          <li><a href="#wanneer-de-nacht-valt">Wanneer de nacht valt</a></li>
-          <li><a href="#gemaakt-om-te-breken">Gemaakt om te breken</a></li>
-          <li><a href="#rook-schok-en-slijtage">Rook, schok en slijtage</a></li>
-          <li><a href="#deeltjes-en-fysica">Deeltjes en fysica</a></li>
-          <li><a href="#gras-bomen-en-soldaten">Gras, bomen en soldaten</a></li>
-          <li><a href="#camera-en-fotomodus">Camera en fotomodus</a></li>
-          <li><a href="#beeldkwaliteit-en-hdr">Beeldkwaliteit en HDR</a></li>
-          <li><a href="#een-nieuw-grafisch-menu">Een nieuw grafisch menu</a></li>
-          <li><a href="#geluid-dat-reist">Geluid dat reist</a></li>
-          <li><a href="#elk-schot-waar-het-hoort">Elk schot waar het hoort</a></li>
-          <li><a href="#samen-spelen">Samen spelen</a></li>
-          <li><a href="#slimmere-bots">Slimmere bots</a></li>
-          <li><a href="#interface">Interface</a></li>
-          <li><a href="#realisme-eerst">Realisme eerst</a></li>
-          <li><a href="#fixes">Fixes</a></li>
-          <li><a href="#bekende-problemen">Bekende problemen</a></li>
-          <li><a href="#het-moeilijkste-deel">Het moeilijkste deel</a></li>
-          <li><a href="#hoe-we-het-getest-hebben">Hoe we het getest hebben</a></li>
-          <li><a href="#wat-volgt">Wat volgt</a></li>
-        </ol>
+    <div class="wrap post-body has-toc" data-zoom="Volledig formaat bekijken" data-close="Sluiten">
+      <nav class="post-toc" aria-label="In dit artikel" data-toc>
+        <details open>
+          <summary><span class="eyebrow">In dit artikel</span><small>24 hoofdstukken</small></summary>
+          <ol>
+            <li><a href="#de-platinum-engine">De Platinum Engine</a></li>
+            <li><a href="#een-lucht-die-beweegt">Een lucht die beweegt</a></li>
+            <li><a href="#zonlicht-in-realtime">Zonlicht in realtime</a></li>
+            <li><a href="#licht-dat-een-kamer-vult">Licht dat een kamer vult</a></li>
+            <li><a href="#oppervlakken-water-en-regen">Oppervlakken, water en regen</a></li>
+            <li><a href="#wanneer-de-nacht-valt">Wanneer de nacht valt</a></li>
+            <li><a href="#gemaakt-om-te-breken">Gemaakt om te breken</a></li>
+            <li><a href="#rook-schok-en-slijtage">Rook, schok en slijtage</a></li>
+            <li><a href="#deeltjes-en-fysica">Deeltjes en fysica</a></li>
+            <li><a href="#gras-bomen-en-soldaten">Gras, bomen en soldaten</a></li>
+            <li><a href="#camera-en-fotomodus">Camera en fotomodus</a></li>
+            <li><a href="#beeldkwaliteit-en-hdr">Beeldkwaliteit en HDR</a></li>
+            <li><a href="#een-nieuw-grafisch-menu">Een nieuw grafisch menu</a></li>
+            <li><a href="#geluid-dat-reist">Geluid dat reist</a></li>
+            <li><a href="#elk-schot-waar-het-hoort">Elk schot waar het hoort</a></li>
+            <li><a href="#samen-spelen">Samen spelen</a></li>
+            <li><a href="#slimmere-bots">Slimmere bots</a></li>
+            <li><a href="#interface">Interface</a></li>
+            <li><a href="#realisme-eerst">Realisme eerst</a></li>
+            <li><a href="#fixes">Fixes</a></li>
+            <li><a href="#bekende-problemen">Bekende problemen</a></li>
+            <li><a href="#het-moeilijkste-deel">Het moeilijkste deel</a></li>
+            <li><a href="#hoe-we-het-getest-hebben">Hoe we het getest hebben</a></li>
+            <li><a href="#wat-volgt">Wat volgt</a></li>
+          </ol>
+        </details>
       </nav>
       <div class="prose">
 <p>Een week geleden schreven we dat 0.40.0 een mijlpaal was, geen eindpunt. Dat meenden we. Terwijl 0.40.0 in de laatste testfase zat, kregen er achter de schermen al drie nieuwe updates vorm: een kleine 0.40.1 met fixes, een 0.41 rond gevoel, geluid en online spelen, en een 0.42 die de tweede grote stap zou zetten om de engine onder TrueCombat: Platinum om te bouwen tot iets nieuws.</p>
@@ -344,34 +347,40 @@
         </div>
       </div>
       <section class="cmt" id="comments" data-cmt="platinum-engine" data-comments="on" aria-label="Reacties" hidden></section>
-      <nav class="post-pager">
-        <a class="prev" href="devlog-ground-up"><small>Vorig artikel</small>Van de grond af</a>
+      <nav class="post-pager post-steps" aria-label="Lees verder">
+        <a class="prev" href="devlog-ground-up"><img src="../img/devlog/ground-up-teaser-clean-640.webp" alt="" width="640" height="360" loading="lazy"><span><small>Vorig artikel</small>Van de grond af</span></a>
         <span></span>
       </nav>
     </div>
   </div>
 </article>
 
-<section class="band">
+<section class="band post-more">
   <div class="wrap">
-    <div class="section-head"><span class="eyebrow">Meer uit de devlog</span></div>
-    <div class="post-list">
-      <article class="post-card" data-tag="Update">
-        <a class="post-art" href="devlog-ground-up" tabindex="-1" aria-hidden="true"><img src="../img/devlog/ground-up-teaser-clean-640.webp" alt="" width="640" height="360" loading="lazy"></a>
-        <div>
-          <p class="post-meta"><span class="tag">Update</span><span class="state shipped">Uitgebracht in v0.40.0</span><time datetime="2026-11-25">25 nov 2026</time><span>16 min lezen</span><span class="post-stat" data-post-stat="ground-up" hidden></span><span class="post-cmts" data-post-cmts="ground-up" hidden></span></p>
-          <h2><a href="devlog-ground-up">Van de grond af</a></h2>
+    <div class="section-head"><h2 class="eyebrow">Meer uit de devlog</h2></div>
+    <div class="arc-grid">
+      <article class="arc-card" data-tag="Update" data-q="van de grond af een volledig nieuwe interface, een nieuwe generatie licht en effecten, de keuze tussen remastered en classic, season 1, locatiepings, cqb in de kern van het spel, een gloednieuwe map genaamd lockgate en een lange lijst wijzigingen op basis van jullie feedback. het volledige verhaal van update 0.40.0, onze grootste tot nu toe. update update 0.40.0">
+        <a class="arc-art" href="devlog-ground-up" tabindex="-1" aria-hidden="true"><img src="../img/devlog/ground-up-teaser-clean-640.webp" alt="" width="640" height="360" loading="lazy"><span class="arc-ver shipped">Uitgebracht in v0.40.0</span></a>
+        <div class="arc-body">
+          <p class="arc-meta"><span class="arc-tag">Update</span><time datetime="2026-11-25">25 nov 2026</time><span>16 min lezen</span><span class="post-stat" data-post-stat="ground-up" hidden></span><span class="post-cmts" data-post-cmts="ground-up" hidden></span></p>
+          <h3><a href="devlog-ground-up">Van de grond af</a></h3>
           <p>Een volledig nieuwe interface, een nieuwe generatie licht en effecten, de keuze tussen Remastered en Classic, Season 1, locatiepings, CQB in de kern van het spel, een gloednieuwe map genaamd Lockgate en een lange lijst wijzigingen op basis van jullie feedback. Het volledige verhaal van update 0.40.0, onze grootste tot nu toe.</p>
-          <a class="more" href="devlog-ground-up">Lees het artikel</a>
         </div>
       </article>
-      <article class="post-card" data-tag="Update">
-        <a class="post-art" href="devlog-sound-update" tabindex="-1" aria-hidden="true"><img src="../img/devlog/front-lines-blast-courtyard-640.webp" alt="" width="640" height="360" loading="lazy"></a>
-        <div>
-          <p class="post-meta"><span class="tag">Update</span><span class="state shipped">Uitgebracht in v0.39.3</span><time datetime="2026-11-19">19 nov 2026</time><span>8 min lezen</span><span class="post-stat" data-post-stat="sound-update" hidden></span><span class="post-cmts" data-post-cmts="sound-update" hidden></span></p>
-          <h2><a href="devlog-sound-update">Hoor het gevecht</a></h2>
+      <article class="arc-card" data-tag="Update" data-q="hoor het gevecht elk wapen krijgt een eigen stem, inslagen krijgen twaalf variaties per oppervlak en de geluidsengine leert over kamers, deuropeningen en afstand. plus free aim en ak&#x27;s weer met twee handen. het volledige verhaal van update 0.39.3. update update 0.39.3">
+        <a class="arc-art" href="devlog-sound-update" tabindex="-1" aria-hidden="true"><img src="../img/devlog/front-lines-blast-courtyard-640.webp" alt="" width="640" height="360" loading="lazy"><span class="arc-ver shipped">Uitgebracht in v0.39.3</span></a>
+        <div class="arc-body">
+          <p class="arc-meta"><span class="arc-tag">Update</span><time datetime="2026-11-19">19 nov 2026</time><span>8 min lezen</span><span class="post-stat" data-post-stat="sound-update" hidden></span><span class="post-cmts" data-post-cmts="sound-update" hidden></span></p>
+          <h3><a href="devlog-sound-update">Hoor het gevecht</a></h3>
           <p>Elk wapen krijgt een eigen stem, inslagen krijgen twaalf variaties per oppervlak en de geluidsengine leert over kamers, deuropeningen en afstand. Plus free aim en AK&#x27;s weer met twee handen. Het volledige verhaal van update 0.39.3.</p>
-          <a class="more" href="devlog-sound-update">Lees het artikel</a>
+        </div>
+      </article>
+      <article class="arc-card" data-tag="Update" data-q="aan het front bots die luisteren, plannen en samen terugnemen, vier klassieke community-maps, een volledig vernieuwde launcher met vrienden, en een nieuwe laag licht, weer, geluid en lichaamstaal op elke map. het volledige verhaal van update 0.39.0. update update 0.39.0">
+        <a class="arc-art" href="devlog-front-lines" tabindex="-1" aria-hidden="true"><img src="../img/devlog/front-lines-teaser-clean-640.webp" alt="" width="640" height="360" loading="lazy"><span class="arc-ver shipped">Uitgebracht in v0.39.0</span></a>
+        <div class="arc-body">
+          <p class="arc-meta"><span class="arc-tag">Update</span><time datetime="2026-11-18">18 nov 2026</time><span>19 min lezen</span><span class="post-stat" data-post-stat="front-lines" hidden></span><span class="post-cmts" data-post-cmts="front-lines" hidden></span></p>
+          <h3><a href="devlog-front-lines">Aan het front</a></h3>
+          <p>Bots die luisteren, plannen en samen terugnemen, vier klassieke community-maps, een volledig vernieuwde launcher met vrienden, en een nieuwe laag licht, weer, geluid en lichaamstaal op elke map. Het volledige verhaal van update 0.39.0.</p>
         </div>
       </article>
     </div>
@@ -410,6 +419,6 @@
 </footer>
 <!--/footer-->
 
-<script src="../js/site.js?v=6a2a8fc89e"></script>
+<script src="../js/site.js?v=ed1128bdc5"></script>
 </body>
 </html>
