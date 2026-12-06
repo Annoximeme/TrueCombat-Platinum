@@ -38,7 +38,7 @@
 <link rel="alternate" type="application/atom+xml" title="Patchnotes (RSS)" href="https://github.com/Annoximeme/TrueCombat-Platinum/releases.atom">
 <!--/alt-->
 <link rel="icon" type="image/png" href="../img/favicon.png">
-<link rel="stylesheet" href="../style.css?v=665845922b">
+<link rel="stylesheet" href="../style.css?v=43f19ed5c5">
 </head>
 <body>
 <!--nav-->
@@ -80,6 +80,7 @@
 
 <main id="top">
 <article class="post" data-post="linux-servers" data-min="2">
+  <div class="read-bar" aria-hidden="true"><i></i></div>
   <header class="page-head post-head">
     <div class="head-art" style="--art: url(../img/hero-northport-gashouse.webp); --art-s: url(../img/hero-northport-gashouse-640.webp)" aria-hidden="true"></div>
     <div class="wrap">
@@ -90,15 +91,17 @@
     </div>
   </header>
   <div class="band">
-    <div class="wrap post-body">
-      <nav class="post-toc" aria-label="In dit artikel">
-        <span class="eyebrow">In dit artikel</span>
-        <ol>
-          <li><a href="#wat-je-merkt">Wat je merkt</a></li>
-          <li><a href="#waarom-het-ertoe-doet">Waarom het ertoe doet</a></li>
-          <li><a href="#hoe-de-overstap-ging">Hoe de overstap ging</a></li>
-          <li><a href="#wat-hierna-komt">Wat hierna komt</a></li>
-        </ol>
+    <div class="wrap post-body has-toc" data-zoom="Volledig formaat bekijken" data-close="Sluiten">
+      <nav class="post-toc" aria-label="In dit artikel" data-toc>
+        <details open>
+          <summary><span class="eyebrow">In dit artikel</span><small>4 hoofdstukken</small></summary>
+          <ol>
+            <li><a href="#wat-je-merkt">Wat je merkt</a></li>
+            <li><a href="#waarom-het-ertoe-doet">Waarom het ertoe doet</a></li>
+            <li><a href="#hoe-de-overstap-ging">Hoe de overstap ging</a></li>
+            <li><a href="#wat-hierna-komt">Wat hierna komt</a></li>
+          </ol>
+        </details>
       </nav>
       <div class="prose">
 <p>Tot deze week draaiden de officiële servers de Windows-versie van de gameserver op een Linux-machine, via een compatibiliteitslaag die elke Windows-aanroep ter plekke vertaalt. Dat werkte, en het heeft ons door elke update tot nu toe gedragen. Maar het was nooit het plan voor de lange termijn. Sinds de vroege uren van 9 november draaien zowel Official #1 Ranked als Official #2 Unranked een native Linux-versie van de 0.34.0-server.</p>
@@ -140,34 +143,40 @@
         </div>
       </div>
       <section class="cmt" id="comments" data-cmt="linux-servers" data-comments="on" aria-label="Reacties" hidden></section>
-      <nav class="post-pager">
-        <a class="prev" href="devlog-ultra-visuals"><small>Vorig artikel</small>Nieuw licht voor oude maps</a>
-        <a class="next" href="devlog-playtest-fixes"><small>Volgend artikel</small>Wat de playtests ons leerden</a>
+      <nav class="post-pager post-steps" aria-label="Lees verder">
+        <a class="prev" href="devlog-ultra-visuals"><img src="../img/devlog/ultra-railhouse-ultra-640.webp" alt="" width="640" height="360" loading="lazy"><span><small>Vorig artikel</small>Nieuw licht voor oude maps</span></a>
+        <a class="next" href="devlog-playtest-fixes"><img src="../img/hero-railhouse-south-640.webp" alt="" width="640" height="360" loading="lazy"><span><small>Volgend artikel</small>Wat de playtests ons leerden</span></a>
       </nav>
     </div>
   </div>
 </article>
 
-<section class="band">
+<section class="band post-more">
   <div class="wrap">
-    <div class="section-head"><span class="eyebrow">Meer uit de devlog</span></div>
-    <div class="post-list">
-      <article class="post-card" data-tag="Servers">
-        <a class="post-art" href="devlog-official-servers" tabindex="-1" aria-hidden="true"><img src="../img/map-northport-640.webp" alt="" width="640" height="360" loading="lazy"></a>
-        <div>
-          <p class="post-meta"><span class="tag">Servers</span><time datetime="2026-11-08">8 nov 2026</time><span>2 min lezen</span><span class="post-stat" data-post-stat="official-servers" hidden></span><span class="post-cmts" data-post-cmts="official-servers" hidden></span></p>
-          <h2><a href="devlog-official-servers">Wat de officiële servers draaiende houdt</a></h2>
+    <div class="section-head"><h2 class="eyebrow">Meer uit de devlog</h2></div>
+    <div class="arc-grid">
+      <article class="arc-card" data-tag="Servers" data-q="wat de officiële servers draaiende houdt twee officiële servers, een masterlijst, live ranglijsten en deze website draaien dag en nacht. dit gebeurt er achter de schermen als niemand kijkt. servers ">
+        <a class="arc-art" href="devlog-official-servers" tabindex="-1" aria-hidden="true"><img src="../img/map-northport-640.webp" alt="" width="640" height="360" loading="lazy"></a>
+        <div class="arc-body">
+          <p class="arc-meta"><span class="arc-tag">Servers</span><time datetime="2026-11-08">8 nov 2026</time><span>2 min lezen</span><span class="post-stat" data-post-stat="official-servers" hidden></span><span class="post-cmts" data-post-cmts="official-servers" hidden></span></p>
+          <h3><a href="devlog-official-servers">Wat de officiële servers draaiende houdt</a></h3>
           <p>Twee officiële servers, een masterlijst, live ranglijsten en deze website draaien dag en nacht. Dit gebeurt er achter de schermen als niemand kijkt.</p>
-          <a class="more" href="devlog-official-servers">Lees het artikel</a>
         </div>
       </article>
-      <article class="post-card" data-tag="Update">
-        <a class="post-art" href="devlog-platinum-engine" tabindex="-1" aria-hidden="true"><img src="../img/devlog/pe-teaser-clean-640.webp" alt="" width="640" height="360" loading="lazy"></a>
-        <div>
-          <p class="post-meta"><span class="tag">Update</span><span class="state shipped">Uitgebracht in v0.41.0</span><time datetime="2026-12-04">4 dec 2026</time><span>24 min lezen</span><span class="post-stat" data-post-stat="platinum-engine" hidden></span><span class="post-cmts" data-post-cmts="platinum-engine" hidden></span></p>
-          <h2><a href="devlog-platinum-engine">De Platinum Engine</a></h2>
+      <article class="arc-card" data-tag="Update" data-q="de platinum engine een levende lucht, zonlicht in realtime, nachten die echt donker zijn, glas dat breekt waar je schiet, een vernieuwd grafisch menu, slimmere netcode, party&#x27;s en nog veel meer. update 0.41.0 bundelt alles wat we voor 0.40.1, 0.41 en 0.42 gepland hadden in één release. update update 0.41.0">
+        <a class="arc-art" href="devlog-platinum-engine" tabindex="-1" aria-hidden="true"><img src="../img/devlog/pe-teaser-clean-640.webp" alt="" width="640" height="360" loading="lazy"><span class="arc-ver shipped">Uitgebracht in v0.41.0</span></a>
+        <div class="arc-body">
+          <p class="arc-meta"><span class="arc-tag">Update</span><time datetime="2026-12-04">4 dec 2026</time><span>24 min lezen</span><span class="post-stat" data-post-stat="platinum-engine" hidden></span><span class="post-cmts" data-post-cmts="platinum-engine" hidden></span></p>
+          <h3><a href="devlog-platinum-engine">De Platinum Engine</a></h3>
           <p>Een levende lucht, zonlicht in realtime, nachten die echt donker zijn, glas dat breekt waar je schiet, een vernieuwd grafisch menu, slimmere netcode, party&#x27;s en nog veel meer. Update 0.41.0 bundelt alles wat we voor 0.40.1, 0.41 en 0.42 gepland hadden in één release.</p>
-          <a class="more" href="devlog-platinum-engine">Lees het artikel</a>
+        </div>
+      </article>
+      <article class="arc-card" data-tag="Update" data-q="van de grond af een volledig nieuwe interface, een nieuwe generatie licht en effecten, de keuze tussen remastered en classic, season 1, locatiepings, cqb in de kern van het spel, een gloednieuwe map genaamd lockgate en een lange lijst wijzigingen op basis van jullie feedback. het volledige verhaal van update 0.40.0, onze grootste tot nu toe. update update 0.40.0">
+        <a class="arc-art" href="devlog-ground-up" tabindex="-1" aria-hidden="true"><img src="../img/devlog/ground-up-teaser-clean-640.webp" alt="" width="640" height="360" loading="lazy"><span class="arc-ver shipped">Uitgebracht in v0.40.0</span></a>
+        <div class="arc-body">
+          <p class="arc-meta"><span class="arc-tag">Update</span><time datetime="2026-11-25">25 nov 2026</time><span>16 min lezen</span><span class="post-stat" data-post-stat="ground-up" hidden></span><span class="post-cmts" data-post-cmts="ground-up" hidden></span></p>
+          <h3><a href="devlog-ground-up">Van de grond af</a></h3>
+          <p>Een volledig nieuwe interface, een nieuwe generatie licht en effecten, de keuze tussen Remastered en Classic, Season 1, locatiepings, CQB in de kern van het spel, een gloednieuwe map genaamd Lockgate en een lange lijst wijzigingen op basis van jullie feedback. Het volledige verhaal van update 0.40.0, onze grootste tot nu toe.</p>
         </div>
       </article>
     </div>
@@ -206,6 +215,6 @@
 </footer>
 <!--/footer-->
 
-<script src="../js/site.js?v=6a2a8fc89e"></script>
+<script src="../js/site.js?v=ed1128bdc5"></script>
 </body>
 </html>

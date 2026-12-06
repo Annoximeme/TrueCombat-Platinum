@@ -1,8 +1,8 @@
 # Devlog
 
 Every post is two files: `<slug>.en.md` and `<slug>.nl.md`. `python tools/website/build.py`
-turns them into `docs/devlog-<slug>.html`, `docs/nl/devlog-<slug>.html`, the post list and topic
-filter on `devlog.html`, the latest-post card on the home page, both Atom feeds and the sitemap.
+turns them into `docs/devlog-<slug>.html`, `docs/nl/devlog-<slug>.html`, the archive with its topic
+filter and search on `devlog.html`, the latest-post card on the home page, both Atom feeds and the sitemap.
 Run `python tools/website/og.py` afterwards for the share image (`docs/img/og-devlog-<slug>.jpg`).
 
 ## Front matter
@@ -28,7 +28,8 @@ version: 0.33.0
 - `time: HH:MM` is optional. Posts from the same day are listed newest time first (no time counts as 00:00).
 - `kicker: Update 0.38.0` is optional and marks a post about a major update or patch. The newest post with a
   kicker takes the big spot on the home page and at the top of `devlog.html`, and its own page opens on the
-  `image` at full size with the kicker above the title. Give these posts clean teaser art as `image` (no logo or
+  `image` at full size with the kicker above the title. Every kicker post also gets a poster in the "Major updates"
+  rail on `devlog.html`. Give these posts clean teaser art as `image` (no logo or
   text, see `teaser.py`); a `-1920.webp` next to it is used on wide screens when it exists. Without any kicker
   post, the newest post takes the spot.
 - The newest post always sits in the home page hero as a card beside the game. When that post has a kicker,
@@ -40,7 +41,8 @@ version: 0.33.0
 
 ## Body
 
-`##` and `###` headings (three or more `##` headings add an "In this post" list), paragraphs,
+`##` and `###` headings (three or more `##` headings add a numbered "In this post" list that marks the section
+being read; the `##` headings are numbered to match), paragraphs,
 `-` and `1.` lists, `**bold**`, `*italic*`, `` `code` ``, `[links](page.html)`, and:
 
 ```
@@ -52,6 +54,7 @@ version: 0.33.0
 ```
 
 Images go in `docs/img/devlog/`, 1280x720 WebP. The build stops if a referenced image is missing.
+Readers can click a picture to see it full size; before/after sliders stay in place.
 The build strips EXIF, XMP and C2PA "Content Credentials" metadata from every image in `docs/` (pixels stay
 identical), and `check_site.py` fails on any image that still carries it. Images copied through shared drives and
 editing tools often pick it up; `python tools/strip_image_metadata.py <files or folders>` cleans them anywhere,

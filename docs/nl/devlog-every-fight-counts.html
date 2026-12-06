@@ -38,7 +38,7 @@
 <link rel="alternate" type="application/atom+xml" title="Patchnotes (RSS)" href="https://github.com/Annoximeme/TrueCombat-Platinum/releases.atom">
 <!--/alt-->
 <link rel="icon" type="image/png" href="../img/favicon.png">
-<link rel="stylesheet" href="../style.css?v=665845922b">
+<link rel="stylesheet" href="../style.css?v=43f19ed5c5">
 </head>
 <body>
 <!--nav-->
@@ -80,6 +80,7 @@
 
 <main id="top">
 <article class="post" data-post="every-fight-counts" data-min="3">
+  <div class="read-bar" aria-hidden="true"><i></i></div>
   <header class="page-head post-head">
     <div class="head-art" style="--art: url(../img/map-stadtrand.webp); --art-s: url(../img/map-stadtrand-640.webp)" aria-hidden="true"></div>
     <div class="wrap">
@@ -90,14 +91,16 @@
     </div>
   </header>
   <div class="band">
-    <div class="wrap post-body">
-      <nav class="post-toc" aria-label="In dit artikel">
-        <span class="eyebrow">In dit artikel</span>
-        <ol>
-          <li><a href="#wat-je-krijgt">Wat je krijgt</a></li>
-          <li><a href="#de-regels">De regels</a></li>
-          <li><a href="#een-paar-eerlijke-grenzen">Een paar eerlijke grenzen</a></li>
-        </ol>
+    <div class="wrap post-body has-toc" data-zoom="Volledig formaat bekijken" data-close="Sluiten">
+      <nav class="post-toc" aria-label="In dit artikel" data-toc>
+        <details open>
+          <summary><span class="eyebrow">In dit artikel</span><small>3 hoofdstukken</small></summary>
+          <ol>
+            <li><a href="#wat-je-krijgt">Wat je krijgt</a></li>
+            <li><a href="#de-regels">De regels</a></li>
+            <li><a href="#een-paar-eerlijke-grenzen">Een paar eerlijke grenzen</a></li>
+          </ol>
+        </details>
       </nav>
       <div class="prose">
 <p>Tot nu toe vulde je profiel zich alleen op gerankte servers, en het vertelde je de basis: kills, doden, headshots, overwinningen. Met de volgende update verandert dat. Elk geverifieerd potje telt, ranked of unranked, en je profiel wordt een volledig staat van dienst.</p>
@@ -155,34 +158,40 @@
         </div>
       </div>
       <section class="cmt" id="comments" data-cmt="every-fight-counts" data-comments="on" aria-label="Reacties" hidden></section>
-      <nav class="post-pager">
-        <a class="prev" href="devlog-the-road-ahead"><small>Vorig artikel</small>De weg vooruit, voluit</a>
-        <a class="next" href="devlog-inside-035"><small>Volgend artikel</small>Achter de schermen van 0.35.0, onze grootste update tot nu toe</a>
+      <nav class="post-pager post-steps" aria-label="Lees verder">
+        <a class="prev" href="devlog-the-road-ahead"><img src="../img/map-delta-640.webp" alt="" width="640" height="360" loading="lazy"><span><small>Vorig artikel</small>De weg vooruit, voluit</span></a>
+        <a class="next" href="devlog-inside-035"><img src="../img/hero-village-rooftop-640.webp" alt="" width="640" height="360" loading="lazy"><span><small>Volgend artikel</small>Achter de schermen van 0.35.0, onze grootste update tot nu toe</span></a>
       </nav>
     </div>
   </div>
 </article>
 
-<section class="band">
+<section class="band post-more">
   <div class="wrap">
-    <div class="section-head"><span class="eyebrow">Meer uit de devlog</span></div>
-    <div class="post-list">
-      <article class="post-card" data-tag="Competitief">
-        <a class="post-art" href="devlog-match-mode" tabindex="-1" aria-hidden="true"><img src="../img/hero-stadtrand-canal-640.webp" alt="" width="640" height="360" loading="lazy"></a>
-        <div>
-          <p class="post-meta"><span class="tag">Competitief</span><span class="state shipped">Uitgebracht in v0.32.0</span><time datetime="2026-11-07">7 nov 2026</time><span>2 min lezen</span><span class="post-stat" data-post-stat="match-mode" hidden></span><span class="post-cmts" data-post-cmts="match-mode" hidden></span></p>
-          <h2><a href="devlog-match-mode">Wedstrijdmodus, gebouwd voor clanavonden</a></h2>
+    <div class="section-head"><h2 class="eyebrow">Meer uit de devlog</h2></div>
+    <div class="arc-grid">
+      <article class="arc-card" data-tag="Competitief" data-q="wedstrijdmodus, gebouwd voor clanavonden clanwedstrijden waren het hart van tc:e. platinum 0.32 brengt een volledig wedstrijdverloop naar elke server, met een pauze die de hele wereld bevriest. competitief ">
+        <a class="arc-art" href="devlog-match-mode" tabindex="-1" aria-hidden="true"><img src="../img/hero-stadtrand-canal-640.webp" alt="" width="640" height="360" loading="lazy"><span class="arc-ver shipped">Uitgebracht in v0.32.0</span></a>
+        <div class="arc-body">
+          <p class="arc-meta"><span class="arc-tag">Competitief</span><time datetime="2026-11-07">7 nov 2026</time><span>2 min lezen</span><span class="post-stat" data-post-stat="match-mode" hidden></span><span class="post-cmts" data-post-cmts="match-mode" hidden></span></p>
+          <h3><a href="devlog-match-mode">Wedstrijdmodus, gebouwd voor clanavonden</a></h3>
           <p>Clanwedstrijden waren het hart van TC:E. Platinum 0.32 brengt een volledig wedstrijdverloop naar elke server, met een pauze die de hele wereld bevriest.</p>
-          <a class="more" href="devlog-match-mode">Lees het artikel</a>
         </div>
       </article>
-      <article class="post-card" data-tag="Update">
-        <a class="post-art" href="devlog-platinum-engine" tabindex="-1" aria-hidden="true"><img src="../img/devlog/pe-teaser-clean-640.webp" alt="" width="640" height="360" loading="lazy"></a>
-        <div>
-          <p class="post-meta"><span class="tag">Update</span><span class="state shipped">Uitgebracht in v0.41.0</span><time datetime="2026-12-04">4 dec 2026</time><span>24 min lezen</span><span class="post-stat" data-post-stat="platinum-engine" hidden></span><span class="post-cmts" data-post-cmts="platinum-engine" hidden></span></p>
-          <h2><a href="devlog-platinum-engine">De Platinum Engine</a></h2>
+      <article class="arc-card" data-tag="Update" data-q="de platinum engine een levende lucht, zonlicht in realtime, nachten die echt donker zijn, glas dat breekt waar je schiet, een vernieuwd grafisch menu, slimmere netcode, party&#x27;s en nog veel meer. update 0.41.0 bundelt alles wat we voor 0.40.1, 0.41 en 0.42 gepland hadden in één release. update update 0.41.0">
+        <a class="arc-art" href="devlog-platinum-engine" tabindex="-1" aria-hidden="true"><img src="../img/devlog/pe-teaser-clean-640.webp" alt="" width="640" height="360" loading="lazy"><span class="arc-ver shipped">Uitgebracht in v0.41.0</span></a>
+        <div class="arc-body">
+          <p class="arc-meta"><span class="arc-tag">Update</span><time datetime="2026-12-04">4 dec 2026</time><span>24 min lezen</span><span class="post-stat" data-post-stat="platinum-engine" hidden></span><span class="post-cmts" data-post-cmts="platinum-engine" hidden></span></p>
+          <h3><a href="devlog-platinum-engine">De Platinum Engine</a></h3>
           <p>Een levende lucht, zonlicht in realtime, nachten die echt donker zijn, glas dat breekt waar je schiet, een vernieuwd grafisch menu, slimmere netcode, party&#x27;s en nog veel meer. Update 0.41.0 bundelt alles wat we voor 0.40.1, 0.41 en 0.42 gepland hadden in één release.</p>
-          <a class="more" href="devlog-platinum-engine">Lees het artikel</a>
+        </div>
+      </article>
+      <article class="arc-card" data-tag="Update" data-q="van de grond af een volledig nieuwe interface, een nieuwe generatie licht en effecten, de keuze tussen remastered en classic, season 1, locatiepings, cqb in de kern van het spel, een gloednieuwe map genaamd lockgate en een lange lijst wijzigingen op basis van jullie feedback. het volledige verhaal van update 0.40.0, onze grootste tot nu toe. update update 0.40.0">
+        <a class="arc-art" href="devlog-ground-up" tabindex="-1" aria-hidden="true"><img src="../img/devlog/ground-up-teaser-clean-640.webp" alt="" width="640" height="360" loading="lazy"><span class="arc-ver shipped">Uitgebracht in v0.40.0</span></a>
+        <div class="arc-body">
+          <p class="arc-meta"><span class="arc-tag">Update</span><time datetime="2026-11-25">25 nov 2026</time><span>16 min lezen</span><span class="post-stat" data-post-stat="ground-up" hidden></span><span class="post-cmts" data-post-cmts="ground-up" hidden></span></p>
+          <h3><a href="devlog-ground-up">Van de grond af</a></h3>
+          <p>Een volledig nieuwe interface, een nieuwe generatie licht en effecten, de keuze tussen Remastered en Classic, Season 1, locatiepings, CQB in de kern van het spel, een gloednieuwe map genaamd Lockgate en een lange lijst wijzigingen op basis van jullie feedback. Het volledige verhaal van update 0.40.0, onze grootste tot nu toe.</p>
         </div>
       </article>
     </div>
@@ -221,6 +230,6 @@
 </footer>
 <!--/footer-->
 
-<script src="../js/site.js?v=6a2a8fc89e"></script>
+<script src="../js/site.js?v=ed1128bdc5"></script>
 </body>
 </html>

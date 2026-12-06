@@ -38,7 +38,7 @@
 <link rel="alternate" type="application/atom+xml" title="Patchnotes (RSS)" href="https://github.com/Annoximeme/TrueCombat-Platinum/releases.atom">
 <!--/alt-->
 <link rel="icon" type="image/png" href="../img/favicon.png">
-<link rel="stylesheet" href="../style.css?v=665845922b">
+<link rel="stylesheet" href="../style.css?v=43f19ed5c5">
 </head>
 <body>
 <!--nav-->
@@ -80,6 +80,7 @@
 
 <main id="top">
 <article class="post" data-post="reads-and-ratings" data-min="2">
+  <div class="read-bar" aria-hidden="true"><i></i></div>
   <header class="page-head post-head">
     <div class="head-art" style="--art: url(../img/map-northport.webp); --art-s: url(../img/map-northport-640.webp)" aria-hidden="true"></div>
     <div class="wrap">
@@ -90,15 +91,17 @@
     </div>
   </header>
   <div class="band">
-    <div class="wrap post-body">
-      <nav class="post-toc" aria-label="In dit artikel">
-        <span class="eyebrow">In dit artikel</span>
-        <ol>
-          <li><a href="#wat-je-ziet">Wat je ziet</a></li>
-          <li><a href="#wat-we-tellen-en-wat-niet">Wat we tellen, en wat niet</a></li>
-          <li><a href="#waarom-leesaantallen-nog-niet-openbaar-zijn">Waarom leesaantallen nog niet openbaar zijn</a></li>
-          <li><a href="#eerlijk-houden">Eerlijk houden</a></li>
-        </ol>
+    <div class="wrap post-body has-toc" data-zoom="Volledig formaat bekijken" data-close="Sluiten">
+      <nav class="post-toc" aria-label="In dit artikel" data-toc>
+        <details open>
+          <summary><span class="eyebrow">In dit artikel</span><small>4 hoofdstukken</small></summary>
+          <ol>
+            <li><a href="#wat-je-ziet">Wat je ziet</a></li>
+            <li><a href="#wat-we-tellen-en-wat-niet">Wat we tellen, en wat niet</a></li>
+            <li><a href="#waarom-leesaantallen-nog-niet-openbaar-zijn">Waarom leesaantallen nog niet openbaar zijn</a></li>
+            <li><a href="#eerlijk-houden">Eerlijk houden</a></li>
+          </ol>
+        </details>
       </nav>
       <div class="prose">
 <p>Deze website heeft vanaf de eerste dag één vaste regel: bezoekers worden niet gevolgd. Geen analysescripts, geen cookies, geen ingesloten inhoud van derden die laadt voordat je erop klikt. Aan die regel verandert niets.</p>
@@ -148,34 +151,40 @@
         </div>
       </div>
       <section class="cmt" id="comments" data-cmt="reads-and-ratings" data-comments="on" aria-label="Reacties" hidden></section>
-      <nav class="post-pager">
-        <a class="prev" href="devlog-whats-next"><small>Vorig artikel</small>Waar we hierna aan werken</a>
-        <a class="next" href="devlog-the-road-ahead"><small>Volgend artikel</small>De weg vooruit, voluit</a>
+      <nav class="post-pager post-steps" aria-label="Lees verder">
+        <a class="prev" href="devlog-whats-next"><img src="../img/hero-village-rooftop-640.webp" alt="" width="640" height="360" loading="lazy"><span><small>Vorig artikel</small>Waar we hierna aan werken</span></a>
+        <a class="next" href="devlog-the-road-ahead"><img src="../img/map-delta-640.webp" alt="" width="640" height="360" loading="lazy"><span><small>Volgend artikel</small>De weg vooruit, voluit</span></a>
       </nav>
     </div>
   </div>
 </article>
 
-<section class="band">
+<section class="band post-more">
   <div class="wrap">
-    <div class="section-head"><span class="eyebrow">Meer uit de devlog</span></div>
-    <div class="post-list">
-      <article class="post-card" data-tag="Community">
-        <a class="post-art" href="devlog-maps-in-3d" tabindex="-1" aria-hidden="true"><img src="../img/devlog/maps-in-3d-640.webp" alt="" width="640" height="360" loading="lazy"></a>
-        <div>
-          <p class="post-meta"><span class="tag">Community</span><time datetime="2026-11-13">13 nov 2026</time><span>2 min lezen</span><span class="post-stat" data-post-stat="maps-in-3d" hidden></span><span class="post-cmts" data-post-cmts="maps-in-3d" hidden></span></p>
-          <h2><a href="devlog-maps-in-3d">Elke map in 3D, in je browser</a></h2>
+    <div class="section-head"><h2 class="eyebrow">Meer uit de devlog</h2></div>
+    <div class="arc-grid">
+      <article class="arc-card" data-tag="Community" data-q="elke map in 3d, in je browser de zes mappagina&#x27;s hebben nu een 3d-model van de echte map dat je kunt draaien, openknippen en bestuderen voor je eerste ronde, en elke update krijgt een eigen pagina. community ">
+        <a class="arc-art" href="devlog-maps-in-3d" tabindex="-1" aria-hidden="true"><img src="../img/devlog/maps-in-3d-640.webp" alt="" width="640" height="360" loading="lazy"></a>
+        <div class="arc-body">
+          <p class="arc-meta"><span class="arc-tag">Community</span><time datetime="2026-11-13">13 nov 2026</time><span>2 min lezen</span><span class="post-stat" data-post-stat="maps-in-3d" hidden></span><span class="post-cmts" data-post-cmts="maps-in-3d" hidden></span></p>
+          <h3><a href="devlog-maps-in-3d">Elke map in 3D, in je browser</a></h3>
           <p>De zes mappagina&#x27;s hebben nu een 3D-model van de echte map dat je kunt draaien, openknippen en bestuderen voor je eerste ronde, en elke update krijgt een eigen pagina.</p>
-          <a class="more" href="devlog-maps-in-3d">Lees het artikel</a>
         </div>
       </article>
-      <article class="post-card" data-tag="Community">
-        <a class="post-art" href="devlog-counting-without-cookies" tabindex="-1" aria-hidden="true"><img src="../img/map-stadtrand-640.webp" alt="" width="640" height="360" loading="lazy"></a>
-        <div>
-          <p class="post-meta"><span class="tag">Community</span><time datetime="2026-11-12">12 nov 2026</time><span>2 min lezen</span><span class="post-stat" data-post-stat="counting-without-cookies" hidden></span><span class="post-cmts" data-post-cmts="counting-without-cookies" hidden></span></p>
-          <h2><a href="devlog-counting-without-cookies">Nieuwe spelers vinden zonder iemand te volgen</a></h2>
+      <article class="arc-card" data-tag="Community" data-q="nieuwe spelers vinden zonder iemand te volgen truecombat: platinum gaat binnenkort op meer platformen dan ooit naar buiten. om te weten welke daarvan echt spelers opleveren, telt de site nu bezoeken en downloads zoals hij devloglezers telt: zonder cookies, zonder externe bedrijven en zonder iets dat naar jou terugleidt. community ">
+        <a class="arc-art" href="devlog-counting-without-cookies" tabindex="-1" aria-hidden="true"><img src="../img/map-stadtrand-640.webp" alt="" width="640" height="360" loading="lazy"></a>
+        <div class="arc-body">
+          <p class="arc-meta"><span class="arc-tag">Community</span><time datetime="2026-11-12">12 nov 2026</time><span>2 min lezen</span><span class="post-stat" data-post-stat="counting-without-cookies" hidden></span><span class="post-cmts" data-post-cmts="counting-without-cookies" hidden></span></p>
+          <h3><a href="devlog-counting-without-cookies">Nieuwe spelers vinden zonder iemand te volgen</a></h3>
           <p>TrueCombat: Platinum gaat binnenkort op meer platformen dan ooit naar buiten. Om te weten welke daarvan echt spelers opleveren, telt de site nu bezoeken en downloads zoals hij devloglezers telt: zonder cookies, zonder externe bedrijven en zonder iets dat naar jou terugleidt.</p>
-          <a class="more" href="devlog-counting-without-cookies">Lees het artikel</a>
+        </div>
+      </article>
+      <article class="arc-card" data-tag="Community" data-q="gratis is gratis: zo werkt steunen truecombat: platinum heeft nu een steunpagina en een ko-fi. waarom we die toevoegden, waar het geld naartoe gaat en de regels die we onszelf oplegden, zodat steunen nooit verandert hoe het spel speelt. community ">
+        <a class="arc-art" href="devlog-support" tabindex="-1" aria-hidden="true"><img src="../img/map-snow-640.webp" alt="" width="640" height="360" loading="lazy"></a>
+        <div class="arc-body">
+          <p class="arc-meta"><span class="arc-tag">Community</span><time datetime="2026-11-09">9 nov 2026</time><span>3 min lezen</span><span class="post-stat" data-post-stat="support" hidden></span><span class="post-cmts" data-post-cmts="support" hidden></span></p>
+          <h3><a href="devlog-support">Gratis is gratis: zo werkt steunen</a></h3>
+          <p>TrueCombat: Platinum heeft nu een steunpagina en een Ko-fi. Waarom we die toevoegden, waar het geld naartoe gaat en de regels die we onszelf oplegden, zodat steunen nooit verandert hoe het spel speelt.</p>
         </div>
       </article>
     </div>
@@ -214,6 +223,6 @@
 </footer>
 <!--/footer-->
 
-<script src="../js/site.js?v=6a2a8fc89e"></script>
+<script src="../js/site.js?v=ed1128bdc5"></script>
 </body>
 </html>

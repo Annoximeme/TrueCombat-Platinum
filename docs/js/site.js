@@ -8,7 +8,7 @@
      [data-gallery]               screenshot grid with filter tabs and a lightbox (media page)
      [data-yt]                    click-to-play YouTube embed (privacy-enhanced, nothing loads before a click)
      [data-trailer-open]          plays the trailer in a lightbox over the page, same privacy-enhanced embed
-     [data-compare] [data-post-filter] [data-copy-link]   devlog sliders, topic filter and copy-link button
+     [data-compare] [data-post-filter] [data-rail] [data-toc] [data-copy-link]   devlog sliders, archive filter and search, updates rail, contents list, reading bar, picture zoom, copy link
      [data-post] [data-rate] [data-post-stat]             devlog reads and star ratings (tools/server-bridge/tcp_devlog.py, no cookies)
      [data-cmt] [data-post-cmts]                          devlog comments and comment counts (tools/accounts/tcp_comments.py)
      [data-clans] [data-acct-clan]                       clan directory and pages, the account page's clan card (tools/accounts/tcp_clans.py)
@@ -2915,19 +2915,120 @@ var TCP_API = 'https://api.truecombat.eu';
     var r = cmp.querySelector('input[type=range]');
     if (r) r.addEventListener('input', function () { cmp.style.setProperty('--pos', r.value + '%'); });
   });
+  // archive: the topic buttons and the search box work together
   $all('[data-post-filter]').forEach(function (bar) {
     var list = document.querySelector('[data-post-list]');
     if (!list) return;
+    var input = bar.querySelector('[data-post-search]'), empty = document.querySelector('[data-post-empty]'), tag = '';
+    function apply() {
+      var words = input ? input.value.toLowerCase().split(/\s+/).filter(Boolean) : [], shown = 0;
+      $all('.arc-card', list).forEach(function (c) {
+        var q = c.dataset.q || '';
+        var on = (!tag || c.dataset.tag === tag) && words.every(function (w) { return q.indexOf(w) !== -1; });
+        c.hidden = !on;
+        if (on) shown++;
+      });
+      if (empty) empty.hidden = shown > 0;
+    }
     bar.hidden = false;
     bar.addEventListener('click', function (e) {
       var b = e.target.closest('button[data-tag]');
       if (!b) return;
-      var tag = b.dataset.tag;
+      tag = b.dataset.tag;
       $all('button[data-tag]', bar).forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
-      $all('.post-card', list).forEach(function (c) { c.hidden = !!tag && c.dataset.tag !== tag; });
-      list.classList.toggle('filtered', !!tag);
+      apply();
     });
+    if (input) input.addEventListener('input', apply);
   });
+
+  // major updates rail: arrow buttons page through it, the track itself scrolls by touch, wheel or keyboard
+  $all('[data-rail]').forEach(function (track) {
+    var nav = track.parentNode.querySelector('[data-rail-nav]');
+    if (!nav) return;
+    var btns = $all('[data-rail-step]', nav);
+    function sync() {
+      var max = track.scrollWidth - track.clientWidth - 2;
+      nav.hidden = max <= 0;
+      btns[0].disabled = track.scrollLeft <= 2;
+      btns[1].disabled = track.scrollLeft >= max;
+    }
+    btns.forEach(function (b) {
+      b.addEventListener('click', function () { track.scrollBy({ left: +b.dataset.railStep * track.clientWidth * 0.85, behavior: 'smooth' }); });
+    });
+    track.addEventListener('scroll', sync, { passive: true });
+    window.addEventListener('resize', sync);
+    sync();
+  });
+
+  // post page: contents list open on wide screens, the current section marked, a reading bar under the nav
+  (function () {
+    var toc = document.querySelector('[data-toc]');
+    if (toc) {
+      var det = toc.querySelector('details');
+      if (det && window.matchMedia && !window.matchMedia('(min-width: 1100px)').matches) det.open = false;
+      var links = $all('a[href^="#"]', toc), heads = links.map(function (a) { return document.getElementById(a.getAttribute('href').slice(1)); });
+      if ('IntersectionObserver' in window && heads.every(Boolean)) {
+        var current = -1;
+        var spy = new IntersectionObserver(function () {
+          var i = -1;
+          heads.forEach(function (h, n) { if (h.getBoundingClientRect().top < window.innerHeight * 0.3) i = n; });
+          if (i === current) return;
+          current = i;
+          links.forEach(function (a, n) { if (n === i) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+          // keep the marked entry in view when the list scrolls (long posts on short screens)
+          var on = links[i], box = on && on.closest('ol');
+          if (on && box && box.scrollHeight > box.clientHeight) {
+            if (on.offsetTop < box.scrollTop) box.scrollTop = on.offsetTop;
+            else if (on.offsetTop + on.offsetHeight > box.scrollTop + box.clientHeight) box.scrollTop = on.offsetTop + on.offsetHeight - box.clientHeight;
+          }
+        }, { rootMargin: '0px 0px -70% 0px' });
+        heads.forEach(function (h) { spy.observe(h); });
+      }
+    }
+    var bar = document.querySelector('.read-bar i'), body = document.querySelector('.post .prose');
+    if (bar && body) {
+      var ticking = false;
+      var draw = function () {
+        ticking = false;
+        var r = body.getBoundingClientRect(), span = r.height - window.innerHeight * 0.6;
+        var f = span > 0 ? Math.min(1, Math.max(0, -r.top / span)) : 1;
+        bar.style.transform = 'scaleX(' + f.toFixed(4) + ')';
+      };
+      window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(draw); } }, { passive: true });
+      draw();
+    }
+  })();
+
+  // post page: click a picture to see it full size
+  (function () {
+    var host = document.querySelector('.post-body[data-zoom]');
+    if (!host || typeof HTMLDialogElement !== 'function') return;
+    var dlg = document.createElement('dialog'), big = document.createElement('img'), cap = document.createElement('p'), x = document.createElement('button');
+    dlg.className = 'zoom';
+    x.type = 'button'; x.className = 'zoom-x'; x.setAttribute('aria-label', host.dataset.close); x.textContent = '×';
+    dlg.appendChild(x); dlg.appendChild(big); dlg.appendChild(cap);
+    document.body.appendChild(dlg);
+    x.addEventListener('click', function () { dlg.close(); });
+    dlg.addEventListener('click', function (e) { if (e.target === dlg || e.target === big) dlg.close(); });
+    dlg.addEventListener('close', function () { big.removeAttribute('src'); });
+    $all('.prose figure > img', host).forEach(function (img) {
+      var fig = img.parentNode;
+      fig.classList.add('zoomable');
+      img.tabIndex = 0;
+      img.setAttribute('role', 'button');
+      img.setAttribute('aria-label', host.dataset.zoom + (img.alt ? ': ' + img.alt : ''));
+      function open() {
+        var c = fig.querySelector('figcaption');
+        big.src = img.currentSrc || img.src;
+        big.alt = img.alt;
+        cap.textContent = c ? c.textContent : '';
+        cap.hidden = !c;
+        dlg.showModal();
+      }
+      img.addEventListener('click', open);
+      img.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } });
+    });
+  })();
   $all('[data-copy-link]').forEach(function (b) {
     b.addEventListener('click', function () {
       var label = b.textContent, link = location.href.split('#')[0];

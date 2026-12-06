@@ -38,7 +38,7 @@
 <link rel="alternate" type="application/atom+xml" title="Patch notes (RSS)" href="https://github.com/Annoximeme/TrueCombat-Platinum/releases.atom">
 <!--/alt-->
 <link rel="icon" type="image/png" href="img/favicon.png">
-<link rel="stylesheet" href="style.css?v=665845922b">
+<link rel="stylesheet" href="style.css?v=43f19ed5c5">
 </head>
 <body>
 <!--nav-->
@@ -80,6 +80,7 @@
 
 <main id="top">
 <article class="post" data-post="performance-audit" data-min="6">
+  <div class="read-bar" aria-hidden="true"><i></i></div>
   <header class="page-head post-head">
     <div class="head-art" style="--art: url(img/devlog/performance-audit.webp); --art-s: url(img/devlog/performance-audit-640.webp)" aria-hidden="true"></div>
     <div class="wrap">
@@ -90,19 +91,21 @@
     </div>
   </header>
   <div class="band">
-    <div class="wrap post-body">
-      <nav class="post-toc" aria-label="In this post">
-        <span class="eyebrow">In this post</span>
-        <ol>
-          <li><a href="#frame-rate-not-the-problem">Frame rate: not the problem</a></li>
-          <li><a href="#loading-under-two-seconds">Loading: under two seconds</a></li>
-          <li><a href="#your-cpu-your-battery">Your CPU, your battery</a></li>
-          <li><a href="#servers-that-wait-more-efficiently">Servers that wait more efficiently</a></li>
-          <li><a href="#a-smaller-download">A smaller download</a></li>
-          <li><a href="#faster-builds-faster-fixes">Faster builds, faster fixes</a></li>
-          <li><a href="#nine-sounds-that-never-played">Nine sounds that never played</a></li>
-          <li><a href="#what-is-next">What is next</a></li>
-        </ol>
+    <div class="wrap post-body has-toc" data-zoom="View full size" data-close="Close">
+      <nav class="post-toc" aria-label="In this post" data-toc>
+        <details open>
+          <summary><span class="eyebrow">In this post</span><small>8 sections</small></summary>
+          <ol>
+            <li><a href="#frame-rate-not-the-problem">Frame rate: not the problem</a></li>
+            <li><a href="#loading-under-two-seconds">Loading: under two seconds</a></li>
+            <li><a href="#your-cpu-your-battery">Your CPU, your battery</a></li>
+            <li><a href="#servers-that-wait-more-efficiently">Servers that wait more efficiently</a></li>
+            <li><a href="#a-smaller-download">A smaller download</a></li>
+            <li><a href="#faster-builds-faster-fixes">Faster builds, faster fixes</a></li>
+            <li><a href="#nine-sounds-that-never-played">Nine sounds that never played</a></li>
+            <li><a href="#what-is-next">What is next</a></li>
+          </ol>
+        </details>
       </nav>
       <div class="prose">
 <p>TrueCombat: Platinum runs on an engine first released in 2003, which we have rebuilt piece by piece: a new DirectX 12 renderer, new audio, new menus and a new launcher. Each of those changes was tested on its own. This week we stepped back and measured the whole game in one go, to answer one question: where does it still waste your time, your CPU or your bandwidth?</p>
@@ -185,34 +188,40 @@
         </div>
       </div>
       <section class="cmt" id="comments" data-cmt="performance-audit" data-comments="on" aria-label="Comments" hidden></section>
-      <nav class="post-pager">
-        <a class="prev" href="devlog-inside-037"><small>Older post</small>Inside 0.37.0, our biggest update yet</a>
-        <a class="next" href="devlog-inside-0371"><small>Newer post</small>Inside 0.37.1, tuned to your reports</a>
+      <nav class="post-pager post-steps" aria-label="Read next">
+        <a class="prev" href="devlog-inside-037"><img src="img/devlog/a-new-look-640.webp" alt="" width="640" height="360" loading="lazy"><span><small>Older post</small>Inside 0.37.0, our biggest update yet</span></a>
+        <a class="next" href="devlog-inside-0371"><img src="img/hero-snow-warehouse-640.webp" alt="" width="640" height="360" loading="lazy"><span><small>Newer post</small>Inside 0.37.1, tuned to your reports</span></a>
       </nav>
     </div>
   </div>
 </article>
 
-<section class="band">
+<section class="band post-more">
   <div class="wrap">
-    <div class="section-head"><span class="eyebrow">More from the devlog</span></div>
-    <div class="post-list">
-      <article class="post-card" data-tag="Testing">
-        <a class="post-art" href="devlog-recoil-check" tabindex="-1" aria-hidden="true"><img src="img/hero-snow-warehouse-640.webp" alt="" width="640" height="360" loading="lazy"></a>
-        <div>
-          <p class="post-meta"><span class="tag">Testing</span><time datetime="2026-11-08">8 Nov 2026</time><span>2 min read</span><span class="post-stat" data-post-stat="recoil-check" hidden></span><span class="post-cmts" data-post-cmts="recoil-check" hidden></span></p>
-          <h2><a href="devlog-recoil-check">When the test is wrong</a></h2>
+    <div class="section-head"><h2 class="eyebrow">More from the devlog</h2></div>
+    <div class="arc-grid">
+      <article class="arc-card" data-tag="Testing" data-q="when the test is wrong our recoil checks flagged the desert eagle as broken. the game was right. here is how we found out, and why we would rather chase a false alarm than miss a real one. testing ">
+        <a class="arc-art" href="devlog-recoil-check" tabindex="-1" aria-hidden="true"><img src="img/hero-snow-warehouse-640.webp" alt="" width="640" height="360" loading="lazy"></a>
+        <div class="arc-body">
+          <p class="arc-meta"><span class="arc-tag">Testing</span><time datetime="2026-11-08">8 Nov 2026</time><span>2 min read</span><span class="post-stat" data-post-stat="recoil-check" hidden></span><span class="post-cmts" data-post-cmts="recoil-check" hidden></span></p>
+          <h3><a href="devlog-recoil-check">When the test is wrong</a></h3>
           <p>Our recoil checks flagged the Desert Eagle as broken. The game was right. Here is how we found out, and why we would rather chase a false alarm than miss a real one.</p>
-          <a class="more" href="devlog-recoil-check">Read the post</a>
         </div>
       </article>
-      <article class="post-card" data-tag="Testing">
-        <a class="post-art" href="devlog-one-update" tabindex="-1" aria-hidden="true"><img src="img/hero-village-contact-640.webp" alt="" width="640" height="360" loading="lazy"></a>
-        <div>
-          <p class="post-meta"><span class="tag">Testing</span><span class="state shipped">Shipped in v0.34.0</span><time datetime="2026-11-08">8 Nov 2026</time><span>4 min read</span><span class="post-stat" data-post-stat="one-update" hidden></span><span class="post-cmts" data-post-cmts="one-update" hidden></span></p>
-          <h2><a href="devlog-one-update">Ten pieces of work, one update</a></h2>
+      <article class="arc-card" data-tag="Testing" data-q="ten pieces of work, one update the next update was built by ten separate efforts at the same time. how they came together into one build without stepping on each other, and what the final test gate looked like. testing ">
+        <a class="arc-art" href="devlog-one-update" tabindex="-1" aria-hidden="true"><img src="img/hero-village-contact-640.webp" alt="" width="640" height="360" loading="lazy"><span class="arc-ver shipped">Shipped in v0.34.0</span></a>
+        <div class="arc-body">
+          <p class="arc-meta"><span class="arc-tag">Testing</span><time datetime="2026-11-08">8 Nov 2026</time><span>4 min read</span><span class="post-stat" data-post-stat="one-update" hidden></span><span class="post-cmts" data-post-cmts="one-update" hidden></span></p>
+          <h3><a href="devlog-one-update">Ten pieces of work, one update</a></h3>
           <p>The next update was built by ten separate efforts at the same time. How they came together into one build without stepping on each other, and what the final test gate looked like.</p>
-          <a class="more" href="devlog-one-update">Read the post</a>
+        </div>
+      </article>
+      <article class="arc-card" data-tag="Update" data-q="the platinum engine a living sky, real-time sunlight, nights that are actually dark, glass that breaks where you shoot it, a rebuilt graphics menu, smarter netcode, parties and much more. update 0.41.0 brings everything we planned for 0.40.1, 0.41 and 0.42 in one release. update update 0.41.0">
+        <a class="arc-art" href="devlog-platinum-engine" tabindex="-1" aria-hidden="true"><img src="img/devlog/pe-teaser-clean-640.webp" alt="" width="640" height="360" loading="lazy"><span class="arc-ver shipped">Shipped in v0.41.0</span></a>
+        <div class="arc-body">
+          <p class="arc-meta"><span class="arc-tag">Update</span><time datetime="2026-12-04">4 Dec 2026</time><span>25 min read</span><span class="post-stat" data-post-stat="platinum-engine" hidden></span><span class="post-cmts" data-post-cmts="platinum-engine" hidden></span></p>
+          <h3><a href="devlog-platinum-engine">The Platinum Engine</a></h3>
+          <p>A living sky, real-time sunlight, nights that are actually dark, glass that breaks where you shoot it, a rebuilt graphics menu, smarter netcode, parties and much more. Update 0.41.0 brings everything we planned for 0.40.1, 0.41 and 0.42 in one release.</p>
         </div>
       </article>
     </div>
@@ -251,6 +260,6 @@
 </footer>
 <!--/footer-->
 
-<script src="js/site.js?v=6a2a8fc89e"></script>
+<script src="js/site.js?v=ed1128bdc5"></script>
 </body>
 </html>

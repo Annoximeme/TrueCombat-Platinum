@@ -38,7 +38,7 @@
 <link rel="alternate" type="application/atom+xml" title="Patchnotes (RSS)" href="https://github.com/Annoximeme/TrueCombat-Platinum/releases.atom">
 <!--/alt-->
 <link rel="icon" type="image/png" href="../img/favicon.png">
-<link rel="stylesheet" href="../style.css?v=665845922b">
+<link rel="stylesheet" href="../style.css?v=43f19ed5c5">
 </head>
 <body>
 <!--nav-->
@@ -80,6 +80,7 @@
 
 <main id="top">
 <article class="post" data-post="recoil-check" data-min="2">
+  <div class="read-bar" aria-hidden="true"><i></i></div>
   <header class="page-head post-head">
     <div class="head-art" style="--art: url(../img/hero-snow-warehouse.webp); --art-s: url(../img/hero-snow-warehouse-640.webp)" aria-hidden="true"></div>
     <div class="wrap">
@@ -90,15 +91,17 @@
     </div>
   </header>
   <div class="band">
-    <div class="wrap post-body">
-      <nav class="post-toc" aria-label="In dit artikel">
-        <span class="eyebrow">In dit artikel</span>
-        <ol>
-          <li><a href="#het-rode-lampje">Het rode lampje</a></li>
-          <li><a href="#terug-naar-het-origineel">Terug naar het origineel</a></li>
-          <li><a href="#het-juiste-repareren">Het juiste repareren</a></li>
-          <li><a href="#waarom-we-dit-vertellen">Waarom we dit vertellen</a></li>
-        </ol>
+    <div class="wrap post-body has-toc" data-zoom="Volledig formaat bekijken" data-close="Sluiten">
+      <nav class="post-toc" aria-label="In dit artikel" data-toc>
+        <details open>
+          <summary><span class="eyebrow">In dit artikel</span><small>4 hoofdstukken</small></summary>
+          <ol>
+            <li><a href="#het-rode-lampje">Het rode lampje</a></li>
+            <li><a href="#terug-naar-het-origineel">Terug naar het origineel</a></li>
+            <li><a href="#het-juiste-repareren">Het juiste repareren</a></li>
+            <li><a href="#waarom-we-dit-vertellen">Waarom we dit vertellen</a></li>
+          </ol>
+        </details>
       </nav>
       <div class="prose">
 <p>Platinum is een herbouw van TrueCombat: Elite, dus "het voelt ongeveer goed" is nooit genoeg. Elk wapen wordt vergeleken met het originele spel: schade, vuursnelheid, spreiding, en hoe het beeld omhoog schiet en terugkomt als je vuurt. Die controles draaien automatisch, op DirectX 12 en op OpenGL, voor elke release.</p>
@@ -139,34 +142,40 @@
         </div>
       </div>
       <section class="cmt" id="comments" data-cmt="recoil-check" data-comments="on" aria-label="Reacties" hidden></section>
-      <nav class="post-pager">
-        <a class="prev" href="devlog-one-update"><small>Vorig artikel</small>Tien stukken werk, één update</a>
-        <a class="next" href="devlog-smarter-bots"><small>Volgend artikel</small>Bots leren spelen als mensen</a>
+      <nav class="post-pager post-steps" aria-label="Lees verder">
+        <a class="prev" href="devlog-one-update"><img src="../img/hero-village-contact-640.webp" alt="" width="640" height="360" loading="lazy"><span><small>Vorig artikel</small>Tien stukken werk, één update</span></a>
+        <a class="next" href="devlog-smarter-bots"><img src="../img/hero-village-contact-640.webp" alt="" width="640" height="360" loading="lazy"><span><small>Volgend artikel</small>Bots leren spelen als mensen</span></a>
       </nav>
     </div>
   </div>
 </article>
 
-<section class="band">
+<section class="band post-more">
   <div class="wrap">
-    <div class="section-head"><span class="eyebrow">Meer uit de devlog</span></div>
-    <div class="post-list">
-      <article class="post-card" data-tag="Testen">
-        <a class="post-art" href="devlog-performance-audit" tabindex="-1" aria-hidden="true"><img src="../img/devlog/performance-audit-640.webp" alt="" width="640" height="360" loading="lazy"></a>
-        <div>
-          <p class="post-meta"><span class="tag">Testen</span><time datetime="2026-11-14">14 nov 2026</time><span>6 min lezen</span><span class="post-stat" data-post-stat="performance-audit" hidden></span><span class="post-cmts" data-post-cmts="performance-audit" hidden></span></p>
-          <h2><a href="devlog-performance-audit">Elke milliseconde gemeten</a></h2>
+    <div class="section-head"><h2 class="eyebrow">Meer uit de devlog</h2></div>
+    <div class="arc-grid">
+      <article class="arc-card" data-tag="Testen" data-q="elke milliseconde gemeten we hebben het hele spel doorgemeten, van frametijden en laadschermen tot de servers en de download, voordat we besloten wat we zouden aanpakken. dit vonden we, dit is al opgelost en dit komt nog. testen ">
+        <a class="arc-art" href="devlog-performance-audit" tabindex="-1" aria-hidden="true"><img src="../img/devlog/performance-audit-640.webp" alt="" width="640" height="360" loading="lazy"></a>
+        <div class="arc-body">
+          <p class="arc-meta"><span class="arc-tag">Testen</span><time datetime="2026-11-14">14 nov 2026</time><span>6 min lezen</span><span class="post-stat" data-post-stat="performance-audit" hidden></span><span class="post-cmts" data-post-cmts="performance-audit" hidden></span></p>
+          <h3><a href="devlog-performance-audit">Elke milliseconde gemeten</a></h3>
           <p>We hebben het hele spel doorgemeten, van frametijden en laadschermen tot de servers en de download, voordat we besloten wat we zouden aanpakken. Dit vonden we, dit is al opgelost en dit komt nog.</p>
-          <a class="more" href="devlog-performance-audit">Lees het artikel</a>
         </div>
       </article>
-      <article class="post-card" data-tag="Testen">
-        <a class="post-art" href="devlog-one-update" tabindex="-1" aria-hidden="true"><img src="../img/hero-village-contact-640.webp" alt="" width="640" height="360" loading="lazy"></a>
-        <div>
-          <p class="post-meta"><span class="tag">Testen</span><span class="state shipped">Uitgebracht in v0.34.0</span><time datetime="2026-11-08">8 nov 2026</time><span>4 min lezen</span><span class="post-stat" data-post-stat="one-update" hidden></span><span class="post-cmts" data-post-cmts="one-update" hidden></span></p>
-          <h2><a href="devlog-one-update">Tien stukken werk, één update</a></h2>
+      <article class="arc-card" data-tag="Testen" data-q="tien stukken werk, één update de volgende update is tegelijk door tien losse inspanningen gebouwd. hoe die samen één build werden zonder elkaar in de weg te zitten, en hoe de laatste testpoort eruitzag. testen ">
+        <a class="arc-art" href="devlog-one-update" tabindex="-1" aria-hidden="true"><img src="../img/hero-village-contact-640.webp" alt="" width="640" height="360" loading="lazy"><span class="arc-ver shipped">Uitgebracht in v0.34.0</span></a>
+        <div class="arc-body">
+          <p class="arc-meta"><span class="arc-tag">Testen</span><time datetime="2026-11-08">8 nov 2026</time><span>4 min lezen</span><span class="post-stat" data-post-stat="one-update" hidden></span><span class="post-cmts" data-post-cmts="one-update" hidden></span></p>
+          <h3><a href="devlog-one-update">Tien stukken werk, één update</a></h3>
           <p>De volgende update is tegelijk door tien losse inspanningen gebouwd. Hoe die samen één build werden zonder elkaar in de weg te zitten, en hoe de laatste testpoort eruitzag.</p>
-          <a class="more" href="devlog-one-update">Lees het artikel</a>
+        </div>
+      </article>
+      <article class="arc-card" data-tag="Update" data-q="de platinum engine een levende lucht, zonlicht in realtime, nachten die echt donker zijn, glas dat breekt waar je schiet, een vernieuwd grafisch menu, slimmere netcode, party&#x27;s en nog veel meer. update 0.41.0 bundelt alles wat we voor 0.40.1, 0.41 en 0.42 gepland hadden in één release. update update 0.41.0">
+        <a class="arc-art" href="devlog-platinum-engine" tabindex="-1" aria-hidden="true"><img src="../img/devlog/pe-teaser-clean-640.webp" alt="" width="640" height="360" loading="lazy"><span class="arc-ver shipped">Uitgebracht in v0.41.0</span></a>
+        <div class="arc-body">
+          <p class="arc-meta"><span class="arc-tag">Update</span><time datetime="2026-12-04">4 dec 2026</time><span>24 min lezen</span><span class="post-stat" data-post-stat="platinum-engine" hidden></span><span class="post-cmts" data-post-cmts="platinum-engine" hidden></span></p>
+          <h3><a href="devlog-platinum-engine">De Platinum Engine</a></h3>
+          <p>Een levende lucht, zonlicht in realtime, nachten die echt donker zijn, glas dat breekt waar je schiet, een vernieuwd grafisch menu, slimmere netcode, party&#x27;s en nog veel meer. Update 0.41.0 bundelt alles wat we voor 0.40.1, 0.41 en 0.42 gepland hadden in één release.</p>
         </div>
       </article>
     </div>
@@ -205,6 +214,6 @@
 </footer>
 <!--/footer-->
 
-<script src="../js/site.js?v=6a2a8fc89e"></script>
+<script src="../js/site.js?v=ed1128bdc5"></script>
 </body>
 </html>

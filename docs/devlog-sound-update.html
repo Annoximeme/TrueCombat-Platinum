@@ -38,7 +38,7 @@
 <link rel="alternate" type="application/atom+xml" title="Patch notes (RSS)" href="https://github.com/Annoximeme/TrueCombat-Platinum/releases.atom">
 <!--/alt-->
 <link rel="icon" type="image/png" href="img/favicon.png">
-<link rel="stylesheet" href="style.css?v=665845922b">
+<link rel="stylesheet" href="style.css?v=43f19ed5c5">
 </head>
 <body>
 <!--nav-->
@@ -80,6 +80,7 @@
 
 <main id="top">
 <article class="post" data-post="sound-update" data-min="8">
+  <div class="read-bar" aria-hidden="true"><i></i></div>
   <header class="page-head post-head cine-post">
     <div class="head-art" style="--art: url(img/devlog/front-lines-blast-courtyard.webp); --art-s: url(img/devlog/front-lines-blast-courtyard-640.webp)" aria-hidden="true"></div>
     <div class="wrap">
@@ -91,19 +92,21 @@
     </div>
   </header>
   <div class="band">
-    <div class="wrap post-body">
-      <nav class="post-toc" aria-label="In this post">
-        <span class="eyebrow">In this post</span>
-        <ol>
-          <li><a href="#every-gun-its-own-voice">Every gun its own voice</a></li>
-          <li><a href="#an-echo-that-knows-where-you-are">An echo that knows where you are</a></li>
-          <li><a href="#impacts-that-sit-with-the-originals">Impacts that sit with the originals</a></li>
-          <li><a href="#a-sound-engine-that-understands-rooms">A sound engine that understands rooms</a></li>
-          <li><a href="#free-aim-finally-done-properly">Free aim, finally done properly</a></li>
-          <li><a href="#two-hands-on-the-ak-again">Two hands on the AK again</a></li>
-          <li><a href="#how-we-tested-it">How we tested it</a></li>
-          <li><a href="#what-s-next">What's next</a></li>
-        </ol>
+    <div class="wrap post-body has-toc" data-zoom="View full size" data-close="Close">
+      <nav class="post-toc" aria-label="In this post" data-toc>
+        <details open>
+          <summary><span class="eyebrow">In this post</span><small>8 sections</small></summary>
+          <ol>
+            <li><a href="#every-gun-its-own-voice">Every gun its own voice</a></li>
+            <li><a href="#an-echo-that-knows-where-you-are">An echo that knows where you are</a></li>
+            <li><a href="#impacts-that-sit-with-the-originals">Impacts that sit with the originals</a></li>
+            <li><a href="#a-sound-engine-that-understands-rooms">A sound engine that understands rooms</a></li>
+            <li><a href="#free-aim-finally-done-properly">Free aim, finally done properly</a></li>
+            <li><a href="#two-hands-on-the-ak-again">Two hands on the AK again</a></li>
+            <li><a href="#how-we-tested-it">How we tested it</a></li>
+            <li><a href="#what-s-next">What's next</a></li>
+          </ol>
+        </details>
       </nav>
       <div class="prose">
 <p>In TrueCombat you hear most fights before you see them. A burst behind a wall tells you where the enemy is, how many there are and whether they're inside or out, and a good player turns that into a decision in half a second. That only works if the sound is honest. For 0.39.3 we went through everything a gun does to your ears, from the moment the trigger breaks to the last echo off a building three streets away.</p>
@@ -206,34 +209,40 @@
         </div>
       </div>
       <section class="cmt" id="comments" data-cmt="sound-update" data-comments="on" aria-label="Comments" hidden></section>
-      <nav class="post-pager">
-        <a class="prev" href="devlog-front-lines"><small>Older post</small>Front lines</a>
-        <a class="next" href="devlog-ground-up"><small>Newer post</small>Ground up</a>
+      <nav class="post-pager post-steps" aria-label="Read next">
+        <a class="prev" href="devlog-front-lines"><img src="img/devlog/front-lines-teaser-clean-640.webp" alt="" width="640" height="360" loading="lazy"><span><small>Older post</small>Front lines</span></a>
+        <a class="next" href="devlog-ground-up"><img src="img/devlog/ground-up-teaser-clean-640.webp" alt="" width="640" height="360" loading="lazy"><span><small>Newer post</small>Ground up</span></a>
       </nav>
     </div>
   </div>
 </article>
 
-<section class="band">
+<section class="band post-more">
   <div class="wrap">
-    <div class="section-head"><span class="eyebrow">More from the devlog</span></div>
-    <div class="post-list">
-      <article class="post-card" data-tag="Update">
-        <a class="post-art" href="devlog-platinum-engine" tabindex="-1" aria-hidden="true"><img src="img/devlog/pe-teaser-clean-640.webp" alt="" width="640" height="360" loading="lazy"></a>
-        <div>
-          <p class="post-meta"><span class="tag">Update</span><span class="state shipped">Shipped in v0.41.0</span><time datetime="2026-12-04">4 Dec 2026</time><span>25 min read</span><span class="post-stat" data-post-stat="platinum-engine" hidden></span><span class="post-cmts" data-post-cmts="platinum-engine" hidden></span></p>
-          <h2><a href="devlog-platinum-engine">The Platinum Engine</a></h2>
+    <div class="section-head"><h2 class="eyebrow">More from the devlog</h2></div>
+    <div class="arc-grid">
+      <article class="arc-card" data-tag="Update" data-q="the platinum engine a living sky, real-time sunlight, nights that are actually dark, glass that breaks where you shoot it, a rebuilt graphics menu, smarter netcode, parties and much more. update 0.41.0 brings everything we planned for 0.40.1, 0.41 and 0.42 in one release. update update 0.41.0">
+        <a class="arc-art" href="devlog-platinum-engine" tabindex="-1" aria-hidden="true"><img src="img/devlog/pe-teaser-clean-640.webp" alt="" width="640" height="360" loading="lazy"><span class="arc-ver shipped">Shipped in v0.41.0</span></a>
+        <div class="arc-body">
+          <p class="arc-meta"><span class="arc-tag">Update</span><time datetime="2026-12-04">4 Dec 2026</time><span>25 min read</span><span class="post-stat" data-post-stat="platinum-engine" hidden></span><span class="post-cmts" data-post-cmts="platinum-engine" hidden></span></p>
+          <h3><a href="devlog-platinum-engine">The Platinum Engine</a></h3>
           <p>A living sky, real-time sunlight, nights that are actually dark, glass that breaks where you shoot it, a rebuilt graphics menu, smarter netcode, parties and much more. Update 0.41.0 brings everything we planned for 0.40.1, 0.41 and 0.42 in one release.</p>
-          <a class="more" href="devlog-platinum-engine">Read the post</a>
         </div>
       </article>
-      <article class="post-card" data-tag="Update">
-        <a class="post-art" href="devlog-ground-up" tabindex="-1" aria-hidden="true"><img src="img/devlog/ground-up-teaser-clean-640.webp" alt="" width="640" height="360" loading="lazy"></a>
-        <div>
-          <p class="post-meta"><span class="tag">Update</span><span class="state shipped">Shipped in v0.40.0</span><time datetime="2026-11-25">25 Nov 2026</time><span>16 min read</span><span class="post-stat" data-post-stat="ground-up" hidden></span><span class="post-cmts" data-post-cmts="ground-up" hidden></span></p>
-          <h2><a href="devlog-ground-up">Ground up</a></h2>
+      <article class="arc-card" data-tag="Update" data-q="ground up a rebuilt interface, a new generation of light and effects, the choice between remastered and classic, season 1, location pings, cqb in the core game, a brand-new map called lockgate and a long list of changes shaped by your feedback. the full story of update 0.40.0, our biggest yet. update update 0.40.0">
+        <a class="arc-art" href="devlog-ground-up" tabindex="-1" aria-hidden="true"><img src="img/devlog/ground-up-teaser-clean-640.webp" alt="" width="640" height="360" loading="lazy"><span class="arc-ver shipped">Shipped in v0.40.0</span></a>
+        <div class="arc-body">
+          <p class="arc-meta"><span class="arc-tag">Update</span><time datetime="2026-11-25">25 Nov 2026</time><span>16 min read</span><span class="post-stat" data-post-stat="ground-up" hidden></span><span class="post-cmts" data-post-cmts="ground-up" hidden></span></p>
+          <h3><a href="devlog-ground-up">Ground up</a></h3>
           <p>A rebuilt interface, a new generation of light and effects, the choice between Remastered and Classic, Season 1, location pings, CQB in the core game, a brand-new map called Lockgate and a long list of changes shaped by your feedback. The full story of update 0.40.0, our biggest yet.</p>
-          <a class="more" href="devlog-ground-up">Read the post</a>
+        </div>
+      </article>
+      <article class="arc-card" data-tag="Update" data-q="front lines bots that listen, plan and retake together, four classic community maps, a rebuilt launcher with friends, and a new layer of light, weather, sound and body language across every map. the full story of update 0.39.0. update update 0.39.0">
+        <a class="arc-art" href="devlog-front-lines" tabindex="-1" aria-hidden="true"><img src="img/devlog/front-lines-teaser-clean-640.webp" alt="" width="640" height="360" loading="lazy"><span class="arc-ver shipped">Shipped in v0.39.0</span></a>
+        <div class="arc-body">
+          <p class="arc-meta"><span class="arc-tag">Update</span><time datetime="2026-11-18">18 Nov 2026</time><span>20 min read</span><span class="post-stat" data-post-stat="front-lines" hidden></span><span class="post-cmts" data-post-cmts="front-lines" hidden></span></p>
+          <h3><a href="devlog-front-lines">Front lines</a></h3>
+          <p>Bots that listen, plan and retake together, four classic community maps, a rebuilt launcher with friends, and a new layer of light, weather, sound and body language across every map. The full story of update 0.39.0.</p>
         </div>
       </article>
     </div>
@@ -272,6 +281,6 @@
 </footer>
 <!--/footer-->
 
-<script src="js/site.js?v=6a2a8fc89e"></script>
+<script src="js/site.js?v=ed1128bdc5"></script>
 </body>
 </html>

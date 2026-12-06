@@ -38,7 +38,7 @@
 <link rel="alternate" type="application/atom+xml" title="Patchnotes (RSS)" href="https://github.com/Annoximeme/TrueCombat-Platinum/releases.atom">
 <!--/alt-->
 <link rel="icon" type="image/png" href="../img/favicon.png">
-<link rel="stylesheet" href="../style.css?v=665845922b">
+<link rel="stylesheet" href="../style.css?v=43f19ed5c5">
 </head>
 <body>
 <!--nav-->
@@ -80,6 +80,7 @@
 
 <main id="top">
 <article class="post" data-post="close-quarters" data-min="9">
+  <div class="read-bar" aria-hidden="true"><i></i></div>
   <header class="page-head post-head cine-post">
     <div class="head-art" style="--art: url(../img/devlog/cqb-teaser-clean.webp); --art-s: url(../img/devlog/cqb-teaser-clean-640.webp)" aria-hidden="true"></div>
     <div class="wrap">
@@ -91,20 +92,22 @@
     </div>
   </header>
   <div class="band">
-    <div class="wrap post-body">
-      <nav class="post-toc" aria-label="In dit artikel">
-        <span class="eyebrow">In dit artikel</span>
-        <ol>
-          <li><a href="#wat-cqb-meebrengt">Wat CQB meebrengt</a></li>
-          <li><a href="#nieuwe-pistolen">Nieuwe pistolen</a></li>
-          <li><a href="#de-nieuwe-wapens-in-de-game">De nieuwe wapens in de game</a></li>
-          <li><a href="#harbour">Harbour</a></li>
-          <li><a href="#cqb-rules">CQB Rules</a></li>
-          <li><a href="#gevoel-en-details">Gevoel en details</a></li>
-          <li><a href="#waarom-experimenteel">Waarom Experimenteel</a></li>
-          <li><a href="#hoe-we-het-testen">Hoe we het testen</a></li>
-          <li><a href="#eer-wie-eer-toekomt">Eer wie eer toekomt</a></li>
-        </ol>
+    <div class="wrap post-body has-toc" data-zoom="Volledig formaat bekijken" data-close="Sluiten">
+      <nav class="post-toc" aria-label="In dit artikel" data-toc>
+        <details open>
+          <summary><span class="eyebrow">In dit artikel</span><small>9 hoofdstukken</small></summary>
+          <ol>
+            <li><a href="#wat-cqb-meebrengt">Wat CQB meebrengt</a></li>
+            <li><a href="#nieuwe-pistolen">Nieuwe pistolen</a></li>
+            <li><a href="#de-nieuwe-wapens-in-de-game">De nieuwe wapens in de game</a></li>
+            <li><a href="#harbour">Harbour</a></li>
+            <li><a href="#cqb-rules">CQB Rules</a></li>
+            <li><a href="#gevoel-en-details">Gevoel en details</a></li>
+            <li><a href="#waarom-experimenteel">Waarom Experimenteel</a></li>
+            <li><a href="#hoe-we-het-testen">Hoe we het testen</a></li>
+            <li><a href="#eer-wie-eer-toekomt">Eer wie eer toekomt</a></li>
+          </ol>
+        </details>
       </nav>
       <div class="prose">
 <figure class="wide">
@@ -426,34 +429,40 @@
         </div>
       </div>
       <section class="cmt" id="comments" data-cmt="close-quarters" data-comments="on" aria-label="Reacties" hidden></section>
-      <nav class="post-pager">
-        <a class="prev" href="devlog-crash-reports"><small>Vorig artikel</small>Crashes oplossen op de pc&#x27;s waarop jullie echt spelen</a>
-        <a class="next" href="devlog-remodelled"><small>Volgend artikel</small>Opnieuw gemodelleerd, op weg naar 0.40</a>
+      <nav class="post-pager post-steps" aria-label="Lees verder">
+        <a class="prev" href="devlog-crash-reports"><img src="../img/devlog/launcher-2-play-640.webp" alt="" width="640" height="360" loading="lazy"><span><small>Vorig artikel</small>Crashes oplossen op de pc&#x27;s waarop jullie echt spelen</span></a>
+        <a class="next" href="devlog-remodelled"><img src="../img/devlog/models-teaser-clean-640.webp" alt="" width="640" height="360" loading="lazy"><span><small>Volgend artikel</small>Opnieuw gemodelleerd, op weg naar 0.40</span></a>
       </nav>
     </div>
   </div>
 </article>
 
-<section class="band">
+<section class="band post-more">
   <div class="wrap">
-    <div class="section-head"><span class="eyebrow">Meer uit de devlog</span></div>
-    <div class="post-list">
-      <article class="post-card" data-tag="Gameplay">
-        <a class="post-art" href="devlog-every-shot" tabindex="-1" aria-hidden="true"><img src="../img/devlog/impacts-warehouse-640.webp" alt="" width="640" height="360" loading="lazy"></a>
-        <div>
-          <p class="post-meta"><span class="tag">Gameplay</span><span class="state shipped">Uitgebracht in v0.33.0</span><time datetime="2026-11-08">8 nov 2026</time><span>2 min lezen</span><span class="post-stat" data-post-stat="every-shot" hidden></span><span class="post-cmts" data-post-cmts="every-shot" hidden></span></p>
-          <h2><a href="devlog-every-shot">Elk schot laat een spoor na</a></h2>
+    <div class="section-head"><h2 class="eyebrow">Meer uit de devlog</h2></div>
+    <div class="arc-grid">
+      <article class="arc-card" data-tag="Gameplay" data-q="elk schot laat een spoor na kogelgaten, inslaggeluiden, het knallen van een rakelingse kogel en de originele wapenanimaties. zo brengt de volgende update het gevoel van een tc:e-vuurgevecht terug. gameplay ">
+        <a class="arc-art" href="devlog-every-shot" tabindex="-1" aria-hidden="true"><img src="../img/devlog/impacts-warehouse-640.webp" alt="" width="640" height="360" loading="lazy"><span class="arc-ver shipped">Uitgebracht in v0.33.0</span></a>
+        <div class="arc-body">
+          <p class="arc-meta"><span class="arc-tag">Gameplay</span><time datetime="2026-11-08">8 nov 2026</time><span>2 min lezen</span><span class="post-stat" data-post-stat="every-shot" hidden></span><span class="post-cmts" data-post-cmts="every-shot" hidden></span></p>
+          <h3><a href="devlog-every-shot">Elk schot laat een spoor na</a></h3>
           <p>Kogelgaten, inslaggeluiden, het knallen van een rakelingse kogel en de originele wapenanimaties. Zo brengt de volgende update het gevoel van een TC:E-vuurgevecht terug.</p>
-          <a class="more" href="devlog-every-shot">Lees het artikel</a>
         </div>
       </article>
-      <article class="post-card" data-tag="Gameplay">
-        <a class="post-art" href="devlog-full-speed" tabindex="-1" aria-hidden="true"><img src="../img/map-railhouse-640.webp" alt="" width="640" height="360" loading="lazy"></a>
-        <div>
-          <p class="post-meta"><span class="tag">Gameplay</span><span class="state shipped">Uitgebracht in v0.32.0</span><time datetime="2026-11-07">7 nov 2026</time><span>2 min lezen</span><span class="post-stat" data-post-stat="full-speed" hidden></span><span class="post-cmts" data-post-cmts="full-speed" hidden></span></p>
-          <h2><a href="devlog-full-speed">Terug op volle snelheid</a></h2>
+      <article class="arc-card" data-tag="Gameplay" data-q="terug op volle snelheid maandenlang voelde platinum een tikje trager dan het spel dat we kennen. de oorzaak bleek één schaalfactor, op de verkeerde plek toegepast. gameplay ">
+        <a class="arc-art" href="devlog-full-speed" tabindex="-1" aria-hidden="true"><img src="../img/map-railhouse-640.webp" alt="" width="640" height="360" loading="lazy"><span class="arc-ver shipped">Uitgebracht in v0.32.0</span></a>
+        <div class="arc-body">
+          <p class="arc-meta"><span class="arc-tag">Gameplay</span><time datetime="2026-11-07">7 nov 2026</time><span>2 min lezen</span><span class="post-stat" data-post-stat="full-speed" hidden></span><span class="post-cmts" data-post-cmts="full-speed" hidden></span></p>
+          <h3><a href="devlog-full-speed">Terug op volle snelheid</a></h3>
           <p>Maandenlang voelde Platinum een tikje trager dan het spel dat we kennen. De oorzaak bleek één schaalfactor, op de verkeerde plek toegepast.</p>
-          <a class="more" href="devlog-full-speed">Lees het artikel</a>
+        </div>
+      </article>
+      <article class="arc-card" data-tag="Update" data-q="de platinum engine een levende lucht, zonlicht in realtime, nachten die echt donker zijn, glas dat breekt waar je schiet, een vernieuwd grafisch menu, slimmere netcode, party&#x27;s en nog veel meer. update 0.41.0 bundelt alles wat we voor 0.40.1, 0.41 en 0.42 gepland hadden in één release. update update 0.41.0">
+        <a class="arc-art" href="devlog-platinum-engine" tabindex="-1" aria-hidden="true"><img src="../img/devlog/pe-teaser-clean-640.webp" alt="" width="640" height="360" loading="lazy"><span class="arc-ver shipped">Uitgebracht in v0.41.0</span></a>
+        <div class="arc-body">
+          <p class="arc-meta"><span class="arc-tag">Update</span><time datetime="2026-12-04">4 dec 2026</time><span>24 min lezen</span><span class="post-stat" data-post-stat="platinum-engine" hidden></span><span class="post-cmts" data-post-cmts="platinum-engine" hidden></span></p>
+          <h3><a href="devlog-platinum-engine">De Platinum Engine</a></h3>
+          <p>Een levende lucht, zonlicht in realtime, nachten die echt donker zijn, glas dat breekt waar je schiet, een vernieuwd grafisch menu, slimmere netcode, party&#x27;s en nog veel meer. Update 0.41.0 bundelt alles wat we voor 0.40.1, 0.41 en 0.42 gepland hadden in één release.</p>
         </div>
       </article>
     </div>
@@ -492,6 +501,6 @@
 </footer>
 <!--/footer-->
 
-<script src="../js/site.js?v=6a2a8fc89e"></script>
+<script src="../js/site.js?v=ed1128bdc5"></script>
 </body>
 </html>

@@ -38,7 +38,7 @@
 <link rel="alternate" type="application/atom+xml" title="Patch notes (RSS)" href="https://github.com/Annoximeme/TrueCombat-Platinum/releases.atom">
 <!--/alt-->
 <link rel="icon" type="image/png" href="img/favicon.png">
-<link rel="stylesheet" href="style.css?v=665845922b">
+<link rel="stylesheet" href="style.css?v=43f19ed5c5">
 </head>
 <body>
 <!--nav-->
@@ -80,6 +80,7 @@
 
 <main id="top">
 <article class="post" data-post="recoil-check" data-min="2">
+  <div class="read-bar" aria-hidden="true"><i></i></div>
   <header class="page-head post-head">
     <div class="head-art" style="--art: url(img/hero-snow-warehouse.webp); --art-s: url(img/hero-snow-warehouse-640.webp)" aria-hidden="true"></div>
     <div class="wrap">
@@ -90,15 +91,17 @@
     </div>
   </header>
   <div class="band">
-    <div class="wrap post-body">
-      <nav class="post-toc" aria-label="In this post">
-        <span class="eyebrow">In this post</span>
-        <ol>
-          <li><a href="#the-red-light">The red light</a></li>
-          <li><a href="#back-to-the-original">Back to the original</a></li>
-          <li><a href="#fixing-the-right-thing">Fixing the right thing</a></li>
-          <li><a href="#why-we-tell-you-this">Why we tell you this</a></li>
-        </ol>
+    <div class="wrap post-body has-toc" data-zoom="View full size" data-close="Close">
+      <nav class="post-toc" aria-label="In this post" data-toc>
+        <details open>
+          <summary><span class="eyebrow">In this post</span><small>4 sections</small></summary>
+          <ol>
+            <li><a href="#the-red-light">The red light</a></li>
+            <li><a href="#back-to-the-original">Back to the original</a></li>
+            <li><a href="#fixing-the-right-thing">Fixing the right thing</a></li>
+            <li><a href="#why-we-tell-you-this">Why we tell you this</a></li>
+          </ol>
+        </details>
       </nav>
       <div class="prose">
 <p>Platinum is a rebuild of TrueCombat: Elite, so "it feels about right" is never good enough. Every weapon is checked against the original game: damage, fire rate, spread, and how the view kicks and recovers when you shoot. Those checks run automatically, on DirectX 12 and on OpenGL, before every release.</p>
@@ -139,34 +142,40 @@
         </div>
       </div>
       <section class="cmt" id="comments" data-cmt="recoil-check" data-comments="on" aria-label="Comments" hidden></section>
-      <nav class="post-pager">
-        <a class="prev" href="devlog-one-update"><small>Older post</small>Ten pieces of work, one update</a>
-        <a class="next" href="devlog-smarter-bots"><small>Newer post</small>Teaching bots to play like people</a>
+      <nav class="post-pager post-steps" aria-label="Read next">
+        <a class="prev" href="devlog-one-update"><img src="img/hero-village-contact-640.webp" alt="" width="640" height="360" loading="lazy"><span><small>Older post</small>Ten pieces of work, one update</span></a>
+        <a class="next" href="devlog-smarter-bots"><img src="img/hero-village-contact-640.webp" alt="" width="640" height="360" loading="lazy"><span><small>Newer post</small>Teaching bots to play like people</span></a>
       </nav>
     </div>
   </div>
 </article>
 
-<section class="band">
+<section class="band post-more">
   <div class="wrap">
-    <div class="section-head"><span class="eyebrow">More from the devlog</span></div>
-    <div class="post-list">
-      <article class="post-card" data-tag="Testing">
-        <a class="post-art" href="devlog-performance-audit" tabindex="-1" aria-hidden="true"><img src="img/devlog/performance-audit-640.webp" alt="" width="640" height="360" loading="lazy"></a>
-        <div>
-          <p class="post-meta"><span class="tag">Testing</span><time datetime="2026-11-14">14 Nov 2026</time><span>6 min read</span><span class="post-stat" data-post-stat="performance-audit" hidden></span><span class="post-cmts" data-post-cmts="performance-audit" hidden></span></p>
-          <h2><a href="devlog-performance-audit">Measuring every millisecond</a></h2>
+    <div class="section-head"><h2 class="eyebrow">More from the devlog</h2></div>
+    <div class="arc-grid">
+      <article class="arc-card" data-tag="Testing" data-q="measuring every millisecond we measured the whole game, from frame times and loading screens to the servers and the download, before deciding what to fix. here is what we found, what is already fixed and what comes next. testing ">
+        <a class="arc-art" href="devlog-performance-audit" tabindex="-1" aria-hidden="true"><img src="img/devlog/performance-audit-640.webp" alt="" width="640" height="360" loading="lazy"></a>
+        <div class="arc-body">
+          <p class="arc-meta"><span class="arc-tag">Testing</span><time datetime="2026-11-14">14 Nov 2026</time><span>6 min read</span><span class="post-stat" data-post-stat="performance-audit" hidden></span><span class="post-cmts" data-post-cmts="performance-audit" hidden></span></p>
+          <h3><a href="devlog-performance-audit">Measuring every millisecond</a></h3>
           <p>We measured the whole game, from frame times and loading screens to the servers and the download, before deciding what to fix. Here is what we found, what is already fixed and what comes next.</p>
-          <a class="more" href="devlog-performance-audit">Read the post</a>
         </div>
       </article>
-      <article class="post-card" data-tag="Testing">
-        <a class="post-art" href="devlog-one-update" tabindex="-1" aria-hidden="true"><img src="img/hero-village-contact-640.webp" alt="" width="640" height="360" loading="lazy"></a>
-        <div>
-          <p class="post-meta"><span class="tag">Testing</span><span class="state shipped">Shipped in v0.34.0</span><time datetime="2026-11-08">8 Nov 2026</time><span>4 min read</span><span class="post-stat" data-post-stat="one-update" hidden></span><span class="post-cmts" data-post-cmts="one-update" hidden></span></p>
-          <h2><a href="devlog-one-update">Ten pieces of work, one update</a></h2>
+      <article class="arc-card" data-tag="Testing" data-q="ten pieces of work, one update the next update was built by ten separate efforts at the same time. how they came together into one build without stepping on each other, and what the final test gate looked like. testing ">
+        <a class="arc-art" href="devlog-one-update" tabindex="-1" aria-hidden="true"><img src="img/hero-village-contact-640.webp" alt="" width="640" height="360" loading="lazy"><span class="arc-ver shipped">Shipped in v0.34.0</span></a>
+        <div class="arc-body">
+          <p class="arc-meta"><span class="arc-tag">Testing</span><time datetime="2026-11-08">8 Nov 2026</time><span>4 min read</span><span class="post-stat" data-post-stat="one-update" hidden></span><span class="post-cmts" data-post-cmts="one-update" hidden></span></p>
+          <h3><a href="devlog-one-update">Ten pieces of work, one update</a></h3>
           <p>The next update was built by ten separate efforts at the same time. How they came together into one build without stepping on each other, and what the final test gate looked like.</p>
-          <a class="more" href="devlog-one-update">Read the post</a>
+        </div>
+      </article>
+      <article class="arc-card" data-tag="Update" data-q="the platinum engine a living sky, real-time sunlight, nights that are actually dark, glass that breaks where you shoot it, a rebuilt graphics menu, smarter netcode, parties and much more. update 0.41.0 brings everything we planned for 0.40.1, 0.41 and 0.42 in one release. update update 0.41.0">
+        <a class="arc-art" href="devlog-platinum-engine" tabindex="-1" aria-hidden="true"><img src="img/devlog/pe-teaser-clean-640.webp" alt="" width="640" height="360" loading="lazy"><span class="arc-ver shipped">Shipped in v0.41.0</span></a>
+        <div class="arc-body">
+          <p class="arc-meta"><span class="arc-tag">Update</span><time datetime="2026-12-04">4 Dec 2026</time><span>25 min read</span><span class="post-stat" data-post-stat="platinum-engine" hidden></span><span class="post-cmts" data-post-cmts="platinum-engine" hidden></span></p>
+          <h3><a href="devlog-platinum-engine">The Platinum Engine</a></h3>
+          <p>A living sky, real-time sunlight, nights that are actually dark, glass that breaks where you shoot it, a rebuilt graphics menu, smarter netcode, parties and much more. Update 0.41.0 brings everything we planned for 0.40.1, 0.41 and 0.42 in one release.</p>
         </div>
       </article>
     </div>
@@ -205,6 +214,6 @@
 </footer>
 <!--/footer-->
 
-<script src="js/site.js?v=6a2a8fc89e"></script>
+<script src="js/site.js?v=ed1128bdc5"></script>
 </body>
 </html>

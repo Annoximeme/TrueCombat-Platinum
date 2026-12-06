@@ -38,7 +38,7 @@
 <link rel="alternate" type="application/atom+xml" title="Patch notes (RSS)" href="https://github.com/Annoximeme/TrueCombat-Platinum/releases.atom">
 <!--/alt-->
 <link rel="icon" type="image/png" href="img/favicon.png">
-<link rel="stylesheet" href="style.css?v=665845922b">
+<link rel="stylesheet" href="style.css?v=43f19ed5c5">
 </head>
 <body>
 <!--nav-->
@@ -80,6 +80,7 @@
 
 <main id="top">
 <article class="post" data-post="smarter-bots" data-min="3">
+  <div class="read-bar" aria-hidden="true"><i></i></div>
   <header class="page-head post-head">
     <div class="head-art" style="--art: url(img/hero-village-contact.webp); --art-s: url(img/hero-village-contact-640.webp)" aria-hidden="true"></div>
     <div class="wrap">
@@ -90,15 +91,17 @@
     </div>
   </header>
   <div class="band">
-    <div class="wrap post-body">
-      <nav class="post-toc" aria-label="In this post">
-        <span class="eyebrow">In this post</span>
-        <ol>
-          <li><a href="#starting-from-nothing">Starting from nothing</a></li>
-          <li><a href="#making-them-human">Making them human</a></li>
-          <li><a href="#measured-not-guessed">Measured, not guessed</a></li>
-          <li><a href="#what-comes-next">What comes next</a></li>
-        </ol>
+    <div class="wrap post-body has-toc" data-zoom="View full size" data-close="Close">
+      <nav class="post-toc" aria-label="In this post" data-toc>
+        <details open>
+          <summary><span class="eyebrow">In this post</span><small>4 sections</small></summary>
+          <ol>
+            <li><a href="#starting-from-nothing">Starting from nothing</a></li>
+            <li><a href="#making-them-human">Making them human</a></li>
+            <li><a href="#measured-not-guessed">Measured, not guessed</a></li>
+            <li><a href="#what-comes-next">What comes next</a></li>
+          </ol>
+        </details>
       </nav>
       <div class="prose">
 <p>TC:E never had bots. Platinum does, because a tactical shooter is only fun when there are enough people to play against, and an empty server stays empty. Our second official server runs with ten bots for exactly that reason. That puts a lot of weight on them: a bad bot teaches new players the wrong habits, and a perfect bot is simply frustrating.</p>
@@ -146,34 +149,40 @@
         </div>
       </div>
       <section class="cmt" id="comments" data-cmt="smarter-bots" data-comments="on" aria-label="Comments" hidden></section>
-      <nav class="post-pager">
-        <a class="prev" href="devlog-recoil-check"><small>Older post</small>When the test is wrong</a>
-        <a class="next" href="devlog-ultra-visuals"><small>Newer post</small>New light for old maps</a>
+      <nav class="post-pager post-steps" aria-label="Read next">
+        <a class="prev" href="devlog-recoil-check"><img src="img/hero-snow-warehouse-640.webp" alt="" width="640" height="360" loading="lazy"><span><small>Older post</small>When the test is wrong</span></a>
+        <a class="next" href="devlog-ultra-visuals"><img src="img/devlog/ultra-railhouse-ultra-640.webp" alt="" width="640" height="360" loading="lazy"><span><small>Newer post</small>New light for old maps</span></a>
       </nav>
     </div>
   </div>
 </article>
 
-<section class="band">
+<section class="band post-more">
   <div class="wrap">
-    <div class="section-head"><span class="eyebrow">More from the devlog</span></div>
-    <div class="post-list">
-      <article class="post-card" data-tag="Update">
-        <a class="post-art" href="devlog-platinum-engine" tabindex="-1" aria-hidden="true"><img src="img/devlog/pe-teaser-clean-640.webp" alt="" width="640" height="360" loading="lazy"></a>
-        <div>
-          <p class="post-meta"><span class="tag">Update</span><span class="state shipped">Shipped in v0.41.0</span><time datetime="2026-12-04">4 Dec 2026</time><span>25 min read</span><span class="post-stat" data-post-stat="platinum-engine" hidden></span><span class="post-cmts" data-post-cmts="platinum-engine" hidden></span></p>
-          <h2><a href="devlog-platinum-engine">The Platinum Engine</a></h2>
+    <div class="section-head"><h2 class="eyebrow">More from the devlog</h2></div>
+    <div class="arc-grid">
+      <article class="arc-card" data-tag="Update" data-q="the platinum engine a living sky, real-time sunlight, nights that are actually dark, glass that breaks where you shoot it, a rebuilt graphics menu, smarter netcode, parties and much more. update 0.41.0 brings everything we planned for 0.40.1, 0.41 and 0.42 in one release. update update 0.41.0">
+        <a class="arc-art" href="devlog-platinum-engine" tabindex="-1" aria-hidden="true"><img src="img/devlog/pe-teaser-clean-640.webp" alt="" width="640" height="360" loading="lazy"><span class="arc-ver shipped">Shipped in v0.41.0</span></a>
+        <div class="arc-body">
+          <p class="arc-meta"><span class="arc-tag">Update</span><time datetime="2026-12-04">4 Dec 2026</time><span>25 min read</span><span class="post-stat" data-post-stat="platinum-engine" hidden></span><span class="post-cmts" data-post-cmts="platinum-engine" hidden></span></p>
+          <h3><a href="devlog-platinum-engine">The Platinum Engine</a></h3>
           <p>A living sky, real-time sunlight, nights that are actually dark, glass that breaks where you shoot it, a rebuilt graphics menu, smarter netcode, parties and much more. Update 0.41.0 brings everything we planned for 0.40.1, 0.41 and 0.42 in one release.</p>
-          <a class="more" href="devlog-platinum-engine">Read the post</a>
         </div>
       </article>
-      <article class="post-card" data-tag="Update">
-        <a class="post-art" href="devlog-ground-up" tabindex="-1" aria-hidden="true"><img src="img/devlog/ground-up-teaser-clean-640.webp" alt="" width="640" height="360" loading="lazy"></a>
-        <div>
-          <p class="post-meta"><span class="tag">Update</span><span class="state shipped">Shipped in v0.40.0</span><time datetime="2026-11-25">25 Nov 2026</time><span>16 min read</span><span class="post-stat" data-post-stat="ground-up" hidden></span><span class="post-cmts" data-post-cmts="ground-up" hidden></span></p>
-          <h2><a href="devlog-ground-up">Ground up</a></h2>
+      <article class="arc-card" data-tag="Update" data-q="ground up a rebuilt interface, a new generation of light and effects, the choice between remastered and classic, season 1, location pings, cqb in the core game, a brand-new map called lockgate and a long list of changes shaped by your feedback. the full story of update 0.40.0, our biggest yet. update update 0.40.0">
+        <a class="arc-art" href="devlog-ground-up" tabindex="-1" aria-hidden="true"><img src="img/devlog/ground-up-teaser-clean-640.webp" alt="" width="640" height="360" loading="lazy"><span class="arc-ver shipped">Shipped in v0.40.0</span></a>
+        <div class="arc-body">
+          <p class="arc-meta"><span class="arc-tag">Update</span><time datetime="2026-11-25">25 Nov 2026</time><span>16 min read</span><span class="post-stat" data-post-stat="ground-up" hidden></span><span class="post-cmts" data-post-cmts="ground-up" hidden></span></p>
+          <h3><a href="devlog-ground-up">Ground up</a></h3>
           <p>A rebuilt interface, a new generation of light and effects, the choice between Remastered and Classic, Season 1, location pings, CQB in the core game, a brand-new map called Lockgate and a long list of changes shaped by your feedback. The full story of update 0.40.0, our biggest yet.</p>
-          <a class="more" href="devlog-ground-up">Read the post</a>
+        </div>
+      </article>
+      <article class="arc-card" data-tag="Update" data-q="hear the fight every gun gets its own voice, impacts get twelve variations per surface, and the sound engine learns about rooms, doorways and distance. plus free aim and two-handed aks. the full story of update 0.39.3. update update 0.39.3">
+        <a class="arc-art" href="devlog-sound-update" tabindex="-1" aria-hidden="true"><img src="img/devlog/front-lines-blast-courtyard-640.webp" alt="" width="640" height="360" loading="lazy"><span class="arc-ver shipped">Shipped in v0.39.3</span></a>
+        <div class="arc-body">
+          <p class="arc-meta"><span class="arc-tag">Update</span><time datetime="2026-11-19">19 Nov 2026</time><span>8 min read</span><span class="post-stat" data-post-stat="sound-update" hidden></span><span class="post-cmts" data-post-cmts="sound-update" hidden></span></p>
+          <h3><a href="devlog-sound-update">Hear the fight</a></h3>
+          <p>Every gun gets its own voice, impacts get twelve variations per surface, and the sound engine learns about rooms, doorways and distance. Plus free aim and two-handed AKs. The full story of update 0.39.3.</p>
         </div>
       </article>
     </div>
@@ -212,6 +221,6 @@
 </footer>
 <!--/footer-->
 
-<script src="js/site.js?v=6a2a8fc89e"></script>
+<script src="js/site.js?v=ed1128bdc5"></script>
 </body>
 </html>
