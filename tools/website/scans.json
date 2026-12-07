@@ -191,9 +191,9 @@
    "bytes": 422016,
    "malicious": 0,
    "suspicious": 0,
-   "engines": 69,
-   "analysed": "2026-12-07T07:22:21Z",
-   "checked": "2026-12-07T11:38:07Z",
+   "engines": 68,
+   "analysed": "2026-12-07T16:25:46Z",
+   "checked": "2026-12-07T20:15:19Z",
    "settle": true,
    "flagged_by": []
   },
@@ -215,8 +215,8 @@
    "engines": 69,
    "analysed": "2026-12-07T07:48:02Z",
    "flagged_by": [],
-   "checked": "2026-12-07T11:36:51Z",
-   "settle": true
+   "checked": "2026-12-07T20:13:43Z",
+   "settle": false
   },
   "1ca71ca2eefad15553deb1f25436c9aeb2f5c22cfa013d6b1fad42d52dfee024": {
    "name": "ui_mp_x64.dll",
@@ -486,8 +486,8 @@
    "malicious": 0,
    "suspicious": 0,
    "engines": 69,
-   "analysed": "2026-12-07T07:22:26Z",
-   "checked": "2026-12-07T11:37:51Z",
+   "analysed": "2026-12-07T16:25:53Z",
+   "checked": "2026-12-07T20:15:03Z",
    "settle": true,
    "flagged_by": []
   },
@@ -549,9 +549,9 @@
    "bytes": 637056,
    "malicious": 0,
    "suspicious": 0,
-   "engines": 66,
-   "analysed": "2026-12-07T07:22:32Z",
-   "checked": "2026-12-07T11:38:23Z",
+   "engines": 69,
+   "analysed": "2026-12-07T16:26:01Z",
+   "checked": "2026-12-07T20:15:35Z",
    "settle": true,
    "flagged_by": []
   },
@@ -627,8 +627,8 @@
    "malicious": 0,
    "suspicious": 0,
    "engines": 69,
-   "analysed": "2026-12-07T07:22:29Z",
-   "checked": "2026-12-07T11:39:11Z",
+   "analysed": "2026-12-07T16:25:55Z",
+   "checked": "2026-12-07T20:16:23Z",
    "settle": true,
    "flagged_by": []
   },
@@ -845,9 +845,9 @@
    "bytes": 360064,
    "malicious": 0,
    "suspicious": 0,
-   "engines": 65,
-   "analysed": "2026-12-07T07:22:23Z",
-   "checked": "2026-12-07T11:38:55Z",
+   "engines": 68,
+   "analysed": "2026-12-07T16:25:48Z",
+   "checked": "2026-12-07T20:16:07Z",
    "settle": true,
    "flagged_by": []
   },
@@ -1207,10 +1207,10 @@
    "bytes": 4874024,
    "malicious": 0,
    "suspicious": 0,
-   "engines": 69,
-   "analysed": "2026-12-07T10:11:04Z",
+   "engines": 68,
+   "analysed": "2026-12-07T14:31:35Z",
    "flagged_by": [],
-   "checked": "2026-12-07T11:37:04Z",
+   "checked": "2026-12-07T20:13:59Z",
    "settle": true
   },
   "71f0be245d312e9d7bd04e1b576755cb6799cdbdb24fbdedf547914d1ca4f16b": {
@@ -1369,9 +1369,9 @@
    "bytes": 643512,
    "malicious": 0,
    "suspicious": 0,
-   "engines": 69,
-   "analysed": "2026-12-04T07:12:03Z",
-   "checked": "2026-12-04T15:23:31Z",
+   "engines": 67,
+   "analysed": "2026-12-06T14:00:07Z",
+   "checked": "2026-12-07T20:14:15Z",
    "settle": false,
    "flagged_by": []
   },
@@ -1524,9 +1524,9 @@
    "bytes": 7506544,
    "malicious": 0,
    "suspicious": 0,
-   "engines": 68,
-   "analysed": "2026-12-07T07:22:18Z",
-   "checked": "2026-12-07T11:37:35Z",
+   "engines": 69,
+   "analysed": "2026-12-07T16:25:59Z",
+   "checked": "2026-12-07T20:14:47Z",
    "settle": true,
    "flagged_by": []
   },
@@ -1862,8 +1862,8 @@
    "malicious": 0,
    "suspicious": 0,
    "engines": 69,
-   "analysed": "2026-12-04T07:13:31Z",
-   "checked": "2026-12-04T15:24:05Z",
+   "analysed": "2026-12-07T06:19:45Z",
+   "checked": "2026-12-07T20:16:39Z",
    "settle": false,
    "flagged_by": []
   },
@@ -1886,8 +1886,8 @@
    "engines": 68,
    "analysed": "2026-12-07T10:12:16Z",
    "flagged_by": [],
-   "checked": "2026-12-07T11:41:03Z",
-   "settle": true
+   "checked": "2026-12-07T20:17:27Z",
+   "settle": false
   },
   "ab25af350c48856633d671a16e8469277f9acee39186d69fe5b2a26100d738e8": {
    "name": "EOSSDK-Win64-Shipping.dll",
@@ -1954,8 +1954,8 @@
    "malicious": 0,
    "suspicious": 0,
    "engines": 69,
-   "analysed": "2026-12-07T07:22:25Z",
-   "checked": "2026-12-07T11:38:39Z",
+   "analysed": "2026-12-07T16:25:51Z",
+   "checked": "2026-12-07T20:15:51Z",
    "settle": true,
    "flagged_by": []
   },
@@ -2309,8 +2309,8 @@
    "malicious": 0,
    "suspicious": 0,
    "engines": 68,
-   "analysed": "2026-12-07T05:51:15Z",
-   "checked": "2026-12-07T11:37:19Z",
+   "analysed": "2026-12-07T19:27:59Z",
+   "checked": "2026-12-07T20:14:31Z",
    "settle": true,
    "flagged_by": []
   },
@@ -2513,9 +2513,9 @@
    "malicious": 0,
    "suspicious": 0,
    "engines": 69,
-   "analysed": "2026-12-07T10:11:59Z",
+   "analysed": "2026-12-07T16:25:10Z",
    "flagged_by": [],
-   "checked": "2026-12-07T11:40:47Z",
+   "checked": "2026-12-07T20:17:11Z",
    "settle": true
   },
   "e29c5c8cb75e8917877507ad8a8e85bf83466935774b7ee5188c69a8bfefc4aa": {
@@ -2548,8 +2548,8 @@
    "engines": 69,
    "analysed": "2026-12-07T10:11:27Z",
    "flagged_by": [],
-   "checked": "2026-12-07T11:40:31Z",
-   "settle": true
+   "checked": "2026-12-07T20:16:55Z",
+   "settle": false
   },
   "e6c1cfa6e163c5d384edeb57cb22b17b5d0d93daee7dc42c76a41b3fcb84cccc": {
    "name": "qagame_mp_x64.dll",
@@ -2829,8 +2829,8 @@
  },
  "releases": {
   "v0.42.0-sandbox48": {
-   "published": "",
-   "draft": true,
+   "published": "2026-12-07T12:11:36Z",
+   "draft": false,
    "setup": "ade2eb2fa1bb242ec9e108f53f43fdccf4776e2d43c1e280ba9c4e8a53aeb91b",
    "files": {
     "TrueCombat-Platinum-Setup.exe": "ade2eb2fa1bb242ec9e108f53f43fdccf4776e2d43c1e280ba9c4e8a53aeb91b",
