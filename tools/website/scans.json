@@ -38,9 +38,9 @@
    "bytes": 350648,
    "malicious": 0,
    "suspicious": 0,
-   "engines": 71,
-   "analysed": "2026-11-13T21:38:17Z",
-   "checked": "2026-12-05T08:56:22Z",
+   "engines": 69,
+   "analysed": "2026-12-05T16:57:42Z",
+   "checked": "2026-12-08T19:09:11Z",
    "settle": false,
    "flagged_by": []
   },
@@ -193,8 +193,8 @@
    "suspicious": 0,
    "engines": 68,
    "analysed": "2026-12-07T16:25:46Z",
-   "checked": "2026-12-07T20:15:19Z",
-   "settle": true,
+   "checked": "2026-12-08T19:07:51Z",
+   "settle": false,
    "flagged_by": []
   },
   "18f8b418fc01a262c6128252a5cfde4291b59de3f222df07eb0f967a9bbc8091": {
@@ -267,8 +267,8 @@
    "malicious": 0,
    "suspicious": 0,
    "engines": 69,
-   "analysed": "2026-12-04T07:12:10Z",
-   "checked": "2026-12-05T08:55:50Z",
+   "analysed": "2026-12-08T05:13:30Z",
+   "checked": "2026-12-08T19:06:31Z",
    "settle": false,
    "flagged_by": []
   },
@@ -487,8 +487,8 @@
    "suspicious": 0,
    "engines": 69,
    "analysed": "2026-12-07T16:25:53Z",
-   "checked": "2026-12-07T20:15:03Z",
-   "settle": true,
+   "checked": "2026-12-08T19:07:35Z",
+   "settle": false,
    "flagged_by": []
   },
   "3913a3896035fcf783b61882dfbcb513826ef3ee45dcc7b5f633f29eedf9f3a2": {
@@ -551,8 +551,8 @@
    "suspicious": 0,
    "engines": 69,
    "analysed": "2026-12-07T16:26:01Z",
-   "checked": "2026-12-07T20:15:35Z",
-   "settle": true,
+   "checked": "2026-12-08T19:08:07Z",
+   "settle": false,
    "flagged_by": []
   },
   "40767558e318537fba176efffce940f37c27d921d129cde8e070db1b7e14cdb0": {
@@ -573,7 +573,7 @@
    "suspicious": 0,
    "engines": 70,
    "analysed": "2026-11-20T16:25:16Z",
-   "checked": "2026-12-05T08:56:54Z",
+   "checked": "2026-12-08T19:09:43Z",
    "settle": false,
    "flagged_by": []
   },
@@ -628,8 +628,8 @@
    "suspicious": 0,
    "engines": 69,
    "analysed": "2026-12-07T16:25:55Z",
-   "checked": "2026-12-07T20:16:23Z",
-   "settle": true,
+   "checked": "2026-12-08T19:08:55Z",
+   "settle": false,
    "flagged_by": []
   },
   "4554ae35d85d6073a6fa2ef5da99e5d84adf37b268a46f6fe29f0e56af293ad3": {
@@ -662,7 +662,7 @@
    "suspicious": 0,
    "engines": 69,
    "analysed": "2026-12-04T21:40:46Z",
-   "checked": "2026-12-05T08:55:18Z",
+   "checked": "2026-12-08T19:05:43Z",
    "settle": false,
    "flagged_by": []
   },
@@ -824,8 +824,8 @@
    "malicious": 0,
    "suspicious": 0,
    "engines": 69,
-   "analysed": "2026-12-04T17:43:40Z",
-   "checked": "2026-12-05T08:55:34Z",
+   "analysed": "2026-12-08T05:12:44Z",
+   "checked": "2026-12-08T19:06:15Z",
    "settle": false,
    "flagged_by": []
   },
@@ -847,8 +847,8 @@
    "suspicious": 0,
    "engines": 68,
    "analysed": "2026-12-07T16:25:48Z",
-   "checked": "2026-12-07T20:16:07Z",
-   "settle": true,
+   "checked": "2026-12-08T19:08:39Z",
+   "settle": false,
    "flagged_by": []
   },
   "58c36f4a64132e3a9ada03f3fa6b8484935a195d793fdb1f792ed07b5a49896e": {
@@ -1207,10 +1207,10 @@
    "bytes": 4874024,
    "malicious": 0,
    "suspicious": 0,
-   "engines": 68,
-   "analysed": "2026-12-07T14:31:35Z",
+   "engines": 69,
+   "analysed": "2026-12-08T18:10:18Z",
    "flagged_by": [],
-   "checked": "2026-12-07T20:13:59Z",
+   "checked": "2026-12-08T19:06:00Z",
    "settle": true
   },
   "71f0be245d312e9d7bd04e1b576755cb6799cdbdb24fbdedf547914d1ca4f16b": {
@@ -1504,7 +1504,7 @@
    "suspicious": 0,
    "engines": 71,
    "analysed": "2026-11-16T09:15:33Z",
-   "checked": "2026-12-05T08:56:06Z",
+   "checked": "2026-12-08T19:06:47Z",
    "settle": false,
    "flagged_by": []
   },
@@ -1515,7 +1515,7 @@
    "suspicious": 0,
    "engines": 69,
    "analysed": "2026-11-24T22:30:20Z",
-   "checked": "2026-12-05T08:55:02Z",
+   "checked": "2026-12-08T19:05:27Z",
    "settle": false,
    "flagged_by": []
   },
@@ -1526,8 +1526,8 @@
    "suspicious": 0,
    "engines": 69,
    "analysed": "2026-12-07T16:25:59Z",
-   "checked": "2026-12-07T20:14:47Z",
-   "settle": true,
+   "checked": "2026-12-08T19:07:19Z",
+   "settle": false,
    "flagged_by": []
   },
   "8e8fb44aba0fa64e57a44031782422a3a8b20d44ff706a253b14d3de1d2beff6": {
@@ -1925,15 +1925,20 @@
   "ade2eb2fa1bb242ec9e108f53f43fdccf4776e2d43c1e280ba9c4e8a53aeb91b": {
    "name": "TrueCombat-Platinum-Setup.exe",
    "bytes": 908288,
-   "malicious": 1,
+   "malicious": 6,
    "suspicious": 0,
    "engines": 69,
-   "analysed": "2026-12-05T08:47:11Z",
+   "analysed": "2026-12-08T16:19:39Z",
    "flagged_by": [
-    "Bkav: W32.Malware.DFD14D1C"
+    "AVG: Win64:MalwareX-gen [Bd]",
+    "Avast: Win64:MalwareX-gen [Bd]",
+    "Avira: BDS/W64.MalwareX",
+    "Bkav: W32.Malware.DFD14D1C",
+    "F-Secure: Backdoor.BDS/W64.MalwareX",
+    "GData: Win64.Trojan.Agent.7360SL"
    ],
-   "checked": "2026-12-05T15:56:36Z",
-   "settle": false
+   "checked": "2026-12-08T19:05:11Z",
+   "settle": true
   },
   "af0c868eabec7ff1b1c9e0fb97be1bf2962b90f070acc18c70b2cb6347a4736c": {
    "name": "OpenAL64.dll",
@@ -1955,8 +1960,8 @@
    "suspicious": 0,
    "engines": 69,
    "analysed": "2026-12-07T16:25:51Z",
-   "checked": "2026-12-07T20:15:51Z",
-   "settle": true,
+   "checked": "2026-12-08T19:08:23Z",
+   "settle": false,
    "flagged_by": []
   },
   "b1ec65685308117bfb6bb4d491f2f0a82d63fbd67869971c3ead699be2589184": {
@@ -2310,8 +2315,8 @@
    "suspicious": 0,
    "engines": 68,
    "analysed": "2026-12-07T19:27:59Z",
-   "checked": "2026-12-07T20:14:31Z",
-   "settle": true,
+   "checked": "2026-12-08T19:07:03Z",
+   "settle": false,
    "flagged_by": []
   },
   "d096ac27978746df7a6027e96d3c25ec9a8f513f5db704d146114c51685a36d4": {
@@ -2330,10 +2335,10 @@
    "bytes": 178616,
    "malicious": 0,
    "suspicious": 0,
-   "engines": 66,
-   "analysed": "2026-12-04T14:53:53Z",
-   "checked": "2026-12-05T08:56:38Z",
-   "settle": false,
+   "engines": 69,
+   "analysed": "2026-12-08T19:00:52Z",
+   "checked": "2026-12-08T19:09:27Z",
+   "settle": true,
    "flagged_by": []
   },
   "d23035ded0a542203e5be3efe9f73c6cb3dc11439302586b5439d782567cd3ec": {
@@ -2515,8 +2520,8 @@
    "engines": 69,
    "analysed": "2026-12-07T16:25:10Z",
    "flagged_by": [],
-   "checked": "2026-12-07T20:17:11Z",
-   "settle": true
+   "checked": "2026-12-08T19:09:59Z",
+   "settle": false
   },
   "e29c5c8cb75e8917877507ad8a8e85bf83466935774b7ee5188c69a8bfefc4aa": {
    "name": "ui_mp_x64.dll",
