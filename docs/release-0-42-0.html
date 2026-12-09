@@ -5,7 +5,7 @@
 <meta http-equiv="Content-Security-Policy" content="script-src 'self' 'sha256-RQHbOa0XrS2vvFK7APvDDxlWe5W0xJC2+8MgxnnMRpg='">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>TrueCombat: Platinum v0.42.0 · Release notes · TrueCombat: Platinum</title>
-<meta name="description" content="# TrueCombat: Platinum 0.42.0">
+<meta name="description" content="Hear them coming. Realistic voice and radio, physical sound, living maps and a big round of fixes.">
 <meta name="theme-color" content="#0d1016">
 <link rel="canonical" href="https://truecombat.eu/release-0-42-0">
 <meta property="og:type" content="website">
@@ -13,13 +13,13 @@
 <meta property="og:site_name" content="TrueCombat: Platinum">
 <meta property="og:locale" content="en_GB">
 <meta property="og:title" content="TrueCombat: Platinum v0.42.0 · Release notes">
-<meta property="og:description" content="# TrueCombat: Platinum 0.42.0">
+<meta property="og:description" content="Hear them coming. Realistic voice and radio, physical sound, living maps and a big round of fixes.">
 <meta property="og:image" content="https://truecombat.eu/img/og-devlog-hear-them-coming.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://truecombat.eu/img/og-devlog-hear-them-coming.jpg">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"TrueCombat: Platinum 0.42.0","description":"# TrueCombat: Platinum 0.42.0","image":"https://truecombat.eu/img/og-devlog-hear-them-coming.jpg","mainEntityOfPage":"https://truecombat.eu/release-0-42-0","inLanguage":"en","author":{"@type":"Organization","name":"Team Terminus","url":"https://truecombat.eu/studio"},"publisher":{"@type":"Organization","name":"Team Terminus","logo":{"@type":"ImageObject","url":"https://truecombat.eu/img/team-terminus.webp"}},"datePublished":"2026-12-07"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"TrueCombat: Platinum 0.42.0","description":"Hear them coming. Realistic voice and radio, physical sound, living maps and a big round of fixes.","image":"https://truecombat.eu/img/og-devlog-hear-them-coming.jpg","mainEntityOfPage":"https://truecombat.eu/release-0-42-0","inLanguage":"en","author":{"@type":"Organization","name":"Team Terminus","url":"https://truecombat.eu/studio"},"publisher":{"@type":"Organization","name":"Team Terminus","logo":{"@type":"ImageObject","url":"https://truecombat.eu/img/team-terminus.webp"}},"datePublished":"2026-12-07"}</script>
 <!--alt-->
 <link rel="preload" href="fonts/ibm-plex-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/saira-condensed-700-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -27,7 +27,7 @@
 <link rel="manifest" href="site.webmanifest">
 <script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/press/*"}},{"not":{"href_matches":"/devlog-stats*"}},{"not":{"selector_matches":"[download],[target=_blank]"}}]},"eagerness":"moderate"}]}</script>
 <meta name="twitter:title" content="TrueCombat: Platinum v0.42.0 · Release notes">
-<meta name="twitter:description" content="# TrueCombat: Platinum 0.42.0">
+<meta name="twitter:description" content="Hear them coming. Realistic voice and radio, physical sound, living maps and a big round of fixes.">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"TrueCombat: Platinum","item":"https://truecombat.eu/"},{"@type":"ListItem","position":2,"name":"News","item":"https://truecombat.eu/news"},{"@type":"ListItem","position":3,"name":"TrueCombat: Platinum 0.42.0","item":"https://truecombat.eu/release-0-42-0"}]}</script>
 <link rel="alternate" hreflang="en" href="https://truecombat.eu/release-0-42-0">
 <link rel="alternate" hreflang="x-default" href="https://truecombat.eu/release-0-42-0">
@@ -81,13 +81,13 @@
     <a class="back" href="news">Patch notes</a>
     <p class="rp-tags"><span class="kind">Major update</span><span class="latest">Latest</span><time datetime="2026-12-07">7 Dec 2026</time></p>
     <h1><span class="rp-game">TrueCombat: Platinum</span> <span class="rp-num">0.42.0</span></h1>
-    <p class="lede"># TrueCombat: Platinum 0.42.0</p>
+    <p class="lede">Hear them coming. Realistic voice and radio, physical sound, living maps and a big round of fixes.</p>
     <div class="hero-cta"><a class="btn btn-play" href="download">Download the latest version</a><a class="btn btn-ghost" href="devlog-hear-them-coming">Read the devlog</a></div>
   </div>
 </section>
 
 <section class="rp-stats-band" aria-label="This release in numbers">
-  <div class="wrap"><dl class="rp-stats"><div><dt>changes</dt><dd>67</dd></div><div><dt>area</dt><dd>1</dd></div></dl></div>
+  <div class="wrap"><dl class="rp-stats"><div><dt>changes</dt><dd>63</dd></div><div><dt>areas</dt><dd>8</dd></div><div><dt>fixes</dt><dd>28</dd></div><div class="is-known"><dt>known issues</dt><dd>4</dd></div></dl></div>
 </section>
 
 <section class="band rp-body">
@@ -96,14 +96,22 @@
       <nav class="rp-toc" aria-label="In this release">
         <p class="rp-toc-h">In this release</p>
         <ol>
-          <li><a href="#s-hear-them-coming-realistic-voice-and-radio-physical-sound-living-maps-and-a-big-round-of-fixes"><svg class="rp-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 6.5a4 4 0 0 0-5.2 5.2L4 17l3 3 5.3-5.3a4 4 0 0 0 5.2-5.2l-2.6 2.6-2.4-.6-.6-2.4z"/></svg><span>Hear them coming. Realistic voice and radio, physical sound, living maps and a big round of fixes.</span><b>67</b></a></li>
+          <li><a href="#s-voice-radio"><svg class="rp-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10v4h4l5 4V6L8 10H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg><span>Voice &amp; Radio</span><b>7</b></a></li>
+          <li><a href="#s-sound"><svg class="rp-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10v4h4l5 4V6L8 10H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg><span>Sound</span><b>5</b></a></li>
+          <li><a href="#s-living-maps"><svg class="rp-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6.5 9 4l6 2.5L21 4v13.5L15 20l-6-2.5L3 20z"/><path d="M9 4v13.5M15 6.5V20"/></svg><span>Living maps</span><b>7</b></a></li>
+          <li><a href="#s-foliage-weather"><svg class="rp-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 18h10a4 4 0 0 0 .6-8 6 6 0 0 0-11.4 1.6A3.3 3.3 0 0 0 7 18z"/></svg><span>Foliage &amp; weather</span><b>6</b></a></li>
+          <li><a href="#s-ray-tracing-ultra-rt"><svg class="rp-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></svg><span>Ray Tracing (Ultra RT)</span><b>2</b></a></li>
+          <li><a href="#s-graphics"><svg class="rp-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></svg><span>Graphics</span><b>4</b></a></li>
+          <li><a href="#s-settings"><svg class="rp-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 21 12 12 21 3 12z"/></svg><span>Settings</span><b>4</b></a></li>
+          <li><a href="#s-fixes" data-cat="fixes"><svg class="rp-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 6.5a4 4 0 0 0-5.2 5.2L4 17l3 3 5.3-5.3a4 4 0 0 0 5.2-5.2l-2.6 2.6-2.4-.6-.6-2.4z"/></svg><span>Fixes</span><b>28</b></a></li>
+          <li><a href="#s-known-issues" data-cat="known"><svg class="rp-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2 20h20L12 3z"/><path d="M12 10v4M12 17.2v.1"/></svg><span>Known issues</span><b>4</b></a></li>
         </ol>
       </nav>
       <button type="button" class="btn btn-ghost rp-share" data-share hidden>Copy link to this release</button>
     </aside>
     <div class="rp-main">
-    <section class="rp-sec" id="s-hear-them-coming-realistic-voice-and-radio-physical-sound-living-maps-and-a-big-round-of-fixes">
-      <h2><svg class="rp-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 6.5a4 4 0 0 0-5.2 5.2L4 17l3 3 5.3-5.3a4 4 0 0 0 5.2-5.2l-2.6 2.6-2.4-.6-.6-2.4z"/></svg><span class="rp-t">Hear them coming. Realistic voice and radio, physical sound, living maps and a big round of fixes.</span><span class="rp-n">67</span><a class="rp-anchor" href="#s-hear-them-coming-realistic-voice-and-radio-physical-sound-living-maps-and-a-big-round-of-fixes" aria-label="Link to Hear them coming. Realistic voice and radio, physical sound, living maps and a big round of fixes.">#</a></h2>
+    <section class="rp-sec" id="s-voice-radio">
+      <h2><svg class="rp-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10v4h4l5 4V6L8 10H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg><span class="rp-t">Voice &amp; Radio</span><span class="rp-n">7</span><a class="rp-anchor" href="#s-voice-radio" aria-label="Link to Voice &amp; Radio">#</a></h2>
       <ul>
         <li>Voice now comes from the speaker's mouth in the world, with full 3D positioning, and walls and doors muffle it like any other sound.</li>
         <li>Three voice levels: whisper, normal and shout, each with its own key and range.</li>
@@ -112,11 +120,21 @@
         <li>Enemies close to you can overhear your radio.</li>
         <li>Voice safety: every speaker is levelled to a comfortable volume, a limiter stops sudden loud bursts, and you can set each player's volume yourself.</li>
         <li>Eight silent hand signals on a wheel (hold, move up, enemy, on me, cover that, stack up, get down, quiet), seen only by teammates who can see you.</li>
+      </ul>
+    </section>
+    <section class="rp-sec" id="s-sound">
+      <h2><svg class="rp-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10v4h4l5 4V6L8 10H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg><span class="rp-t">Sound</span><span class="rp-n">5</span><a class="rp-anchor" href="#s-sound" aria-label="Link to Sound">#</a></h2>
+      <ul>
         <li>Player foley: gear rustle by kit weight, stance changes, slings, vaults, landings by speed and surface, and breathing that pauses while you talk.</li>
         <li>Sound travels through floors and ceilings by material: footsteps above you sound different over wood, metal grating or concrete.</li>
         <li>Two walls with a room between them are no longer treated as one thick wall.</li>
         <li>Grass, bushes and leaves rustle as you move through them.</li>
         <li>Cans and bottles on the maps knock and clatter when you kick them or a blast throws them.</li>
+      </ul>
+    </section>
+    <section class="rp-sec" id="s-living-maps">
+      <h2><svg class="rp-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6.5 9 4l6 2.5L21 4v13.5L15 20l-6-2.5L3 20z"/><path d="M9 4v13.5M15 6.5V20"/></svg><span class="rp-t">Living maps</span><span class="rp-n">7</span><a class="rp-anchor" href="#s-living-maps" aria-label="Link to Living maps">#</a></h2>
+      <ul>
         <li>Bullets hole tarps and awnings.</li>
         <li>More cloth on the maps: washing lines, plastic sheeting, flaps, hanging chains and ropes, all moving in the wind.</li>
         <li>Hanging lamps sway in the wind and swing from nearby explosions, with their light and shadows moving with them.</li>
@@ -124,22 +142,47 @@
         <li>Grit, chips, glass and spent casings stay on the ground for the round.</li>
         <li>Litter lies around the maps: you kick it as you walk through, blasts throw it and the wind lifts paper and leaves.</li>
         <li>Crates and planks break where you shoot them instead of from the middle.</li>
+      </ul>
+    </section>
+    <section class="rp-sec" id="s-foliage-weather">
+      <h2><svg class="rp-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 18h10a4 4 0 0 0 .6-8 6 6 0 0 0-11.4 1.6A3.3 3.3 0 0 0 7 18z"/></svg><span class="rp-t">Foliage &amp; weather</span><span class="rp-n">6</span><a class="rp-anchor" href="#s-foliage-weather" aria-label="Link to Foliage &amp; weather">#</a></h2>
+      <ul>
         <li>Remastered trees cast their own moving sun shadows.</li>
         <li>Flares, muzzle flashes, weapon lights and explosions light up trees and grass.</li>
         <li>Rain soaks grass, leaves and bark, and they dry again after it. Storms bend grass and swing tree crowns harder.</li>
         <li>Uniforms get wet, muddy and dusty with the weather.</li>
         <li>Fog, rain and snow now look the same on every graphics setting.</li>
         <li>Dust, smoke and rain take the sun and cloud shadows, and thick smoke shades its far side.</li>
+      </ul>
+    </section>
+    <section class="rp-sec" id="s-ray-tracing-ultra-rt">
+      <h2><svg class="rp-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></svg><span class="rp-t">Ray Tracing (Ultra RT)</span><span class="rp-n">2</span><a class="rp-anchor" href="#s-ray-tracing-ultra-rt" aria-label="Link to Ray Tracing (Ultra RT)">#</a></h2>
+      <ul>
         <li>Ray traced reflections, shadows and global illumination on the Ultra RT preset for supported graphics cards.</li>
         <li>Ultra and Ultra RT now use the Platinum Engine renderer path.</li>
+      </ul>
+    </section>
+    <section class="rp-sec" id="s-graphics">
+      <h2><svg class="rp-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></svg><span class="rp-t">Graphics</span><span class="rp-n">4</span><a class="rp-anchor" href="#s-graphics" aria-label="Link to Graphics">#</a></h2>
+      <ul>
         <li>The DirectX 12 renderer now uses the newest shader model your graphics card supports, with a fallback for older cards.</li>
         <li>New graphics settings for every new effect above, all on by default and each one can be turned off.</li>
         <li>Teammates now hold their rifle's handguard with their support hand in third person.</li>
         <li>Night lamps light walls and paving with a warmer, more natural colour.</li>
+      </ul>
+    </section>
+    <section class="rp-sec" id="s-settings">
+      <h2><svg class="rp-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 21 12 12 21 3 12z"/></svg><span class="rp-t">Settings</span><span class="rp-n">4</span><a class="rp-anchor" href="#s-settings" aria-label="Link to Settings">#</a></h2>
+      <ul>
         <li>Graphics and display settings now live in one place: the game's Options. The launcher keeps Play, Safe start and Reset graphics.</li>
         <li>A resolution chosen in the game is now kept, including sizes the launcher doesn't list.</li>
         <li>Medium is now the default graphics preset. High and Ultra are still being optimised and are marked as such in the launcher and in Options &gt; Graphics.</li>
         <li>Auto-detect now recommends Medium or lower while High and Ultra are being optimised.</li>
+      </ul>
+    </section>
+    <section class="rp-sec" id="s-fixes" data-cat="fixes">
+      <h2><svg class="rp-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 6.5a4 4 0 0 0-5.2 5.2L4 17l3 3 5.3-5.3a4 4 0 0 0 5.2-5.2l-2.6 2.6-2.4-.6-.6-2.4z"/></svg><span class="rp-t">Fixes</span><span class="rp-n">28</span><a class="rp-anchor" href="#s-fixes" aria-label="Link to Fixes">#</a></h2>
+      <ul>
         <li>Aiming down iron sights no longer blurs your target. Focus now stays on what you are aiming at, and only the rear of the weapon softens.</li>
         <li>Much less smearing behind falling snow, rain, smoke and sparks with DLSS or FSR upscaling.</li>
         <li>Fixed DirectX 12 losing texture filtering after every renderer restart, which made world textures blurrier than intended.</li>
@@ -169,6 +212,9 @@
         <li>Fixed the skybox clouds vanishing for a moment while the sky loads.</li>
         <li>Lockgate is out of the default map vote while it is reworked.</li>
       </ul>
+    </section>
+    <section class="rp-sec" id="s-known-issues" data-cat="known">
+      <h2><svg class="rp-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2 20h20L12 3z"/><path d="M12 10v4M12 17.2v.1"/></svg><span class="rp-t">Known issues</span><span class="rp-n">4</span><a class="rp-anchor" href="#s-known-issues" aria-label="Link to Known issues">#</a></h2>
       <h3>Being worked on</h3>
       <ul>
         <li>After rain, some walls can show hard dark lines where they meet the wet band.</li>
@@ -224,6 +270,6 @@
 </footer>
 <!--/footer-->
 
-<script src="js/site.js?v=ed1128bdc5"></script>
+<script src="js/site.js?v=76440ca5c5"></script>
 </body>
 </html>

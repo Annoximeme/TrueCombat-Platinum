@@ -399,9 +399,9 @@
     <div class="notes" data-releases="5">
 <!--releases-->
       <details class="release" id="v0.42.0" data-ver="v0.42.0" data-type="major" open>
-        <summary><span class="ver">v0.42.0<span class="kind">Major update</span><span class="latest">Latest</span></span><span class="sum"># TrueCombat: Platinum 0.42.0</span><span class="meta"><time datetime="2026-12-07">7 Dec 2026</time><span class="cnt"><b>67</b> changes</span><span class="bid"></span> <svg class="chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span></summary>
+        <summary><span class="ver">v0.42.0<span class="kind">Major update</span><span class="latest">Latest</span></span><span class="sum">Hear them coming. Realistic voice and radio, physical sound, living maps and a big round of fixes.</span><span class="meta"><time datetime="2026-12-07">7 Dec 2026</time><span class="cnt"><b>63</b> changes</span><span class="bid"></span> <svg class="chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span></summary>
         <div class="body">
-          <section><h3>Hear them coming. Realistic voice and radio, physical sound, living maps and a big round of fixes.<span class="n" aria-hidden="true">67</span></h3><ul>
+          <section><h3>Voice &amp; Radio<span class="n" aria-hidden="true">7</span></h3><ul>
             <li>Voice now comes from the speaker's mouth in the world, with full 3D positioning, and walls and doors muffle it like any other sound.</li>
             <li>Three voice levels: whisper, normal and shout, each with its own key and range.</li>
             <li>Team radio works like a real radio: one talker per net, a busy tone when the net is taken, and a signal that weakens with distance and walls, adding static and dropouts.</li>
@@ -409,11 +409,15 @@
             <li>Enemies close to you can overhear your radio.</li>
             <li>Voice safety: every speaker is levelled to a comfortable volume, a limiter stops sudden loud bursts, and you can set each player's volume yourself.</li>
             <li>Eight silent hand signals on a wheel (hold, move up, enemy, on me, cover that, stack up, get down, quiet), seen only by teammates who can see you.</li>
+          </ul></section>
+          <section><h3>Sound<span class="n" aria-hidden="true">5</span></h3><ul>
             <li>Player foley: gear rustle by kit weight, stance changes, slings, vaults, landings by speed and surface, and breathing that pauses while you talk.</li>
             <li>Sound travels through floors and ceilings by material: footsteps above you sound different over wood, metal grating or concrete.</li>
             <li>Two walls with a room between them are no longer treated as one thick wall.</li>
             <li>Grass, bushes and leaves rustle as you move through them.</li>
             <li>Cans and bottles on the maps knock and clatter when you kick them or a blast throws them.</li>
+          </ul></section>
+          <section><h3>Living maps<span class="n" aria-hidden="true">7</span></h3><ul>
             <li>Bullets hole tarps and awnings.</li>
             <li>More cloth on the maps: washing lines, plastic sheeting, flaps, hanging chains and ropes, all moving in the wind.</li>
             <li>Hanging lamps sway in the wind and swing from nearby explosions, with their light and shadows moving with them.</li>
@@ -421,22 +425,32 @@
             <li>Grit, chips, glass and spent casings stay on the ground for the round.</li>
             <li>Litter lies around the maps: you kick it as you walk through, blasts throw it and the wind lifts paper and leaves.</li>
             <li>Crates and planks break where you shoot them instead of from the middle.</li>
+          </ul></section>
+          <section><h3>Foliage &amp; weather<span class="n" aria-hidden="true">6</span></h3><ul>
             <li>Remastered trees cast their own moving sun shadows.</li>
             <li>Flares, muzzle flashes, weapon lights and explosions light up trees and grass.</li>
             <li>Rain soaks grass, leaves and bark, and they dry again after it. Storms bend grass and swing tree crowns harder.</li>
             <li>Uniforms get wet, muddy and dusty with the weather.</li>
             <li>Fog, rain and snow now look the same on every graphics setting.</li>
             <li>Dust, smoke and rain take the sun and cloud shadows, and thick smoke shades its far side.</li>
+          </ul></section>
+          <section><h3>Ray Tracing (Ultra RT)<span class="n" aria-hidden="true">2</span></h3><ul>
             <li>Ray traced reflections, shadows and global illumination on the Ultra RT preset for supported graphics cards.</li>
             <li>Ultra and Ultra RT now use the Platinum Engine renderer path.</li>
+          </ul></section>
+          <section><h3>Graphics<span class="n" aria-hidden="true">4</span></h3><ul>
             <li>The DirectX 12 renderer now uses the newest shader model your graphics card supports, with a fallback for older cards.</li>
             <li>New graphics settings for every new effect above, all on by default and each one can be turned off.</li>
             <li>Teammates now hold their rifle's handguard with their support hand in third person.</li>
             <li>Night lamps light walls and paving with a warmer, more natural colour.</li>
+          </ul></section>
+          <section><h3>Settings<span class="n" aria-hidden="true">4</span></h3><ul>
             <li>Graphics and display settings now live in one place: the game's Options. The launcher keeps Play, Safe start and Reset graphics.</li>
             <li>A resolution chosen in the game is now kept, including sizes the launcher doesn't list.</li>
             <li>Medium is now the default graphics preset. High and Ultra are still being optimised and are marked as such in the launcher and in Options &gt; Graphics.</li>
             <li>Auto-detect now recommends Medium or lower while High and Ultra are being optimised.</li>
+          </ul></section>
+          <section data-cat="fixes"><h3>Fixes<span class="n" aria-hidden="true">28</span></h3><ul>
             <li>Aiming down iron sights no longer blurs your target. Focus now stays on what you are aiming at, and only the rear of the weapon softens.</li>
             <li>Much less smearing behind falling snow, rain, smoke and sparks with DLSS or FSR upscaling.</li>
             <li>Fixed DirectX 12 losing texture filtering after every renderer restart, which made world textures blurrier than intended.</li>
@@ -465,7 +479,8 @@
             <li>Fixed per-player voice volume resetting on name or team changes.</li>
             <li>Fixed the skybox clouds vanishing for a moment while the sky loads.</li>
             <li>Lockgate is out of the default map vote while it is reworked.</li>
-          </ul>
+          </ul></section>
+          <section data-cat="known"><h3>Known issues<span class="n" aria-hidden="true">4</span></h3>
             <h4>Being worked on</h4><ul>
             <li>After rain, some walls can show hard dark lines where they meet the wet band.</li>
             <li>Some tree trunks on Stadtrand can flicker slightly while you move.</li>
@@ -1050,6 +1065,6 @@
   });
 })();
 </script>
-<script src="js/site.js?v=ed1128bdc5"></script>
+<script src="js/site.js?v=76440ca5c5"></script>
 </body>
 </html>
