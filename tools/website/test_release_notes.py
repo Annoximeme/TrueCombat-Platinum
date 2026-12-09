@@ -8,10 +8,12 @@
 2. releases.parse() reads every block back: titles, labelled Known issues lists, change counts.
 3. releases.upgrade() turns a block in the previous markup into the current one, and is idempotent.
 4. Labels such as "Being worked on:" become lists of their own; comments and sign-offs stay out.
+   Notes written with Markdown headings ("## Fixes") split into the same areas as bold headings.
 5. Every release page (releases.page_body) from docs/news.html: no build name, the contents rail
    matches the areas, and the change count leaves out Known issues.
 
-Uses docs/releases.json plus tools/website/testdata/release-mock.json; pass other GitHub API
+Uses docs/releases.json plus tools/website/testdata/release-mock.json (Discord bold headings) and
+release-mock-md.json (Markdown headings); pass other GitHub API
 release lists to test those too. Needs node on PATH for check 1.
 """
 import json
@@ -61,7 +63,7 @@ def js_render(rels):
 
 def main():
     files = [pathlib.Path(a) for a in sys.argv[1:]] or [DOCS / "releases.json"]
-    rels = [json.loads((HERE / "testdata" / "release-mock.json").read_text(encoding="utf-8"))]
+    rels = [json.loads((HERE / "testdata" / name).read_text(encoding="utf-8")) for name in ("release-mock.json", "release-mock-md.json")]
     for f in files:
         rels += [r for r in json.loads(f.read_text(encoding="utf-8")) if not r.get("draft") and not r.get("prerelease")]
     py = [release_sync.release_html(r, i == 0, True) for i, r in enumerate(rels)]
@@ -91,6 +93,8 @@ def main():
         check([s["title"] for s in got["sections"]] == [release_sync.html.escape(s["title"]) for s in n["sections"]], "%s: section titles" % r["tag_name"])
         check(got["date"] == release_sync.fmt_date(r["published_at"]), "%s: date" % r["tag_name"])
         check(got["iso"] == r["published_at"][:10], "%s: iso date" % r["tag_name"])
+        check(not re.search(r"[.!?]$", releases.strip(" ".join(s["title"] for s in got["sections"]))) and not got["summary"].startswith("#"),
+              "%s: the summary line is not read as an area or shown as a heading" % r["tag_name"])
 
     # 3. the mock release: groups, categories, kind, summary markup, DEVELOPMENT and sign-off left out
     mock = parsed[0]
@@ -105,6 +109,17 @@ def main():
     check("<b>bold</b>" in mock["summary"] and "<code>code</code>" in mock["summary"], "summary markup")
     check("&lt;b&gt;are&lt;/b&gt;" in py[0], "raw HTML in notes is escaped")
     check(mock["meta"] == "#99 · 5 Dec 2026", "meta text for release pages: %r" % mock["meta"])
+
+    # 3b. the Markdown mock: "## Area" headings split the areas, the bold line is the summary,
+    #     the "# Title" line and an empty divider heading are no areas, Development stays out
+    md = parsed[1]
+    check(md["ver"] == "v9.9.0" and md["summary"].startswith("A test update written with Markdown"), "markdown mock summary: %r" % md["summary"])
+    check([s["title"] for s in md["sections"]] == ["Voice &amp; Radio", "Fixes", "Known issues"], "markdown mock areas: %r" % [s["title"] for s in md["sections"]])
+    check([s["cat"] for s in md["sections"]] == ["", "fixes", "known"], "markdown mock categories")
+    mdk = md["sections"][-1]
+    check([g["label"] for g in mdk["groups"]] == ["Already fixed for the next update", "Being worked on"], "markdown mock known issues groups")
+    check('<span class="cnt"><b>3</b> changes</span>' in py[1], "markdown mock change count leaves out Known issues")
+    check("Never shown" not in py[1] and "TrueCombat: Platinum 9.9.0" not in py[1], "markdown mock: no Development area, no title line")
 
     # 4. upgrade(): the previous markup in, the current markup out, twice the same
     old = ('      <details class="release" id="v0.1.0" data-ver="v0.1.0" open>\n'

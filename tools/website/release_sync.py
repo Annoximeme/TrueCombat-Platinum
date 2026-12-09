@@ -67,11 +67,20 @@ def is_label(line):
 
 
 def parse(body):
+    """Release notes in either style the studio posts: Discord bold headings ("**Fixes**") or
+    Markdown headings ("# TrueCombat: Platinum 0.42.0", "## Fixes"). site.js parseNotes() is the twin."""
     out = {"num": "", "build": "", "summary": "", "sections": []}
     sec = None
     for raw in (body or "").replace("\r", "").split("\n"):
         line = raw.strip()
         if not line:
+            continue
+        md = re.match(r"^(#{1,6})\s+(.*?)\s*#*$", line)
+        if md:
+            if len(md.group(1)) > 1 and md.group(2):   # "# Title" names the release; "## Area" opens an area
+                sec = {"title": section_title(md.group(2)), "groups": [{"label": None, "items": []}]}
+                if md.group(2).upper() not in SKIP:
+                    out["sections"].append(sec)
             continue
         h = re.match(r"^\*\*([^*]+)\*\*\s*(.*)$", line)
         if h and not h.group(2):
@@ -81,6 +90,9 @@ def parse(body):
                 out["num"] = num.group(1)
                 continue
             if re.match(r"^TRUECOMBAT", t, re.I):
+                continue
+            if sec is None and not out["summary"] and re.search(r"[.!?]$", t):
+                out["summary"] = clean_summary(t)   # a bold sentence before the first area is the summary line
                 continue
             sec = {"title": section_title(t), "groups": [{"label": None, "items": []}]}
             if t.upper() not in SKIP:
@@ -103,6 +115,8 @@ def parse(body):
             continue
         if sec is None and not out["summary"]:
             out["summary"] = clean_summary(line)
+    # an area heading with nothing under it (a divider such as "### Platinum Engine: Phase 2") is not an area
+    out["sections"] = [s for s in out["sections"] if any(g["items"] for g in s["groups"])]
     return out
 
 

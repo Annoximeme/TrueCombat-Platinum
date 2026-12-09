@@ -439,17 +439,28 @@ var TCP_API = 'https://api.truecombat.eu';
   var TITLES = { 'HUD': 'HUD', 'UI': 'UI', 'DX12': 'DirectX 12', 'DIRECTX 12': 'DirectX 12', 'STATUS': 'Known issues', 'KNOWN ISSUES': 'Known issues', 'FIXES': 'Fixes', 'BUG FIXES': 'Fixes' };
   function sectionTitle(t) { var u = t.toUpperCase(); return TITLES[u] || (t === u ? t.charAt(0) + t.slice(1).toLowerCase() : t); } /* all-caps headings become sentence case; mixed case ("New map: Lockgate", "CQB joins the core game") stays as written */
   function noteLabel(l) { return l.length < 80 && /:$/.test(l) && !/^[<#*_>|\[!]/.test(l); } /* "Being worked on:" names the list below it */
+  function summaryText(t) { var sm = t.replace(/^New download for the native 64-bit sandbox[.,]?\s*(with\s+)?/i, ''); return sm.charAt(0).toUpperCase() + sm.slice(1); }
+  /* Discord bold headings ("**Fixes**") or Markdown headings ("# TrueCombat: Platinum 0.42.0", "## Fixes"), like parse() in release_sync.py */
   function parseNotes(body) {
     var lines = (body || '').replace(/\r/g, '').split('\n');
     var out = { num: '', build: '', summary: '', sections: [] }, sec = null;
     lines.forEach(function (raw) {
       var l = raw.trim(); if (!l) return;
+      var md = /^(#{1,6})\s+(.*?)\s*#*$/.exec(l);
+      if (md) {   /* "# Title" names the release; "## Area" opens an area */
+        if (md[1].length > 1 && md[2]) {
+          sec = { title: sectionTitle(md[2]), groups: [{ label: null, items: [] }] };
+          if (!/^development$/i.test(md[2])) out.sections.push(sec);
+        }
+        return;
+      }
       var h = /^\*\*([^*]+)\*\*\s*(.*)$/.exec(l);
       if (h && !h[2]) {
         var t = h[1].trim();
         var num = /Patch Notes\s*#(\d+)/i.exec(t);
         if (num) { out.num = num[1]; return; }
         if (/^TRUECOMBAT/i.test(t)) return;
+        if (!sec && !out.summary && /[.!?]$/.test(t)) { out.summary = summaryText(t); return; }   /* a bold sentence before the first area is the summary line */
         sec = { title: sectionTitle(t), groups: [{ label: null, items: [] }] };
         if (!/^development$/i.test(t)) out.sections.push(sec);
         return;
@@ -463,11 +474,10 @@ var TCP_API = 'https://api.truecombat.eu';
         g.label = l.slice(0, -1).trim();
         return;
       }
-      if (!sec && !out.summary) {
-        var sm = l.replace(/^New download for the native 64-bit sandbox[.,]?\s*(with\s+)?/i, '');
-        out.summary = sm.charAt(0).toUpperCase() + sm.slice(1);
-      }
+      if (!sec && !out.summary) out.summary = summaryText(l);
     });
+    /* an area heading with nothing under it (a divider such as "### Platinum Engine: Phase 2") is not an area */
+    out.sections = out.sections.filter(function (s) { return s.groups.some(function (g) { return g.items.length; }); });
     return out;
   }
   function verOf(rel) { var m = /^v?(\d+\.\d+\.\d+)/.exec(rel.tag_name || ''); return m ? 'v' + m[1] : rel.tag_name; }

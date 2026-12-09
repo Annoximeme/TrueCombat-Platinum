@@ -1,0 +1,10 @@
+{
+ "tag_name": "v9.9.0-sandbox98",
+ "name": "Test release (Markdown)",
+ "draft": false,
+ "prerelease": false,
+ "html_url": "https://github.com/Annoximeme/TrueCombat-Platinum/releases/tag/v9.9.0-sandbox98",
+ "published_at": "2026-12-04T10:00:00Z",
+ "assets": [],
+ "body": "# TrueCombat: Platinum 9.9.0\n**A test update written with Markdown headings, the way Discord shows them.**\n\n## Voice & Radio\n- Voice comes from the speaker in the world.\n- Three voice levels.\n\n### Platinum Engine: Phase 9\n*A divider with nothing under it.*\n\n## Fixes\n- Fixed a crash when loading a map.\n\n## Development\n- Never shown.\n\n## Known issues\nAlready fixed for the next update:\n- Sparks look thicker on OpenGL.\n\nBeing worked on:\n- Some tree trunks can flicker.\n\nComing soon: smarter squad bots.\n"
+}
