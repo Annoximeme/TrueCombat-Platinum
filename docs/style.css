@@ -3217,3 +3217,25 @@ dialog.zoom p[hidden] { display: none; }
 .zoom-x { position: absolute; top: max(14px, env(safe-area-inset-top, 0px)); right: 16px; width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line); background: rgba(20,25,34,.85); color: var(--fg); font-size: 1.6rem; line-height: 1; cursor: pointer; }
 .zoom-x:hover { border-color: var(--red); }
 @media print { .read-bar, .post-tools, .upd-nav, dialog.zoom { display: none !important; } }
+
+/* clan page: view your clan as a visitor (accounts 1.9.1) */
+.cl-pv { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 16px; }
+.cl-pv[hidden], .cl-pv-bar[hidden], .cl-pv-notes[hidden] { display: none; }
+.cl-pv-k { font: 600 .7rem/1.2 var(--f-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+.cl-pv [role=radio], .cl-pv-who [role=radio] { background: transparent; color: var(--muted); border: 1px solid var(--line); padding: 8px 14px; font: 600 .82rem/1 var(--f-display); text-transform: uppercase; letter-spacing: .1em; cursor: pointer; }
+.cl-pv-seg, .cl-pv-seg [role=radio]:first-child, .cl-pv-who [role=radio]:first-child { border-radius: 6px 0 0 6px; }
+.cl-pv-seg [role=radio]:last-child, .cl-pv-who [role=radio]:last-child { border-radius: 0 6px 6px 0; margin-left: -1px; }
+.cl-pv [role=radio][aria-checked=true] { background: var(--red); border-color: var(--red); color: #fff; }
+.cl-pv [role=radio]:hover:not([aria-checked=true]), .cl-pv-who [role=radio]:hover:not([aria-checked=true]) { color: var(--fg); }
+.cl-pv-bar { display: grid; gap: 10px; margin-top: 16px; max-width: 760px; padding: 14px 16px; border: 1px solid var(--line); border-left: 3px solid var(--cl, var(--red)); border-radius: 6px; background: rgba(13,16,22,.82); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+.cl-pv-bar:focus { outline: none; }
+.cl-pv-bar:focus-visible { outline: 2px solid var(--cl, var(--fg)); outline-offset: 2px; }
+.cl-pv-main { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; }
+.cl-pv-txt { margin: 0; flex: 1 1 320px; color: var(--fg); }
+.cl-pv-who { display: inline-flex; }
+.cl-pv-who [role=radio] { padding: 7px 11px; font-size: .74rem; }
+.cl-pv-who [role=radio][aria-checked=true] { background: rgba(255,255,255,.1); border-color: rgba(255,255,255,.28); color: var(--fg); }
+.cl-pv-notes { margin: 0; padding-left: 1.1em; display: grid; gap: 4px; font-size: .88rem; color: var(--muted); }
+.cl-pv-bar > .btn { justify-self: start; }
+.btn.cl-pv-off { opacity: .6; cursor: not-allowed; }
+@media (max-width: 520px) { .cl-pv-who { width: 100%; } .cl-pv-who [role=radio] { flex: 1; } }

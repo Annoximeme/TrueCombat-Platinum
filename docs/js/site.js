@@ -180,6 +180,11 @@ var TCP_API = 'https://api.truecombat.eu';
     clJoin: 'Join the clan', clLeave: 'Leave the clan', clLeaveAsk: 'Leave this clan? You can join another one, but clan matches stay locked for 7 days.',
     clSignIn: 'Sign in to join', clReport: 'Report', clReported: 'Thanks. Our team will take a look.',
     clMembersN: '{n} members', clMembers1: '1 member', clInvitesN: 'You have {n} clan invites waiting.', clInvites1: 'You have a clan invite waiting.', clReadyInD: 'Ready in {n} days', clNone: 'You are not in a clan yet.', clFind: 'Find a clan',
+    clPvLabel: 'See this page as', clPvMember: 'Member', clPvVisitor: 'Visitor', clPvBanner: 'You are seeing this page as a visitor sees it. Members-only details, invites and settings are hidden.',
+    clPvBack: 'Back to member view', clPvAs: 'Visitor', clPvIn: 'Signed in, not a member', clPvOut: 'Signed out', clPvBtnTip: 'Visitors see this button',
+    clPvReview: 'Parts of your clan are under review and stay hidden from visitors until our team approves them.',
+    clPvPrivate: 'Members with a private profile show as Private member. Each player can change that under Account, Profile visibility.',
+    clPvError: 'The visitor view could not load. You are seeing the member view.',
     clCreateReady: 'Ready', clCreateLocked: 'Not yet', clFrozen: 'This clan is under review by our team. Its roster and settings are locked for now.',
     clNoDesc: 'This clan has not written a description yet.', clPrivate: 'Private member', clReady: 'Ready', clReadyIn: 'Ready in {n} h',
     clMakeMember: 'Make member', clMakeOfficer: 'Make officer', clDemote: 'Demote', clHandover: 'Make leader',
@@ -220,6 +225,11 @@ var TCP_API = 'https://api.truecombat.eu';
     clJoin: 'Word lid', clLeave: 'Clan verlaten', clLeaveAsk: 'Deze clan verlaten? Je kunt bij een andere clan, maar clanwedstrijden blijven 7 dagen op slot.',
     clSignIn: 'Meld je aan om mee te doen', clReport: 'Melden', clReported: 'Bedankt. Ons team kijkt ernaar.',
     clMembersN: '{n} leden', clMembers1: '1 lid', clInvitesN: 'Er wachten {n} clanuitnodigingen op je.', clInvites1: 'Er wacht een clanuitnodiging op je.', clReadyInD: 'Klaar over {n} dagen', clNone: 'Je zit nog niet in een clan.', clFind: 'Zoek een clan',
+    clPvLabel: 'Bekijk deze pagina als', clPvMember: 'Lid', clPvVisitor: 'Bezoeker', clPvBanner: 'Je ziet deze pagina zoals een bezoeker hem ziet. Details voor leden, uitnodigingen en instellingen zijn verborgen.',
+    clPvBack: 'Terug naar ledenweergave', clPvAs: 'Bezoeker', clPvIn: 'Aangemeld, geen lid', clPvOut: 'Afgemeld', clPvBtnTip: 'Bezoekers zien deze knop',
+    clPvReview: 'Delen van je clan worden beoordeeld en blijven verborgen voor bezoekers tot ons team ze goedkeurt.',
+    clPvPrivate: 'Leden met een privéprofiel staan er als Privélid. Elke speler kan dat wijzigen onder Account, Zichtbaarheid van je profiel.',
+    clPvError: 'De bezoekersweergave kon niet laden. Je ziet de ledenweergave.',
     clCreateReady: 'Klaar', clCreateLocked: 'Nog niet', clFrozen: 'Ons team bekijkt deze clan. De ledenlijst en instellingen liggen voorlopig vast.',
     clNoDesc: 'Deze clan heeft nog geen beschrijving.', clPrivate: 'Besloten lid', clReady: 'Klaar', clReadyIn: 'Klaar over {n} u',
     clMakeMember: 'Maak lid', clMakeOfficer: 'Maak officier', clDemote: 'Degraderen', clHandover: 'Maak leider',
@@ -1605,6 +1615,9 @@ var TCP_API = 'https://api.truecombat.eu';
     function err(sel, e) { var el = q(sel); if (!el) return; el.textContent = e ? (e.message || String(e)) : ''; el.hidden = !e; }
     var params = new URLSearchParams(location.search), tag = (params.get('tag') || '').toUpperCase();
     var view = null, signedIn = false, dirOffset = 0;
+    /* view your clan as a visitor (accounts 1.9.1): the page is drawn from the server's signed-out answer (as=public),
+       never by hiding parts of the member page. CL_PREVIEW turns the switch off without a deploy of the service. */
+    var CL_PREVIEW = true, pv = params.get('view') === 'public', pvWho = 'in', pvOff = false, mineBoxHidden = true, pageSeq = 0;
 
     function off() { ['[data-cl-dir]', '[data-cl-page]', '[data-cl-mine]', '[data-cl-search]', '[data-cl-missing]'].forEach(function (s) { q(s).hidden = true; }); q('[data-cl-off]').hidden = false; }
 
@@ -1614,6 +1627,7 @@ var TCP_API = 'https://api.truecombat.eu';
         view = v; signedIn = true;
         var box = q('[data-cl-mine]');
         box.hidden = !!tag && !v.invites.length && !(v.clan && v.clan.tag !== tag);
+        mineBoxHidden = box.hidden;
         var c = v.clan;
         q('[data-cl-my-clan]').hidden = !c;
         if (c) {
@@ -1765,12 +1779,95 @@ var TCP_API = 'https://api.truecombat.eu';
     }
 
     /* one clan's page */
+    /* the Member | Visitor switch under the title, and the banner while previewing */
+    function preview(show, on, failed, c) {
+      var head = q('[data-cl-title]').parentNode, sw = q('[data-cl-pv]'), bar = q('[data-cl-pv-bar]');
+      if (!show) { if (sw) sw.hidden = true; if (bar) bar.hidden = true; if (failed) err('[data-cl-error]', new Error(L.clPvError)); return; }
+      if (!sw) {
+        q('[data-cl-lede]').insertAdjacentHTML('afterend',
+          '<div class="cl-pv" data-cl-pv role="radiogroup" aria-label="' + esc(L.clPvLabel) + '"><span class="cl-pv-k" aria-hidden="true">' + esc(L.clPvLabel) + '</span>' +
+          '<span class="cl-pv-seg"><button type="button" role="radio" data-cl-pv-to="member">' + esc(L.clPvMember) + '</button>' +
+          '<button type="button" role="radio" data-cl-pv-to="public">' + esc(L.clPvVisitor) + '</button></span></div>' +
+          '<div class="cl-pv-bar" data-cl-pv-bar role="status" aria-live="polite" tabindex="-1" hidden><div class="cl-pv-main"><p class="cl-pv-txt"></p>' +
+          '<div class="cl-pv-who" role="radiogroup" aria-label="' + esc(L.clPvAs) + '">' +
+          '<button type="button" role="radio" data-cl-pv-who="in">' + esc(L.clPvIn) + '</button>' +
+          '<button type="button" role="radio" data-cl-pv-who="out">' + esc(L.clPvOut) + '</button></div></div>' +
+          '<ul class="cl-pv-notes"></ul><button type="button" class="btn" data-cl-pv-to="member">' + esc(L.clPvBack) + '</button></div>');
+        sw = q('[data-cl-pv]'); bar = q('[data-cl-pv-bar]');
+        keys(sw); keys(bar.querySelector('.cl-pv-who'));
+      }
+      head.style.setProperty('--cl', clanColour(c.colour));
+      sw.hidden = false;
+      [].forEach.call(sw.querySelectorAll('[role=radio]'), function (b) {
+        var sel = (b.getAttribute('data-cl-pv-to') === 'public') === on;
+        b.setAttribute('aria-checked', String(sel)); b.tabIndex = sel ? 0 : -1;
+      });
+      bar.hidden = !on;
+      q('[data-cl-mine]').hidden = on || mineBoxHidden;      /* your invites and applications are about you, not the clan */
+      if (!on) { if (failed) err('[data-cl-error]', new Error(L.clPvError)); return; }
+      bar.querySelector('.cl-pv-txt').textContent = L.clPvBanner;
+      [].forEach.call(bar.querySelectorAll('[data-cl-pv-who]'), function (b) {
+        var sel = b.getAttribute('data-cl-pv-who') === pvWho;
+        b.setAttribute('aria-checked', String(sel)); b.tabIndex = sel ? 0 : -1;
+      });
+      var notes = [], review = view && view.clan && view.clan.underReview;
+      if (review && review.length) notes.push(L.clPvReview);
+      if ((c.roster || []).some(function (m) { return !m.pid; })) notes.push(L.clPvPrivate);
+      bar.querySelector('.cl-pv-notes').innerHTML = notes.map(function (n) { return '<li>' + esc(n) + '</li>'; }).join('');
+      bar.querySelector('.cl-pv-notes').hidden = !notes.length;
+    }
+    /* arrow keys move between the options of a radio group, as in any radio group */
+    function keys(group) {
+      group.addEventListener('keydown', function (e) {
+        if (!/^Arrow(Left|Right|Up|Down)$/.test(e.key)) return;
+        var opts = [].slice.call(group.querySelectorAll('[role=radio]')), i = opts.indexOf(document.activeElement);
+        if (i < 0) return;
+        e.preventDefault();
+        var next = opts[(i + (/Left|Up/.test(e.key) ? opts.length - 1 : 1)) % opts.length];
+        next.focus(); next.click();
+      });
+    }
+    root.addEventListener('click', function (e) {
+      var to = e.target.closest('[data-cl-pv-to]'), who = e.target.closest('[data-cl-pv-who]');
+      if (!to && !who) return;
+      if (who) { if (who.getAttribute('data-cl-pv-who') === pvWho) return; pvWho = who.getAttribute('data-cl-pv-who'); }
+      else {
+        var want = to.getAttribute('data-cl-pv-to') === 'public';
+        if (want === pv) return;
+        pv = want;
+        try { var u = new URL(location.href); if (pv) u.searchParams.set('view', 'public'); else u.searchParams.delete('view'); history.replaceState(null, '', u); } catch (x) {}
+      }
+      err('[data-cl-error]', null);
+      page().then(function () {
+        var bar = q('[data-cl-pv-bar]');
+        if (to && bar) (pv && !bar.hidden ? bar : q('[data-cl-pv] [aria-checked=true]')).focus();
+      });
+    });
+
     function page() {
       /* the clan's record comes from the stats service; the page still works without it */
       var stats = api('/clan.json?tag=' + encodeURIComponent(tag)).then(null, function () { return null; });
-      return Promise.all([acctFetch('/clan.json?tag=' + encodeURIComponent(tag)), stats]).then(function (both) {
+      var seq = ++pageSeq;                                 /* a quick second switch: only the newest answer is drawn */
+      var member = CL_PREVIEW && !pvOff && view && view.clan && String(view.clan.tag).toUpperCase() === tag;
+      var previewing = member && pv, pvFail = false;
+      var clanP = acctFetch('/clan.json?tag=' + encodeURIComponent(tag) + (previewing ? '&as=public&t=' + Date.now() : ''));   /* t: a change a member just made shows at once, not after the edge cache */
+      if (previewing) {
+        clanP = clanP.then(function (c) {
+          if (c.as !== 'public') throw new Error('not the visitor answer');
+          return c;
+        }).then(null, function (e) {                     /* an older service (400) or a wrong answer: never show a guess */
+          if (e && e.status === 404) throw e;
+          if (e && e.status === 400) pvOff = true;
+          previewing = false; pv = false; pvFail = !pvOff;
+          try { var u = new URL(location.href); u.searchParams.delete('view'); history.replaceState(null, '', u); } catch (x) {}
+          return acctFetch('/clan.json?tag=' + encodeURIComponent(tag));
+        });
+      }
+      return Promise.all([clanP, stats]).then(function (both) {
+        if (seq !== pageSeq) return;
         var c = both[0], st = both[1] && both[1].tag === String(c.tag).toUpperCase() ? both[1] : null;
-        var mineC = view && view.clan && view.clan.tag === c.tag ? view.clan : null, me = mineC ? mineC.role : '';
+        var mineC = !previewing && view && view.clan && view.clan.tag === c.tag ? view.clan : null, me = mineC ? mineC.role : '';
+        preview(member && !pvOff, previewing, pvFail, c);
         var rank = { leader: 3, officer: 2, member: 1, recruit: 0 }[me];
         document.title = (c.showTag === false ? '' : '[' + c.tag + '] ') + c.name + ' · TrueCombat: Platinum';   /* a tag under review stays out of the title */
         q('[data-cl-back]').hidden = false;
@@ -1790,13 +1887,21 @@ var TCP_API = 'https://api.truecombat.eu';
 
         /* visitor and member actions */
         var acts = [];
-        if (mineC) acts.push('<button type="button" class="btn" data-cl-do="leave">' + L.clLeave + '</button>');
+        if (previewing) {                                   /* the buttons that visitor gets, shown but inert */
+          var dis = function (label, play) { return '<button type="button" class="btn' + (play ? ' btn-play' : '') + ' cl-pv-off" aria-disabled="true" title="' + esc(L.clPvBtnTip) + '">' + label + '</button>'; };
+          if (pvWho === 'out') acts.push(dis(L.clSignIn, true));
+          else {
+            if (c.recruit === 'open') acts.push(dis(L.clJoin, true));
+            if (c.recruit === 'apply') acts.push(dis(L.clApply, true));
+            acts.push(dis(L.clReport), dis(L.clBlock));
+          }
+        } else if (mineC) acts.push('<button type="button" class="btn" data-cl-do="leave">' + L.clLeave + '</button>');
         else if (signedIn && !view.clan) {
           if (c.recruit === 'open') acts.push('<button type="button" class="btn btn-play" data-cl-do="join">' + L.clJoin + '</button>');
           if (c.recruit === 'apply' && !view.applications.some(function (a) { return a.tag === c.tag; })) acts.push('<button type="button" class="btn btn-play" data-cl-apply>' + L.clApply + '</button>');
         } else if (!signedIn) acts.push('<a class="btn btn-play" href="account">' + L.clSignIn + '</a>');
-        if (signedIn && !mineC) acts.push('<button type="button" class="btn" data-cl-report>' + L.clReport + '</button>');
-        if (signedIn && !mineC) acts.push('<button type="button" class="btn" data-cl-do="block" data-cl-clan="' + esc(c.tag) + '" data-cl-confirm="' + esc(L.clBlockAsk) + '">' + L.clBlock + '</button>');
+        if (signedIn && !mineC && !previewing) acts.push('<button type="button" class="btn" data-cl-report>' + L.clReport + '</button>');
+        if (signedIn && !mineC && !previewing) acts.push('<button type="button" class="btn" data-cl-do="block" data-cl-clan="' + esc(c.tag) + '" data-cl-confirm="' + esc(L.clBlockAsk) + '">' + L.clBlock + '</button>');
         q('[data-cl-actions]').innerHTML = acts.join(' ');
 
         /* roster: members see clan-match eligibility; officers and the leader get tools */
