@@ -433,7 +433,7 @@ PAIRS = {'join.html#truecombat.eu:27960">Join now</a>': '../join.html#truecombat
                                                                                                                                                                                                       'jeu '
                                                                                                                                                                                                       'à '
                                                                                                                                                                                                       'jour.',
- 'href="#patch-notes">Patch notes</a>': 'href="#patch-notes">Notes de version</a>',
+ 'class="hero-notes" href="news.html">Patch notes</a>': 'class="hero-notes" href="news.html">Notes de version</a>',
  '<span>DirectX 12 with OpenGL fallback</span>': '<span>DirectX 12 avec repli sur OpenGL</span>',
  '<span>Optional NVIDIA DLSS / DLAA</span>': '<span>NVIDIA DLSS / DLAA en option</span>',
  '<span>Developed by RaziC* · Team Terminus</span>': '<span>Développé par RaziC* · Team Terminus</span>',
@@ -2537,6 +2537,7 @@ TABLES = {'LABELS': {'banners': 'Bannières serveur', 'maps': 'Maps',
                        'Y a-t-il un mode pour les matchs de clan ?',
                        'Oui. Le <a href="competitive.html">mode match</a> ajoute le ready-up, un round au couteau pour les côtés, la mi-temps et des temps morts tactiques qui figent tout le match. '
                        'Il est intégré à chaque serveur.'),
+                      ('anticheat', "Un serveur exige l'anti-triche. Comment l'activer ?", "Les serveurs officiels exigent Easy Anti-Cheat. Lancez le jeu avec <b>PLAY</b> dans le launcher, qui le démarre avec l'anti-triche, plutôt qu'en ouvrant directement le fichier du jeu. La première fois, Windows demande une seule fois l'autorisation d'installer le service anti-triche : acceptez. Si cela ne fonctionne toujours pas, ouvrez <b>Paramètres &gt; Mises à jour</b> dans le launcher pour vérifier et réparer les fichiers du jeu, et vérifiez que <code>Enabled</code> sous <code>[AntiCheat]</code> dans <code>player.ini</code> n'est pas à 0. Les serveurs communautaires sans le bouclier vert dans la liste fonctionnent sans."),
                       ('offline', 'Peut-on jouer hors ligne ?', 'Oui. <b>Practice offline with bots</b>, dans le launcher, lance un match en un clic, sans aucune connexion.'),
                       ('players',
                        'Où trouver des joueurs ?',
@@ -2573,8 +2574,8 @@ TABLES = {'LABELS': {'banners': 'Bannières serveur', 'maps': 'Maps',
                        "versions sont annoncées d'abord sur Discord. Le devlog et les notes de version sont en anglais."),
                       ('support',
                        'Comment soutenir le projet ?',
-                       'Jouer et amener un ami, c\'est ce qui aide le plus. Si vous souhaitez participer aux frais des serveurs, la <a href="support.html">page de soutien</a> montre où va chaque '
-                       "euro. Rien n'est vendu dans le jeu."),
+                       "Jouer et amener un ami, c'est ce qui aide le plus. Si vous souhaitez soutenir l'équipe, la <a href=\"support.html\">page de soutien</a> explique le fonctionnement des dons "
+                       "et montre où va chaque euro. Un don ne débloque jamais le jeu ni quoi que ce soit dans le jeu, et rien n'y est vendu."),
                       ('press', 'Je veux écrire à ce sujet', 'Récupérez le <a href="press.html">kit presse</a> avec les logos, des captures non retouchées et une fiche d\'information.')])]},
  'ELITE_T': {'title': 'TrueCombat: Elite en 2026 · Jouer à TC:E sur Windows 10 et 11',
              'desc': 'TrueCombat: Elite (TC:E) était le FPS tactique réaliste bâti sur Enemy Territory. TrueCombat: Platinum amène ses maps, ses armes et ses déplacements sur Windows 10 et 11 sous '
@@ -2630,7 +2631,7 @@ TABLES = {'LABELS': {'banners': 'Bannières serveur', 'maps': 'Maps',
              'r_c': 'Venez dire bonjour sur le <a href="https://discord.gg/7Dg4yhhvGF">Discord</a>. Vétérans et nouveaux joueurs y organisent leurs matchs.',
              'r_note': '<b>Vous découvrez TC:E ?</b> Le <a href="guide.html">guide du débutant</a> présente les commandes, les modes de jeu et les réflexes qui vous gardent en vie.'}}
 
-JS = {'clRole_leader': 'Chef', 'clRole_officer': 'Officier', 'clRole_member': 'Membre', 'clRole_recruit': 'Recrue', 'pfClanTip': 'Ouvrir la page du clan', 'wkKillsV': '{n} éliminations', 'wkWins': 'Le plus de victoires', 'wkWinsV': '{n} victoires', 'wkEye': 'Temps forts de la semaine', 'wkTitle7': 'Cette semaine sur les serveurs', 'wkTitle30': 'Ce mois-ci sur les serveurs', 'wkSub7': '7 derniers jours. Matchs vérifiés contre de vrais joueurs.', 'wkSub30': '30 derniers jours. Matchs vérifiés contre de vrais joueurs.', 'wkMatches': 'Matchs', 'wkPlayers': 'Joueurs', 'wkNew': 'Nouveaux joueurs', 'wkKills': 'Éliminations', 'wkHs': 'Headshots', 'wkHours': 'Heures de jeu', 'wkPotw': 'Joueur de la semaine', 'wkPotm': 'Joueur du mois', 'wkXp': '{n} XP en {m} matchs', 'wkProfile': 'Voir le profil', 'wkBest': 'Meilleure performance', 'wkBestV': '{k} éliminations sur {map}', 'wkReport': 'Rapport de match', 'wkMostKills': 'Le plus d’éliminations', 'wkClimb': 'Plus forte progression', 'wkClimbV': '+{n} de classement', 'wkKd': 'Meilleur K/D', 'wkActive': 'Le plus actif', 'wkWeapon': 'Arme de la semaine', 'wkWeaponM': 'Arme du mois', 'wkWeaponV': '{k} éliminations · {h} headshots', 'wkMap': 'Carte la plus jouée', 'wkMatchesN': '{n} matchs', 'wkBoards': 'Tous les classements', 'eac': 'Anti-triche', 'eacTip': 'Protégé par Easy Anti-Cheat', 'eacReqTip': 'Protégé par Easy Anti-Cheat. Requis pour rejoindre.', 'joinBtn': 'Rejoindre', 'verified': 'Vérifié', 'verifiedTip': "Vérifié par l'équipe TrueCombat: Platinum",
+JS = {'clRole_leader': 'Chef', 'clRole_officer': 'Officier', 'clRole_member': 'Membre', 'clRole_recruit': 'Recrue', 'pfClanTip': 'Ouvrir la page du clan', 'pfClan': 'Clan', 'pfClanGo': 'Voir le clan', 'clRegion_EU': 'Europe', 'clRegion_NA': 'Amérique du Nord', 'clRegion_SA': 'Amérique du Sud', 'clRegion_AS': 'Asie', 'clRegion_OC': 'Océanie', 'clRegion_AF': 'Afrique', 'clRecruit_open': 'Ouvert à tous', 'clRecruit_apply': 'Candidatures ouvertes', 'clRecruit_invite': 'Sur invitation uniquement', 'clMembers1': '1 membre', 'clMembersN': '{n} membres', 'wkKillsV': '{n} éliminations', 'wkWins': 'Le plus de victoires', 'wkWinsV': '{n} victoires', 'wkEye': 'Temps forts de la semaine', 'wkTitle7': 'Cette semaine sur les serveurs', 'wkTitle30': 'Ce mois-ci sur les serveurs', 'wkSub7': '7 derniers jours. Matchs vérifiés contre de vrais joueurs.', 'wkSub30': '30 derniers jours. Matchs vérifiés contre de vrais joueurs.', 'wkMatches': 'Matchs', 'wkPlayers': 'Joueurs', 'wkNew': 'Nouveaux joueurs', 'wkKills': 'Éliminations', 'wkHs': 'Headshots', 'wkHours': 'Heures de jeu', 'wkPotw': 'Joueur de la semaine', 'wkPotm': 'Joueur du mois', 'wkXp': '{n} XP en {m} matchs', 'wkProfile': 'Voir le profil', 'wkBest': 'Meilleure performance', 'wkBestV': '{k} éliminations sur {map}', 'wkReport': 'Rapport de match', 'wkMostKills': 'Le plus d’éliminations', 'wkClimb': 'Plus forte progression', 'wkClimbV': '+{n} de classement', 'wkKd': 'Meilleur K/D', 'wkActive': 'Le plus actif', 'wkWeapon': 'Arme de la semaine', 'wkWeaponM': 'Arme du mois', 'wkWeaponV': '{k} éliminations · {h} headshots', 'wkMap': 'Carte la plus jouée', 'wkMatchesN': '{n} matchs', 'wkBoards': 'Tous les classements', 'eac': 'Anti-triche', 'eacTip': 'Protégé par Easy Anti-Cheat', 'eacReqTip': 'Protégé par Easy Anti-Cheat. Requis pour rejoindre.', 'joinBtn': 'Rejoindre', 'verified': 'Vérifié', 'verifiedTip': "Vérifié par l'équipe TrueCombat: Platinum",
  'months': ['janv.', 'févr.', 'mars', 'avr.', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'],
  'latest': 'Dernière version',
  'kindSetupLong': 'Installeur Windows',
@@ -2894,3 +2895,6 @@ JS.update({'nbTitle': 'Notifications de clan', 'nbUnread': '{n} non lues', 'nbEm
 
 # looking for a clan (accounts 1.8.0): the profile ribbon
 JS.update({'pfLfc': 'À la recherche d’un clan'})
+# patch-notes blocks (tools/website/releases.py)
+PAIRS.update({'<span class="kind">Major update</span>': '<span class="kind">Mise à jour majeure</span>', '<span class="kind">Patch</span>': '<span class="kind">Correctif</span>', '</b> changes<': '</b> modifications<', '</b> change<': '</b> modification<'})
+JS.update({'relMajor': 'Mise à jour majeure', 'relPatch': 'Correctif', 'chg1': '{n} modification', 'chgN': '{n} modifications', 'relCopyLink': 'Copier le lien de cette version'})

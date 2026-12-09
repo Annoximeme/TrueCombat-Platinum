@@ -6,6 +6,10 @@
 #   3. Windows cross-build with -Werror flags as the PC uses, plus the native probes under wine
 #   4. Linux dedicated server build
 #   5. bots soak on the given maps (crash / hang / no join / no combat fail it), with server CPU per map
+#   6. third-person grip (tools/grip): once the tree has the support-hand IK, every two-handed gun must hold its
+#      support hand on the handguard in every row and blend (grip_audit.py --ik --gate, after its self-test), and the
+#      hand must leave and rejoin the gun around reloads and raises without a flick or passing through it
+#      (grip_fade.py). Uses the soak's game data plus the kit's own grip3p / remaster paks; GRIP_DATA overrides it.
 #
 #   tools/ci/kit-gate.sh <base> <kit folder> ["obj_village obj_snow"] [minutes per map]
 #
@@ -72,6 +76,24 @@ toolchain() {
   [ -x "$TOOLCHAIN/llvm-mingw/bin/x86_64-w64-mingw32-clang" ] || "$HERE/setup-toolchain.sh" "$TOOLCHAIN" || return 1
   command -v wine >/dev/null || echo "wine missing: probes will not run (apt-get install wine64)"
 }
+grip() {  # needs game data with etmain/ and tcetest/ (the bots step downloads it)
+  local data=$1 g="$W/grip" t=$REPO/tools/grip pak f
+  rm -rf "$g" && mkdir -p "$g/tcetest" || return 1
+  for f in "$data"/tcetest/*; do ln -s "$f" "$g/tcetest/"; done
+  # the paks this tree ships for the grip and the sprint row win over the downloaded ones (the kit's over the base's)
+  for pak in $( { find "$W/src" -name zz_platinum_grip3p.pk3 -o -name z_remaster_anim.pk3; find "$KIT" -name zz_platinum_grip3p.pk3 -o -name z_remaster_anim.pk3; } 2>/dev/null); do
+    f=$(basename "$pak"); rm -rf "$g/tcetest/$f" "$g/tcetest/${f%.pk3}"; cp "$pak" "$g/tcetest/"; done  # also an extracted copy
+  pak="$g/tcetest/zz_platinum_grip3p"
+  if [ -f "$pak.pk3" ]; then
+    unzip -p "$pak.pk3" scripts/grip3p.txt > "$g/grip3p.txt" && unzip -p "$pak.pk3" scripts/grip3p_rows.txt > "$g/grip3p_rows.txt" || return 1
+  elif [ -f "$pak/scripts/grip3p.txt" ]; then
+    cp "$pak/scripts/grip3p.txt" "$pak/scripts/grip3p_rows.txt" "$g/" || return 1
+  else echo "the support-hand IK is in the tree but zz_platinum_grip3p is not (kit, tree or game data)"; return 1; fi
+  set -- --etmain "$data/etmain" --tcetest "$g/tcetest" --native "$W/src/game_src/native"
+  python3 "$t/grip_audit.py" "$@" --selftest || return 1
+  python3 "$t/grip_audit.py" "$@" --sheet "$g/grip3p.txt" --ik --gate --out "$g/audit" || return 1
+  python3 "$t/grip_fade.py" "$@" --sheet "$g/grip3p.txt" --out "$g/fade"
+}
 windows() {
   LLVM_MINGW=${LLVM_MINGW:-$TOOLCHAIN/llvm-mingw} SL_SDK=${SL_SDK:-$TOOLCHAIN/streamline} "$HERE/build-windows.sh" "$W/src" "$W/win"
 }
@@ -85,9 +107,15 @@ step compose compose && {
   step toolchain toolchain && step windows windows && step scan-built python3 "$HERE/scan_metadata.py" "$W/win/game"
   step linux "$REPO/tools/linux-server/build-linux-server.sh" "$W/src" "$W/linux" && \
     step bots env LOGS="$W/soak-logs" DATA="${DATA:-$W/soak-data}" "$HERE/bots-soak.sh" "$W/linux" "$DATA_TAG" "$MAPS" "$MIN"
+  if [ -f "$W/src/game_src/native/tcp_gripik_cg.h" ]; then
+    GD=${GRIP_DATA:-${DATA:-$W/soak-data}}
+    if [ -d "$GD/etmain" ] && [ -d "$GD/tcetest" ]; then step grip grip "$GD"
+    else case " $SKIP " in *" grip "*) ;; *) echo "| grip | skipped: no game data (run the bots step or set GRIP_DATA) | |" >> "$S"; SKIP="${SKIP:+$SKIP }grip";; esac; fi
+  fi
 }
 [ -f "$W/soak-logs/summary.md" ] && { echo; echo "## Bots soak"; echo; cat "$W/soak-logs/summary.md"; } >> "$S"
 [ -f "$W/win/summary.md" ] && { echo; echo "## Windows build"; echo; cat "$W/win/summary.md"; } >> "$S"
+[ -f "$W/grip.log" ] && { echo; echo "## Third-person grip"; echo; grep -E '^(GRIP AUDIT|GRIP FADE)' "$W/grip.log" | sed 's/^/- /'; } >> "$S"
 { echo; [ -n "$SKIP" ] && echo "Skipped: $SKIP (NOT a full kit gate)."
   [ $fail = 0 ] && echo "**KIT GATE PASSED** $(date -u +%FT%TZ)" || echo "**KIT GATE FAILED** $(date -u +%FT%TZ)"; } >> "$S"
 cat "$S"; exit $fail

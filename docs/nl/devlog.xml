@@ -4,7 +4,17 @@
   <link href="https://truecombat.eu/nl/devlog"/>
   <link rel="self" href="https://truecombat.eu/nl/devlog.xml"/>
   <id>https://truecombat.eu/nl/devlog</id>
-  <updated>2026-12-04T12:00:00Z</updated>
+  <updated>2026-12-06T12:00:00Z</updated>
+  <entry>
+    <title>Je hoort ze komen</title>
+    <link href="https://truecombat.eu/nl/devlog-hear-them-coming"/>
+    <id>https://truecombat.eu/nl/devlog-hear-them-coming</id>
+    <published>2026-12-06T12:00:00Z</published>
+    <updated>2026-12-06T12:00:00Z</updated>
+    <category term="Update"/>
+    <summary>Stemmen die komen van de speler die praat, een radio die werkt als een echte, voetstappen door de vloer boven je, doeken die je kapotschiet en puin dat blijft liggen. Update 0.42.0 gaat over een wereld die terugpraat.</summary>
+    <author><name>Team Terminus</name></author>
+  </entry>
   <entry>
     <title>De Platinum Engine</title>
     <link href="https://truecombat.eu/nl/devlog-platinum-engine"/>

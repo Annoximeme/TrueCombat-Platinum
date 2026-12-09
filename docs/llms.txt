@@ -2,7 +2,7 @@
 
 > TrueCombat: Platinum is a free, native 64-bit Windows rebuild of TrueCombat: Elite (TC:E), the realistic modern-combat tactical shooter originally made as a total conversion for Wolfenstein: Enemy Territory. It has a DirectX 12 renderer with an OpenGL fallback, the original maps, weapons, movement and HUD, a launcher with signed updates, official EU servers and leaderboards. It is developed by Team Terminus.
 
-- Current version: v0.41.0 (4 Dec 2026)
+- Current version: v0.42.0 (7 Dec 2026)
 - Platform: Windows 10 and 11, 64-bit. Price: free. Status: early access.
 - Not affiliated with Team Terminator, the creators of TrueCombat: Elite. Fan project.
 - The site is also available in Dutch under https://truecombat.eu/nl/.
@@ -80,6 +80,7 @@
 
 ## Devlog
 
+- [Hear them coming](https://truecombat.eu/devlog-hear-them-coming): Voice that comes from the player who's talking, a radio that behaves like a real one, footsteps through the floor above, cloth you can shoot and debris that stays. Update 0.42.0 is about a world that answers back.
 - [The Platinum Engine](https://truecombat.eu/devlog-platinum-engine): A living sky, real-time sunlight, nights that are actually dark, glass that breaks where you shoot it, a rebuilt graphics menu, smarter netcode, parties and much more. Update 0.41.0 brings everything we planned for 0.40.1, 0.41 and 0.42 in one release.
 - [Ground up](https://truecombat.eu/devlog-ground-up): A rebuilt interface, a new generation of light and effects, the choice between Remastered and Classic, Season 1, location pings, CQB in the core game, a brand-new map called Lockgate and a long list of changes shaped by your feedback. The full story of update 0.40.0, our biggest yet.
 - [Hear the fight](https://truecombat.eu/devlog-sound-update): Every gun gets its own voice, impacts get twelve variations per surface, and the sound engine learns about rooms, doorways and distance. Plus free aim and two-handed AKs. The full story of update 0.39.3.

@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="script-src 'self' 'sha256-RQHbOa0XrS2vvFK7APvDDxlWe5W0xJC2+8MgxnnMRpg='">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Je hoort ze komen · TrueCombat: Platinum</title>
+<meta name="description" content="Stemmen die komen van de speler die praat, een radio die werkt als een echte, voetstappen door de vloer boven je, doeken die je kapotschiet en puin dat blijft…">
+<meta name="theme-color" content="#0d1016">
+<link rel="canonical" href="https://truecombat.eu/nl/devlog-hear-them-coming">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://truecombat.eu/nl/devlog-hear-them-coming">
+<meta property="og:site_name" content="TrueCombat: Platinum">
+<meta property="og:locale" content="nl_NL">
+<meta property="og:title" content="Je hoort ze komen">
+<meta property="og:description" content="Stemmen die komen van de speler die praat, een radio die werkt als een echte, voetstappen door de vloer boven je, doeken die je kapotschiet en puin dat blijft…">
+<meta property="og:image" content="https://truecombat.eu/img/og-devlog-hear-them-coming.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://truecombat.eu/img/og-devlog-hear-them-coming.jpg">
+<meta property="article:published_time" content="2026-12-06">
+<meta property="article:section" content="Update">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Je hoort ze komen","description":"Stemmen die komen van de speler die praat, een radio die werkt als een echte, voetstappen door de vloer boven je, doeken die je kapotschiet en puin dat blijft liggen. Update 0.42.0 gaat over een wereld die terugpraat.","datePublished":"2026-12-06","dateModified":"2026-12-06","inLanguage":"nl","articleSection":"Update","timeRequired":"PT9M","image":"https://truecombat.eu/img/og-devlog-hear-them-coming.jpg","mainEntityOfPage":"https://truecombat.eu/nl/devlog-hear-them-coming","author":{"@type":"Organization","name":"Team Terminus","url":"https://truecombat.eu/studio"},"publisher":{"@type":"Organization","name":"Team Terminus","logo":{"@type":"ImageObject","url":"https://truecombat.eu/img/team-terminus.webp"}}}</script>
+<!--alt-->
+<link rel="preload" href="../fonts/ibm-plex-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/saira-condensed-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="apple-touch-icon" href="../img/apple-touch-icon.png">
+<link rel="manifest" href="../site.webmanifest">
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/press/*"}},{"not":{"href_matches":"/devlog-stats*"}},{"not":{"selector_matches":"[download],[target=_blank]"}}]},"eagerness":"moderate"}]}</script>
+<meta name="twitter:title" content="Je hoort ze komen">
+<meta name="twitter:description" content="Stemmen die komen van de speler die praat, een radio die werkt als een echte, voetstappen door de vloer boven je, doeken die je kapotschiet en puin dat blijft…">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"TrueCombat: Platinum","item":"https://truecombat.eu/nl/"},{"@type":"ListItem","position":2,"name":"Devlog","item":"https://truecombat.eu/nl/devlog"},{"@type":"ListItem","position":3,"name":"Je hoort ze komen","item":"https://truecombat.eu/nl/devlog-hear-them-coming"}]}</script>
+<link rel="alternate" type="application/atom+xml" title="TrueCombat: Platinum devlog" href="https://truecombat.eu/nl/devlog.xml">
+<link rel="alternate" hreflang="en" href="https://truecombat.eu/devlog-hear-them-coming">
+<link rel="alternate" hreflang="nl" href="https://truecombat.eu/nl/devlog-hear-them-coming">
+<link rel="alternate" hreflang="x-default" href="https://truecombat.eu/devlog-hear-them-coming">
+<link rel="alternate" type="application/atom+xml" title="Patchnotes (RSS)" href="https://github.com/Annoximeme/TrueCombat-Platinum/releases.atom">
+<!--/alt-->
+<link rel="icon" type="image/png" href="../img/favicon.png">
+<link rel="stylesheet" href="../style.css?v=43f19ed5c5">
+</head>
+<body>
+<!--nav-->
+<a class="skip" href="#top">Naar de inhoud</a>
+<header class="nav tb">
+  <div class="wrap">
+    <a class="tb-brand" href="./" aria-label="TrueCombat: Platinum home"><img class="tb-wm" src="../img/wordmark.webp" alt="TrueCombat: Platinum" width="220" height="40"><i class="tb-shine" aria-hidden="true"></i></a>
+    <nav class="tg-row" aria-label="Onderdelen">
+      <div class="tg" data-g="play"><button type="button" aria-expanded="false" aria-controls="tp-play">Spelen<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+        <div class="tp" id="tp-play"><div class="wrap"><div class="tp-list"><a class="pi" href="download"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 21h16"/></svg><span><b>Download</b><small>Gratis Windows-installatie</small></span></a><a class="pi" href="guide"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M4 4h7a3 3 0 0 1 3 3v14a2 2 0 0 0-2-2H4zM20 4h-6M20 4v15h-6"/></svg><span><b>Gids</b><small>Besturing, modi en tactiek</small></span></a><a class="pi" href="servers"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><rect x="3" y="4" width="18" height="7"/><rect x="3" y="13" width="18" height="7"/><path d="M7 7.5h.01M7 16.5h.01"/></svg><span><b>Servers</b><small>Live servers, meedoen in één klik</small></span></a><a class="pi" href="faq"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17h.01"/></svg><span><b>Vragen</b><small>Antwoorden op veelgestelde vragen</small></span></a><a class="pi" href="truecombat-elite"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5M12 7v5l3 2"/></svg><span><b>TrueCombat: Elite</b><small>Waar het allemaal begon</small></span></a></div><div class="tp-art tp-play"><a class="pt pt-big" href="download"><img src="../img/hero-village-rooftop.webp" alt="" loading="lazy" decoding="async"><i class="br"></i><span><em>v0.42.0 · Gratis</em><strong>TrueCombat: Platinum</strong><u>Download <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></u></span></a><a class="pt pt-sm" href="servers"><img src="../img/hero-northport-gashouse-640.webp" alt="" loading="lazy" decoding="async"><i class="br"></i><span>Servers</span></a><a class="pt pt-sm" href="guide"><img src="../img/hero-railhouse-overlook-640.webp" alt="" loading="lazy" decoding="async"><i class="br"></i><span>Gids</span></a></div><div class="tp-foot"><span>Gratis · Windows 10 en 11, 64-bit</span><a href="download">Download <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></div></div></div>
+      <div class="tg" data-g="game"><button type="button" aria-expanded="false" aria-controls="tp-game">Het spel<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+        <div class="tp" id="tp-game"><div class="wrap"><div class="tp-list"><a class="pi" href="maps"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/></svg><span><b>Maps</b><small>Elke map, met plattegronden in 3D</small></span></a><a class="pi" href="weapons"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 2v5M12 17v5M2 12h5M17 12h5"/></svg><span><b>Wapens</b><small>Het volledige arsenaal, vergeleken</small></span></a><a class="pi" href="./#graphics"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></svg><span><b>Graphics</b><small>Low, High en Ultra naast elkaar</small></span></a><a class="pi" href="./#gallery"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><rect x="3" y="4" width="18" height="16"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5L5 20"/></svg><span><b>Galerij</b><small>Screenshots uit het spel</small></span></a></div><div class="tp-art tp-game"><div class="pt-maps"><a class="pt" href="map-delta"><img src="../img/map-delta-640.webp" alt="" loading="lazy" decoding="async"><i class="br"></i><span>Delta</span></a><a class="pt" href="map-northport"><img src="../img/map-northport-640.webp" alt="" loading="lazy" decoding="async"><i class="br"></i><span>Northport</span></a><a class="pt" href="map-railhouse"><img src="../img/map-railhouse-640.webp" alt="" loading="lazy" decoding="async"><i class="br"></i><span>Railhouse</span></a><a class="pt" href="map-snow"><img src="../img/map-snow-640.webp" alt="" loading="lazy" decoding="async"><i class="br"></i><span>Snow</span></a><a class="pt" href="map-stadtrand"><img src="../img/map-stadtrand-640.webp" alt="" loading="lazy" decoding="async"><i class="br"></i><span>Stadtrand</span></a><a class="pt" href="map-village"><img src="../img/map-village-640.webp" alt="" loading="lazy" decoding="async"><i class="br"></i><span>Village</span></a></div></div><div class="tp-foot"><span>6 maps · 32 wapens</span><a href="maps">Maps <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></div></div></div>
+      <div class="tg" data-g="compete"><button type="button" aria-expanded="false" aria-controls="tp-compete">Competitie<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+        <div class="tp" id="tp-compete"><div class="wrap"><div class="tp-list"><a class="pi" href="leaderboards"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg><span><b>Ranglijsten</b><small>Ratings, rangen en topspelers</small></span></a><a class="pi" href="competitive"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M14.5 17.5 3 6V3h3l11.5 11.5M13 19l6-6M16 16l4 4M19 21l2-2"/></svg><span><b>Competitief</b><small>Ranked spelen en de regels</small></span></a><a class="pi" href="clans"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M12 3 4 6v6c0 5 3.4 8 8 9 4.6-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg><span><b>Clans</b><small>Zoek een clan of start je eigen clan</small></span></a><a class="pi" href="account"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span><b>Account</b><small>Je profiel, statistieken en vrienden</small></span></a></div><div class="tp-art tp-compete"><a class="pt pt-big" href="leaderboards"><img src="../img/hero-delta-night.webp" alt="" loading="lazy" decoding="async"><i class="br"></i><span><em>Ranked</em><strong>Ranglijsten</strong><u>Ranglijsten <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></u></span></a><a class="pt pt-sm" href="competitive"><img src="../img/hero-stadtrand-canal-640.webp" alt="" loading="lazy" decoding="async"><i class="br"></i><span>Competitief</span></a><a class="pt pt-sm" href="account"><img src="../img/hero-snow-warehouse-640.webp" alt="" loading="lazy" decoding="async"><i class="br"></i><span>Account</span></a></div><div class="tp-foot"><span>Ranked spelen op de officiële servers</span><a href="leaderboards">Ranglijsten <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></div></div></div>
+      <div class="tg on" data-g="community"><button type="button" aria-expanded="false" aria-controls="tp-community">Community<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+        <div class="tp" id="tp-community"><div class="wrap"><div class="tp-list"><a class="pi" href="devlog" aria-current="page" data-devlog-new="2026-12-06" data-new="Nieuw"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M9 12h7M9 16h7M9 8h3"/></svg><span><b>Devlog<em>Nieuw</em></b><small>Hoe het spel gebouwd wordt</small></span></a><a class="pi" href="news"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M3 11v2a1 1 0 0 0 1 1h3l6 5V5L7 10H4a1 1 0 0 0-1 1zM17 8a5 5 0 0 1 0 8"/></svg><span><b>Nieuws</b><small>Patchnotes van elke release</small></span></a><a class="pi" href="media"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><rect x="3" y="5" width="18" height="14"/><path d="m10 9 5 3-5 3z"/></svg><span><b>Media</b><small>Trailers, screenshots en wallpapers</small></span></a><a class="pi" href="https://discord.gg/7Dg4yhhvGF"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M8 10h.01M16 10h.01M7 16c3 1.5 7 1.5 10 0M6 6c4-1.5 8-1.5 12 0 2 3 3 7 2 11-2 1.5-4 2-4 2l-1-2M6 6c-2 3-3 7-2 11 2 1.5 4 2 4 2l1-2"/></svg><span><b>Discord</b><small>Zoek een potje, praat met het team</small></span></a><a class="pi" href="banners"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><rect x="2" y="7" width="20" height="10"/><path d="M6 12h.01M9 10.5h6M9 13.5h4M18 10v4"/></svg><span><b>Serverbanners</b><small>Live spelersaantallen voor je pagina</small></span></a><a class="pi" href="studio"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20v-1a5 5 0 0 1 10 0v1M16 11a3 3 0 1 0 0-6M21 20v-1a5 5 0 0 0-3.5-4.8"/></svg><span><b>Studio</b><small>Het team achter het spel</small></span></a><a class="pi" href="press"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M4 4h12v16H6a2 2 0 0 1-2-2zM16 8h4v10a2 2 0 0 1-4 0M8 8h4M8 12h4M8 16h4"/></svg><span><b>Perskit</b><small>Logo&#x27;s, key art en feiten</small></span></a></div><div class="tp-art tp-community"><a class="pt pt-big" href="devlog-hear-them-coming"><img src="../img/devlog/hc-teaser-clean.webp" alt="" loading="lazy" decoding="async"><i class="br"></i><span><em>Nieuwe devlog · Update 0.42.0</em><strong>Je hoort ze komen</strong><u>Lees de devlog <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></u></span></a><a class="pt pt-sm" href="news"><img src="../img/hero-snow-yard-640.webp" alt="" loading="lazy" decoding="async"><i class="br"></i><span><em>v0.42.0</em>Nieuws</span></a><a class="pt pt-sm" href="https://discord.gg/7Dg4yhhvGF"><img src="../img/hero-village-contact-640.webp" alt="" loading="lazy" decoding="async"><i class="br"></i><span><em>Discord</em>Word lid van de Discord</span></a></div><div class="tp-foot"><span>Al 33 devlogartikelen</span><a href="devlog">Devlog <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></div></div></div>
+    </nav>
+    <div class="tl" data-img="../img/" data-maps="delta northport railhouse snow stadtrand village"><button class="tl-btn" type="button" aria-expanded="false" aria-controls="tl-pop" aria-label="Live servers" data-tpl-live="{p} spelers · {s} servers" data-tpl-idle="{s} servers online"><i></i><b>Servers</b><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+      <div class="tl-pop" id="tl-pop"><b class="tl-h">Live servers</b><div class="tl-list"></div><a class="tl-all" href="servers">Alle servers <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></div>
+    <div class="tu">
+      <button type="button" data-search-open aria-label="Zoeken" title="Zoeken (Ctrl K)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><circle cx="11" cy="11" r="8" /><path d="m21 21-4.3-4.3" /></svg><kbd>Ctrl K</kbd></button>
+      <details class="nav-langs"><summary aria-label="Taal" title="Taal">NL</summary><div><a href="../devlog-hear-them-coming" hreflang="en" lang="en">English</a></div></details>
+      <a href="account" aria-label="Account" title="Account" data-nav-account><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" /><circle cx="12" cy="7" r="4" /></svg></a>
+    </div>
+    <a class="btn btn-play tb-dl" href="download"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 21h16"/></svg><span>Download</span><small>v0.42.0</small></a>
+    <button class="tb-burger" type="button" aria-expanded="false" aria-controls="ms" aria-label="Menu"><i></i><i></i><i></i></button>
+  </div>
+  <div class="tb-scrim" hidden></div>
+  <div class="ms" id="ms" role="dialog" aria-modal="true" aria-label="Menu" hidden>
+    <div class="ms-top"><a class="tb-brand" href="./" aria-label="TrueCombat: Platinum home"><img class="tb-wm" src="../img/wordmark.webp" alt="TrueCombat: Platinum" width="220" height="40"><i class="tb-shine" aria-hidden="true"></i></a><button type="button" class="ms-search" data-search-open aria-label="Zoeken"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><circle cx="11" cy="11" r="8" /><path d="m21 21-4.3-4.3" /></svg></button><button type="button" class="ms-x" aria-label="Menu sluiten"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+    <a class="ms-live" href="servers"><i></i><b>Servers</b><u>Alle servers <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></u></a>
+    <a class="ms-dev" href="devlog-hear-them-coming"><img src="../img/devlog/hc-teaser-clean-640.webp" alt="" loading="lazy" decoding="async"><span><em>Nieuwe devlog</em>Je hoort ze komen</span></a>
+    <details class="ms-g"><summary>Spelen<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><a class="pi" href="download"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 21h16"/></svg><span><b>Download</b><small>Gratis Windows-installatie</small></span></a><a class="pi" href="guide"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M4 4h7a3 3 0 0 1 3 3v14a2 2 0 0 0-2-2H4zM20 4h-6M20 4v15h-6"/></svg><span><b>Gids</b><small>Besturing, modi en tactiek</small></span></a><a class="pi" href="servers"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><rect x="3" y="4" width="18" height="7"/><rect x="3" y="13" width="18" height="7"/><path d="M7 7.5h.01M7 16.5h.01"/></svg><span><b>Servers</b><small>Live servers, meedoen in één klik</small></span></a><a class="pi" href="faq"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17h.01"/></svg><span><b>Vragen</b><small>Antwoorden op veelgestelde vragen</small></span></a><a class="pi" href="truecombat-elite"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5M12 7v5l3 2"/></svg><span><b>TrueCombat: Elite</b><small>Waar het allemaal begon</small></span></a></details><details class="ms-g"><summary>Het spel<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div class="ms-maps"><a href="map-delta"><img src="../img/map-delta-640.webp" alt="" loading="lazy" decoding="async"><span>Delta</span></a><a href="map-northport"><img src="../img/map-northport-640.webp" alt="" loading="lazy" decoding="async"><span>Northport</span></a><a href="map-railhouse"><img src="../img/map-railhouse-640.webp" alt="" loading="lazy" decoding="async"><span>Railhouse</span></a><a href="map-snow"><img src="../img/map-snow-640.webp" alt="" loading="lazy" decoding="async"><span>Snow</span></a><a href="map-stadtrand"><img src="../img/map-stadtrand-640.webp" alt="" loading="lazy" decoding="async"><span>Stadtrand</span></a><a href="map-village"><img src="../img/map-village-640.webp" alt="" loading="lazy" decoding="async"><span>Village</span></a></div><a class="pi" href="maps"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/></svg><span><b>Maps</b><small>Elke map, met plattegronden in 3D</small></span></a><a class="pi" href="weapons"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 2v5M12 17v5M2 12h5M17 12h5"/></svg><span><b>Wapens</b><small>Het volledige arsenaal, vergeleken</small></span></a><a class="pi" href="./#graphics"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></svg><span><b>Graphics</b><small>Low, High en Ultra naast elkaar</small></span></a><a class="pi" href="./#gallery"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><rect x="3" y="4" width="18" height="16"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5L5 20"/></svg><span><b>Galerij</b><small>Screenshots uit het spel</small></span></a></details><details class="ms-g"><summary>Competitie<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><a class="pi" href="leaderboards"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg><span><b>Ranglijsten</b><small>Ratings, rangen en topspelers</small></span></a><a class="pi" href="competitive"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M14.5 17.5 3 6V3h3l11.5 11.5M13 19l6-6M16 16l4 4M19 21l2-2"/></svg><span><b>Competitief</b><small>Ranked spelen en de regels</small></span></a><a class="pi" href="clans"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M12 3 4 6v6c0 5 3.4 8 8 9 4.6-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg><span><b>Clans</b><small>Zoek een clan of start je eigen clan</small></span></a><a class="pi" href="account"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span><b>Account</b><small>Je profiel, statistieken en vrienden</small></span></a></details><details class="ms-g" open><summary>Community<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><a class="pi" href="devlog" aria-current="page" data-devlog-new="2026-12-06" data-new="Nieuw"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M9 12h7M9 16h7M9 8h3"/></svg><span><b>Devlog<em>Nieuw</em></b><small>Hoe het spel gebouwd wordt</small></span></a><a class="pi" href="news"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M3 11v2a1 1 0 0 0 1 1h3l6 5V5L7 10H4a1 1 0 0 0-1 1zM17 8a5 5 0 0 1 0 8"/></svg><span><b>Nieuws</b><small>Patchnotes van elke release</small></span></a><a class="pi" href="media"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><rect x="3" y="5" width="18" height="14"/><path d="m10 9 5 3-5 3z"/></svg><span><b>Media</b><small>Trailers, screenshots en wallpapers</small></span></a><a class="pi" href="https://discord.gg/7Dg4yhhvGF"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M8 10h.01M16 10h.01M7 16c3 1.5 7 1.5 10 0M6 6c4-1.5 8-1.5 12 0 2 3 3 7 2 11-2 1.5-4 2-4 2l-1-2M6 6c-2 3-3 7-2 11 2 1.5 4 2 4 2l1-2"/></svg><span><b>Discord</b><small>Zoek een potje, praat met het team</small></span></a><a class="pi" href="banners"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><rect x="2" y="7" width="20" height="10"/><path d="M6 12h.01M9 10.5h6M9 13.5h4M18 10v4"/></svg><span><b>Serverbanners</b><small>Live spelersaantallen voor je pagina</small></span></a><a class="pi" href="studio"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20v-1a5 5 0 0 1 10 0v1M16 11a3 3 0 1 0 0-6M21 20v-1a5 5 0 0 0-3.5-4.8"/></svg><span><b>Studio</b><small>Het team achter het spel</small></span></a><a class="pi" href="press"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M4 4h12v16H6a2 2 0 0 1-2-2zM16 8h4v10a2 2 0 0 1-4 0M8 8h4M8 12h4M8 16h4"/></svg><span><b>Perskit</b><small>Logo&#x27;s, key art en feiten</small></span></a></details>
+    <div class="ms-langs"><b>NL</b><a href="../devlog-hear-them-coming" hreflang="en" lang="en">EN</a></div>
+    <div class="ms-foot"><a class="btn btn-play" href="download"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 21h16"/></svg>Download <small>v0.42.0</small></a></div>
+  </div>
+</header>
+<!--/nav-->
+
+<main id="top">
+<article class="post" data-post="hear-them-coming" data-min="9">
+  <div class="read-bar" aria-hidden="true"><i></i></div>
+  <header class="page-head post-head cine-post">
+    <div class="head-art" style="--art: url(../img/devlog/hc-teaser-clean-1920.webp); --art-s: url(../img/devlog/hc-teaser-clean-640.webp)" aria-hidden="true"></div>
+    <div class="wrap">
+      <a class="back" href="devlog">Alle devlogartikelen</a>
+      <span class="cine-kicker">Update 0.42.0</span>
+      <p class="post-meta"><span class="tag">Update</span><span class="state shipped">Uitgebracht in v0.42.0</span><time datetime="2026-12-06">6 dec 2026</time><span>9 min lezen</span><span>Team Terminus</span><span class="post-stat" data-post-stat="hear-them-coming" hidden></span><span class="post-cmts" data-post-cmts="hear-them-coming" hidden></span></p>
+      <h1>Je hoort ze komen</h1>
+      <p class="lede">Stemmen die komen van de speler die praat, een radio die werkt als een echte, voetstappen door de vloer boven je, doeken die je kapotschiet en puin dat blijft liggen. Update 0.42.0 gaat over een wereld die terugpraat.</p>
+    </div>
+  </header>
+  <div class="band">
+    <div class="wrap post-body has-toc" data-zoom="Volledig formaat bekijken" data-close="Sluiten">
+      <nav class="post-toc" aria-label="In dit artikel" data-toc>
+        <details open>
+          <summary><span class="eyebrow">In dit artikel</span><small>13 hoofdstukken</small></summary>
+          <ol>
+            <li><a href="#stemmen-die-ergens-vandaan-komen">Stemmen die ergens vandaan komen</a></li>
+            <li><a href="#een-radio-die-werkt-als-een-radio">Een radio die werkt als een radio</a></li>
+            <li><a href="#uitrusting-die-je-hoort">Uitrusting die je hoort</a></li>
+            <li><a href="#geluid-door-vloeren">Geluid door vloeren</a></li>
+            <li><a href="#gebladerte-dat-meedoet">Gebladerte dat meedoet</a></li>
+            <li><a href="#uniformen-die-vuil-worden">Uniformen die vuil worden</a></li>
+            <li><a href="#een-wereld-die-reageert">Een wereld die reageert</a></li>
+            <li><a href="#handen-aan-het-wapen">Handen aan het wapen</a></li>
+            <li><a href="#licht-en-de-renderer">Licht en de renderer</a></li>
+            <li><a href="#instellingen-op-n-plek">Instellingen op één plek</a></li>
+            <li><a href="#fixes">Fixes</a></li>
+            <li><a href="#bekende-problemen">Bekende problemen</a></li>
+            <li><a href="#wat-komt-er-nu">Wat komt er nu</a></li>
+          </ol>
+        </details>
+      </nav>
+      <div class="prose">
+<p>Je houdt een kamer op de benedenverdieping. Niemand zegt iets op de radio. Dan hoor je het: laarzen op de vloer boven je, twee paar, traag, en een gefluister dat je net niet verstaat. Je zag ze niet. Je hoorde ze.</p>
+<figure class="wide">
+  <img src="../img/devlog/hc-teaser.webp" alt="Gouden uur op Village" width="1280" height="720" loading="lazy">
+  <figcaption>Gouden uur op Village, natte bestrating na de regen. De screenshots komen uit de definitieve build van 0.42.0, op Ultra met DirectX 12.</figcaption>
+</figure>
+<p>0.41.0 ging over wat je ziet. 0.42.0 begint bij wat je hoort, en laat de wereld daarna terugpraten. De update volgt vlak na de Platinum Engine-update. Er is een nieuw stem- en radiosysteem, foley voor spelers en geluid dat per materiaal door vloeren gaat. Gebladerte dat je hoort, uniformen die nat en modderig worden, doeken die scheuren, puin dat blijft liggen, en een lange ronde fixes.</p>
+<div class="callout"><p><strong>Voor je speelt.</strong> Update 0.42.0 komt vandaag via de launcher. Nieuwe toetsen voor fluisteren en roepen staan in Opties &gt; Stem, en vier toetsen voor nachtacties hebben nu een standaardwaarde (zie Besturing hieronder). Demo's van voor 0.42.0 spelen standaard zonder stemmen af. Medium is nu de standaardpreset: High en Ultra worden nog geoptimaliseerd en staan zo aangeduid in de launcher en in Opties &gt; Graphics, en Auto-detect raadt voorlopig Medium of lager aan. Speel je al op High of Ultra, dan blijft je instelling zoals ze is.</p></div>
+<h2 id="stemmen-die-ergens-vandaan-komen">Stemmen die ergens vandaan komen</h2>
+<p>Tot nu werkte voicechat in Platinum als een telefoongesprek: een vlakke stem in je oren, even luid of je teamgenoot nu naast je stond of aan de andere kant van de map.</p>
+<p>In 0.42.0 komt een stem uit de mond van de spreker, in de wereld. Ze krijgt een plaats in 3D zoals elk ander geluid, en muren en deuren dempen ze net zoals ze geweervuur dempen. Een teamgenoot die roept vanuit de kamer ernaast, klinkt alsof hij in de kamer ernaast staat.</p>
+<p>Jij kiest hoe luid je praat. Er zijn drie niveaus, elk met een eigen toets: <strong>fluisteren</strong>, <strong>normaal</strong> en <strong>roepen</strong>. Gefluister draagt ongeveer 8 meter, een normale stem ongeveer 30 en roepen ongeveer 60, en iedereen binnen bereik hoort het, vijanden ook. Dat is de afweging.</p>
+<h2 id="een-radio-die-werkt-als-een-radio">Een radio die werkt als een radio</h2>
+<p>De teamradio is een apart kanaal naast je stem, en werkt nu als het echte werk. Er praat telkens één persoon op een net. Is iemand al aan het zenden, dan hoor je een korte bezettoon en wacht je je beurt af. De signaalkwaliteit daalt met de afstand en met de muren tussen jullie, dus een oproep van diep in een gebouw komt door met ruis en af en toe een wegval. Radio klinkt als radio: smal en wat platgedrukt, terwijl je stem hardop gewoon in volle kwaliteit blijft.</p>
+<p>En een vijand die dicht bij je staat, kan je radio horen. Hou je oproepen kort als je een hoek bewaakt.</p>
+<h3>Handsignalen</h3>
+<p>Soms is de beste oproep helemaal geen geluid. Acht handsignalen zitten op een wiel: stop, vooruit, vijand, bij mij, dek dat, opstellen, liggen en stil. Alleen teamgenoten die je echt kunnen zien, krijgen ze.</p>
+<h3>Veilig volume</h3>
+<p>Meer stemmen in de wereld betekent meer kans dat iemand te luid is. Elke spreker wordt op een comfortabel volume gebracht, een piekbegrenzer vangt plotse uitschieters op voor ze je oren bereiken, en je stelt het volume per speler zelf in. Die instelling blijft nu bewaard als iemand van naam of team wisselt.</p>
+<h2 id="uitrusting-die-je-hoort">Uitrusting die je hoort</h2>
+<p>Elke speler maakt nu de geluiden die een soldaat maakt. Uitrusting ritselt en rammelt naargelang hoe zwaar de loadout is. Van houding wisselen heeft een eigen geluid, draagriemen bewegen, en klimmen en landen klinken anders naargelang de snelheid en de ondergrond. De ademhaling bouwt op met de inspanning en pauzeert terwijl je praat, zodat ze niet tegen je stem in gaat.</p>
+<p>Niets daarvan is luid. Het is bedoeld voor het moment dat de ronde stil valt en je probeert uit te maken of dat je teamgenoot was of iemand anders.</p>
+<h2 id="geluid-door-vloeren">Geluid door vloeren</h2>
+<p>Geluid gaat nu per materiaal door vloeren en plafonds. Voetstappen op een houten vloer boven je klinken als hout door een plafond: dof, hol, dichtbij. Een metalen rooster laat veel meer door. Beton houdt bijna alles tegen. Geweervuur op de verdieping boven je heeft hetzelfde karakter. In een gebouw met kamers boven elkaar hoor je nu aan de vloer waar iemand staat.</p>
+<h3>Het moeilijkste deel</h3>
+<p>Vloeren juist krijgen betekende dat we moesten herbekijken hoe geluid door muren gaat. Het oude model telde al het vaste materiaal tussen jou en een geluid op en behandelde dat als één dikke muur. Voor één muur klopt dat. Voor twee dunne muren met een kamer ertussen klopt het niet: in werkelijkheid laten die meer geluid door dan één muur van dezelfde totale dikte, omdat de kamer ertussen het geluid ruimte geeft.</p>
+<p>We bouwden het model opnieuw, zodat het elke muur en elke tussenruimte apart ziet. Twee muren met een kamer ertussen klinken nu als twee muren met een kamer ertussen. Een heel dunne laatste muur tussen jou en een geluid dempt het nu zoals het hoort. En de galm volgt de kamer waar het geluid echt is, niet die waar het begon.</p>
+<h2 id="gebladerte-dat-meedoet">Gebladerte dat meedoet</h2>
+<p>De bomen en het gras die we voor 0.41.0 opnieuw maakten, gedragen zich nu alsof ze thuishoren in een vuurgevecht.</p>
+<p>Gras, struiken en bladeren ritselen als iemand erdoor beweegt, dus het veld dat je oversteekt is niet langer stil.</p>
+<p>Op de Remastered-maps werpen bomen nu hun eigen zonschaduw, en die schaduw beweegt mee met de bladeren. Fakkels, mondingsvuur, wapenlampen en explosies verlichten de bomen, het gras en de bloemen rondom. In de regen worden gras, bladeren en schors donker en glanzend, en daarna drogen ze weer op, en stormen drukken het gras plat in de windstoten en doen de boomkruinen harder zwaaien.</p>
+<h2 id="uniformen-die-vuil-worden">Uniformen die vuil worden</h2>
+<p>Uniformen worden nu nat, modderig en stoffig met het weer. Na een lange ronde in de regen zie je wie in de modder heeft gelegen.</p>
+<h2 id="een-wereld-die-reageert">Een wereld die reageert</h2>
+<p>Doeken, puin en zelfs de lucht hebben in 0.42.0 veel meer te doen.</p>
+<p><strong>Doeken die je kapotschiet.</strong> Kogels slaan gaten in zeilen en luifels. Op de maps hangt nu meer doek, dat allemaal beweegt in de wind: waslijnen in de dorpen, plastic folie, canvas flappen, en kettingen en touwen die hangen waar je ze verwacht. Hanglampen wiegen in de wind en zwaaien bij explosies in de buurt, en hun licht en schaduw bewegen mee.</p>
+<p><strong>Kisten en planken</strong> breken nu waar je ze raakt, niet vanuit het midden.</p>
+<p><strong>Puin dat blijft.</strong> Gruis, scherven, glas en lege hulzen blijven nu de rest van de ronde op de grond liggen. Een kamer waar hard gevochten is, ziet er ook zo uit.</p>
+<p><strong>Explosies die je voelt.</strong> Een granaat bij een gebouw schudt stof en gruis los uit de plafonds en dakranden. Stof, rook en regen vangen nu het zonlicht en de schaduw van de wolken, en een dikke rookwolk werpt schaduw op haar eigen achterkant.</p>
+<p><strong>Zwerfvuil.</strong> Op de maps ligt zwerfvuil. Je schopt het weg als je erdoor loopt, explosies gooien het op en de wind tilt papier en bladeren op. Blikjes en flessen rinkelen als je ertegen schopt of een explosie ze wegslingert.</p>
+<p>Elk nieuw effect in deze post heeft een eigen instelling. Ze staan allemaal standaard aan, en je kunt ze elk apart uitzetten.</p>
+<h2 id="handen-aan-het-wapen">Handen aan het wapen</h2>
+<p>In derde persoon hing de steunhand van een soldaat vaak onder het geweer in plaats van het vast te houden. De oorzaak was één greeppositie die elk wapen deelde. In 0.42.0 heeft elk wapen een eigen greep, en de linkerarm reikt ernaar in elke houding en animatie. Een teamgenoot met een M4 houdt die nu echt vast.</p>
+<h2 id="licht-en-de-renderer">Licht en de renderer</h2>
+<p>Straatlampen verlichten 's nachts muren en bestrating nu met een warmere, natuurlijkere kleur. Onder de motorkap gebruikt de DirectX 12-renderer het nieuwste shadermodel dat je grafische kaart ondersteunt, met een terugvaloptie voor oudere kaarten.</p>
+<figure class="wide">
+  <img src="../img/devlog/hc-lamps.webp" alt="Nacht op Stadtrand" width="1280" height="720" loading="lazy">
+  <figcaption>Nacht op Stadtrand: de straatlampen verlichten bestrating en muren met een warmere kleur.</figcaption>
+</figure>
+<h2 id="instellingen-op-n-plek">Instellingen op één plek</h2>
+<p>Grafische en scherminstellingen staan nu op één plek: de Opties van het spel. Daar zie je ook welke instellingen een herstart vragen. De launcher houdt Spelen, Veilig starten en Grafische instellingen resetten. Een resolutie die je in het spel kiest, blijft nu bewaard, ook een die de launcher niet in zijn lijst heeft.</p>
+<h2 id="fixes">Fixes</h2>
+<p><strong>Texturen die aansluiten.</strong> Op sommige muren verspringt het patroon van baksteen of pleister langs een lijn halverwege. Op de Remastered-maps sluiten texturen nu aan over die naden.</p>
+<p><strong>Scherpere texturefiltering.</strong> DirectX 12 liet zijn texturefiltering stilletjes vallen telkens de renderer herstartte, en de launcher herstart die bij elke start. Wereldtexturen zagen er waziger uit dan de bedoeling was. Dat is voorbij, en de instelling Texturefiltering wordt nu altijd toegepast.</p>
+<p><strong>Herladen.</strong> Op de M4, M16, M4 SOPMOD, SPR SD en REC7 ging de kolf tijdens het herladen door je rechtermouw. Niet meer.</p>
+<p><strong>Callouts.</strong> Als twee teamgenoten dezelfde vijand markeerden, stapelden de pingkaartjes zich op elkaar. Nu is er één callout per plek.</p>
+<p><strong>Joinen.</strong> Een server joinen kon blijven hangen op het laadscherm na een trage maplading. Het spel joint nu vanzelf opnieuw.</p>
+<p><strong>Richten over het vizier</strong> maakt je doelwit niet langer wazig. De focus blijft op wat je viseert, en alleen de achterkant van het wapen vervaagt.</p>
+<p><strong>Sporen bij upscaling.</strong> Met DLSS of FSR laten sneeuw, regen, rook en vonken geen sporen meer achter.</p>
+<p><strong>Crashes van de driver.</strong> Als de grafische driver niet meer reageert, legt het spel nu duidelijk uit wat er gebeurde in plaats van af te sluiten met een onduidelijke fout.</p>
+<p><strong>Het boogvenster op Village</strong> breekt niet langer als één geheel.</p>
+<p><strong>Servergegevens.</strong> De servernaam en andere gegevens verdwijnen niet meer af en toe.</p>
+<p><strong>Prestaties.</strong> De DirectX 12-snelheidswinst uit 0.41.1 verdwijnt niet meer na een paar mapwissels in dezelfde sessie.</p>
+<p><strong>Privacy.</strong> Demo's en instant-replayclips nemen de voicechat van andere spelers niet meer op.</p>
+<p><strong>Besturing.</strong> Wapenlamp, fakkel, parachutefakkel en nachtzicht nemen nu een toets aan in Besturing en hebben standaardtoetsen: O voor de wapenlamp, J voor een fakkel, K voor een parachutefakkel en P voor nachtzicht.</p>
+<p>Alles uit 0.41.1 zit er ook in. De volledige lijst staat in de patch notes van 0.42.0.</p>
+<h2 id="bekende-problemen">Bekende problemen</h2>
+<p>Hier werken we aan:</p>
+<ul>
+  <li>Na regen kunnen sommige muren harde donkere lijnen tonen waar ze de natte strook raken.</li>
+  <li>Sommige boomstammen op Stadtrand kunnen licht flikkeren terwijl je beweegt.</li>
+  <li>De M4 kan na het respawnen het vizier tonen in plaats van het red dot-vizier.</li>
+  <li>Met DLSS Quality kan de killcam een rode of witte waas tonen, en het Deployment-voorbeeld kan sporen tonen.</li>
+</ul>
+<p>Lockgate zit niet in de standaard mapstemming terwijl we de map herwerken.</p>
+<h2 id="wat-komt-er-nu">Wat komt er nu</h2>
+<p>Twee grote updates kort na elkaar is veel, voor ons en voor jullie. Nu volgt een rustigere periode met fixes, gestuurd door wat jullie melden, en slimmere squadbots die als vuurteam oprukken en kamers zuiveren. Klinkt er iets niet juist in 0.42.0, laat het ons weten: een korte clip en de naam van de map helpen meer dan wat ook.</p>
+<p>Werk bij via de launcher, en als er iets mis is, druk in het spel op F12 of vind ons op Discord.</p>
+<p>Tot op het slagveld.</p>
+<p><em>Gianni, Team Terminus</em></p>
+      </div>
+      <div class="post-rate" data-rate="hear-them-coming" data-thanks="Bedankt voor je beoordeling. Je kunt ze tot het einde van de dag nog aanpassen." data-fail="Je beoordeling kon niet worden verzonden. Probeer het later opnieuw." hidden>
+        <p class="rate-q" id="rate-q">Was dit artikel de moeite waard?</p>
+        <p class="rate-sum" hidden></p>
+        <div class="rate-stars" role="radiogroup" aria-labelledby="rate-q">
+          <button type="button" role="radio" aria-checked="false" data-stars="1" aria-label="1 ster"></button>
+          <button type="button" role="radio" aria-checked="false" data-stars="2" aria-label="2 sterren"></button>
+          <button type="button" role="radio" aria-checked="false" data-stars="3" aria-label="3 sterren"></button>
+          <button type="button" role="radio" aria-checked="false" data-stars="4" aria-label="4 sterren"></button>
+          <button type="button" role="radio" aria-checked="false" data-stars="5" aria-label="5 sterren"></button>
+        </div>
+        <p class="rate-note" aria-live="polite">Anoniem. Geen account, geen cookies.</p>
+      </div>
+      <aside class="post-sign" aria-label="Team Terminus">
+        <img src="../img/team-terminus-horizontal.webp" alt="Team Terminus" width="900" height="257" loading="lazy">
+        <div><span class="eyebrow">Geschreven door de studio</span><p>Team Terminus is de onafhankelijke studio achter TrueCombat: Platinum. Wij zijn veteranen van TrueCombat: Elite en bouwen het spel opnieuw op de Platinum Engine.</p><a href="studio">Maak kennis met het team</a></div>
+      </aside>
+      <div class="post-end">
+        <p>Vragen over dit artikel? Stel ze aan het team op Discord.</p>
+        <div class="news-tools">
+          <a class="btn btn-ghost" href="https://discord.gg/7Dg4yhhvGF">Bespreek op Discord</a>
+          <button type="button" class="btn btn-ghost" data-copy-link data-done="Link gekopieerd">Link kopiëren</button>
+        </div>
+      </div>
+      <section class="cmt" id="comments" data-cmt="hear-them-coming" data-comments="on" aria-label="Reacties" hidden></section>
+      <nav class="post-pager post-steps" aria-label="Lees verder">
+        <a class="prev" href="devlog-platinum-engine"><img src="../img/devlog/pe-teaser-clean-640.webp" alt="" width="640" height="360" loading="lazy"><span><small>Vorig artikel</small>De Platinum Engine</span></a>
+        <span></span>
+      </nav>
+    </div>
+  </div>
+</article>
+
+<section class="band post-more">
+  <div class="wrap">
+    <div class="section-head"><h2 class="eyebrow">Meer uit de devlog</h2></div>
+    <div class="arc-grid">
+      <article class="arc-card" data-tag="Update" data-q="de platinum engine een levende lucht, zonlicht in realtime, nachten die echt donker zijn, glas dat breekt waar je schiet, een vernieuwd grafisch menu, slimmere netcode, party&#x27;s en nog veel meer. update 0.41.0 bundelt alles wat we voor 0.40.1, 0.41 en 0.42 gepland hadden in één release. update update 0.41.0">
+        <a class="arc-art" href="devlog-platinum-engine" tabindex="-1" aria-hidden="true"><img src="../img/devlog/pe-teaser-clean-640.webp" alt="" width="640" height="360" loading="lazy"><span class="arc-ver shipped">Uitgebracht in v0.41.0</span></a>
+        <div class="arc-body">
+          <p class="arc-meta"><span class="arc-tag">Update</span><time datetime="2026-12-04">4 dec 2026</time><span>24 min lezen</span><span class="post-stat" data-post-stat="platinum-engine" hidden></span><span class="post-cmts" data-post-cmts="platinum-engine" hidden></span></p>
+          <h3><a href="devlog-platinum-engine">De Platinum Engine</a></h3>
+          <p>Een levende lucht, zonlicht in realtime, nachten die echt donker zijn, glas dat breekt waar je schiet, een vernieuwd grafisch menu, slimmere netcode, party&#x27;s en nog veel meer. Update 0.41.0 bundelt alles wat we voor 0.40.1, 0.41 en 0.42 gepland hadden in één release.</p>
+        </div>
+      </article>
+      <article class="arc-card" data-tag="Update" data-q="van de grond af een volledig nieuwe interface, een nieuwe generatie licht en effecten, de keuze tussen remastered en classic, season 1, locatiepings, cqb in de kern van het spel, een gloednieuwe map genaamd lockgate en een lange lijst wijzigingen op basis van jullie feedback. het volledige verhaal van update 0.40.0, onze grootste tot nu toe. update update 0.40.0">
+        <a class="arc-art" href="devlog-ground-up" tabindex="-1" aria-hidden="true"><img src="../img/devlog/ground-up-teaser-clean-640.webp" alt="" width="640" height="360" loading="lazy"><span class="arc-ver shipped">Uitgebracht in v0.40.0</span></a>
+        <div class="arc-body">
+          <p class="arc-meta"><span class="arc-tag">Update</span><time datetime="2026-11-25">25 nov 2026</time><span>16 min lezen</span><span class="post-stat" data-post-stat="ground-up" hidden></span><span class="post-cmts" data-post-cmts="ground-up" hidden></span></p>
+          <h3><a href="devlog-ground-up">Van de grond af</a></h3>
+          <p>Een volledig nieuwe interface, een nieuwe generatie licht en effecten, de keuze tussen Remastered en Classic, Season 1, locatiepings, CQB in de kern van het spel, een gloednieuwe map genaamd Lockgate en een lange lijst wijzigingen op basis van jullie feedback. Het volledige verhaal van update 0.40.0, onze grootste tot nu toe.</p>
+        </div>
+      </article>
+      <article class="arc-card" data-tag="Update" data-q="hoor het gevecht elk wapen krijgt een eigen stem, inslagen krijgen twaalf variaties per oppervlak en de geluidsengine leert over kamers, deuropeningen en afstand. plus free aim en ak&#x27;s weer met twee handen. het volledige verhaal van update 0.39.3. update update 0.39.3">
+        <a class="arc-art" href="devlog-sound-update" tabindex="-1" aria-hidden="true"><img src="../img/devlog/front-lines-blast-courtyard-640.webp" alt="" width="640" height="360" loading="lazy"><span class="arc-ver shipped">Uitgebracht in v0.39.3</span></a>
+        <div class="arc-body">
+          <p class="arc-meta"><span class="arc-tag">Update</span><time datetime="2026-11-19">19 nov 2026</time><span>8 min lezen</span><span class="post-stat" data-post-stat="sound-update" hidden></span><span class="post-cmts" data-post-cmts="sound-update" hidden></span></p>
+          <h3><a href="devlog-sound-update">Hoor het gevecht</a></h3>
+          <p>Elk wapen krijgt een eigen stem, inslagen krijgen twaalf variaties per oppervlak en de geluidsengine leert over kamers, deuropeningen en afstand. Plus free aim en AK&#x27;s weer met twee handen. Het volledige verhaal van update 0.39.3.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+</main>
+
+<!--footer-->
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div class="foot-brand">
+        <img src="../img/team-terminus-160.webp" alt="Team Terminus" width="84" height="84" loading="lazy">
+        <div class="who">
+          <b>Team Terminus</b>
+          <span>TrueCombat: Platinum wordt ontwikkeld door RaziC*.</span>
+          <div class="foot-social">
+            <a href="https://discord.gg/7Dg4yhhvGF" aria-label="Discord" title="Discord"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.6 5.3A17 17 0 0 0 15.4 4l-.5 1.1a15.7 15.7 0 0 0-5.8 0L8.6 4a17 17 0 0 0-4.2 1.3C1.7 9.3 1 13.2 1.3 17a17.2 17.2 0 0 0 5.2 2.6l1.1-1.8c-.6-.2-1.2-.5-1.7-.8l.4-.3a12.2 12.2 0 0 0 10.4 0l.4.3c-.5.3-1.1.6-1.7.8l1.1 1.8a17.1 17.1 0 0 0 5.2-2.6c.4-4.4-.7-8.3-3-11.7ZM8.7 14.7c-1 0-1.9-.9-1.9-2.1s.8-2.1 1.9-2.1 1.9 1 1.9 2.1-.8 2.1-1.9 2.1Zm6.6 0c-1 0-1.9-.9-1.9-2.1s.8-2.1 1.9-2.1 1.9 1 1.9 2.1-.8 2.1-1.9 2.1Z"/></svg></a>
+            <a href="https://github.com/Annoximeme/TrueCombat-Platinum" aria-label="GitHub" title="GitHub"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.6 22.4c.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A11.5 11.5 0 0 0 12 .5Z"/></svg></a>
+            <a href="https://github.com/Annoximeme/TrueCombat-Platinum/releases.atom" aria-label="Patchnotes (RSS)" title="Patchnotes (RSS)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M4 11a9 9 0 0 1 9 9" /><path d="M4 4a16 16 0 0 1 16 16" /><circle cx="5" cy="19" r="1" /></svg></a>
+          </div>
+        </div>
+      </div>
+      <nav aria-label="Voettekst" class="foot-cols">
+        <div><p class="foot-h">Spel</p><a href="download">Download</a><a href="maps">Maps</a><a href="weapons">Wapens</a><a href="guide">Gids</a><a href="media">Media</a><a href="faq">Vragen</a><a href="truecombat-elite">TrueCombat: Elite</a></div>
+        <div><p class="foot-h">Spelen</p><a href="servers">Servers</a><a href="leaderboards">Ranglijsten</a><a href="competitive">Competitief</a><a href="clans">Clans</a><a href="account">Account</a></div>
+        <div><p class="foot-h">Studio</p><a href="news">Nieuws</a><a href="devlog">Devlog</a><a href="studio">Studio</a><a href="press">Perskit</a><a href="support">Steun ons</a><a href="privacy">Privacy</a></div>
+        <div><p class="foot-h">Community</p><a href="https://discord.gg/7Dg4yhhvGF">Discord</a><a href="banners">Serverbanners</a><a href="https://github.com/Annoximeme/TrueCombat-Platinum">GitHub</a><a href="https://github.com/Annoximeme/TrueCombat-Platinum/releases">Releases</a><a href="https://github.com/Annoximeme/TrueCombat-Platinum/releases.atom">Patchnotes (RSS)</a></div>
+      </nav>
+    </div>
+    <div class="legal">
+      <p>TrueCombat: Elite is gemaakt door Team Terminator. Wolfenstein: Enemy Territory is van Splash Damage en id Software, uitgegeven door Activision. TrueCombat: Platinum is een fanproject en is niet aan hen verbonden of door hen goedgekeurd.</p>
+      <p>De Platinum Engine is gebouwd op ET: Legacy en de broncode van Wolfenstein: Enemy Territory van id Software, en wordt uitgebracht onder de GNU GPL v3. Originele speldata en artwork houden hun oorspronkelijke voorwaarden; zie de map licenses in elke download.</p>
+    </div>
+  </div>
+</footer>
+<!--/footer-->
+
+<script src="../js/site.js?v=ed1128bdc5"></script>
+</body>
+</html>

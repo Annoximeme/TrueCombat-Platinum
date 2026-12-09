@@ -1,17 +1,17 @@
 # Launcher Play page. Written by tools/website/build.py from tools/website/launcher.json; do not edit.
 [slide]
-eyebrow=Update 0.41.0
+eyebrow=Update 0.42.0
 chip=Live now
-title=Update 0.41.0|is live.
+title=Update 0.42.0|is live.
 text=See everything that changed in the latest update.
 button=Read patch notes
 url=https://truecombat.eu/news.html
 [slide]
 eyebrow=Devlog
-title=The Platinum|Engine.
-text=A living sky, real-time sunlight, nights that are actually dark, glass that breaks where you shoot it, a rebuilt graphics menu, smarter netcode, parties and much more.
+title=Hear them|coming.
+text=Voice that comes from the player who's talking, a radio that behaves like a real one, footsteps through the floor above, cloth you can shoot and debris that stays.
 button=Read the devlog
-url=https://truecombat.eu/devlog-platinum-engine.html
+url=https://truecombat.eu/devlog-hear-them-coming.html
 [slide]
 eyebrow=Ranked
 title=Climb the|ladder.
@@ -26,16 +26,16 @@ button=Join Discord
 url=https://discord.gg/7Dg4yhhvGF
 [news]
 tag=Devlog
-title=The Platinum Engine
-text=A living sky, real-time sunlight, nights that are actually dark, glass that breaks where you shoot it, a rebuilt graphics menu, smarter netcode…
-url=https://truecombat.eu/devlog-platinum-engine.html
+title=Hear them coming
+text=Voice that comes from the player who's talking, a radio that behaves like a real one, footsteps through the floor above, cloth you can shoot and…
+url=https://truecombat.eu/devlog-hear-them-coming.html
 [news]
 tag=Community
 title=Weekend ranked ladder
 text=Standings reset every Friday at 20:00 CET.
 url=https://truecombat.eu/competitive.html
 [news]
-tag=Support
-title=Keep the servers running
-text=TrueCombat: Platinum is free. See where every contribution goes.
-url=https://truecombat.eu/support.html
+tag=Guide
+title=New to TrueCombat?
+text=Controls, game modes and the habits that keep you alive.
+url=https://truecombat.eu/guide.html

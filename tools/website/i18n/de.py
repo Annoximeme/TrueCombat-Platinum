@@ -366,7 +366,7 @@ PAIRS = {'join.html#truecombat.eu:27960">Join now</a>': '../join.html#truecombat
                                                                                                                                                                                                       'Spiel '
                                                                                                                                                                                                       'aktuell '
                                                                                                                                                                                                       'hält.',
- 'href="#patch-notes">Patch notes</a>': 'href="#patch-notes">Patchnotes</a>',
+ 'class="hero-notes" href="news.html">Patch notes</a>': 'class="hero-notes" href="news.html">Patchnotes</a>',
  '<span>DirectX 12 with OpenGL fallback</span>': '<span>DirectX 12 mit OpenGL als Rückfallebene</span>',
  '<span>Optional NVIDIA DLSS / DLAA</span>': '<span>Optional NVIDIA DLSS / DLAA</span>',
  '<span>Developed by RaziC* · Team Terminus</span>': '<span>Entwickelt von RaziC* · Team Terminus</span>',
@@ -2326,6 +2326,7 @@ TABLES = {'LABELS': {'banners': 'Server-Banner', 'maps': 'Maps',
                        'Gibt es einen Modus für Clan-Matches?',
                        'Ja. Der <a href="competitive.html">Match-Modus</a> bringt Ready-up, eine Messerrunde um die Seiten, Halbzeit und taktische Auszeiten, die das ganze Match einfrieren. Er '
                        'steckt in jedem Server.'),
+                      ('anticheat', 'Ein Server verlangt Anti-Cheat. Wie schalte ich es ein?', 'Offizielle Server verlangen Easy Anti-Cheat. Starte das Spiel mit <b>PLAY</b> im Launcher, der es mit Anti-Cheat startet, und öffne nicht direkt die Spieldatei. Beim ersten Mal fragt Windows einmal nach der Erlaubnis, den Anti-Cheat-Dienst zu installieren: Erlaube es. Klappt es dann noch nicht, lass im Launcher unter <b>Einstellungen &gt; Updates</b> die Spieldateien prüfen und reparieren, und prüfe, dass <code>Enabled</code> unter <code>[AntiCheat]</code> in <code>player.ini</code> nicht auf 0 steht. Community-Server ohne das grüne Schild in der Serverliste funktionieren auch ohne.'),
                       ('offline', 'Kann ich offline spielen?', 'Ja. <b>Practice offline with bots</b> im Launcher startet ein Match mit einem Klick, ganz ohne Verbindung.'),
                       ('players',
                        'Wo finde ich Mitspieler?',
@@ -2361,8 +2362,8 @@ TABLES = {'LABELS': {'banners': 'Server-Banner', 'maps': 'Maps',
                        'Discord angekündigt. Devlog und Patchnotes sind auf Englisch.'),
                       ('support',
                        'Wie kann ich das Projekt unterstützen?',
-                       'Am meisten hilft es, zu spielen und einen Freund mitzubringen. Wenn du etwas zu den Servern beisteuern möchtest, zeigt die <a href="support.html">Support-Seite</a>, wohin '
-                       'jeder Euro geht. Im Spiel wird nichts verkauft.'),
+                       'Am meisten hilft es, zu spielen und einen Freund mitzubringen. Wenn du das Team unterstützen möchtest, erklärt die <a href="support.html">Support-Seite</a>, wie Spenden '
+                       'funktionieren und wohin jeder Euro geht. Eine Spende schaltet nie das Spiel oder etwas darin frei, und im Spiel wird nichts verkauft.'),
                       ('press', 'Ich möchte darüber schreiben', 'Hol dir das <a href="press.html">Pressekit</a> mit Logos, unbearbeiteten Screenshots und einem Faktenblatt.')])]},
  'ELITE_T': {'title': 'TrueCombat: Elite im Jahr 2026 · TC:E auf Windows 10 und 11 spielen',
              'desc': 'TrueCombat: Elite (TC:E) war der realistische Taktik-Shooter auf Basis von Enemy Territory. TrueCombat: Platinum bringt seine Maps, Waffen und Bewegung als kostenloses '
@@ -2417,7 +2418,7 @@ TABLES = {'LABELS': {'banners': 'Server-Banner', 'maps': 'Maps',
              'r_c': 'Sag Hallo auf dem <a href="https://discord.gg/7Dg4yhhvGF">Discord</a>. Veteranen und neue Spieler verabreden dort ihre Matches.',
              'r_note': '<b>Neu bei TC:E?</b> Der <a href="guide.html">Einsteiger-Guide</a> erklärt die Steuerung, die Spielmodi und die Gewohnheiten, die dich am Leben halten.'}}
 
-JS = {'clRole_leader': 'Anführer', 'clRole_officer': 'Offizier', 'clRole_member': 'Mitglied', 'clRole_recruit': 'Rekrut', 'pfClanTip': 'Clan-Seite öffnen', 'wkKillsV': '{n} Kills', 'wkWins': 'Meiste Siege', 'wkWinsV': '{n} Siege', 'wkEye': 'Highlights der Woche', 'wkTitle7': 'Diese Woche auf den Servern', 'wkTitle30': 'Dieser Monat auf den Servern', 'wkSub7': 'Letzte 7 Tage. Verifizierte Matches gegen echte Spieler.', 'wkSub30': 'Letzte 30 Tage. Verifizierte Matches gegen echte Spieler.', 'wkMatches': 'Matches', 'wkPlayers': 'Spieler', 'wkNew': 'Neue Spieler', 'wkKills': 'Kills', 'wkHs': 'Headshots', 'wkHours': 'Gespielte Stunden', 'wkPotw': 'Spieler der Woche', 'wkPotm': 'Spieler des Monats', 'wkXp': '{n} XP aus {m} Matches', 'wkProfile': 'Profil ansehen', 'wkBest': 'Topleistung', 'wkBestV': '{k} Kills auf {map}', 'wkReport': 'Matchbericht', 'wkMostKills': 'Meiste Kills', 'wkClimb': 'Größter Aufstieg', 'wkClimbV': '+{n} Wertung', 'wkKd': 'Beste K/D', 'wkActive': 'Am aktivsten', 'wkWeapon': 'Waffe der Woche', 'wkWeaponM': 'Waffe des Monats', 'wkWeaponV': '{k} Kills · {h} Headshots', 'wkMap': 'Meistgespielte Map', 'wkMatchesN': '{n} Matches', 'wkBoards': 'Alle Bestenlisten', 'eac': 'Anti-Cheat', 'eacTip': 'Geschützt durch Easy Anti-Cheat', 'eacReqTip': 'Geschützt durch Easy Anti-Cheat. Zum Beitreten erforderlich.', 'joinBtn': 'Beitreten', 'verified': 'Verifiziert', 'verifiedTip': 'Vom TrueCombat: Platinum-Team geprüft',
+JS = {'clRole_leader': 'Anführer', 'clRole_officer': 'Offizier', 'clRole_member': 'Mitglied', 'clRole_recruit': 'Rekrut', 'pfClanTip': 'Clan-Seite öffnen', 'pfClan': 'Clan', 'pfClanGo': 'Clan ansehen', 'clRegion_EU': 'Europa', 'clRegion_NA': 'Nordamerika', 'clRegion_SA': 'Südamerika', 'clRegion_AS': 'Asien', 'clRegion_OC': 'Ozeanien', 'clRegion_AF': 'Afrika', 'clRecruit_open': 'Offen für alle', 'clRecruit_apply': 'Nimmt Bewerbungen an', 'clRecruit_invite': 'Nur auf Einladung', 'clMembers1': '1 Mitglied', 'clMembersN': '{n} Mitglieder', 'wkKillsV': '{n} Kills', 'wkWins': 'Meiste Siege', 'wkWinsV': '{n} Siege', 'wkEye': 'Highlights der Woche', 'wkTitle7': 'Diese Woche auf den Servern', 'wkTitle30': 'Dieser Monat auf den Servern', 'wkSub7': 'Letzte 7 Tage. Verifizierte Matches gegen echte Spieler.', 'wkSub30': 'Letzte 30 Tage. Verifizierte Matches gegen echte Spieler.', 'wkMatches': 'Matches', 'wkPlayers': 'Spieler', 'wkNew': 'Neue Spieler', 'wkKills': 'Kills', 'wkHs': 'Headshots', 'wkHours': 'Gespielte Stunden', 'wkPotw': 'Spieler der Woche', 'wkPotm': 'Spieler des Monats', 'wkXp': '{n} XP aus {m} Matches', 'wkProfile': 'Profil ansehen', 'wkBest': 'Topleistung', 'wkBestV': '{k} Kills auf {map}', 'wkReport': 'Matchbericht', 'wkMostKills': 'Meiste Kills', 'wkClimb': 'Größter Aufstieg', 'wkClimbV': '+{n} Wertung', 'wkKd': 'Beste K/D', 'wkActive': 'Am aktivsten', 'wkWeapon': 'Waffe der Woche', 'wkWeaponM': 'Waffe des Monats', 'wkWeaponV': '{k} Kills · {h} Headshots', 'wkMap': 'Meistgespielte Map', 'wkMatchesN': '{n} Matches', 'wkBoards': 'Alle Bestenlisten', 'eac': 'Anti-Cheat', 'eacTip': 'Geschützt durch Easy Anti-Cheat', 'eacReqTip': 'Geschützt durch Easy Anti-Cheat. Zum Beitreten erforderlich.', 'joinBtn': 'Beitreten', 'verified': 'Verifiziert', 'verifiedTip': 'Vom TrueCombat: Platinum-Team geprüft',
  'months': ['Jan.', 'Feb.', 'März', 'Apr.', 'Mai', 'Juni', 'Juli', 'Aug.', 'Sep.', 'Okt.', 'Nov.', 'Dez.'],
  'latest': 'Aktuell',
  'kindSetupLong': 'Windows-Installer',
@@ -2681,3 +2682,6 @@ JS.update({'nbTitle': 'Clan-Benachrichtigungen', 'nbUnread': '{n} ungelesen', 'n
 
 # looking for a clan (accounts 1.8.0): the profile ribbon
 JS.update({'pfLfc': 'Auf Clansuche'})
+# patch-notes blocks (tools/website/releases.py)
+PAIRS.update({'<span class="kind">Major update</span>': '<span class="kind">Großes Update</span>', '<span class="kind">Patch</span>': '<span class="kind">Patch</span>', '</b> changes<': '</b> Änderungen<', '</b> change<': '</b> Änderung<'})
+JS.update({'relMajor': 'Großes Update', 'relPatch': 'Patch', 'chg1': '{n} Änderung', 'chgN': '{n} Änderungen', 'relCopyLink': 'Link zu diesem Release kopieren'})

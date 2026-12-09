@@ -371,7 +371,7 @@ PAIRS = {'join.html#truecombat.eu:27960">Join now</a>': '../join.html#truecombat
                                                                                                                                                                                                       'o '
                                                                                                                                                                                                       'aktualność '
                                                                                                                                                                                                       'gry.',
- 'href="#patch-notes">Patch notes</a>': 'href="#patch-notes">Lista zmian</a>',
+ 'class="hero-notes" href="news.html">Patch notes</a>': 'class="hero-notes" href="news.html">Lista zmian</a>',
  '<span>DirectX 12 with OpenGL fallback</span>': '<span>DirectX 12 z zapasowym OpenGL</span>',
  '<span>Optional NVIDIA DLSS / DLAA</span>': '<span>Opcjonalnie NVIDIA DLSS / DLAA</span>',
  '<span>Developed by RaziC* · Team Terminus</span>': '<span>Tworzone przez RaziC* · Team Terminus</span>',
@@ -2271,6 +2271,7 @@ TABLES = {'LABELS': {'banners': 'Banery serwerów', 'maps': 'Mapy',
                        'Czy jest tryb do meczów klanowych?',
                        'Tak. <a href="competitive.html">Tryb meczowy</a> dodaje ready-up, rundę na noże o strony, przerwę w połowie i taktyczne timeouty, które zamrażają cały mecz. Jest wbudowany w '
                        'każdy serwer.'),
+                      ('anticheat', 'Serwer wymaga anty-cheata. Jak go włączyć?', 'Oficjalne serwery wymagają Easy Anti-Cheat. Uruchamiaj grę przyciskiem <b>PLAY</b> w launcherze, który startuje ją z anty-cheatem, zamiast otwierać plik gry bezpośrednio. Za pierwszym razem Windows raz poprosi o zgodę na instalację usługi anty-cheat: zezwól na to. Jeśli nadal nie działa, w launcherze otwórz <b>Ustawienia &gt; Aktualizacje</b> i sprawdź oraz napraw pliki gry, a także upewnij się, że <code>Enabled</code> w sekcji <code>[AntiCheat]</code> w pliku <code>player.ini</code> nie jest ustawione na 0. Serwery społeczności bez zielonej tarczy na liście serwerów działają bez niego.'),
                       ('offline', 'Czy mogę grać offline?', 'Tak. <b>Practice offline with bots</b> w launcherze uruchamia mecz jednym kliknięciem, bez żadnego połączenia.'),
                       ('players',
                        'Gdzie znajdę graczy?',
@@ -2303,8 +2304,8 @@ TABLES = {'LABELS': {'banners': 'Banery serwerów', 'maps': 'Mapy',
                        'na Discordzie. Devlog i informacje o wersjach są po angielsku.'),
                       ('support',
                        'Jak mogę wesprzeć projekt?',
-                       'Najbardziej pomaga granie i przyprowadzenie znajomego. Jeśli chcesz dorzucić się do serwerów, <a href="support.html">strona wsparcia</a> pokazuje, na co idzie każde euro. W '
-                       'grze nic nie jest sprzedawane.'),
+                       'Najbardziej pomaga granie i przyprowadzenie znajomego. Jeśli chcesz wesprzeć zespół, <a href="support.html">strona wsparcia</a> wyjaśnia, jak działają darowizny, i pokazuje, '
+                       'na co idzie każde euro. Darowizna nigdy nie odblokowuje gry ani niczego w grze, a w grze nic nie jest sprzedawane.'),
                       ('press', 'Chcę o tym napisać', 'Pobierz <a href="press.html">pakiet prasowy</a> z logotypami, nieretuszowanymi zrzutami ekranu i zestawieniem faktów.')])]},
  'ELITE_T': {'title': 'TrueCombat: Elite w 2026 roku · Zagraj w TC:E na Windows 10 i 11',
              'desc': 'TrueCombat: Elite (TC:E) było realistyczną strzelanką taktyczną zbudowaną na Enemy Territory. TrueCombat: Platinum przenosi jego mapy, broń i ruch na Windows 10 i 11 jako '
@@ -2358,7 +2359,7 @@ TABLES = {'LABELS': {'banners': 'Banery serwerów', 'maps': 'Mapy',
              'r_c': 'Przywitaj się na <a href="https://discord.gg/7Dg4yhhvGF">Discordzie</a>. Weterani i nowi gracze umawiają tam swoje mecze.',
              'r_note': '<b>Nie znasz TC:E?</b> <a href="guide.html">Poradnik dla początkujących</a> opisuje sterowanie, tryby gry i nawyki, które pozwalają przeżyć.'}}
 
-JS = {'clRole_leader': 'Lider', 'clRole_officer': 'Oficer', 'clRole_member': 'Członek', 'clRole_recruit': 'Rekrut', 'pfClanTip': 'Otwórz stronę klanu', 'wkKillsV': '{n} zabójstw', 'wkWins': 'Najwięcej zwycięstw', 'wkWinsV': '{n} zwycięstw', 'wkEye': 'Najlepsze z tygodnia', 'wkTitle7': 'Ten tydzień na serwerach', 'wkTitle30': 'Ten miesiąc na serwerach', 'wkSub7': 'Ostatnie 7 dni. Zweryfikowane mecze z prawdziwymi graczami.', 'wkSub30': 'Ostatnie 30 dni. Zweryfikowane mecze z prawdziwymi graczami.', 'wkMatches': 'Mecze', 'wkPlayers': 'Gracze', 'wkNew': 'Nowi gracze', 'wkKills': 'Zabójstwa', 'wkHs': 'Headshoty', 'wkHours': 'Godziny gry', 'wkPotw': 'Gracz tygodnia', 'wkPotm': 'Gracz miesiąca', 'wkXp': '{n} XP w {m} meczach', 'wkProfile': 'Zobacz profil', 'wkBest': 'Najlepszy występ', 'wkBestV': '{k} zabójstw na {map}', 'wkReport': 'Raport z meczu', 'wkMostKills': 'Najwięcej zabójstw', 'wkClimb': 'Największy awans', 'wkClimbV': '+{n} rankingu', 'wkKd': 'Najlepsze K/D', 'wkActive': 'Najaktywniejszy', 'wkWeapon': 'Broń tygodnia', 'wkWeaponM': 'Broń miesiąca', 'wkWeaponV': '{k} zabójstw · {h} headshotów', 'wkMap': 'Najpopularniejsza mapa', 'wkMatchesN': '{n} meczów', 'wkBoards': 'Wszystkie rankingi', 'eac': 'Anti-cheat', 'eacTip': 'Chroniony przez Easy Anti-Cheat', 'eacReqTip': 'Chroniony przez Easy Anti-Cheat. Wymagany, aby dołączyć.', 'joinBtn': 'Dołącz', 'verified': 'Zweryfikowany', 'verifiedTip': 'Sprawdzony przez zespół TrueCombat: Platinum',
+JS = {'clRole_leader': 'Lider', 'clRole_officer': 'Oficer', 'clRole_member': 'Członek', 'clRole_recruit': 'Rekrut', 'pfClanTip': 'Otwórz stronę klanu', 'pfClan': 'Klan', 'pfClanGo': 'Zobacz klan', 'clRegion_EU': 'Europa', 'clRegion_NA': 'Ameryka Północna', 'clRegion_SA': 'Ameryka Południowa', 'clRegion_AS': 'Azja', 'clRegion_OC': 'Oceania', 'clRegion_AF': 'Afryka', 'clRecruit_open': 'Otwarty dla wszystkich', 'clRecruit_apply': 'Przyjmuje zgłoszenia', 'clRecruit_invite': 'Tylko z zaproszeniem', 'clMembers1': '1 członek', 'clMembersN': 'Członkowie: {n}', 'wkKillsV': '{n} zabójstw', 'wkWins': 'Najwięcej zwycięstw', 'wkWinsV': '{n} zwycięstw', 'wkEye': 'Najlepsze z tygodnia', 'wkTitle7': 'Ten tydzień na serwerach', 'wkTitle30': 'Ten miesiąc na serwerach', 'wkSub7': 'Ostatnie 7 dni. Zweryfikowane mecze z prawdziwymi graczami.', 'wkSub30': 'Ostatnie 30 dni. Zweryfikowane mecze z prawdziwymi graczami.', 'wkMatches': 'Mecze', 'wkPlayers': 'Gracze', 'wkNew': 'Nowi gracze', 'wkKills': 'Zabójstwa', 'wkHs': 'Headshoty', 'wkHours': 'Godziny gry', 'wkPotw': 'Gracz tygodnia', 'wkPotm': 'Gracz miesiąca', 'wkXp': '{n} XP w {m} meczach', 'wkProfile': 'Zobacz profil', 'wkBest': 'Najlepszy występ', 'wkBestV': '{k} zabójstw na {map}', 'wkReport': 'Raport z meczu', 'wkMostKills': 'Najwięcej zabójstw', 'wkClimb': 'Największy awans', 'wkClimbV': '+{n} rankingu', 'wkKd': 'Najlepsze K/D', 'wkActive': 'Najaktywniejszy', 'wkWeapon': 'Broń tygodnia', 'wkWeaponM': 'Broń miesiąca', 'wkWeaponV': '{k} zabójstw · {h} headshotów', 'wkMap': 'Najpopularniejsza mapa', 'wkMatchesN': '{n} meczów', 'wkBoards': 'Wszystkie rankingi', 'eac': 'Anti-cheat', 'eacTip': 'Chroniony przez Easy Anti-Cheat', 'eacReqTip': 'Chroniony przez Easy Anti-Cheat. Wymagany, aby dołączyć.', 'joinBtn': 'Dołącz', 'verified': 'Zweryfikowany', 'verifiedTip': 'Sprawdzony przez zespół TrueCombat: Platinum',
  'months': ['sty', 'lut', 'mar', 'kwi', 'maj', 'cze', 'lip', 'sie', 'wrz', 'paź', 'lis', 'gru'],
  'latest': 'Najnowsza',
  'kindSetupLong': 'Instalator dla Windows',
@@ -2622,3 +2623,6 @@ JS.update({'nbTitle': 'Powiadomienia klanu', 'nbUnread': 'Nieprzeczytane: {n}', 
 
 # looking for a clan (accounts 1.8.0): the profile ribbon
 JS.update({'pfLfc': 'Szuka klanu'})
+# patch-notes blocks (tools/website/releases.py)
+PAIRS.update({'<span class="kind">Major update</span>': '<span class="kind">Duża aktualizacja</span>', '<span class="kind">Patch</span>': '<span class="kind">Poprawka</span>', '</b> changes<': '</b> zmian<', '</b> change<': '</b> zmiana<'})
+JS.update({'relMajor': 'Duża aktualizacja', 'relPatch': 'Poprawka', 'chg1': '{n} zmiana', 'chgN': '{n} zmian', 'chgFew': '{n} zmiany', 'relCopyLink': 'Kopiuj link do tego wydania'})
