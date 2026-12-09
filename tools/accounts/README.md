@@ -382,6 +382,13 @@ friends list. A `create` error about the name or the tag carries `field: "name"`
 each friend with `account` (a TrueCombat account, not only a PC) and `inClan`, so the launcher offers "Invite to clan"
 only where it can work.
 
+1.9.1: view your clan as a visitor. `GET clan.json?tag=X&as=public` is the signed-out answer for anyone, a member of
+the clan included: the session is never read, so it can only hold what a visitor gets, plus `"as": "public"`. It is
+sent `Cache-Control: public, max-age=30`. Without `as` the answer still depends on the session (members see the names
+of private members) and now carries `Vary: Cookie` next to `private, max-age=30`. Any other `as` is a 400. Both forms
+share a limit of 300 reads per 10 minutes per address (429 after). `test_clan_public_view.py` checks that the preview
+equals the signed-out answer for every clan state and every kind of viewer, and that no member-only field can appear.
+
 `tcp_logos.py` (submissions, review, files), `tcp_logo_doc.py` (the editor document check and the SVG drawn from it),
 `tcp_logo_worker.py` (the image worker, its own service) and `logo-lib-1.json` (every shape, icon, pattern and font
 outline; built by `tools/logos/build_logo_lib.py`). Off until `logos.enabled` (and `clans.enabled`).

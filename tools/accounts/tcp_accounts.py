@@ -52,7 +52,7 @@ import tcp_friends
 import tcp_health
 import tcp_webauthn as webauthn
 
-VERSION = "1.9.0"
+VERSION = "1.9.1"
 log = logging.getLogger("tcp-accounts")
 
 LINK_TAG = b"TrueCombat account link v1\n"
@@ -1814,10 +1814,24 @@ def make_handler(acc: Accounts):
                       extra={"Cache-Control": "public, max-age=60", "Access-Control-Allow-Origin": "*"})
 
         def get_clan_json(self, qs):
+            """One clan's page. A member sees more than a visitor (real names of private members), so the answer
+            depends on the session and is private to the browser. as=public (1.9.1) is the visitor's answer for
+            anyone, a member previewing their own clan included: the session is never read, so it can only ever
+            hold what a signed-out request gets."""
+            view = qs.get("as")
+            if view is not None and view != "public":
+                raise ApiError(400, "Only as=public is supported.")
+            if acc.limited("clanpub:" + self.client_ip(), 300, 600):
+                raise ApiError(429, "Too many requests. Try again in a few minutes.")
+            if view == "public":
+                out = acc.clans.public(qs.get("tag", ""), None)
+                out["as"] = "public"
+                self.json(out, extra={"Cache-Control": "public, max-age=30"})
+                return
             s = self.session()
             viewer = s["account"]["id"] if s and s.get("account") else None
             self.json(acc.clans.public(qs.get("tag", ""), viewer),
-                      extra={"Cache-Control": "private, max-age=30"})      # members see more than visitors
+                      extra={"Cache-Control": "private, max-age=30", "Vary": "Cookie"})      # members see more than visitors
 
         # -- public reads (cacheable)
         def get_profile(self, qs):
