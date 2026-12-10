@@ -47,6 +47,7 @@ A private web console for the people who run the official and pickup servers, se
 | Settings | Every server setting staff may change, grouped (match, weather, weapons and CQB, movement, votes, balance, bots, voice, ping, anti-cheat, competitive), with checked values, a full history and one-click rollback; "Keep" re-applies a value after restarts |
 | Two-step sign-in | Authenticator-app codes, set up by scanning a QR code drawn by the portal itself; required for admin and owner rights |
 | Weekly report | Monday 08:00 Belgian time: bans, reports, appeals, peaks and busiest staff, in the portal and the staff channel |
+| Combat health (1.10.0) | On the weekly report: shots, hit agreement, average and capped rewinds, deaths behind cover, kills held for a trade, slow server minutes per server, and the ten players with the worst connections. Read from each server's `stats` folder next to `reports_dir` (or `stats_dir` in the server's config): `stats/combat/*.jsonl` (game cvar `g_combatLog 1`, game 0.42.2 adds trades and frame minutes) and the match reports `stats/*.json`. The portal user needs read access to those folders. Admins only. |
 
 ## Roles
 

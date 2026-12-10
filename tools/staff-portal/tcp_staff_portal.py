@@ -45,7 +45,7 @@ import urllib.request
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
-VERSION = "1.9.0"
+VERSION = "1.10.0"
 STAFF_KEY_LINK_SECONDS = 600
 HERE = Path(__file__).resolve().parent
 STATIC = HERE / "static"
@@ -2570,7 +2570,165 @@ class Operations:
             "appeals": {r["status"]: r["n"] for r in q("SELECT status, COUNT(*) n FROM appeals WHERE created>=? AND created<? GROUP BY status", (start, end))},
             "flags": {r["kind"]: r["n"] for r in q("SELECT kind, COUNT(*) n FROM flags WHERE at>=? AND at<? GROUP BY kind", (start, end))},
             "staff": staff,
+            "combat": self.combat_week(start, end),
         }
+
+    # -- combat health (game 0.42.2, online combat L1): read straight from each server's stats folder, next to
+    # reports_dir (or "stats_dir" in the server's config). g_combatLog 1 writes stats/combat/<match>.jsonl, every match
+    # writes stats/<stamp>-<match>.json. Admins only (the weekly route); nothing here is public.
+    COMBAT_MAX_FILE = 256 * 1024 * 1024
+
+    def stats_dir(self, srv: GameServer) -> Path | None:
+        d = srv.cfg.get("stats_dir") or (str(Path(srv.cfg["reports_dir"]).parent / "stats") if srv.cfg.get("reports_dir") else "")
+        return Path(d) if d else None
+
+    def combat_file(self, path: Path, st: os.stat_result) -> dict:
+        """One g_combatLog file summed up. Cached by path, size and time: a week of files is read once."""
+        cache = self.__dict__.setdefault("_combat_cache", {})
+        hit = cache.get(str(path))
+        if hit and hit[0] == (st.st_mtime_ns, st.st_size):
+            return hit[1]
+        c = collections.Counter()
+        rewinds = []
+        try:
+            with open(path, encoding="utf-8", errors="replace") as f:
+                for line in f:
+                    try:
+                        r = json.loads(line)
+                    except ValueError:
+                        c["bad_lines"] += 1
+                        continue
+                    if not isinstance(r, dict):
+                        continue
+                    try:
+                        self.combat_line(r, c, rewinds)
+                    except (TypeError, ValueError):
+                        c["bad_lines"] += 1
+        except OSError:
+            return {}
+        out = dict(c)
+        out["rewound"] = len(rewinds)
+        out["rewind_sum"] = sum(rewinds)
+        if len(cache) > 5000:
+            cache.clear()
+        cache[str(path)] = ((st.st_mtime_ns, st.st_size), out)
+        return out
+
+    COMBAT_MAX_KEYS = ("frame_max_ms", "frame_gap_ms")
+
+    @staticmethod
+    def combat_line(r: dict, c: collections.Counter, rewinds: list) -> None:
+        """Bots have no player id ("sid"/"vid" empty) and no view delay: only players' shots, deaths and trades count."""
+        ev = r.get("ev")
+        if ev == "shot":
+            if not r.get("sid"):
+                return
+            c["shots"] += 1
+            if "v" in r:
+                c["hits"] += 1
+            elif r.get("live_hit") == 1:
+                c["seen_misses"] += 1
+            if r.get("antilag") and int(r.get("rewind", 0) or 0) > 0:
+                rewinds.append(int(r["rewind"]))
+                c["capped"] += 1 if r.get("capped") else 0
+            if int(r.get("claim", 0) or 0) > int(r.get("used", 0) or 0):
+                c["delay_capped"] += 1
+        elif ev == "death":
+            if not r.get("vid"):
+                return
+            c["deaths"] += 1
+            if r.get("cover") in (0, 1):
+                c["cover_known"] += 1
+                c["cover"] += r["cover"]
+        elif ev == "trade":
+            if not r.get("vid"):
+                return
+            c["trades_held"] += 1
+            c["trades_back"] += 1 if r.get("traded") else 0
+        elif ev == "frame":
+            frames = int(r.get("frames", 0) or 0)
+            c["frame_minutes"] += 1
+            if frames and (int(r.get("late", 0) or 0) + int(r.get("over", 0) or 0)) * 50 >= frames:
+                c["slow_minutes"] += 1
+            c["frame_max_ms"] = max(c["frame_max_ms"], float(r.get("max_ms", 0) or 0))
+            c["frame_gap_ms"] = max(c["frame_gap_ms"], float(r.get("gap_ms", 0) or 0))
+
+    def combat_week(self, start: int, end: int) -> dict:
+        """Shot agreement, rewinds, deaths behind cover, trades and slow server minutes per server, and the players
+        with the worst connections (from the match reports). Files count for the week their last write fell in."""
+        total = collections.Counter()
+        servers = {}
+        people = {}
+        for key, srv in self.servers.items():
+            d = self.stats_dir(srv)
+            if not d:
+                continue
+            sc = collections.Counter()
+            for path in sorted((d / "combat").glob("*.jsonl")) if (d / "combat").is_dir() else []:
+                try:
+                    st = path.stat()
+                except OSError:
+                    continue
+                if not start <= int(st.st_mtime) <= end:
+                    continue
+                if st.st_size > self.COMBAT_MAX_FILE:
+                    sc["files_too_large"] += 1
+                    continue
+                for k, v in self.combat_file(path, st).items():
+                    sc[k] = max(sc[k], v) if k in self.COMBAT_MAX_KEYS else sc[k] + v
+                sc["files"] += 1
+            for path in sorted(d.glob("*.json")) if d.is_dir() else []:
+                try:
+                    st = path.stat()
+                    if not start <= int(st.st_mtime) <= end or st.st_size > 8 * 1024 * 1024:
+                        continue
+                    m = json.loads(path.read_text(encoding="utf-8", errors="replace"))
+                except (OSError, ValueError):
+                    continue
+                if not isinstance(m, dict) or not str(m.get("schema", "")).startswith("tcp-match/"):
+                    continue
+                sc["matches"] += 1
+                for pl in m.get("players") or []:
+                    try:
+                        net, secs = pl.get("net") or {}, int(pl.get("timePlayed", 0) or 0)
+                        if not isinstance(net, dict) or secs <= 0 or not pl.get("guid"):
+                            continue
+                        vals = {k: float(net.get(k, 0) or 0) for k in ("ping", "jitter", "loss")}
+                        ping_max = int(net.get("pingMax", 0) or 0)
+                    except (AttributeError, TypeError, ValueError):
+                        continue
+                    who = people.setdefault(str(pl["guid"]), {"name": "", "matches": 0, "seconds": 0, "ping": 0.0, "jitter": 0.0, "loss": 0.0, "ping_max": 0})
+                    who["name"] = plain(str(pl.get("name", "")))[:32] or who["name"]
+                    who["matches"] += 1
+                    who["seconds"] += secs
+                    for k, v in vals.items():
+                        who[k] += v * secs
+                    who["ping_max"] = max(who["ping_max"], ping_max)
+            if sc:
+                servers[key] = self.combat_rates(sc)
+                for k, v in sc.items():
+                    total[k] = max(total[k], v) if k in self.COMBAT_MAX_KEYS else total[k] + v
+        players = []
+        for who in people.values():
+            if who["seconds"] < 300:
+                continue
+            n = who["seconds"]
+            players.append({"name": who["name"], "matches": who["matches"], "minutes": n // 60, "ping": round(who["ping"] / n),
+                            "jitter": round(who["jitter"] / n, 1), "loss": round(who["loss"] / n, 2), "ping_max": who["ping_max"]})
+        players.sort(key=lambda x: (-x["loss"], -x["jitter"], -x["ping"]))
+        return {"servers": servers, "total": self.combat_rates(total) if total else {}, "worst_connections": players[:10],
+                "players_measured": len(players)}
+
+    @staticmethod
+    def combat_rates(c: collections.Counter) -> dict:
+        out = {k: (round(v, 1) if isinstance(v, float) else v) for k, v in c.items()}
+        seen = c["hits"] + c["seen_misses"]
+        out["agreement"] = round(100.0 * c["hits"] / seen, 2) if seen else None
+        out["rewind_avg_ms"] = round(c["rewind_sum"] / c["rewound"]) if c["rewound"] else None
+        out["capped_pct"] = round(100.0 * c["capped"] / c["rewound"], 2) if c["rewound"] else None
+        out["cover_pct"] = round(100.0 * c["cover"] / c["cover_known"], 1) if c["cover_known"] else None
+        out.pop("rewind_sum", None)
+        return out
 
     def weekly_text(self, w: dict) -> str:
         a = w["actions"]
@@ -2588,6 +2746,22 @@ class Operations:
             lines.append("**Appeals**: " + ", ".join("%d %s" % (v, k) for k, v in w["appeals"].items()) + ".")
         if w["flags"]:
             lines.append("**Flags**: " + ", ".join("%d %s" % (v, k) for k, v in sorted(w["flags"].items(), key=lambda kv: -kv[1])) + ".")
+        ct = (w.get("combat") or {}).get("total") or {}
+        if ct.get("shots") or ct.get("frame_minutes"):
+            bits = []
+            if ct.get("shots"):
+                bits.append("%s shots" % format(ct["shots"], ","))
+            if ct.get("agreement") is not None:
+                bits.append("%.1f %% hit agreement" % ct["agreement"])
+            if ct.get("capped_pct") is not None:
+                bits.append("%.1f %% of rewinds capped" % ct["capped_pct"])
+            if ct.get("cover_pct") is not None:
+                bits.append("%.1f %% of deaths behind cover" % ct["cover_pct"])
+            if ct.get("trades_held"):
+                bits.append("%d kills held for a trade (%d traded back)" % (ct["trades_held"], ct.get("trades_back", 0)))
+            if ct.get("frame_minutes"):
+                bits.append("%d of %d server minutes slow" % (ct.get("slow_minutes", 0), ct["frame_minutes"]))
+            lines.append("**Combat**: " + ", ".join(bits) + ".")
         if w["staff"]:
             lines.append("**Most active staff**: " + ", ".join("%s %d" % (s["staff"], s["n"]) for s in w["staff"][:5]) + ".")
         return "\n".join(lines)

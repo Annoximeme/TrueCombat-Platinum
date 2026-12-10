@@ -1287,10 +1287,28 @@ function pageWeekly(main) {
       tile("Reports closed", w.reports_closed, w.median_close_minutes != null ? "median " + w.median_close_minutes + " min" : ""),
       tile("Open now", w.open_now),
     ].join("")}</div>
+    ${combatPanel(w.combat)}
     <div class="grid grid-2"><div class="panel"><h3>Staff activity</h3>${w.staff.length ? `<table><tr><th>Staff</th><th class="num">Actions</th></tr>${w.staff.map((x) => `<tr><td>${esc(x.staff)} <span class="role">${esc(x.role)}</span></td><td class="num">${x.n}</td></tr>`).join("")}</table>` : '<p class="empty">No staff actions.</p>'}</div>
     <div class="panel"><h3>As posted in Discord</h3><div class="text-block small">${md(w.text)}</div></div></div>`;
   }
   draw();
+}
+
+/* Combat health (game 0.42.2): from the servers' combat logs and match reports. Empty until g_combatLog is on. */
+function combatPanel(c) {
+  if (!c || !c.total || (!c.total.shots && !c.total.frame_minutes && !c.players_measured)) {
+    return '<div class="panel"><h3>Combat health</h3><p class="empty">No combat logs this week. Turn on g_combatLog on a server to collect them.</p></div>';
+  }
+  const pc = (v) => (v == null ? "–" : v + " %");
+  const n = (v) => (v == null ? "–" : Number(v).toLocaleString());
+  const row = (name, x) => `<tr><td>${esc(name)}</td><td class="num">${n(x.shots)}</td><td class="num">${pc(x.agreement)}</td><td class="num">${x.rewind_avg_ms == null ? "–" : x.rewind_avg_ms + " ms"}</td><td class="num">${pc(x.capped_pct)}</td><td class="num">${pc(x.cover_pct)}</td><td class="num">${n(x.trades_held || 0)} / ${n(x.trades_back || 0)}</td><td class="num">${n(x.slow_minutes || 0)} / ${n(x.frame_minutes || 0)}</td></tr>`;
+  const servers = Object.entries(c.servers).map(([k, x]) => row(k, x)).join("");
+  const worst = c.worst_connections.length
+    ? `<table><tr><th>Player</th><th class="num">Matches</th><th class="num">Ping</th><th class="num">Jitter</th><th class="num">Loss</th></tr>${c.worst_connections.map((p) => `<tr><td>${esc(p.name)}</td><td class="num">${p.matches}</td><td class="num">${p.ping} ms</td><td class="num">${p.jitter} ms</td><td class="num">${p.loss} %</td></tr>`).join("")}</table>`
+    : '<p class="empty">No match reports this week.</p>';
+  return `<div class="grid grid-2"><div class="panel"><h3>Combat health</h3><p class="dim small">Hit agreement: an estimate of the hits shooters saw on screen that the server also counted. Trades: kills held for the trade window / traded back. Slow minutes: server minutes with 2 % or more late frames.</p>
+    <table><tr><th>Server</th><th class="num">Shots</th><th class="num">Hit agreement</th><th class="num">Avg rewind</th><th class="num">Rewinds capped</th><th class="num">Deaths behind cover</th><th class="num">Trades</th><th class="num">Slow minutes</th></tr>${servers}${Object.keys(c.servers).length > 1 ? row("All", c.total) : ""}</table></div>
+    <div class="panel"><h3>Worst connections</h3><p class="dim small">${c.players_measured} players with 5 minutes or more this week, worst loss first.</p>${worst}</div></div>`;
 }
 
 /* ------------------------------------------------------------------ website insights */
