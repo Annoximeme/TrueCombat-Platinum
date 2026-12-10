@@ -49,6 +49,12 @@ It runs by itself, with no manual steps:
   the owner has seen the report (rerun with `--accept-detections`). `--no-scan` skips it.
 * `.github/workflows/virus-scan.yml` runs again when the release is published and once a
   day, to pick up late detections and finish scans the free API limit left open.
+* Late detections alert: those runs fail, and GitHub mails the owner, while a file of the
+  newest published release (what players download right now) carries a detection that is
+  not yet listed in `av-acknowledged.json`. The run summary lists each engine with the place
+  to report it. After sending the false-positive reports, add the engines under the file's
+  SHA-256, for example `{"<sha256>": {"engines": ["Avast", "AVG"], "reported": "2026-12-11"}}`;
+  a new engine or a new file alerts again.
 
 Setup, once: the repository secret `VT_API_KEY` holds a free VirusTotal API key
 (Settings, Secrets and variables, Actions). The key is never stored in the repository.
