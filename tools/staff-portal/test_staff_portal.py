@@ -716,6 +716,57 @@ class PortalTest(unittest.TestCase):
         finally:
             self.portal.cfg["require_2fa"] = False
 
+    def test_24b_weekly_combat(self):
+        stats = Path(self.tmp.name) / "stats"
+        (stats / "combat").mkdir(parents=True, exist_ok=True)
+        lines = [{"ev": "meta", "t": 0}, {"ev": "shot", "sid": "p1", "t": 1, "antilag": 1, "rewind": 80, "capped": 0, "claim": 80, "used": 80, "v": 3},
+                 {"ev": "shot", "sid": "p1", "t": 2, "antilag": 1, "rewind": 120, "capped": 1, "claim": 260, "used": 200, "v": 3},
+                 {"ev": "shot", "sid": "p2", "t": 3, "antilag": 1, "rewind": 100, "capped": 0, "claim": 100, "used": 100, "near": 3, "live_hit": 1},
+                 {"ev": "shot", "sid": "p2", "t": 4, "antilag": 1, "rewind": 100, "capped": 0, "claim": 100, "used": 100, "near": -1, "live_hit": 0},
+                 {"ev": "death", "vid": "p1", "t": 5, "cover": 1}, {"ev": "death", "vid": "p2", "t": 6, "cover": 0}, {"ev": "death", "vid": "p1", "t": 7, "cover": -1},
+                 {"ev": "shot", "sid": "", "v": 1}, {"ev": "death", "vid": "", "cover": 1}, {"ev": "trade", "vid": "", "traded": 1},
+                 {"ev": "shot", "sid": "p1", "rewind": "x", "antilag": 1},
+                 {"ev": "trade", "vid": "p1", "t": 8, "traded": 1}, {"ev": "trade", "vid": "p2", "t": 9, "traded": 0},
+                 {"ev": "frame", "t": 60000, "frames": 7680, "late": 200, "over": 0, "max_ms": 9.5, "gap_ms": 40},
+                 {"ev": "frame", "t": 120000, "frames": 7680, "late": 0, "over": 1, "max_ms": 3.0, "gap_ms": 0}]
+        f = stats / "combat" / "m1.jsonl"
+        f.write_text("\n".join(json.dumps(x) for x in lines) + "\nnot json\n")
+        f2 = stats / "combat" / "m2.jsonl"
+        f2.write_text(json.dumps({"ev": "frame", "frames": 7680, "late": 0, "over": 0, "max_ms": 4.0, "gap_ms": 90}) + "\n")
+        old = stats / "combat" / "old.jsonl"
+        old.write_text(json.dumps({"ev": "shot", "v": 1}) + "\n")
+        os.utime(old, (time.time() - 30 * 86400,) * 2)
+        (stats / "20261208-m1.json").write_text(json.dumps({"schema": "tcp-match/2", "players": [
+            {"guid": "A" * 32, "name": "^1Bad^7Line", "timePlayed": 600, "net": {"ping": 120, "pingMax": 300, "jitter": 25.0, "loss": 4.0}},
+            {"guid": "B" * 32, "name": "Good", "timePlayed": 600, "net": {"ping": 30, "pingMax": 40, "jitter": 1.0, "loss": 0.0}},
+            {"guid": "C" * 32, "name": "Brief", "timePlayed": 60, "net": {"ping": 400, "pingMax": 400, "jitter": 90.0, "loss": 30.0}},
+            "not a player", {"guid": "D" * 32, "name": "Odd", "timePlayed": "x"}, {"guid": "E" * 32, "timePlayed": 900, "net": {"ping": "?"}}]}))
+        self.assertEqual(self.call("moderator", "GET", "/api/weekly")[0], 403)
+        st, w = self.call("admin", "GET", "/api/weekly")
+        self.assertEqual(st, 200, w)
+        c = w["combat"]["servers"]["one"]
+        self.assertEqual((c["shots"], c["hits"], c["seen_misses"], c["files"], c["bad_lines"]), (5, 2, 1, 2, 2))
+        self.assertEqual((c["agreement"], c["rewind_avg_ms"], c["capped_pct"], c["delay_capped"]), (66.67, 100, 25.0, 1))
+        self.assertEqual((c["cover_pct"], c["trades_held"], c["trades_back"], c["frame_minutes"], c["slow_minutes"]), (50.0, 2, 1, 3, 1))
+        self.assertEqual((c["frame_max_ms"], c["frame_gap_ms"], c["matches"]), (9.5, 90.0, 1))
+        worst = w["combat"]["worst_connections"]
+        self.assertEqual([p["name"] for p in worst], ["BadLine", "Good"])
+        self.assertEqual((worst[0]["ping"], worst[0]["loss"], worst[0]["jitter"]), (120, 4.0, 25.0))
+        self.assertNotIn("guid", worst[0])
+        self.assertIn("**Combat**: 5 shots, 66.7 % hit agreement", w["text"])
+        self.assertIn("2 kills held for a trade (1 traded back), 1 of 3 server minutes slow.", w["text"])
+        # cached: a second read gives the same numbers; a changed file is read again
+        self.assertEqual(self.call("admin", "GET", "/api/weekly")[1]["combat"]["servers"]["one"]["shots"], 5)
+        with open(f, "a") as fh:
+            fh.write(json.dumps({"ev": "shot", "sid": "p3", "v": 2}) + "\n")
+        self.assertEqual(self.call("admin", "GET", "/api/weekly")[1]["combat"]["servers"]["one"]["shots"], 6)
+        # the week before has none of it
+        st, w2 = self.call("admin", "GET", "/api/weekly?weeks_ago=1")
+        self.assertEqual(w2["combat"]["servers"], {})
+        self.assertNotIn("**Combat**", w2["text"])
+        for x in (f, f2, old, stats / "20261208-m1.json"):
+            x.unlink()
+
     def test_25_weekly_alerts_review_demo(self):
         st, w = self.call("admin", "GET", "/api/weekly")
         self.assertEqual(st, 200, w)
