@@ -22,6 +22,12 @@ The free VirusTotal API allows 4 requests a minute and 500 a day; this script wa
     VT_API_KEY=... GITHUB_TOKEN=... python tools/release/virusscan.py            # published releases
     VT_API_KEY=... GITHUB_TOKEN=... python tools/release/virusscan.py --tag v0.38.0-sandbox34   # also a draft
     VT_API_KEY=... python tools/release/virusscan.py --file TrueCombat-Platinum-Setup.exe       # one local file
+
+--alert FILE writes a short Markdown report to FILE when a file of the newest published release (what the
+website and the launcher hand out right now) carries a detection nobody has reported yet. Verdicts often
+arrive days after a release, so the daily run fails on such a report and GitHub mails the owner. Once the false-positive reports are sent,
+list the engines under the file's SHA-256 in tools/release/av-acknowledged.json; a new engine, or a new file,
+alerts again.
 """
 import argparse
 import datetime
@@ -39,6 +45,7 @@ import uuid
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 STORE = ROOT / "tools" / "website" / "scans.json"
+ACKNOWLEDGED = ROOT / "tools" / "release" / "av-acknowledged.json"
 REPO = os.environ.get("GITHUB_REPOSITORY", "Annoximeme/TrueCombat-Platinum")
 VT = "https://www.virustotal.com/api/v3"
 SETUP = "TrueCombat-Platinum-Setup.exe"
@@ -321,6 +328,70 @@ def scan(data, vt, order, latest):
         print("request budget used up; the next run carries on", flush=True)
 
 
+# Where each vendor takes false-positive reports (VirusTotal keeps the full list at
+# https://docs.virustotal.com/docs/false-positive-contacts).
+FP_SUBMIT = {
+    "Microsoft": "https://www.microsoft.com/en-us/wdsi/filesubmission (Software developer, Incorrectly detected as malware)",
+    "Avast": "https://www.avast.com/false-positive-file-form.php",
+    "AVG": "https://www.avg.com/submit-sample (False positive)",
+    "Avira": "https://www.avira.com/en/analysis/submit (False positive)",
+    "Bkav": "email fpreport@bkav.com (Cc bkav@bkav.com) with the SHA-256 and the VirusTotal link",
+    "F-Secure": "https://www.withsecure.com/en/support/contact-support/submit-a-sample",
+    "GData": "https://www.gdata.de/help/en/general/GeneralInformation/submitFileAppURL/",
+    "BitDefender": "https://www.bitdefender.com/submit",
+    "Kaspersky": "https://support.kaspersky.com/viruses/answers/1870",
+    "Elastic": "https://discuss.elastic.co/t/submitting-false-positives/232322",
+    "TrendMicro": "https://www.trendmicro.com/en_us/about/legal/detection-reevaluation.html",
+    "VIPRE": "https://helpdesk.vipre.com/hc/en-us/requests/new",
+    "Emsisoft": "https://www.emsisoft.com/en/support/contact/",
+}
+
+
+def vendor(label):
+    """'Avast: Win64:MalwareX-gen [Bd]' -> 'Avast'."""
+    return label.split(":", 1)[0].strip()
+
+
+def unreported(data, tag, acknowledged):
+    """Detections on the files of release `tag` that are not listed in av-acknowledged.json, one entry per file."""
+    rel = data["releases"].get(tag)
+    if not rel:
+        return []
+    names = {}
+    for name, sha in rel["files"].items():
+        names.setdefault(sha, []).append(name)
+    out = []
+    for sha, files in sorted(names.items(), key=lambda kv: SETUP not in kv[1]):
+        entry = data["files"].get(sha, {})
+        if "engines" not in entry or entry.get("pending") or not flagged(entry):
+            continue
+        known = set(acknowledged.get(sha, {}).get("engines", []))
+        labels = entry.get("flagged_by") or ["(engines not recorded): %d flagged" % flagged(entry)]
+        new = [label for label in labels if vendor(label) not in known]
+        if new:
+            out.append({"files": sorted(files), "sha256": sha, "flagged": flagged(entry), "engines": entry["engines"],
+                        "analysed": entry.get("analysed"), "new": new})
+    return out
+
+
+def alert_text(tag, found):
+    lines = ["### Antivirus detections on the current download (%s)" % tag, "",
+             "These files are what players download right now. Each engine below flags a file and has not been "
+             "reported as a false positive yet.", "",
+             "| File | Detections | Not reported yet | VirusTotal |", "|---|---|---|---|"]
+    for f in found:
+        lines.append("| %s | %d/%d (analysed %s) | %s | [report](https://www.virustotal.com/gui/file/%s) |"
+                     % (", ".join(f["files"]), f["flagged"], f["engines"], f["analysed"] or "?",
+                        "<br>".join(f["new"]), f["sha256"]))
+    vendors = sorted({vendor(label) for f in found for label in f["new"]})
+    lines += ["", "Where to report:"]
+    lines += ["- %s: %s" % (v, FP_SUBMIT.get(v, "https://docs.virustotal.com/docs/false-positive-contacts")) for v in vendors]
+    lines += ["", "After sending the reports, add the engines under each SHA-256 in tools/release/av-acknowledged.json "
+              "(for example {\"<sha256>\": {\"engines\": [\"Avast\"], \"reported\": \"YYYY-MM-DD\"}}). "
+              "The daily scan alerts again for any new engine or new file."]
+    return "\n".join(lines) + "\n"
+
+
 def summary(data, tag):
     rel = data["releases"].get(tag)
     if not rel:
@@ -342,6 +413,7 @@ def main():
     parser.add_argument("--refresh", action="store_true", help="re-read the newest release's results now")
     parser.add_argument("--budget", type=int, default=110, help="most VirusTotal requests this run (about 30 min)")
     parser.add_argument("--summary", help="write the --tag release's result as JSON to this file")
+    parser.add_argument("--alert", help="write a Markdown report to this file when the newest published release has unreported detections")
     args = parser.parse_args()
     key = os.environ.get("VT_API_KEY", "").strip()
 
@@ -391,6 +463,16 @@ def main():
         print("RESULT " + json.dumps(result), flush=True)
         if args.summary:
             pathlib.Path(args.summary).write_text(json.dumps(result, indent=1), encoding="utf-8")
+    if args.alert:
+        newest = next((t for t in order if not data["releases"][t]["draft"]), None)
+        acknowledged = json.loads(ACKNOWLEDGED.read_text(encoding="utf-8")) if ACKNOWLEDGED.exists() else {}
+        found = unreported(data, newest, acknowledged) if newest else []
+        alert = pathlib.Path(args.alert)
+        if found:
+            alert.write_text(alert_text(newest, found), encoding="utf-8")
+            print("ALERT: %d file(s) of %s carry unreported detections" % (len(found), newest), flush=True)
+        else:
+            alert.unlink(missing_ok=True)
 
 
 if __name__ == "__main__":

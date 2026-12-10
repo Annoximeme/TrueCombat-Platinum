@@ -7,6 +7,10 @@ name: Virus scan
 # checked before publishing, and once a day (late detections, unfinished scans).
 # Needs the repository secret VT_API_KEY (a free VirusTotal API key); without it
 # only the checksums are recorded.
+# The scheduled and release runs fail (and GitHub mails the owner) while a file of the
+# newest published release carries a detection that is not yet listed as reported in
+# tools/release/av-acknowledged.json; the run summary lists the engines and where to
+# report each one. Draft checks for fast_publish.py never fail on this.
 on:
   release:
     types: [published]
@@ -51,10 +55,10 @@ jobs:
           REFRESH: ${{ inputs.refresh && '--refresh' || '' }}
         run: |
           if [ -n "$TAG" ]; then
-            python tools/release/virusscan.py $REFRESH --tag "$TAG" --summary scan-result.json
+            python tools/release/virusscan.py $REFRESH --tag "$TAG" --summary scan-result.json --alert av-alert.md
             { echo '### Virus scan'; echo '```json'; cat scan-result.json; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
           else
-            python tools/release/virusscan.py $REFRESH
+            python tools/release/virusscan.py $REFRESH --alert av-alert.md
           fi
       - name: Rebuild the site
         env:
@@ -75,3 +79,11 @@ jobs:
           git commit -m "Website: update virus scan results"
           for i in 1 2 3; do git push origin HEAD:main && exit 0; git pull --rebase origin main; done
           exit 1
+      - name: Report unreported detections on the current download
+        if: ${{ !inputs.tag }}
+        run: |
+          if [ -s av-alert.md ]; then
+            cat av-alert.md >> "$GITHUB_STEP_SUMMARY"
+            echo "::error::Antivirus detections on the current download have not been reported yet (see the run summary)."
+            exit 1
+          fi
