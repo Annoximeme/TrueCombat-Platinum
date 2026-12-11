@@ -7,7 +7,8 @@
 # release has a Linux server kit it:
 #   1. downloads the kit and checks it against its .sha256 file,
 #   2. waits until no human players are on any listed server (bots don't count;
-#      gives up for this run after MAX_WAIT seconds, default 30 minutes),
+#      gives up for this run after MAX_WAIT seconds, default 30 minutes;
+#      checked again after the install, before switching over),
 #   3. installs the release into <server-dir>/releases/<tag> and moves the
 #      <server-dir>/current link to it, keeping the previous release,
 #   4. restarts the listed units and checks that each answers again; if one
@@ -52,22 +53,31 @@ humans() {
   python3 - "$1" <<'PY'
 import socket,sys
 s=socket.socket(socket.AF_INET,socket.SOCK_DGRAM); s.settimeout(2)
-try:
-    s.sendto(b"\xff\xff\xff\xffgetstatus",("127.0.0.1",int(sys.argv[1])))
-    lines=s.recv(65535).decode("latin-1").split("\n")[2:]
-except OSError:
+# One lost answer (a hitch, a map load) is not an empty server: ask up to 3 times.
+# No answer at all means the server is down, so nobody is on it.
+for _ in range(3):
+    try:
+        s.sendto(b"\xff\xff\xff\xffgetstatus",("127.0.0.1",int(sys.argv[1])))
+        lines=s.recv(65535).decode("latin-1").split("\n")[2:]
+        break
+    except OSError:
+        pass
+else:
     print(0); sys.exit()
 print(sum(1 for l in lines if l.strip() and l.split()[1:2] != ["0"]))
 PY
 }
-waited=0
-while :; do
-  busy=0; i=0
-  for a in "$@"; do i=$((i+1)); [ $((i%2)) -eq 0 ] && busy=$((busy + $(humans "$a"))); done
-  [ "$busy" -eq 0 ] && break
-  [ "$waited" -ge "$MAX_WAIT" ] && { log "$busy player(s) still on, trying again next run"; exit 0; }
-  sleep 30; waited=$((waited+30))
-done
+wait_empty() {
+  waited=0
+  while :; do
+    busy=0; i=0
+    for a in "$@"; do i=$((i+1)); [ $((i%2)) -eq 0 ] && busy=$((busy + $(humans "$a"))); done
+    [ "$busy" -eq 0 ] && break
+    [ "$waited" -ge "$MAX_WAIT" ] && { log "$busy player(s) still on, trying again next run"; exit 0; }
+    sleep 30; waited=$((waited+30))
+  done
+}
+wait_empty "$@"
 
 tar -xzf "$WORK/$KIT" -C "$WORK"
 NEW="$ROOT/releases/$TAG"
@@ -79,6 +89,8 @@ if [ -n "$CUR" ] && [ -d "$ROOT/current" ]; then
   for d in etmain tcetest; do [ -d "$ROOT/current/$d" ] && cp -al "$ROOT/current/$d" "$NEW/"; done
 fi
 "$WORK/linux-server/install.sh" "$NEW" "$TAG"
+# The install can take minutes: players who joined meanwhile are not kicked.
+wait_empty "$@"
 if [ ! -f "$ROOT/home/tcetest/server.cfg" ]; then
   mkdir -p "$ROOT/home/tcetest"; cp "$NEW/home/tcetest/server.cfg" "$ROOT/home/tcetest/server.cfg"
 fi
