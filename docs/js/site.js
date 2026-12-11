@@ -1,6 +1,6 @@
 /* TrueCombat: Platinum website: shared script for every page (English and Dutch).
    Sections opt in with data attributes:
-     [data-download]              download buttons, pointed at the newest installer (TrueCombat-Platinum-Setup.exe)
+     [data-download]              download buttons, pointed at the newest release's installer or, from 0.42.2 on, its launcher
      [data-releases="5"|"all"]    patch notes from GitHub Releases (static HTML stays as fallback)
      [data-servers="5"|"all"]     live server list from the bridge (tools/server-bridge)
      [data-leaderboard]           leaderboards from the bridge (rows link to player?id=)
@@ -23,7 +23,7 @@ var TCP_API = 'https://api.truecombat.eu';
   var DICT = {
     en: {
       months: ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],
-      latest: 'Latest', kindSetupLong: 'Windows installer', kindSetup: 'Installer', kindZip: 'Full game, zip', offline: 'Master server offline', online: 'Online', loading: 'Checking…',
+      latest: 'Latest', kindSetupLong: 'Windows installer', kindSetup: 'Installer', kindLauncherLong: 'Windows launcher', kindLauncher: 'Launcher', kindZip: 'Full game, zip', offline: 'Master server offline', online: 'Online', loading: 'Checking…',
       noServersOffline: 'The live server list is unreachable right now. The Servers tab in the launcher shows the same list.',
       wkEye: 'Weekly highlights', wkTitle7: 'This week on the servers', wkTitle30: 'This month on the servers', wkSub7: 'Last 7 days. Verified matches against real players.', wkSub30: 'Last 30 days. Verified matches against real players.', wkMatches: 'Matches', wkPlayers: 'Players', wkNew: 'New players', wkKills: 'Kills', wkHs: 'Headshots', wkHours: 'Hours played', wkPotw: 'Player of the week', wkPotm: 'Player of the month', wkXp: '{n} XP from {m} matches', wkProfile: 'View profile', wkBest: 'Top performance', wkBestV: '{k} kills on {map}', wkReport: 'Match report', wkMostKills: 'Most kills', wkClimb: 'Biggest climb', wkClimbV: '+{n} rating', wkWins: 'Most wins', wkWinsV: '{n} wins', wkKillsV: '{n} kills', wkKd: 'Best K/D', wkActive: 'Most active', wkWeapon: 'Weapon of the week', wkWeaponM: 'Weapon of the month', wkWeaponV: '{k} kills · {h} headshots', wkMap: 'Busiest map', wkMatchesN: '{n} matches', wkBoards: 'Full leaderboards',
       moreNotes: 'Show the full notes', topAll: 'All time', top30: 'Last 30 days', cmpAdd: 'Compare', cmpOn: 'Comparing', cmpTitle: 'Compare weapons', cmpHint: 'Pick up to three weapons to compare.', cmpClear: 'Clear', cmpDmg: 'Damage per hit', cmpRpm: 'Fire rate', cmpDps: 'Damage per second', cmpMag: 'Magazine', cmpEmpty: 'Time to empty', cmpReload: 'Full reload', cmpPellets: 'pellets', cmpNote: 'Body hits before range and armour. Shotguns count every pellet.', lessNotes: 'Show less', relMajor: 'Major update', relPatch: 'Patch', chg1: '{n} change', chgN: '{n} changes', rnTools: 'Search and filter the patch notes', rnSearch: 'Search the patch notes', rnClear: 'Clear the search', rnShow: 'Show', rnAll: 'All', rnFixes: 'Fixes', rnKnown: 'Known issues', rnMatch1: '1 match', rnMatchN: '{n} matches', rnIn1: 'in 1 release', rnInN: 'in {r} releases', rnNone: 'Nothing in the patch notes matches that.', rnJump: 'Jump to a version', rnVersions: 'Versions', rnExpand: 'Expand all', rnCollapse: 'Collapse all', relCopyLink: 'Copy link to this release', liveNow: '{p} playing on {s} servers right now', liveIdle: '{s} servers online right now',
@@ -98,7 +98,7 @@ var TCP_API = 'https://api.truecombat.eu';
     },
     nl: {
       months: ['jan','feb','mrt','apr','mei','jun','jul','aug','sep','okt','nov','dec'],
-      latest: 'Nieuwste', kindSetupLong: 'Windows-installatieprogramma', kindSetup: 'Installatieprogramma', kindZip: 'Volledig spel, zip', offline: 'Masterserver offline', online: 'Online', loading: 'Bezig…',
+      latest: 'Nieuwste', kindSetupLong: 'Windows-installatieprogramma', kindSetup: 'Installatieprogramma', kindLauncherLong: 'Windows-launcher', kindLauncher: 'Launcher', kindZip: 'Volledig spel, zip', offline: 'Masterserver offline', online: 'Online', loading: 'Bezig…',
       noServersOffline: 'De live serverlijst is nu niet bereikbaar. Het tabblad Servers in de launcher toont dezelfde lijst.',
       wkEye: 'Hoogtepunten van de week', wkTitle7: 'Deze week op de servers', wkTitle30: 'Deze maand op de servers', wkSub7: 'Laatste 7 dagen. Geverifieerde potjes tegen echte spelers.', wkSub30: 'Laatste 30 dagen. Geverifieerde potjes tegen echte spelers.', wkMatches: 'Potjes', wkPlayers: 'Spelers', wkNew: 'Nieuwe spelers', wkKills: 'Kills', wkHs: 'Headshots', wkHours: 'Uren gespeeld', wkPotw: 'Speler van de week', wkPotm: 'Speler van de maand', wkXp: '{n} XP uit {m} potjes', wkProfile: 'Bekijk profiel', wkBest: 'Topprestatie', wkBestV: '{k} kills op {map}', wkReport: 'Matchverslag', wkMostKills: 'Meeste kills', wkClimb: 'Grootste stijger', wkClimbV: '+{n} rating', wkWins: 'Meeste overwinningen', wkWinsV: '{n} overwinningen', wkKillsV: '{n} kills', wkKd: 'Beste K/D', wkActive: 'Meest actief', wkWeapon: 'Wapen van de week', wkWeaponM: 'Wapen van de maand', wkWeaponV: '{k} kills · {h} headshots', wkMap: 'Drukste map', wkMatchesN: '{n} potjes', wkBoards: 'Alle ranglijsten',
       moreNotes: 'Toon alle notities', topAll: 'Altijd', top30: 'Laatste 30 dagen', cmpAdd: 'Vergelijk', cmpOn: 'Vergeleken', cmpTitle: 'Wapens vergelijken', cmpHint: 'Kies tot drie wapens om te vergelijken.', cmpClear: 'Wissen', cmpDmg: 'Schade per treffer', cmpRpm: 'Vuursnelheid', cmpDps: 'Schade per seconde', cmpMag: 'Magazijn', cmpEmpty: 'Tijd tot leeg', cmpReload: 'Volledig herladen', cmpPellets: 'hagels', cmpNote: 'Rompschoten, voor afstand en bepantsering. Bij hagelgeweren telt elke hagel mee.', lessNotes: 'Minder tonen', relMajor: 'Grote update', relPatch: 'Patch', chg1: '{n} wijziging', chgN: '{n} wijzigingen', rnTools: 'Patchnotes doorzoeken en filteren', rnSearch: 'Zoek in de patchnotes', rnClear: 'Zoekopdracht wissen', rnShow: 'Toon', rnAll: 'Alles', rnFixes: 'Oplossingen', rnKnown: 'Bekende problemen', rnMatch1: '1 resultaat', rnMatchN: '{n} resultaten', rnIn1: 'in 1 release', rnInN: 'in {r} releases', rnNone: 'Niets in de patchnotes komt overeen.', rnJump: 'Ga naar een versie', rnVersions: 'Versies', rnExpand: 'Alles openen', rnCollapse: 'Alles sluiten', relCopyLink: 'Link naar deze release kopiëren', liveNow: '{p} spelers op {s} servers op dit moment', liveIdle: '{s} servers nu online',
@@ -796,8 +796,8 @@ var TCP_API = 'https://api.truecombat.eu';
   }
   function applyDownload(rels) {
     $all('[data-version]').forEach(function (el) { el.textContent = verOf(rels[0]); });
-    /* The installer is small and the launcher fetches the game itself. Older
-       releases without one fall back to their full zip so the button always works. */
+    /* The download is small and the launcher fetches the game itself: the newest release's installer or,
+       from 0.42.2 on, its launcher. Older releases without either fall back to their full zip. */
     var pick = function (re) {
       for (var i = 0; i < rels.length; i++) {
         var a = (rels[i].assets || []).filter(function (x) { return re.test(x.name); })[0];
@@ -805,7 +805,11 @@ var TCP_API = 'https://api.truecombat.eu';
       }
       return null;
     };
-    var found = pick(/^TrueCombat-Platinum-Setup\.exe$/i) || pick(/Windows-x64\.zip$/i);
+    var found = pick(/^(TrueCombat-Platinum-Setup|TrueCombatPlatinum-Launcher)\.exe$/i) || pick(/Windows-x64\.zip$/i);
+    if (found && !/Setup\.exe$/i.test(found.asset.name)) {   /* a release carrying both keeps the installer */
+      var both = (found.rel.assets || []).filter(function (x) { return /^TrueCombat-Platinum-Setup\.exe$/i.test(x.name); })[0];
+      if (both) found = { rel: found.rel, asset: both };
+    }
     if (found) {
       var zip = found.asset, i = rels.indexOf(found.rel);
       var mb = Math.max(1, Math.round(zip.size / 1048576)).toLocaleString(lang) + ' MB';
@@ -817,9 +821,10 @@ var TCP_API = 'https://api.truecombat.eu';
       $all('.scan-chip[data-scan], .scan-panel[data-scan]').forEach(function (el) {
         if (!el.closest('.rel-scan')) el.hidden = el.dataset.scan !== found.rel.tag_name;
       });
-      var setup = /\.exe$/i.test(zip.name);
+      var launcher = /^TrueCombatPlatinum-Launcher\.exe$/i.test(zip.name), setup = !launcher && /\.exe$/i.test(zip.name);
       $all('[data-kind]').forEach(function (el) {
-        el.textContent = setup ? (el.dataset.kind === 'long' ? L.kindSetupLong : L.kindSetup) : L.kindZip;
+        var long = el.dataset.kind === 'long';
+        el.textContent = launcher ? (long ? L.kindLauncherLong : L.kindLauncher) : setup ? (long ? L.kindSetupLong : L.kindSetup) : L.kindZip;
       });
       return;
     }
@@ -3795,7 +3800,7 @@ var TCP_API = 'https://api.truecombat.eu';
       if (!a) return;
       var href = a.getAttribute('href') || '';
       if (!a.hasAttribute('data-download') && !/\/releases\/download\//.test(href)) return;
-      var kind = /\.exe(\?|$)/i.test(href) ? 'installer' : /\.zip(\?|$)/i.test(href) ? 'zip' : 'other';
+      var kind = /Launcher\.exe(\?|$)/i.test(href) ? 'launcher' : /\.exe(\?|$)/i.test(href) ? 'installer' : /\.zip(\?|$)/i.test(href) ? 'zip' : 'other';
       send('event', { e: 'download', k: kind, p: location.pathname });
     }, true);
   })();
