@@ -5,8 +5,9 @@ Run by .github/workflows/website.yml whenever a release is published, edited or
 deleted (and once a day), followed by build.py for the Dutch pages. It rewrites:
   - the patch notes between <!--releases--> markers on index.html (newest 5) and news.html (all),
   - the version shown on download buttons and the roadmap ([data-version]),
-  - the size, date and link of the newest installer, TrueCombat-Platinum-Setup.exe
-    ([data-size], [data-date], [data-download]); releases from before the installer fall back to their zip.
+  - the size, date and link of the newest download ([data-size], [data-date], [data-download]): the newest
+    release's installer (TrueCombat-Platinum-Setup.exe) or, from 0.42.2 on, its launcher
+    (TrueCombatPlatinum-Launcher.exe); releases from before the installer fall back to their zip.
 
 It also writes docs/releases.json (the newest 30 releases, trimmed to what the page uses).
 The browser script (docs/js/site.js) reads that file from truecombat.eu itself, so a
@@ -177,14 +178,21 @@ def main():
         sys.exit("no releases returned")
     latest = version(rels[0])
     zip_rel, zip_asset = None, None
-    for pattern in (r"^TrueCombat-Platinum-Setup\.exe$", r"Windows-x64\.zip$"):
-        for r in rels:
+    # newest release first: an older release's installer must not win over a newer release's launcher
+    for r in rels:
+        for pattern in (r"^TrueCombat-Platinum-Setup\.exe$", r"^TrueCombatPlatinum-Launcher\.exe$"):
             z = [a for a in r.get("assets", []) if re.search(pattern, a["name"], re.I)]
             if z:
                 zip_rel, zip_asset = r, z[0]
                 break
         if zip_asset:
             break
+    if not zip_asset:
+        for r in rels:
+            z = [a for a in r.get("assets", []) if re.search(r"Windows-x64\.zip$", a["name"], re.I)]
+            if z:
+                zip_rel, zip_asset = r, z[0]
+                break
     for name, limit in (("index.html", 5), ("news.html", 999)):
         path = DOCS / name
         text = put(path.read_text(encoding="utf-8"), rels, limit)
@@ -194,9 +202,10 @@ def main():
             text = re.sub(r"(<span data-size>)[^<]*(</span>)", lambda m: m.group(1) + mb + m.group(2), text)
             text = re.sub(r"(<span data-date>)[^<]*(</span>)", lambda m: m.group(1) + fmt_date(zip_rel["published_at"]) + m.group(2), text)
             text = re.sub(r'(<a [^>]*data-download[^>]*href=")[^"]*(")', lambda m: m.group(1) + zip_asset["browser_download_url"] + m.group(2), text)
-            is_setup = zip_asset["name"].lower().endswith(".exe")
-            kinds = {"long": "Windows installer" if is_setup else "Full game, zip",
-                     "short": "Installer" if is_setup else "Full game, zip"}
+            name = zip_asset["name"].lower()
+            kinds = ({"long": "Windows launcher", "short": "Launcher"} if name == "truecombatplatinum-launcher.exe" else
+                     {"long": "Windows installer", "short": "Installer"} if name.endswith(".exe") else
+                     {"long": "Full game, zip", "short": "Full game, zip"})
             text = re.sub(r'(<span data-kind="(long|short)">)[^<]*(</span>)', lambda m: m.group(1) + kinds[m.group(2)] + m.group(3), text)
         path.write_text(text, encoding="utf-8")
     (DOCS / "releases.json").write_text(json.dumps(slim(rels), ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")

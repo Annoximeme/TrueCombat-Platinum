@@ -9,7 +9,7 @@
 
 ## Start here
 
-- [Download](https://truecombat.eu/download): the installer, system requirements and first steps
+- [Download](https://truecombat.eu/download): the launcher download, system requirements and first steps
 - [Questions and answers](https://truecombat.eu/faq): install, online play, graphics and project questions
 - [TrueCombat: Elite](https://truecombat.eu/truecombat-elite): what TrueCombat: Elite was and how Platinum compares with the original
 - [Guide](https://truecombat.eu/guide): controls, movement and stamina, game modes, tactics and hosting

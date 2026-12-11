@@ -12,6 +12,7 @@ import re
 
 STORE = pathlib.Path(__file__).resolve().parent / "scans.json"
 SETUP = "TrueCombat-Platinum-Setup.exe"
+LAUNCHER = "TrueCombatPlatinum-Launcher.exe"   # the download from 0.42.2 on (no installer)
 
 SHIELD = ('<svg class="scan-ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" '
           'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6z"/>'
@@ -100,6 +101,28 @@ T = {
     },
 }
 
+# From 0.42.2 the website hands out the launcher itself: the same texts, naming the launcher.
+AS_LAUNCHER = {
+    "en": (("this installer", "this launcher"), ("your copy of the installer", "your copy of the launcher")),
+    "nl": (("dit installatieprogramma", "deze launcher"), ("jouw installatieprogramma", "jouw launcher")),
+    "de": (("diesen Installer", "diesen Launcher"), ("diesem Installer", "diesem Launcher"), ("dein Installer", "dein Launcher")),
+    "fr": (("cet installateur", "ce launcher"), ("votre installateur", "votre launcher")),
+    "pl": (("tego instalatora", "tego launchera"), ("ten instalator", "ten launcher"), ("twój instalator", "twój launcher"),
+           ("Ten instalator", "Ten launcher")),
+}
+
+
+def texts(lang, s):
+    """The texts for a scan, naming the file the release hands out (installer or launcher)."""
+    L = dict(T.get(lang, T["en"]))
+    if s.get("file") == LAUNCHER:
+        for key in ("tip", "ok", "flag", "plain"):
+            for old, new in AS_LAUNCHER.get(lang, AS_LAUNCHER["en"]):
+                L[key] = L[key].replace(old, new)
+    L["how"] = L["how"].replace(SETUP, s.get("file", SETUP))
+    return L
+
+
 MONTHS = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()
 
 
@@ -120,11 +143,12 @@ def info(version):
     rel = rels[tag]
     files = data["files"]
     setup = files.get(rel["setup"], {})
-    # the program files the launcher installs; the installer itself is reported on its own
-    shas = list(dict.fromkeys(sha for name, sha in rel["files"].items() if name != SETUP))
+    download = rel.get("download", SETUP)
+    # the program files the launcher installs; the download itself (installer or launcher) is reported on its own
+    shas = list(dict.fromkeys(sha for name, sha in rel["files"].items() if name != download))
     scanned = [files[s] for s in shas if "engines" in files.get(s, {}) and not files[s].get("pending")]
     flag = lambda f: f.get("malicious", 0) + f.get("suspicious", 0)
-    out = {"tag": tag, "sha": rel["setup"], "report": "https://www.virustotal.com/gui/file/" + rel["setup"],
+    out = {"tag": tag, "file": download, "sha": rel["setup"], "report": "https://www.virustotal.com/gui/file/" + rel["setup"],
            "scanned": "engines" in setup and not setup.get("pending"), "files": len(shas),
            "files_done": len(scanned) == len(shas), "files_flagged": sum(1 for f in scanned if flag(f)),
            "checked": max((f.get("checked", "") for f in scanned), default="")}
@@ -140,11 +164,11 @@ def _date(iso_text):
 
 
 def chip(lang, s, flagged_ok=False):
-    """The small badge that sits beside a download button. Shown only once the installer has been
+    """The small badge that sits beside a download button. Shown only once the download has been
     scanned with no detections; any other result is explained in full on the download page."""
     if not s or not s["scanned"] or (s["flagged"] and not flagged_ok):
         return ""
-    L = T.get(lang, T["en"])
+    L = texts(lang, s)
     ok = s["flagged"] == 0
     b = L["ok_b" if ok else "flag_b"]
     small = L["ok_s" if ok else "flag_s"].format(n=s["engines"], f=s["flagged"])
@@ -170,7 +194,7 @@ def panel(lang, s, month_fmt=None):
     """The download page section: scan result, program files, checksum and how to check it."""
     if not s:
         return ""
-    L = T.get(lang, T["en"])
+    L = texts(lang, s)
     if s["scanned"]:
         lede = L["ok" if s["flagged"] == 0 else "flag"].format(n=s["engines"], f=s["flagged"])
         if s["files_done"] and s["files"] > 1:
