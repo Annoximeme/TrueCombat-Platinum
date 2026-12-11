@@ -135,10 +135,10 @@ def lookup(shas, rescan):
             sys.exit("not a lowercase SHA-256: %s" % sha)
         if rescan:
             analysis = vt.reanalyse(sha)
-            for _ in range(30):
+            for _ in range(12):  # a reanalysis normally finishes in a few minutes; keep calls inside the budget
                 if not analysis or vt.analysis_done(analysis):
                     break
-                time.sleep(30)
+                time.sleep(60)
         result = vt.report(sha)
         if not result:
             lines.append("%s: unknown to VirusTotal" % sha)
