@@ -3,8 +3,10 @@
 
 Runs on GitHub Actions (.github/workflows/virus-scan.yml) when a release is published,
 when fast_publish.py asks for a draft to be checked, and once a day. For each release it
-looks at the installer (TrueCombat-Platinum-Setup.exe) and every program file the
-launcher installs (.exe and .dll assets, the engine and server .bin files, Linux .so):
+looks at the file players download from the website (the installer,
+TrueCombat-Platinum-Setup.exe, or from 0.42.2 on the launcher itself,
+TrueCombatPlatinum-Launcher.exe) and every program file the launcher installs (.exe and
+.dll assets, the engine and server .bin files, Linux .so):
 
   * the SHA-256 comes from GitHub's own asset digest (no download needed);
   * VirusTotal is asked about that hash first. Files it already knows cost one lookup;
@@ -49,6 +51,9 @@ ACKNOWLEDGED = ROOT / "tools" / "release" / "av-acknowledged.json"
 REPO = os.environ.get("GITHUB_REPOSITORY", "Annoximeme/TrueCombat-Platinum")
 VT = "https://www.virustotal.com/api/v3"
 SETUP = "TrueCombat-Platinum-Setup.exe"
+LAUNCHER = "TrueCombatPlatinum-Launcher.exe"
+DOWNLOADS = (SETUP, LAUNCHER)  # the website's download: the installer where a release has one, else the launcher (0.42.2 on)
+
 PROGRAM = re.compile(r"\.(exe|dll|so)$|platinum-(engine|server)\.bin$", re.I)
 GAP = 16.0                    # seconds between VirusTotal requests (free tier: 4 a minute)
 DIRECT_MAX = 32 * 1024 * 1024  # bigger uploads need /files/upload_url
@@ -131,6 +136,11 @@ def sha256_file(path):
         for block in iter(lambda: handle.read(1 << 20), b""):
             digest.update(block)
     return digest.hexdigest()
+
+
+def download_name(names):
+    """The file of a release that the website hands out, or None for a release from before the installer."""
+    return next((n for n in DOWNLOADS if n in names), None)
 
 
 # ---------------------------------------------------------------- VirusTotal
@@ -217,8 +227,9 @@ def record_releases(data, rels):
     """Writes the asset -> SHA-256 map of every release. Needs no VirusTotal key."""
     for rel in rels:
         wanted = [a for a in rel.get("assets", []) if a.get("state", "uploaded") == "uploaded"
-                  and (a["name"] == SETUP or PROGRAM.search(a["name"]))]
-        if not any(a["name"] == SETUP for a in wanted):
+                  and (a["name"] in DOWNLOADS or PROGRAM.search(a["name"]))]
+        main = download_name([a["name"] for a in wanted])
+        if not main:
             continue   # releases from before the installer are not shown with a scan
         files = {}
         for a in wanted:
@@ -231,22 +242,23 @@ def record_releases(data, rels):
             data["files"].setdefault(files[a["name"]], {"name": a["name"].replace("f__", "").split("__")[-1], "bytes": a["size"]})
         data["releases"][rel["tag_name"]] = {
             "published": rel.get("published_at") or "", "draft": bool(rel.get("draft")),
-            "setup": files[SETUP], "files": dict(sorted(files.items())),
+            "setup": files[main], "download": main, "files": dict(sorted(files.items())),
             "assets": {name: next(a for a in wanted if a["name"] == name) for name in files}}
 
 
 def todo(data, order, latest):
     """Hashes to look at, in two groups: the newest release (and any draft asked for) first,
-    installer first, then older releases, installers before program files."""
+    the download (installer or launcher) first, then older releases, downloads before program files."""
     seen, first, rest = set(), [], []
     groups = [(first, [t for t in order if t in latest], None), (rest, [t for t in order if t not in latest], True),
               (rest, [t for t in order if t not in latest], False)]
     for out, tags, setup_only in groups:
         for tag in tags:
-            names = sorted(data["releases"][tag]["files"], key=lambda n: n != SETUP)
+            main = data["releases"][tag].get("download", SETUP)
+            names = sorted(data["releases"][tag]["files"], key=lambda n: n != main)
             for name in names:
                 sha = data["releases"][tag]["files"][name]
-                if setup_only is not None and (name == SETUP) != setup_only:
+                if setup_only is not None and (name == main) != setup_only:
                     continue
                 if sha in seen:
                     continue
@@ -361,7 +373,8 @@ def unreported(data, tag, acknowledged):
     for name, sha in rel["files"].items():
         names.setdefault(sha, []).append(name)
     out = []
-    for sha, files in sorted(names.items(), key=lambda kv: SETUP not in kv[1]):
+    main = rel.get("download", SETUP)
+    for sha, files in sorted(names.items(), key=lambda kv: main not in kv[1]):
         entry = data["files"].get(sha, {})
         if "engines" not in entry or entry.get("pending") or not flagged(entry):
             continue
@@ -399,7 +412,7 @@ def summary(data, tag):
     files = [data["files"][sha] for sha in dict.fromkeys(rel["files"].values())]
     setup = data["files"][rel["setup"]]
     done = [f for f in files if "engines" in f and not f.get("pending")]
-    return {"tag": tag, "setup_sha256": rel["setup"], "setup_flagged": flagged(setup) if "engines" in setup else None,
+    return {"tag": tag, "download": rel.get("download", SETUP), "setup_sha256": rel["setup"], "setup_flagged": flagged(setup) if "engines" in setup else None,
             "setup_engines": setup.get("engines"), "files": len(files), "files_scanned": len(done),
             "files_flagged": sum(1 for f in done if flagged(f)),
             "flagged": sorted("%s (%d/%d)" % (f["name"], flagged(f), f["engines"]) for f in done if flagged(f)),

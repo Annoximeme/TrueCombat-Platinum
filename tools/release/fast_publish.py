@@ -17,9 +17,10 @@ update.txt and files.txt, builds the rest, re-hashes every asset on the draft
 and removes the staging files. Then this script checks names and sizes once
 more. It never publishes unless --publish is given (owner's go required).
 
-Before publishing it prints the installer's SHA-256 and has the "Virus scan" workflow
-check the draft with VirusTotal (tools/release/virusscan.py). If any engine flags the
-installer or a program file, --publish stops until it is repeated with --accept-detections,
+Before publishing it prints the SHA-256 of the website download (the installer, or from
+0.42.2 on the launcher, when the release ships no installer) and has the "Virus scan"
+workflow check the draft with VirusTotal (tools/release/virusscan.py). If any engine flags
+the download or a program file, --publish stops until it is repeated with --accept-detections,
 so the owner sees the report first. A scan that cannot finish never blocks a release.
 
     python -X utf8 tools/release/fast_publish.py --version 0.36.0-sandbox28 \
@@ -161,9 +162,9 @@ def run_fill(repo, tag):
         sys.exit('Release fill failed; the draft is not complete (nothing was published)')
 
 
-def virus_scan(repo, tag, setup):
+def virus_scan(repo, tag, download):
     """Has GitHub scan the draft with VirusTotal. Returns the number of flagged files, or None if unknown."""
-    print(f'installer SHA-256: {sha256(setup)}', flush=True)
+    print(f'{download.name} SHA-256: {sha256(download)}', flush=True)
     if not run_workflow(repo, 'virus-scan.yml', tag, 'Virus scan'):
         print('WARNING: the virus scan did not finish; the website shows the checksum until the daily scan runs', flush=True)
         return None
@@ -176,9 +177,9 @@ def virus_scan(repo, tag, setup):
     except (ValueError, KeyError, ImportError):
         result = None
     if not result or result['setup_flagged'] is None:
-        print('WARNING: no VirusTotal result for the installer yet (is the VT_API_KEY secret set?)', flush=True)
+        print(f'WARNING: no VirusTotal result for {download.name} yet (is the VT_API_KEY secret set?)', flush=True)
         return None
-    print(f"virus scan: installer {result['setup_flagged']}/{result['setup_engines']} engines, "
+    print(f"virus scan: {download.name} {result['setup_flagged']}/{result['setup_engines']} engines, "
           f"{result['files_scanned']}/{result['files']} files scanned, {result['files_flagged']} flagged "
           f"{result['flagged']}  report {result['report']}", flush=True)
     return result['files_flagged']
@@ -207,7 +208,10 @@ def main():
                       root / f'dist/TrueCombat-Platinum-{args.version}-Windows-x64.zip', Path(args.feed)]
     names = [f.name for f in files]
     assert files[-1].name == 'update.txt' and 'files.txt' in names, 'feed assets missing'
-    assert 'TrueCombat-Platinum-Setup.exe' in names and 'TrueCombatPlatinum-Launcher.exe' in names, 'installer or launcher missing'
+    assert 'TrueCombatPlatinum-Launcher.exe' in names, 'launcher missing'
+    # 0.42.2 on: the website hands out the launcher; a release may still carry an installer, which then stays the download
+    download = (next((f for f in files if f.name == 'TrueCombat-Platinum-Setup.exe'), None)
+                or next(f for f in files if f.name == 'TrueCombatPlatinum-Launcher.exe'))
     assert len(set(names)) == len(names), 'duplicate asset names'
     assert all(f.stat().st_size < GIB2 for f in files), 'an asset is over the GitHub 2 GiB limit'
 
@@ -257,7 +261,7 @@ def main():
         sys.exit(f'draft incomplete, not publishing. missing/wrong: {missing} unexpected: {extra}')
     print(f'all {len(files)} assets on the draft and verified', flush=True)
     if not args.no_scan:
-        flagged = virus_scan(args.repo, tag, next(f for f in files if f.name == 'TrueCombat-Platinum-Setup.exe'))
+        flagged = virus_scan(args.repo, tag, download)
         if flagged and args.publish and not args.accept_detections:
             sys.exit('VirusTotal engines flag files in this release (see the report above). Nothing was published. '
                      'Show the owner the report; rerun with --accept-detections once they agree to publish.')
