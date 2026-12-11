@@ -17,6 +17,8 @@ if [ "$TAG" = latest ]; then BASE="$WEB/$REPO/releases/latest/download"; else BA
 mkdir -p "$DIR/server" "$DIR/etmain" "$DIR/tcetest" "$DIR/home/tcetest"
 echo "Fetching release manifest..."
 curl -fsSL "$BASE/f__manifest.json" -o "$DIR/manifest.json"
+# RELEASE is written again at the end, so a run that stops part way (a pak failed its check) never looks complete.
+rm -f "${DIR:?}/RELEASE"
 # Server-side data only: the stock and Platinum game paks. HD texture packs are client-only.
 FILES=$(python3 - "$DIR/manifest.json" <<'PY'
 import json,sys
