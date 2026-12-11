@@ -122,13 +122,46 @@ def pc(label, files, keep):
     sys.exit(1 if bad else 0)
 
 
+def lookup(shas, rescan):
+    """Reads VirusTotal's verdict on files it already has, by SHA-256 only: nothing is uploaded.
+    With --rescan, asks VirusTotal to analyse its stored copy again first (vendors that cleared a
+    false positive show up clean only after a new analysis)."""
+    key = os.environ.get("VT_API_KEY", "").strip()
+    if not key:
+        sys.exit("VT_API_KEY missing")
+    vt, lines = virusscan.VirusTotal(key, 60), []
+    for sha in shas:
+        if not (len(sha) == 64 and all(c in "0123456789abcdef" for c in sha)):
+            sys.exit("not a lowercase SHA-256: %s" % sha)
+        if rescan:
+            analysis = vt.reanalyse(sha)
+            for _ in range(30):
+                if not analysis or vt.analysis_done(analysis):
+                    break
+                time.sleep(30)
+        result = vt.report(sha)
+        if not result:
+            lines.append("%s: unknown to VirusTotal" % sha)
+            continue
+        lines.append("%s: %d/%d (analysed %s)" % (sha, virusscan.flagged(result), result["engines"], result["analysed"]))
+        lines += ["  %s" % v for v in result["flagged_by"]]
+    print("\n".join(lines))
+    summary = os.environ.get("GITHUB_STEP_SUMMARY")
+    if summary:
+        with open(summary, "a", encoding="utf-8") as f:
+            f.write("### VirusTotal lookup\n```\n" + "\n".join(lines) + "\n```\n")
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
     a = sub.add_parser("pc"); a.add_argument("--label", required=True); a.add_argument("--keep", action="store_true"); a.add_argument("files", nargs="+")
     b = sub.add_parser("ci"); b.add_argument("--tag", required=True)
+    c = sub.add_parser("lookup"); c.add_argument("--rescan", action="store_true"); c.add_argument("sha256", nargs="+")
     args = ap.parse_args()
-    if args.cmd == "ci":
+    if args.cmd == "lookup":
+        lookup([s.lower() for s in args.sha256], args.rescan)
+    elif args.cmd == "ci":
         if not args.tag.startswith("vt-"):
             sys.exit("candidate drafts are named vt-<label>")
         ci(args.tag)

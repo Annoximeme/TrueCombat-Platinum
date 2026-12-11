@@ -8,8 +8,17 @@ on:
   workflow_dispatch:
     inputs:
       tag:
-        description: "Hidden draft to scan (vt-<label>)"
-        required: true
+        description: "Hidden draft to scan (vt-<label>); leave empty for a lookup"
+        required: false
+        default: ""
+      sha256:
+        description: "Lookup only: SHA-256 values (space-separated) VirusTotal already has; nothing is uploaded"
+        required: false
+        default: ""
+      rescan:
+        description: "Lookup only: ask VirusTotal to analyse its stored copy again first"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -35,4 +44,11 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           VT_API_KEY: ${{ secrets.VT_API_KEY }}
           TAG: ${{ inputs.tag }}
-        run: python tools/release/candidate_scan.py ci --tag "$TAG"
+          SHAS: ${{ inputs.sha256 }}
+          RESCAN: ${{ inputs.rescan && '--rescan' || '' }}
+        run: |
+          if [ -n "$SHAS" ]; then
+            python tools/release/candidate_scan.py lookup $RESCAN $SHAS
+          else
+            python tools/release/candidate_scan.py ci --tag "$TAG"
+          fi
