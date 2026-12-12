@@ -67,6 +67,8 @@ def ci(tag):
                         break
                     time.sleep(30)
                 result = vt.report(sha) or {"malicious": 0, "suspicious": 0, "engines": 0, "flagged_by": [], "pending": True}
+            elif virusscan.now() - virusscan.parse_iso(result["analysed"]) > virusscan.SETTLE:
+                result = virusscan.fresh_report(vt, sha, result)   # a known file: its old verdict proves nothing today
             out.append({"file": asset["name"], "sha256": sha, **result, "flagged": virusscan.flagged(result),
                         "report": "https://www.virustotal.com/gui/file/" + sha})
             print("scanned %d file(s), %d flagged so far" % (len(out), sum(1 for o in out if o["flagged"])), flush=True)

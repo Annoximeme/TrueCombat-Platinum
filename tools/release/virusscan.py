@@ -23,6 +23,9 @@ The free VirusTotal API allows 4 requests a minute and 500 a day; this script wa
     VT_API_KEY=... GITHUB_TOKEN=... python tools/release/virusscan.py --tag v0.38.0-sandbox34   # also a draft
     VT_API_KEY=... python tools/release/virusscan.py --file TrueCombat-Platinum-Setup.exe       # one local file
 
+VirusTotal keeps showing a file's last analysis until somebody asks for a new one, so a lookup alone never
+finds a late verdict. Once a day our own programs in the newest published release are analysed again.
+
 --alert FILE writes a short Markdown report to FILE when a file of the newest published release (what the
 website and the launcher hand out right now) carries a detection nobody has reported yet. Verdicts often
 arrive days after a release, so the daily run fails on such a report and GitHub mails the owner. Once the false-positive reports are sent,
@@ -50,11 +53,15 @@ REPO = os.environ.get("GITHUB_REPOSITORY", "Annoximeme/TrueCombat-Platinum")
 VT = "https://www.virustotal.com/api/v3"
 SETUP = "TrueCombat-Platinum-Setup.exe"
 PROGRAM = re.compile(r"\.(exe|dll|so)$|platinum-(engine|server)\.bin$", re.I)
+# Programs we build ourselves: new, unsigned files, the ones that pick up late detections.
+OWN = re.compile(r"(^|__)(TrueCombat-Platinum-Setup\.exe|TrueCombatPlatinum(-Launcher)?\.exe|platinum-(engine|server)\.bin"
+                 r"|renderer_\w+\.dll|(cgame|qagame|ui)[\w.]*\.(dll|so))$", re.I)
 GAP = 16.0                    # seconds between VirusTotal requests (free tier: 4 a minute)
 DIRECT_MAX = 32 * 1024 * 1024  # bigger uploads need /files/upload_url
 VT_MAX = 650 * 1024 * 1024     # VirusTotal does not take bigger files
 REFRESH = datetime.timedelta(hours=72)  # re-read the newest release's results this often
 SETTLE = datetime.timedelta(hours=6)
+RESCAN = datetime.timedelta(hours=20)   # ask for a new analysis of our own current programs when the last is older
 REFRESH_ALL = False                     # --refresh: re-read the newest release's results now    # a fresh analysis is re-read once after this, as late engines report
 
 
@@ -208,6 +215,22 @@ class VirusTotal:
         return data["data"]["id"] if data else None
 
 
+def fresh_report(vt, sha, result, minutes=15):
+    """Asks VirusTotal to analyse a file it already knows again. The new result, or `result` when that fails."""
+    try:
+        analysis = vt.reanalyse(sha)
+        deadline = time.time() + minutes * 60
+        while analysis and time.time() < deadline:
+            if vt.analysis_done(analysis):
+                return vt.report(sha) or result
+            time.sleep(30)
+    except (RuntimeError, OSError) as error:
+        print("  new analysis failed: %s" % error, flush=True)
+        return result
+    print("  new analysis not finished; using the result of %s" % result["analysed"], flush=True)
+    return result
+
+
 def flagged(entry):
     return entry.get("malicious", 0) + entry.get("suspicious", 0)
 
@@ -317,12 +340,61 @@ def _group(data, vt, items, minutes):
         print("%d upload(s) still being analysed; the next run reads them" % len(waiting), flush=True)
 
 
+def stale(data, tag):
+    """Our own programs in release `tag` whose last analysis is older than RESCAN, the website's download first."""
+    out, seen = [], set()
+    rel = data["releases"].get(tag, {})
+    files, main = rel.get("files", {}), rel.get("download", SETUP)
+    for name in sorted(files, key=lambda n: (n != main, n)):
+        sha = files[name]
+        entry = data["files"][sha]
+        if sha in seen or not OWN.search(name) or "engines" not in entry or entry.get("pending"):
+            continue
+        seen.add(sha)
+        if not entry.get("analysed") or now() - parse_iso(entry["analysed"]) > RESCAN:
+            out.append((tag, name, sha))
+    return out
+
+
+def rescan(data, vt, items, minutes):
+    """Has VirusTotal analyse known files again and reads the new verdicts."""
+    waiting = []
+    for tag, name, sha in items:
+        if vt.left < 3 * (len(waiting) + 1) + 4:
+            print("  %s: new analysis left for the next run" % name, flush=True)
+            continue
+        try:
+            analysis = vt.reanalyse(sha)
+        except (RuntimeError, OSError) as error:
+            print("  %s: new analysis refused: %s" % (name, error), flush=True)
+            continue
+        if analysis:
+            waiting.append((tag, name, sha, analysis))
+    deadline = time.time() + minutes * 60
+    while waiting and time.time() < deadline:
+        time.sleep(45)
+        left = []
+        for tag, name, sha, analysis in waiting:
+            try:
+                if vt.analysis_done(analysis) and _read(data, vt, sha, tag, name):
+                    continue
+            except (RuntimeError, OSError) as error:
+                print("  %s: %s" % (name, error), flush=True)
+            left.append((tag, name, sha, analysis))
+        waiting = left
+    for tag, name, sha, analysis in waiting:
+        print("  %s: new analysis not finished; the next run tries again" % name, flush=True)
+
+
 def scan(data, vt, order, latest):
     first, rest = todo(data, order, latest)
     print("VirusTotal: %d file(s) for this release, %d older, %d requests allowed this run"
           % (len(first), len(rest), vt.left), flush=True)
     try:
         _group(data, vt, first, 20)
+        if not any(data["releases"][t]["draft"] for t in latest if t):   # a draft check must not wait for this
+            newest = next((t for t in order if not data["releases"][t]["draft"]), None)
+            rescan(data, vt, stale(data, newest), 15)
         _group(data, vt, rest, 10)
     except Budget:
         print("request budget used up; the next run carries on", flush=True)

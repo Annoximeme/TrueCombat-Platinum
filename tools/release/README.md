@@ -49,6 +49,9 @@ It runs by itself, with no manual steps:
   the owner has seen the report (rerun with `--accept-detections`). `--no-scan` skips it.
 * `.github/workflows/virus-scan.yml` runs again when the release is published and once a
   day, to pick up late detections and finish scans the free API limit left open.
+* VirusTotal repeats a file's last analysis until somebody asks for a new one. The daily run therefore has
+  our own programs in the newest published release (installer, launcher, engine, server, renderers, game
+  modules) analysed again when the last analysis is over 20 hours old.
 * Late detections alert: those runs fail, and GitHub mails the owner, while a file of the
   newest published release (what players download right now) carries a detection that is
   not yet listed in `av-acknowledged.json`. The run summary lists each engine with the place
