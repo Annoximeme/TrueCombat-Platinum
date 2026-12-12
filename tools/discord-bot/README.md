@@ -56,7 +56,7 @@ Everything the bot says is written in `tcpbot/embeds.py` and the module that own
 | `/bug` · `/suggest` · `/suggestion top` | `/mapvote start` · `/mapvote close` |
 | `/ask question` · `/appeal` | `/mod raid` · `/mod automod` |
 | `/chat message [server]` (when the bridge allows it) | `/clan migrate [apply]` · move the old teams into clans, once |
-| `/clan info [tag]` · `list` · `invite` · `join` · `apply` · `leave` | |
+| `/clan info [tag]` · `list` · `invite` · `join` · `apply` · `leave` | `/clanmatch start` · a clan match on a pickup server |
 | `/lfc status` · `renew` · `end` · `browse` (officers) | |
 
 Staff commands are hidden from members by default. Server owners can fine-tune
@@ -205,6 +205,22 @@ a clan with its name and tag when both pass the checks, members with an account 
 the clan's log, and members without an account get a DM with 30 days to make one. Then set `teams.closed` to true: the
 old `/team` commands take no new teams or players, while scrims and tournaments keep using the old teams until clan
 matches open. New clan logos waiting for review are announced to staff by the staff portal (1.8.0), not by the bot.
+
+## Clan matches (1.8.0, needs game 0.43.0 and accounts 1.10.0)
+
+`/clanmatch start clan_a clan_b players_a players_b [map]` (staff) starts a match between two account clans on a free
+pickup match server: mention the players for each clan (1 to 8, each must be a member of that clan). The pickup
+module sets the server up and sends each player the join details as for any team match; then the bot writes the
+roster lock `<clanmatch_dir>/current.txt` (`TCPCLANMATCH1`: match id, expiry after `clans.match_hours`, the two clan
+ids and tags) and runs `set g_clanMatch 1` and `clanmatch reload` by rcon. From then on the game lets only verified
+members of the two clans who are ready for clan matches (72 hours after joining, from `clans.txt`) play, each on their
+clan's side; anyone else is dropped with the reason, casters stay as spectators. Clan matches never move personal
+Ranked ratings (the match report says `"ranked": false` and names the two clans). When the match ends or is called
+off the bot removes the file and sets `g_clanMatch 0`.
+
+Each pickup server used for clan matches needs `"clanmatch_dir"` in its `pickup.servers` entry: the `clanmatch` folder
+in that game server's home (for example `/var/lib/tcpgame/match1/home/tcetest/clanmatch`), writable by the bot's user
+(`tcpbot`). A server without it is never given a clan match's roster lock: the match is called off instead.
 
 ## Service alerts and clan notifications (1.7.0, needs accounts 1.8.0)
 
