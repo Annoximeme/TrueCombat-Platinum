@@ -982,8 +982,8 @@ class Clans:
     def clans_txt(self) -> str:
         """TCPCLANS1 <time>, then "<key tag> <clan id> <TAG> <colour> <role l|o|m|r> <ready from>" per linked PC key of
         every member of a clan whose tag is not under review. Banned accounts are left out. <ready from> (1.10.0) is the
-        unix time the member may play clan matches from (eligible_from); game servers 0.42 and older read the first
-        five words only."""
+        unix time the member may play clan matches from (eligible_from); a reader of the first five words is
+        unaffected (game servers read clans.txt from 0.43.0)."""
         lines = []
         rows = self.store.all("SELECT m.account, m.role, m.eligible_from, c.id, c.tag, c.colour, c.hidden FROM cl_members m "
                               "JOIN cl_clans c ON c.id=m.clan WHERE c.disbanded IS NULL")
@@ -996,8 +996,8 @@ class Clans:
         return "\n".join(["TCPCLANS1 %d" % self.now()] + sorted(lines)) + "\n"
 
     def clanlogos_txt(self) -> str:
-        """TCPCLANART1 <time>, then "<clan id> <shape> <icon> <c1> <c2> <logo>" (1.10.0) for every clan that clans.txt
-        names: its emblem (indexes into the site's EMB_SHAPES, EMB_ICONS and CLAN_COLOURS) and the SHA-256 of its approved
+        """TCPCLANART1 <time>, then "<clan id> <shape> <icon> <c1> <c2> <logo>" (1.10.0) for every live clan whose
+        tag is not under review (as in clans.txt): its emblem (indexes into the site's EMB_SHAPES, EMB_ICONS and CLAN_COLOURS) and the SHA-256 of its approved
         512 px logo on the media host, or "-". A clan whose emblem is hidden while staff look at a report gets no line
         (the game then shows its tag only); a hidden logo is "-". Game servers 0.43.0 and newer read it."""
         lines = []
