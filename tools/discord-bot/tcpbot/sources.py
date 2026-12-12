@@ -283,6 +283,10 @@ class AccountsAPI:
         return await self._call("POST", "/internal/clans/discord", {"discord": str(int(discord_id)), "action": action,
                                                                      "args": args or {}})
 
+    async def clans_staff(self, q: str) -> dict:
+        """Staff clan list (/internal/clans/list): ids, tags and states, for clan matches (bot 1.8.0)."""
+        return await self._call("GET", "/internal/clans/list?q=%s" % urllib.parse.quote(str(q)[:24], safe=""))
+
     async def import_teams(self, teams: list[dict], dry_run: bool = True) -> dict:
         return await self._call("POST", "/internal/clans/import", {"teams": teams, "dry_run": bool(dry_run)})
 

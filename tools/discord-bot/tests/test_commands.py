@@ -34,7 +34,7 @@ def test_command_tree_builds():
     assert names == sorted(["compare", "event", "events", "help", "link", "link-admin", "matches", "notify", "pickup", "admin",
                             "profile", "release", "servers", "setup", "top", "unlink",
                             "season", "recap", "achievements", "alerts", "team", "scrim", "tournament", "bug",
-                            "suggest", "suggestion", "mapvote", "chat", "mod", "appeal", "ask", "account", "staff", "clan", "health", "lfc"]), names
+                            "suggest", "suggestion", "mapvote", "chat", "mod", "appeal", "ask", "account", "staff", "clan", "health", "lfc", "clanmatch"]), names
     for p in payloads:
         assert 1 <= len(p["description"]) <= 100, p["name"]
         for o in p.get("options", []):

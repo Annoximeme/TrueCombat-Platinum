@@ -180,7 +180,8 @@ DEFAULTS: dict = {
               "closed": False},
     # 1.6.0: clans live in the player accounts (truecombat.eu/clans). /clan reads and acts through the account service.
     # Approved clan logos come from the media host by their SHA-256.
-    "clans": {"enabled": True, "media_url": "https://media.truecombat.eu/clan"},
+    # match_hours: how long a clan match's roster lock stays valid on the game server (bot 1.8.0, /clanmatch start)
+    "clans": {"enabled": True, "media_url": "https://media.truecombat.eu/clan", "match_hours": 3},
     # Bug reports can also be filed as GitHub issues: "owner/repo" plus a token stored as a systemd
     # credential (install.sh --secret-stdin github-token). Leave empty to keep them in Discord only.
     "feedback": {"github_repo": "", "github_credential": "github-token", "bug_cooldown_minutes": 5},
