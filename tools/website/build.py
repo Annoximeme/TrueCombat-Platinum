@@ -133,7 +133,7 @@ MENU = {
     "en": {"play": "Play", "game": "Game", "compete": "Compete", "community": "Community", "close": "Close the menu",
            "live": "{p} playing · {s} servers", "idle": "{s} servers online", "live_h": "Live servers", "all": "All servers", "ranked": "Ranked", "home": "TrueCombat: Platinum home",
            "f_play": "Free · Windows 10 and 11, 64-bit", "f_game": "{m} maps · {w} weapons", "f_compete": "Ranked play on the official servers", "f_community": "{n} devlog posts so far",
-           "d": {"download": "Free Windows installer", "guide": "Controls, modes and tactics", "servers": "Live servers, join in one click", "faq": "Answers to common questions",
+           "d": {"download": "Free for Windows", "guide": "Controls, modes and tactics", "servers": "Live servers, join in one click", "faq": "Answers to common questions",
                  "truecombat-elite": "Where it all began", "maps": "Every map, with plans in 3D", "weapons": "The full arsenal, compared", "graphics": "Low, High and Ultra side by side",
                  "gallery": "In-game screenshots", "leaderboards": "Ratings, ranks and stat leaders", "competitive": "Ranked play and its rules", "clans": "Find a clan or start your own", "account": "Your profile, stats and friends",
                  "devlog": "How the game is being built", "news": "Patch notes for every release", "media": "Trailers, screenshots and wallpapers", "discord": "Find a match, talk to the team",
@@ -141,7 +141,7 @@ MENU = {
     "nl": {"play": "Spelen", "game": "Het spel", "compete": "Competitie", "community": "Community", "close": "Menu sluiten",
            "live": "{p} spelers · {s} servers", "idle": "{s} servers online", "live_h": "Live servers", "all": "Alle servers", "ranked": "Ranked", "home": "TrueCombat: Platinum home",
            "f_play": "Gratis · Windows 10 en 11, 64-bit", "f_game": "{m} maps · {w} wapens", "f_compete": "Ranked spelen op de officiële servers", "f_community": "Al {n} devlogartikelen",
-           "d": {"download": "Gratis Windows-installatie", "guide": "Besturing, modi en tactiek", "servers": "Live servers, meedoen in één klik", "faq": "Antwoorden op veelgestelde vragen",
+           "d": {"download": "Gratis voor Windows", "guide": "Besturing, modi en tactiek", "servers": "Live servers, meedoen in één klik", "faq": "Antwoorden op veelgestelde vragen",
                  "truecombat-elite": "Waar het allemaal begon", "maps": "Elke map, met plattegronden in 3D", "weapons": "Het volledige arsenaal, vergeleken", "graphics": "Low, High en Ultra naast elkaar",
                  "gallery": "Screenshots uit het spel", "leaderboards": "Ratings, rangen en topspelers", "competitive": "Ranked spelen en de regels", "clans": "Zoek een clan of start je eigen clan", "account": "Je profiel, statistieken en vrienden",
                  "devlog": "Hoe het spel gebouwd wordt", "news": "Patchnotes van elke release", "media": "Trailers, screenshots en wallpapers", "discord": "Zoek een potje, praat met het team",
@@ -1472,7 +1472,7 @@ def release_values():
         return m.group(1) if m else default
     return {"version": grab(r"data-version>(v[\d.]+)<", "v0.0.0"), "size": grab(r"<span data-size>([^<]*)<", ""),
             "date": grab(r"<span data-date>([^<]*)<", ""), "link": grab(r'<a [^>]*data-download[^>]*href="([^"]*)"', GITHUB + "/releases/latest"),
-            "is_setup": 'data-kind="short">Installer<' in home}
+            "kind": "launcher" if 'data-kind="short">Launcher<' in home else "setup" if 'data-kind="short">Installer<' in home else "zip"}
 
 
 def current_tag():
@@ -1485,7 +1485,8 @@ def strip_tags(s):
     return htmlmod.unescape(re.sub(r"<[^>]+>", "", s))
 
 
-INSTALL_KIND = {"en": {"setup": "Windows installer", "zip": "Full game, zip"}, "nl": {"setup": "Windows-installatieprogramma", "zip": "Volledig spel, zip"}}
+INSTALL_KIND = {"en": {"launcher": "Windows launcher", "setup": "Windows installer", "zip": "Full game, zip"},
+                "nl": {"launcher": "Windows-launcher", "setup": "Windows-installatieprogramma", "zip": "Volledig spel, zip"}}
 SHORT_MONTHS = {"en": {"m": "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec"}, "nl": {"m": "jan feb mrt apr mei jun jul aug sep okt nov dec"}}
 
 
@@ -1500,7 +1501,7 @@ def short_months(lang, text):
 def landing_page(lang, page):
     up = upp(lang)
     v = release_values()
-    kind = INSTALL_KIND[lang]["setup" if v["is_setup"] else "zip"]
+    kind = INSTALL_KIND[lang][v["kind"]]
     date = short_months(lang, v["date"])
     scan = scanbadge.info(current_tag())
     values = {"up": up, "version": v["version"], "size": v["size"], "date": date, "link": v["link"], "kind": kind,
@@ -1760,7 +1761,7 @@ def llms_txt(posts):
            "- Not affiliated with Team Terminator, the creators of TrueCombat: Elite. Fan project.",
            "- The site is also available in Dutch under %snl/." % SITE, "",
            "## Start here", "",
-           line("download", "the installer, system requirements and first steps"),
+           line("download", "the launcher download, system requirements and first steps"),
            line("faq", "install, online play, graphics and project questions"),
            line("truecombat-elite", "what TrueCombat: Elite was and how Platinum compares with the original"),
            line("guide", "controls, movement and stamina, game modes, tactics and hosting"), "",

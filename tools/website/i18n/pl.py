@@ -6,6 +6,8 @@ PAIRS = {'join.html#truecombat.eu:27960">Join now</a>': '../join.html#truecombat
  '<span class="latest">Latest</span>': '<span class="latest">Najnowsza</span>',
  'Windows x64 · free': 'Windows x64 · za darmo',
  '<span data-kind="long">Windows installer</span>': '<span data-kind="long">Instalator dla Windows</span>',
+ '<span data-kind="long">Windows launcher</span>': '<span data-kind="long">Launcher dla Windows</span>',
+ '<span data-kind="short">Launcher</span>': '<span data-kind="short">Launcher</span>',
  '<span data-kind="short">Installer</span>': '<span data-kind="short">Instalator</span>',
  '<span data-kind="long">Full game, zip</span>': '<span data-kind="long">Pełna gra, zip</span>',
  '<span data-kind="short">Full game, zip</span>': '<span data-kind="short">Pełna gra, zip</span>',
@@ -675,10 +677,8 @@ PAIRS = {'join.html#truecombat.eu:27960">Join now</a>': '../join.html#truecombat
  '<span class="eyebrow">Roadmap</span>': '<span class="eyebrow">Plan rozwoju</span>',
  "<h2>What's coming</h2>": '<h2>Co nadchodzi</h2>',
  '<h2>Get TrueCombat: Platinum</h2>': '<h2>Pobierz TrueCombat: Platinum</h2>',
- '<li><span><b>Download the installer.</b> It is a small file, so it never grows with new releases.</span></li>': '<li><span><b>Pobierz instalator.</b> To mały plik, który nie rośnie z kolejnymi '
-                                                                                                                  'wersjami.</span></li>',
- '<li><span><b>Choose where to install.</b> Keep the game and the launcher together, or give each its own folder.</span></li>': '<li><span><b>Wybierz miejsce instalacji.</b> Trzymaj grę i launcher '
-                                                                                                                                'razem albo daj każdemu osobny folder.</span></li>',
+ '<li><span><b>Download the launcher.</b> It is one small program, so it never grows with new releases.</span></li>': '<li><span><b>Pobierz launcher.</b> To jeden mały program, który nie rośnie z kolejnymi wydaniami.</span></li>',
+ '<li><span><b>Give it a home.</b> Make a folder for the game, such as <code>C:\\Games\\TrueCombat Platinum</code>, move the launcher into it and open it. The game installs into that folder.</span></li>': '<li><span><b>Daj mu własne miejsce.</b> Utwórz folder na grę, na przykład <code>C:\\Games\\TrueCombat Platinum</code>, przenieś do niego launcher i uruchom go. Gra zainstaluje się w tym folderze.</span></li>',
  '<li><span><b>Let the launcher do the rest.</b> It downloads the game, verifies every file and keeps it current. Updates only fetch the files that changed.</span></li>': '<li><span><b>Resztę zostaw '
                                                                                                                                                                            'launcherowi.</b> Pobiera '
                                                                                                                                                                            'grę, weryfikuje każdy plik '
@@ -1078,12 +1078,8 @@ PAIRS = {'join.html#truecombat.eu:27960">Join now</a>': '../join.html#truecombat
                                                                                                                                                                                                                     'href="#tips">Taktyka</a><a '
                                                                                                                                                                                                                     'href="#hosting">Hostowanie</a>',
  '<h2>Get in</h2>': '<h2>Start</h2>',
- '<li><b>Download the installer</b> from the <a href="./#download">download section</a>, choose a folder and let the launcher download the game.</li>': '<li><b>Pobierz instalator</b> z <a '
-                                                                                                                                                        'href="./#download">sekcji pobierania</a>, '
-                                                                                                                                                        'wybierz folder i pozwól launcherowi pobrać '
-                                                                                                                                                        'grę.</li>',
- '<li><b>Open TrueCombat: Platinum</b> from the desktop or Start menu. Type your player name. It is saved for next time.</li>': '<li><b>Otwórz TrueCombat: Platinum</b> z pulpitu lub menu Start. '
-                                                                                                                                'Wpisz nazwę gracza. Zostanie zapamiętana na następny raz.</li>',
+ '<li><b>Download the launcher</b> from the <a href="./#download">download section</a>, move it into a folder of its own and open it. It downloads the game into that folder.</li>': '<li><b>Pobierz launcher</b> z <a href="./#download">sekcji pobierania</a>, przenieś go do osobnego folderu i uruchom. Pobierze grę do tego folderu.</li>',
+ '<li><b>Open the launcher</b> and type your player name. It is saved for next time.</li>': '<li><b>Otwórz launcher</b> i wpisz swoją nazwę gracza. Zostanie zapamiętana na następny raz.</li>',
  '<li><b>Join or host.</b> Enter a server address and press <b>PLAY</b>, pick one from the Servers tab, or press <b>Host a server</b> to start your own and join it. To warm up first, <b>Practice offline with bots</b> starts a match against bots in one click.</li>': '<li><b>Dołącz '
                                                                                                                                                                                                                                                                           'albo '
                                                                                                                                                                                                                                                                           'hostuj.</b> '
@@ -2069,7 +2065,7 @@ TABLES = {'LABELS': {'banners': 'Banery serwerów', 'maps': 'Mapy',
            'lede': 'Każdy ukończony mecz na serwerze rankingowym dostaje własną stronę. Otwórz ją z ostatnich wyników albo z profilu gracza.',
            'missing': 'Nie znaleziono tego meczu.'},
  'KIND': {'page': 'Strona', 'section': 'Sekcja', 'weapon': 'Broń', 'map': 'Mapa', 'post': 'Devlog', 'faq': 'Pytanie', 'release': 'Wersja'},
- 'INSTALL_KIND': {'setup': 'Instalator dla Windows', 'zip': 'Pełna gra, zip'},
+ 'INSTALL_KIND': {'launcher': 'Launcher dla Windows', 'setup': 'Instalator dla Windows', 'zip': 'Pełna gra, zip'},
  'SHORT_MONTHS': {'m': 'sty lut mar kwi maj cze lip sie wrz paź lis gru'},
  'S': {'map': 'Mapa',
        'maps': 'Mapy',
@@ -2172,14 +2168,14 @@ TABLES = {'LABELS': {'banners': 'Banery serwerów', 'maps': 'Mapy',
        'next': 'Następna',
        'toc': 'Na tej stronie'},
  'DOWNLOAD_T': {'title': 'Pobierz TrueCombat: Platinum · Za darmo dla Windows 10 i 11',
-                'desc': 'Pobierz TrueCombat: Platinum za darmo dla Windows 10 i 11. Jeden mały instalator przygotowuje pełną grę i launcher, bez osobnej instalacji TC:E ani Enemy Territory.',
-                'og': 'Darmowe pobieranie dla Windows 10 i 11. Jeden mały instalator, pełna gra, podpisane aktualizacje.',
+                'desc': 'Pobierz TrueCombat: Platinum za darmo dla Windows 10 i 11. Jeden mały launcher pobiera pełną grę, bez osobnej instalacji TC:E czy Enemy Territory.',
+                'og': 'Darmowe pobieranie dla Windows 10 i 11. Jeden mały launcher, pełna gra, podpisane aktualizacje.',
                 'eyebrow': 'Pobieranie',
                 'h1': 'Pobierz TrueCombat: Platinum',
-                'lede': 'Kompletna gra dla Windows 10 i 11, za darmo. Jeden mały instalator przygotowuje grę i launcher, a potem dba o aktualność obu.',
+                'lede': 'Kompletna gra dla Windows 10 i 11, za darmo. Jeden mały launcher pobiera grę, a potem aktualizuje grę i siebie.',
                 'all': 'Wszystkie wersje',
-                's1': '<b>Pobierz instalator.</b> To mały plik, który nie rośnie z kolejnymi wersjami.',
-                's2': '<b>Wybierz miejsce instalacji.</b> Trzymaj grę i launcher razem albo daj każdemu osobny folder.',
+                's1': '<b>Pobierz launcher.</b> To jeden mały program, który nie rośnie z kolejnymi wydaniami.',
+                's2': '<b>Daj mu własne miejsce.</b> Utwórz folder na grę, na przykład <code>C:\\Games\\TrueCombat Platinum</code>, przenieś do niego launcher i uruchom go. Gra zainstaluje się w tym folderze.',
                 's3': '<b>Resztę zostaw launcherowi.</b> Pobiera grę, weryfikuje każdy plik i dba o jej aktualność. Aktualizacje pobierają tylko zmienione pliki.',
                 'note': 'Masz już grę? Otwórz launcher. Zaktualizuje siebie i grę.',
                 'need': 'Czego potrzebujesz',
@@ -2214,8 +2210,7 @@ TABLES = {'LABELS': {'banners': 'Banery serwerów', 'maps': 'Mapy',
                 'help_eyebrow': 'Pomoc',
                 'help_h': 'Gdy coś cię zatrzyma',
                 'h1t': 'Windows pokazuje ostrzeżenie SmartScreen',
-                'h1a': 'Windows pokazuje je przy instalatorach, których jeszcze nie widział zbyt często. Wybierz <b>Więcej informacji</b>, a potem <b>Uruchom mimo to</b>. Od tej chwili launcher sam '
-                       'weryfikuje każdą aktualizację.',
+                'h1a': 'Windows pokazuje je przy programach, których jeszcze nie widział zbyt często. Wybierz <b>Więcej informacji</b>, a potem <b>Uruchom mimo to</b>. Od tej chwili launcher sam weryfikuje każdą aktualizację.',
                 'h2t': 'DirectX 12 się nie uruchamia',
                 'h2a': 'Naciśnij <b>Safe start</b> w launcherze. Gra uruchomi się na OpenGL w oknie 1280 × 720, a twoje zwykłe ustawienia zostaną nietknięte.',
                 'h3t': 'Mój serwer działa na starszej wersji',
@@ -2248,7 +2243,7 @@ TABLES = {'LABELS': {'banners': 'Banery serwerów', 'maps': 'Mapy',
                        'OpenGL.'),
                       ('install',
                        'Jak ją zainstalować?',
-                       'Pobierz instalator ze <a href="download.html">strony pobierania</a>, wybierz folder i pozwól launcherowi pobrać grę. Potem launcher dba o aktualność gry i własną.'),
+                       'Pobierz launcher ze <a href="download.html">strony pobierania</a>, przenieś go do osobnego folderu i uruchom. Pobierze grę do tego folderu, a potem będzie aktualizował grę i siebie.'),
                       ('new',
                        'Jestem tu pierwszy raz. Od czego zacząć?',
                        'Przeczytaj <a href="guide.html">poradnik dla początkujących</a>: sterowanie, tryby gry i kilka wskazówek, dzięki którym pożyjesz dłużej. <a href="weapons.html">Strona '
@@ -2345,7 +2340,7 @@ TABLES = {'LABELS': {'banners': 'Banery serwerów', 'maps': 'Mapy',
              'rows': [('Platforma', '32-bitowy mod do Wolfenstein: Enemy Territory', 'Natywna 64-bitowa gra dla Windows, nic więcej do instalowania'),
                       ('Renderer', 'OpenGL, na silniku z 2003 roku', 'DirectX 12 z zapasowym OpenGL, opcjonalnie NVIDIA DLSS / DLAA'),
                       ('Wygląd', 'Oryginalny', 'Oryginalny w ustawieniu Low albo nowoczesne oświetlenie i cienie słoneczne w czasie rzeczywistym w Ultra'),
-                      ('Instalacja', 'Enemy Territory plus pliki moda', 'Jeden mały instalator'),
+                      ('Instalacja', 'Enemy Territory plus pliki moda', 'Jeden mały launcher'),
                       ('Aktualizacje', 'Ręczne pobieranie', 'Podpisane aktualizacje przez launcher'),
                       ('Serwery', 'Serwery społeczności, niewiele wciąż online', 'Dwa oficjalne serwery w UE całą dobę, publiczna lista serwerów i hostowanie jednym kliknięciem'),
                       ('Rankingi', 'Brak wbudowanych', 'Rankingi i profile graczy z każdego meczu rankingowego'),
@@ -2354,7 +2349,7 @@ TABLES = {'LABELS': {'banners': 'Banery serwerów', 'maps': 'Mapy',
                       ('Cena', 'Za darmo', 'Za darmo')],
              'r_h': 'Powrót po kilku latach',
              'r1': 'Jeśli grałeś w TC:E, umiesz już grać w Platinum. Klawisze, tempo i mapy są tam, gdzie je zostawiłeś.',
-             'r_a': '<a href="download.html">Pobierz instalator</a> i pozwól launcherowi przygotować grę.',
+             'r_a': '<a href="download.html">Pobierz launcher</a> i pozwól mu przygotować grę.',
              'r_b': 'Dołącz do <b>Official #2</b> z zakładki Servers, żeby otrząsnąć się z rdzy, a potem przejdź na <b>Official #1</b>, gdy zechcesz, żeby twoje mecze się liczyły.',
              'r_c': 'Przywitaj się na <a href="https://discord.gg/7Dg4yhhvGF">Discordzie</a>. Weterani i nowi gracze umawiają tam swoje mecze.',
              'r_note': '<b>Nie znasz TC:E?</b> <a href="guide.html">Poradnik dla początkujących</a> opisuje sterowanie, tryby gry i nawyki, które pozwalają przeżyć.'}}
@@ -2364,6 +2359,8 @@ JS = {'clRole_leader': 'Lider', 'clRole_officer': 'Oficer', 'clRole_member': 'Cz
  'latest': 'Najnowsza',
  'kindSetupLong': 'Instalator dla Windows',
  'kindSetup': 'Instalator',
+ 'kindLauncherLong': 'Launcher dla Windows',
+ 'kindLauncher': 'Launcher',
  'kindZip': 'Pełna gra, zip',
  'offline': 'Serwer główny offline',
  'online': 'Online',
@@ -2606,7 +2603,7 @@ TABLES['PRIVACY_T'].update({
 })
 
 # top menu: group names, item descriptions and panel footers (build.py MENU)
-TABLES['MENU'] = {'play': 'Graj', 'game': 'Gra', 'compete': 'Rywalizacja', 'community': 'Społeczność', 'close': 'Zamknij menu', 'live': 'Graczy: {p} · serwerów: {s}', 'idle': 'Serwerów online: {s}', 'live_h': 'Serwery na żywo', 'all': 'Wszystkie serwery', 'ranked': 'Rankingowe', 'home': 'TrueCombat: Platinum – strona główna', 'f_play': 'Za darmo · Windows 10 i 11, 64-bit', 'f_game': 'Mapy: {m} · bronie: {w}', 'f_compete': 'Gra rankingowa na oficjalnych serwerach', 'f_community': 'Wpisów w devlogu: {n}', 'd': {'download': 'Darmowy instalator dla Windows', 'guide': 'Sterowanie, tryby i taktyka', 'servers': 'Serwery na żywo, dołącz jednym kliknięciem', 'faq': 'Odpowiedzi na częste pytania', 'truecombat-elite': 'Tu wszystko się zaczęło', 'maps': 'Każda mapa, z planami w 3D', 'weapons': 'Cały arsenał w porównaniu', 'graphics': 'Low, High i Ultra obok siebie', 'gallery': 'Zrzuty ekranu z gry', 'leaderboards': 'Rankingi, rangi i rekordy', 'competitive': 'Gra rankingowa i jej zasady', 'account': 'Twój profil, statystyki i znajomi', 'devlog': 'Jak powstaje gra', 'news': 'Lista zmian każdej wersji', 'media': 'Zwiastuny, zrzuty ekranu i tapety', 'discord': 'Znajdź mecz, porozmawiaj z zespołem', 'studio': 'Zespół stojący za grą', 'press': 'Loga, grafiki i fakty', 'banners': 'Liczba graczy na żywo na twojej stronie'}}
+TABLES['MENU'] = {'play': 'Graj', 'game': 'Gra', 'compete': 'Rywalizacja', 'community': 'Społeczność', 'close': 'Zamknij menu', 'live': 'Graczy: {p} · serwerów: {s}', 'idle': 'Serwerów online: {s}', 'live_h': 'Serwery na żywo', 'all': 'Wszystkie serwery', 'ranked': 'Rankingowe', 'home': 'TrueCombat: Platinum – strona główna', 'f_play': 'Za darmo · Windows 10 i 11, 64-bit', 'f_game': 'Mapy: {m} · bronie: {w}', 'f_compete': 'Gra rankingowa na oficjalnych serwerach', 'f_community': 'Wpisów w devlogu: {n}', 'd': {'download': 'Za darmo dla Windows', 'guide': 'Sterowanie, tryby i taktyka', 'servers': 'Serwery na żywo, dołącz jednym kliknięciem', 'faq': 'Odpowiedzi na częste pytania', 'truecombat-elite': 'Tu wszystko się zaczęło', 'maps': 'Każda mapa, z planami w 3D', 'weapons': 'Cały arsenał w porównaniu', 'graphics': 'Low, High i Ultra obok siebie', 'gallery': 'Zrzuty ekranu z gry', 'leaderboards': 'Rankingi, rangi i rekordy', 'competitive': 'Gra rankingowa i jej zasady', 'account': 'Twój profil, statystyki i znajomi', 'devlog': 'Jak powstaje gra', 'news': 'Lista zmian każdej wersji', 'media': 'Zwiastuny, zrzuty ekranu i tapety', 'discord': 'Znajdź mecz, porozmawiaj z zespołem', 'studio': 'Zespół stojący za grą', 'press': 'Loga, grafiki i fakty', 'banners': 'Liczba graczy na żywo na twojej stronie'}}
 
 TABLES['BANNERS_T'] = {'title': 'Banery serwerów na fora i Discorda · TrueCombat: Platinum', 'desc': 'Darmowe banery na żywo, które pokazują, kto teraz gra w TrueCombat: Platinum. Skopiuj kod do podpisu na forum, na Discorda, stronę klanu lub README na GitHubie.', 'og': 'Liczba graczy na żywo na twoim forum, Discordzie lub stronie klanu', 'eyebrow': 'Banery serwerów', 'h1': 'Pokaż serwery na swojej stronie', 'lede': 'Banery na żywo, które pokazują, kto teraz gra. Wklej jeden do podpisu na forum, kanału na Discordzie, strony klanu lub README, a sam będzie się aktualizował.', 'b_all': 'Wszystkie serwery', 'b_all_p': 'Wszyscy, którzy teraz grają mecz, na wszystkich serwerach publicznych.', 'b_o1_p': 'Serwer rankingowy z aktualną mapą, trybem i liczbą graczy.', 'b_o2_p': 'Serwer bez rankingu z aktualną mapą, trybem i liczbą graczy.', 'wide': 'Szeroki · 600 × 120', 'small': 'Kompaktowy · 468 × 60', 'code': 'Kod do wstawienia', 'copy': 'Kopiuj', 'copied': 'Skopiowano', 'fmt': 'Format', 'url': 'Link do obrazka', 'alt_all': 'Gracze TrueCombat: Platinum teraz online', 'alt_o1': 'TrueCombat: Platinum Official #1, status na żywo', 'alt_o2': 'TrueCombat: Platinum Official #2, status na żywo', 'how_h': 'Jak to działa', 'how1': 'Każdy baner jest rysowany na nowo, gdy tylko zmieni się lista serwerów, najwyżej raz na minutę. Na twojej stronie nic nie działa: to zwykły obrazek.', 'how2': 'Baner pokazuje nazwę serwera, mapę, tryb i liczbę graczy. Nigdy nie pokazuje adresu serwera.', 'how3': 'Używaj ich wszędzie, za darmo. Zostaw link do truecombat.eu, żeby nowi gracze znaleźli grę.'}
 
