@@ -328,6 +328,9 @@ def flow_tests(tmp, libs_path):
           all(os.path.isfile(os.path.join(tmp, "media", "%s-%d.png" % (sha, s))) for s in LG.SIZES))
     check("approved: the hash is the 512 PNG's SHA-256", LG.sha256_file(os.path.join(tmp, "media", sha + "-512.png")) == sha)
     check("the launcher view carries the logo", leader.signed("view")["clan"]["logo"] == sha)
+    irw = acc.clans.clan_by_tag("IRW")["id"]
+    check("clanlogos.txt names the approved logo (1.10.0)",
+          any(x.split(" ")[0] == str(irw) and x.split(" ")[-1] == sha for x in acc.clans.clanlogos_txt().split("\n")[1:]))
     fe = acc.clans.events.feed(leader.id)["events"]
     check("approved: the leader is told (1.8.0 notifications)", fe and fe[0]["kind"] == "logo" and fe[0]["data"]["decision"] == "approved"
           and fe[0]["data"]["reason"] is None)
@@ -371,6 +374,8 @@ def flow_tests(tmp, libs_path):
     for p in reporters:
         p.do("report", clan="IRW", field="logo", reason="offensive")
     check("3 reports hide the logo", acc.clans.public("IRW")["logo"] is None)
+    check("a hidden logo is \"-\" in clanlogos.txt", any(x.startswith(str(irw) + " ") and x.endswith(" -")
+                                                       for x in acc.clans.clanlogos_txt().split("\n")[1:]))
     q = [x for x in lg.queue()["logos"] if x["recheck"]]
     check("the reported logo is back in the queue", q and q[0]["id"] == pid and len(q[0]["reports"]) == 3)
     lg.decide({"id": pid, "decision": "approve", "by": "mod2"})

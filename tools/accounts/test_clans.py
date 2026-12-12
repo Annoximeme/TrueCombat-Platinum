@@ -170,8 +170,25 @@ def main():
     lines = txt.strip().split("\n")
     check("clans.txt header", lines[0].startswith("TCPCLANS1 "))
     tag_a = A.key_tag(alpha.kid)
-    check("clans.txt line per key", ("%s %d OWL 0 l" % (tag_a, owl_id(acc))) in lines and len(lines) == 4)
+    ready = acc.store.one("SELECT eligible_from FROM cl_members WHERE account=?", (alpha.id,))["eligible_from"]
+    check("clans.txt line per key, with the time clan matches open", ("%s %d OWL 0 l %d" % (tag_a, owl_id(acc), ready)) in lines and
+          len(lines) == 4 and ready > 0)
+    check("clans.txt lines have six words", all(len(x.split(" ")) == 6 for x in lines[1:]))
     check("clans.txt is world-readable", (out_dir / "clans.txt").stat().st_mode & 0o777 == 0o644)
+
+    # ---- clanlogos.txt (1.10.0)
+    art = (out_dir / "clanlogos.txt").read_text().strip().split("\n")
+    check("clanlogos.txt header", art[0].startswith("TCPCLANART1 "))
+    em = json.loads(acc.store.one("SELECT emblem FROM cl_clans WHERE id=?", (owl_id(acc),))["emblem"])
+    check("clanlogos.txt line per clan: emblem, no logo", ("%d %d %d %d %d -" % (owl_id(acc), em["shape"], em["icon"], em["c1"], em["c2"]))
+          in art and len(art) == 2)
+    check("clanlogos.txt is world-readable", (out_dir / "clanlogos.txt").stat().st_mode & 0o777 == 0o644)
+    acc.store.x("UPDATE cl_clans SET hidden='emblem' WHERE id=?", (owl_id(acc),))
+    check("hidden emblem: no clanlogos line, the tag stays", len(acc.clans.clanlogos_txt().strip().split("\n")) == 1 and
+          tag_a in acc.clans.clans_txt())
+    acc.store.x("UPDATE cl_clans SET hidden='tag' WHERE id=?", (owl_id(acc),))
+    check("hidden tag: in neither list", len(acc.clans.clanlogos_txt().strip().split("\n")) == 1 and tag_a not in acc.clans.clans_txt())
+    acc.store.x("UPDATE cl_clans SET hidden='' WHERE id=?", (owl_id(acc),))
 
     # ---- the launcher
     r = charlie.signed("view")
