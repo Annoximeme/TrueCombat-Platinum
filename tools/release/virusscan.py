@@ -352,8 +352,9 @@ def _group(data, vt, items, minutes):
         print("%d upload(s) still being analysed; the next run reads them" % len(waiting), flush=True)
 
 
-def stale(data, tag):
-    """Our own programs in release `tag` whose last analysis is older than RESCAN, the website's download first."""
+def stale(data, tag, older=None):
+    """Our own programs in release `tag` whose last analysis is older than `older` (default RESCAN),
+    the website's download first."""
     out, seen = [], set()
     rel = data["releases"].get(tag, {})
     files, main = rel.get("files", {}), rel.get("download", SETUP)
@@ -363,7 +364,7 @@ def stale(data, tag):
         if sha in seen or not OWN.search(name) or "engines" not in entry or entry.get("pending"):
             continue
         seen.add(sha)
-        if not entry.get("analysed") or now() - parse_iso(entry["analysed"]) > RESCAN:
+        if not entry.get("analysed") or now() - parse_iso(entry["analysed"]) > (older or RESCAN):
             out.append((tag, name, sha))
     return out
 
@@ -404,7 +405,10 @@ def scan(data, vt, order, latest):
           % (len(first), len(rest), vt.left), flush=True)
     try:
         _group(data, vt, first, 20)
-        if not any(data["releases"][t]["draft"] for t in latest if t):   # a draft check must not wait for this
+        drafts = [t for t in order if t in latest and data["releases"][t]["draft"]]
+        for tag in drafts:   # a release about to go out: an old verdict on a reused file proves nothing today
+            rescan(data, vt, stale(data, tag, SETTLE), 15)
+        if not drafts:   # a draft check must not wait for the daily rescan
             newest = next((t for t in order if not data["releases"][t]["draft"]), None)
             rescan(data, vt, stale(data, newest), 15)
         _group(data, vt, rest, 10)

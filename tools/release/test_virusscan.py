@@ -112,6 +112,16 @@ class Scan(unittest.TestCase):
         self.run_scan(store(draft=True), vt, ("v-next", LIVE), ("v-next", LIVE))
         self.assertEqual(vt.asked, [])
 
+    def test_draft_reusing_an_old_launcher_is_analysed_again(self):
+        data = store(draft=True)
+        data["releases"]["v-next"]["files"]["TrueCombatPlatinum-Launcher.exe"] = "launcher"
+        data["releases"]["v-next"]["download"] = "TrueCombatPlatinum-Launcher.exe"
+        vt = FakeVT(self.clock, {"launcher": ["Microsoft: Trojan:Win32/Wacatac.B!ml"]})
+        self.run_scan(data, vt, ("v-next", LIVE), ("v-next", LIVE))
+        self.assertEqual(vt.asked, ["launcher"])
+        self.assertEqual(vs.flagged(data["files"]["launcher"]), 1)
+        self.assertEqual(vs.summary(data, "v-next")["files_flagged"], 1)
+
     def test_refused_or_endless_analysis_keeps_the_old_result(self):
         data = store()
         out = self.run_scan(data, FakeVT(self.clock, {}, polls=10 ** 6, left=10 ** 6, refuse=("setup",)))

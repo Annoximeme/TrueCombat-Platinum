@@ -45,8 +45,11 @@ installer's checksum. Detections are shown as they are, with a link to the full 
 It runs by itself, with no manual steps:
 
 * `fast_publish.py` starts the **Virus scan** workflow on the draft after the upload and
-  prints the result before publishing. If any engine flags a file, `--publish` stops until
-  the owner has seen the report (rerun with `--accept-detections`). `--no-scan` skips it.
+  prints the result before publishing. If any engine flags a file, or there is no result for
+  the download yet, `--publish` stops until the owner has seen the report (rerun with
+  `--accept-detections`). `--no-scan` skips it. Programs the draft reuses from an earlier release
+  (an unchanged launcher, for example) are analysed again first when their last analysis is over
+  6 hours old, so the gate never passes on an old verdict.
 * `.github/workflows/virus-scan.yml` runs again when the release is published and once a
   day, to pick up late detections and finish scans the free API limit left open.
 * VirusTotal repeats a file's last analysis until somebody asks for a new one. The daily run therefore has
@@ -58,6 +61,24 @@ It runs by itself, with no manual steps:
   to report it. After sending the false-positive reports, add the engines under the file's
   SHA-256, for example `{"<sha256>": {"engines": ["Avast", "AVG"], "reported": "2026-12-11"}}`;
   a new engine or a new file alerts again.
+
+### Keeping our unsigned programs clean
+
+Our programs are not code-signed, so machine-learning engines (Microsoft `Wacatac.B!ml`, Avast/AVG
+`MalwareX-gen`, Avira/F-Secure, Elastic) judge every never-seen file on its shape alone and can flip
+a verdict on a harmless rebuild. Every release follows these rules:
+
+1. Rebuild the launcher and the installer only when their own source changes. The builds are
+   reproducible, so an unchanged launcher keeps its hash and the reputation it has earned.
+2. Scan each new launcher, installer, engine and server on the PC candidate (`candidate_scan.py`)
+   before it goes into a release. A new detection holds that file: reshape it or report it, never
+   ship it flagged without the owner's go.
+3. Report every false positive to the vendor the same day (submission links are in the run
+   summary), then acknowledge it in `av-acknowledged.json`.
+4. Each new launcher or installer hash: submit it to the Gen Digital whitelisting program
+   (https://www.avast.com/whitelist-program-application, covers Avast, AVG, Avira and Norton) and to
+   Microsoft (https://www.microsoft.com/wdsi/filesubmission, "software developer"). Both need the
+   owner's own account or email.
 
 Setup, once: the repository secret `VT_API_KEY` holds a free VirusTotal API key
 (Settings, Secrets and variables, Actions). The key is never stored in the repository.

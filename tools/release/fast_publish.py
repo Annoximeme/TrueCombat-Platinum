@@ -265,6 +265,9 @@ def main():
         if flagged and args.publish and not args.accept_detections:
             sys.exit('VirusTotal engines flag files in this release (see the report above). Nothing was published. '
                      'Show the owner the report; rerun with --accept-detections once they agree to publish.')
+        if flagged is None and args.publish and not args.accept_detections:
+            sys.exit(f'No VirusTotal result for {download.name} yet, so nothing was published. Rerun once the Virus scan '
+                     'workflow has finished, or with --accept-detections if the owner agrees to publish it unchecked.')
     if not args.publish:
         return
     result = gh('release', 'edit', tag, '--repo', args.repo, '--draft=false', '--prerelease=false', '--latest', check=False)
