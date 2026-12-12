@@ -52,7 +52,7 @@ import tcp_friends
 import tcp_health
 import tcp_webauthn as webauthn
 
-VERSION = "1.9.1"
+VERSION = "1.10.0"
 log = logging.getLogger("tcp-accounts")
 
 LINK_TAG = b"TrueCombat account link v1\n"
@@ -1208,7 +1208,8 @@ class Accounts:
         """Writes the reserved list for local game servers and sends the aliases to the stats service."""
         done = []
         files = {"names.txt": self.reserved_txt(), "bans.txt": self.bans_txt(), "trusted.txt": self.trusted_txt(),
-                 "badges.txt": self.badges_txt(), "clans.txt": self.clans.clans_txt()}
+                 "badges.txt": self.badges_txt(), "clans.txt": self.clans.clans_txt(),
+                 "clanlogos.txt": self.clans.clanlogos_txt()}
         for folder in self.cfg.get("reserved_dirs", []):
             for fname, text in files.items():
                 done += self._write_list(folder, fname, text)
@@ -1916,6 +1917,8 @@ def make_handler(acc: Accounts):
                 return self.json(cl.staff_clan(qs.get("id", "")))
             if method == "GET" and sub == "txt":
                 return self.send(200, cl.clans_txt().encode(), "text/plain; charset=utf-8")
+            if method == "GET" and sub == "art":                   # 1.10.0: clanlogos.txt, as the game servers get it
+                return self.send(200, cl.clanlogos_txt().encode(), "text/plain; charset=utf-8")
             if method == "POST" and sub == "staff":
                 return self.json(cl.staff_act(self.body_json()))
             if method == "GET" and sub == "lfc-reports":           # 1.8.0: reported looking-for-clan notes

@@ -980,17 +980,37 @@ class Clans:
 
     # ------------------------------------------------------------ game servers
     def clans_txt(self) -> str:
-        """TCPCLANS1 <time>, then "<key tag> <clan id> <TAG> <colour> <role l|o|m|r>" per linked PC key of every member
-        of a clan whose tag is not under review. Banned accounts are left out."""
+        """TCPCLANS1 <time>, then "<key tag> <clan id> <TAG> <colour> <role l|o|m|r> <ready from>" per linked PC key of
+        every member of a clan whose tag is not under review. Banned accounts are left out. <ready from> (1.10.0) is the
+        unix time the member may play clan matches from (eligible_from); game servers 0.42 and older read the first
+        five words only."""
         lines = []
-        rows = self.store.all("SELECT m.account, m.role, c.id, c.tag, c.colour, c.hidden FROM cl_members m "
+        rows = self.store.all("SELECT m.account, m.role, m.eligible_from, c.id, c.tag, c.colour, c.hidden FROM cl_members m "
                               "JOIN cl_clans c ON c.id=m.clan WHERE c.disbanded IS NULL")
         for r in rows:
             if "tag" in {h for h in r["hidden"].split(",") if h} or self.acc.ban_of(account=r["account"]):
                 continue
             for k in self.acc.keys_of(r["account"], active_only=True):
-                lines.append("%s %d %s %d %s" % (self.key_tag(k["kid"]), r["id"], r["tag"], r["colour"], ROLE_CODE[r["role"]]))
+                lines.append("%s %d %s %d %s %d" % (self.key_tag(k["kid"]), r["id"], r["tag"], r["colour"], ROLE_CODE[r["role"]],
+                                                    max(0, int(r["eligible_from"] or 0))))
         return "\n".join(["TCPCLANS1 %d" % self.now()] + sorted(lines)) + "\n"
+
+    def clanlogos_txt(self) -> str:
+        """TCPCLANART1 <time>, then "<clan id> <shape> <icon> <c1> <c2> <logo>" (1.10.0) for every clan that clans.txt
+        names: its emblem (indexes into the site's EMB_SHAPES, EMB_ICONS and CLAN_COLOURS) and the SHA-256 of its approved
+        512 px logo on the media host, or "-". A clan whose emblem is hidden while staff look at a report gets no line
+        (the game then shows its tag only); a hidden logo is "-". Game servers 0.43.0 and newer read it."""
+        lines = []
+        logos = self.logos.enabled()
+        for c in self.store.all("SELECT * FROM cl_clans WHERE disbanded IS NULL ORDER BY id"):
+            hidden = self._hidden(c)
+            if "tag" in hidden or "emblem" in hidden:
+                continue
+            e = json.loads(self._emblem(c["emblem"]))
+            sha = self.logos.public_logo(c) if logos else None
+            sha = sha if isinstance(sha, str) and re.fullmatch(r"[0-9a-f]{64}", sha) else "-"
+            lines.append("%d %d %d %d %d %s" % (c["id"], e["shape"], e["icon"], e["c1"], e["c2"], sha))
+        return "\n".join(["TCPCLANART1 %d" % self.now()] + lines) + "\n"
 
     def stats_rosters(self) -> list:
         """For the stats service (1.8.0, with every alias push): each live clan's members by stats id, when they joined,

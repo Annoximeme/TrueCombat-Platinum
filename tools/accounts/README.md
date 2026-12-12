@@ -296,7 +296,10 @@ until then). Actions and routes are listed at the top of `tcp_clans.py`.
   `/internal/clans/*`): rename, retag, clear text, freeze (no roster or settings changes, no disband), unfreeze,
   disband, remove a member, reserve words, unhide, close reports. Every change is in the clan's audit log (1 year).
 * **Game servers:** `clans.txt` next to `names.txt` in every `reserved_dirs` folder: `TCPCLANS1 <time>`, then
-  `<key tag> <clan id> <TAG> <colour 0-21> <role l|o|m|r>` per linked PC of every member. Banned accounts are left out.
+  `<key tag> <clan id> <TAG> <colour 0-21> <role l|o|m|r> <ready from>` per linked PC of every member (`<ready from>`,
+  1.10.0: the unix time the member may play clan matches from). Banned accounts are left out. `clanlogos.txt` beside
+  it (1.10.0): `TCPCLANART1 <time>`, then `<clan id> <shape 0-7> <icon 0-23> <c1 0-21> <c2 0-21> <logo sha256 or ->`
+  per clan in `clans.txt` whose emblem is not hidden.
 * **Launcher:** `POST /api/account/clans`, signed with the PC key like Friends (`TrueCombat clans v1`, fields `t`,
   `public`, `action`, `args` as a JSON string up to 2 KB; the stamp must grow per PC; 5 minutes clock skew).
 * **Website:** `GET clans.json` (directory: `q`, `region`, `recruit`, `offset`), `GET clan.json?tag=`, `GET clan/me`,
@@ -388,6 +391,13 @@ sent `Cache-Control: public, max-age=30`. Without `as` the answer still depends 
 of private members) and now carries `Vary: Cookie` next to `private, max-age=30`. Any other `as` is a 400. Both forms
 share a limit of 300 reads per 10 minutes per address (429 after). `test_clan_public_view.py` checks that the preview
 equals the signed-out answer for every clan state and every kind of viewer, and that no member-only field can appear.
+
+1.10.0: clans in game (game 0.43.0). `clans.txt` lines carry a sixth word, the time the member may play clan
+matches from (`eligible_from`: 72 hours after joining, not within 7 days of leaving a clan); a reader of five words
+is unaffected. New `clanlogos.txt` in every `reserved_dirs` folder, written with the other lists (only when it
+changed): each clan's emblem by index (the site's `EMB_SHAPES`, `EMB_ICONS`, `CLAN_COLOURS`) and the SHA-256 of its
+approved 512 px logo, which game clients fetch from the media host by that hash and check before showing it. A hidden
+emblem leaves the line out, a hidden logo is `-`. Staff can read it at `GET /internal/clans/art`.
 
 `tcp_logos.py` (submissions, review, files), `tcp_logo_doc.py` (the editor document check and the SVG drawn from it),
 `tcp_logo_worker.py` (the image worker, its own service) and `logo-lib-1.json` (every shape, icon, pattern and font
