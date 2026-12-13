@@ -170,8 +170,8 @@
    "engines": 69,
    "analysed": "2026-12-12T22:47:54Z",
    "flagged_by": [],
-   "checked": "2026-12-12T22:55:01Z",
-   "settle": true
+   "checked": "2026-12-13T22:20:08Z",
+   "settle": false
   },
   "15cf96577d7c8c3870dd0c9622347698807ede4ccc32730632f9e3a2947a1100": {
    "name": "platinum-engine.bin",
@@ -375,10 +375,10 @@
    "bytes": 1077760,
    "malicious": 0,
    "suspicious": 0,
-   "engines": 63,
-   "analysed": "2026-12-12T22:49:14Z",
+   "engines": 64,
+   "analysed": "2026-12-13T22:23:20Z",
    "flagged_by": [],
-   "checked": "2026-12-12T22:57:38Z",
+   "checked": "2026-12-13T22:38:16Z",
    "settle": true
   },
   "2b2c85c384dfb9deb0ab069af36142edbc6452320e54ee3a8650b1fb9fcd8fa9": {
@@ -444,8 +444,8 @@
    "engines": 69,
    "analysed": "2026-12-12T22:48:26Z",
    "flagged_by": [],
-   "checked": "2026-12-12T22:51:36Z",
-   "settle": true
+   "checked": "2026-12-13T22:20:40Z",
+   "settle": false
   },
   "30ddf5f69799ef9080c58cdff186f94a2c0b8a61711d38df24b98646507ecbc0": {
    "name": "renderer_dx12_x64.dll",
@@ -520,8 +520,8 @@
    "suspicious": 0,
    "engines": 69,
    "analysed": "2026-12-12T18:38:15Z",
-   "checked": "2026-12-12T22:46:02Z",
-   "settle": true,
+   "checked": "2026-12-13T22:18:48Z",
+   "settle": false,
    "flagged_by": []
   },
   "3913a3896035fcf783b61882dfbcb513826ef3ee45dcc7b5f633f29eedf9f3a2": {
@@ -584,8 +584,8 @@
    "suspicious": 0,
    "engines": 69,
    "analysed": "2026-12-12T18:38:24Z",
-   "checked": "2026-12-12T22:46:18Z",
-   "settle": true,
+   "checked": "2026-12-13T22:19:04Z",
+   "settle": false,
    "flagged_by": []
   },
   "40767558e318537fba176efffce940f37c27d921d129cde8e070db1b7e14cdb0": {
@@ -661,8 +661,8 @@
    "suspicious": 0,
    "engines": 69,
    "analysed": "2026-12-12T18:38:18Z",
-   "checked": "2026-12-12T22:47:06Z",
-   "settle": true,
+   "checked": "2026-12-13T22:19:52Z",
+   "settle": false,
    "flagged_by": []
   },
   "4554ae35d85d6073a6fa2ef5da99e5d84adf37b268a46f6fe29f0e56af293ad3": {
@@ -880,8 +880,8 @@
    "suspicious": 0,
    "engines": 69,
    "analysed": "2026-12-12T18:38:11Z",
-   "checked": "2026-12-12T22:46:50Z",
-   "settle": true,
+   "checked": "2026-12-13T22:19:36Z",
+   "settle": false,
    "flagged_by": []
   },
   "58c36f4a64132e3a9ada03f3fa6b8484935a195d793fdb1f792ed07b5a49896e": {
@@ -1524,10 +1524,10 @@
    "bytes": 2198016,
    "malicious": 0,
    "suspicious": 0,
-   "engines": 68,
-   "analysed": "2026-12-12T22:48:42Z",
+   "engines": 65,
+   "analysed": "2026-12-13T22:22:48Z",
    "flagged_by": [],
-   "checked": "2026-12-12T22:56:05Z",
+   "checked": "2026-12-13T22:37:12Z",
    "settle": true
   },
   "8a55a5be73f81c0525faecb764f1e7f0501daf5a41e309ae26d515b7c9befa9b": {
@@ -1570,8 +1570,8 @@
    "suspicious": 0,
    "engines": 69,
    "analysed": "2026-12-12T18:38:22Z",
-   "checked": "2026-12-12T22:45:46Z",
-   "settle": true,
+   "checked": "2026-12-13T22:18:32Z",
+   "settle": false,
    "flagged_by": []
   },
   "8e8fb44aba0fa64e57a44031782422a3a8b20d44ff706a253b14d3de1d2beff6": {
@@ -1753,8 +1753,8 @@
    "engines": 64,
    "analysed": "2026-12-12T22:48:10Z",
    "flagged_by": [],
-   "checked": "2026-12-12T22:55:33Z",
-   "settle": true
+   "checked": "2026-12-13T22:20:24Z",
+   "settle": false
   },
   "9c4f10c91c5bbbfabf9c4c33dbec19240f67cfdaf0b9bc0c23f64a0d8ba19925": {
    "name": "TrueCombatPlatinum.exe",
@@ -1925,11 +1925,13 @@
   "a7b55a56375f1e6a61189c19363f9c1fe1acb38e5d87920db6928fed8a8d4b05": {
    "name": "TrueCombatPlatinum.exe",
    "bytes": 5266432,
-   "malicious": 8,
+   "malicious": 12,
    "suspicious": 0,
    "engines": 65,
-   "analysed": "2026-12-12T22:47:38Z",
+   "analysed": "2026-12-13T11:48:23Z",
    "flagged_by": [
+    "AVG: Win64:MalwareX-gen [Bd]",
+    "Avast: Win64:MalwareX-gen [Bd]",
     "Avira: BDS/W64.MalwareX",
     "DeepInstinct: MALICIOUS",
     "F-Secure: Backdoor.BDS/W64.MalwareX",
@@ -1937,10 +1939,12 @@
     "Google: Detected",
     "Ikarus: Trojan.Win32.Wacatac",
     "Microsoft: Trojan:Win32/Wacatac.B!ml",
-    "Symantec: Trojan.Gen.MBT"
+    "Sophos: Mal/Generic-S",
+    "Symantec: Trojan.Gen.MBT",
+    "Varist: W64/ABApplication.REXL-3846"
    ],
-   "checked": "2026-12-12T22:54:29Z",
-   "settle": true
+   "checked": "2026-12-13T22:18:00Z",
+   "settle": false
   },
   "a8ae2584f9b951ecd140f105809d607bc262e0e6c476a6118e95c5777d0b4fad": {
    "name": "platinum-server.bin",
@@ -2000,25 +2004,28 @@
   "ade2eb2fa1bb242ec9e108f53f43fdccf4776e2d43c1e280ba9c4e8a53aeb91b": {
    "name": "TrueCombat-Platinum-Setup.exe",
    "bytes": 908288,
-   "malicious": 11,
+   "malicious": 14,
    "suspicious": 0,
    "engines": 66,
-   "analysed": "2026-12-12T22:47:22Z",
+   "analysed": "2026-12-13T14:44:26Z",
    "flagged_by": [
-    "AVG: Win64:MalwareX-gen [Bd]",
-    "Avast: Win64:MalwareX-gen [Bd]",
+    "Antiy-AVL: Trojan/Win32.Agent",
     "Avira: BDS/W64.MalwareX",
     "DeepInstinct: MALICIOUS",
     "F-Secure: Backdoor.BDS/W64.MalwareX",
     "Fortinet: W32/PossibleThreat",
     "GData: Win64.Trojan.Agent.7360SL",
+    "Google: Detected",
     "Ikarus: Trojan.Win32.Wacatac",
     "Microsoft: Trojan:Win32/Wacatac.B!ml",
-    "Sophos: Mal/Generic-S",
-    "TrellixENS: Artemis!247CB0527C60"
+    "Symantec: Trojan.Gen.MBT",
+    "TrellixENS: Artemis!247CB0527C60",
+    "TrendMicro-HouseCall: Trojan.Win32.WACATAC.USBLLC26",
+    "TrendMicro: Trojan.Win32.WACATAC.USBLLC26",
+    "Varist: W64/ABTrojan.DRKY-5852"
    ],
-   "checked": "2026-12-12T22:53:57Z",
-   "settle": true
+   "checked": "2026-12-13T22:17:44Z",
+   "settle": false
   },
   "af0c868eabec7ff1b1c9e0fb97be1bf2962b90f070acc18c70b2cb6347a4736c": {
    "name": "OpenAL64.dll",
@@ -2028,8 +2035,8 @@
    "engines": 60,
    "analysed": "2026-12-12T17:02:23Z",
    "flagged_by": [],
-   "checked": "2026-12-12T22:44:58Z",
-   "settle": true
+   "checked": "2026-12-13T22:18:16Z",
+   "settle": false
   },
   "b1d7395aebd7b9722841d64dcf7433680020b6a8e421f851c16d5ba0c2182edf": {
    "name": "sl.interposer.dll",
@@ -2038,8 +2045,8 @@
    "suspicious": 0,
    "engines": 69,
    "analysed": "2026-12-12T18:38:13Z",
-   "checked": "2026-12-12T22:46:34Z",
-   "settle": true,
+   "checked": "2026-12-13T22:19:20Z",
+   "settle": false,
    "flagged_by": []
   },
   "b1ec65685308117bfb6bb4d491f2f0a82d63fbd67869971c3ead699be2589184": {
@@ -2088,8 +2095,8 @@
    "engines": 65,
    "analysed": "2026-12-12T22:49:30Z",
    "flagged_by": [],
-   "checked": "2026-12-12T22:58:56Z",
-   "settle": true
+   "checked": "2026-12-13T22:21:44Z",
+   "settle": false
   },
   "b3f50942cd77409e829843fb812fd841d6ba315ebf48e0f14952121954a2c6c6": {
    "name": "qagame_mp_x64.dll",
@@ -2107,10 +2114,10 @@
    "bytes": 1623552,
    "malicious": 0,
    "suspicious": 0,
-   "engines": 67,
-   "analysed": "2026-12-12T22:48:58Z",
+   "engines": 69,
+   "analysed": "2026-12-13T22:23:04Z",
    "flagged_by": [],
-   "checked": "2026-12-12T22:52:24Z",
+   "checked": "2026-12-13T22:37:44Z",
    "settle": true
   },
   "b48a0fda2d1c4bd37ad5202cf711a5feaa2303f978de3d56b5ad81b4e6793647": {
