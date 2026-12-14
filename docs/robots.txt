@@ -1,4 +1,2 @@
 User-agent: *
-Allow: /
-Disallow: /go/
-Sitemap: https://truecombat.eu/sitemap.xml
+Disallow: /
