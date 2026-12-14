@@ -1,41 +1,8 @@
-# Launcher Play page. Written by tools/website/build.py from tools/website/launcher.json; do not edit.
+# Launcher Play page.
 [slide]
-eyebrow=Update 0.42.1
-chip=Live now
-title=Update 0.42.1|is live.
-text=See everything that changed in the latest update.
-button=Read patch notes
-url=https://truecombat.eu/news.html
-[slide]
-eyebrow=Devlog
-title=Hear them|coming.
-text=Voice that comes from the player who's talking, a radio that behaves like a real one, footsteps through the floor above, cloth you can shoot and debris that stays.
-button=Read the devlog
-url=https://truecombat.eu/devlog-hear-them-coming.html
-[slide]
-eyebrow=Ranked
-title=Climb the|ladder.
-text=Every official ranked match counts. One full match puts you on the leaderboard.
-button=View leaderboards
-url=https://truecombat.eu/leaderboards.html
-[slide]
-eyebrow=Community
-title=Play|together.
-text=Find a squad, join match nights and tell us what to build next on Discord.
-button=Join Discord
-url=https://discord.gg/7Dg4yhhvGF
-[news]
-tag=Devlog
-title=Hear them coming
-text=Voice that comes from the player who's talking, a radio that behaves like a real one, footsteps through the floor above, cloth you can shoot and…
-url=https://truecombat.eu/devlog-hear-them-coming.html
-[news]
-tag=Community
-title=Weekend ranked ladder
-text=Standings reset every Friday at 20:00 CET.
-url=https://truecombat.eu/competitive.html
-[news]
-tag=Guide
-title=New to TrueCombat?
-text=Controls, game modes and the habits that keep you alive.
-url=https://truecombat.eu/guide.html
+eyebrow=Notice
+chip=Offline
+title=Temporarily|offline.
+text=Downloads and official servers are paused while we make changes to the project.
+button=More information
+url=https://truecombat.eu/
