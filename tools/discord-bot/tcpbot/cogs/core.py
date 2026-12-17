@@ -44,7 +44,7 @@ def help_embed(cfg, staff: bool) -> discord.Embed:
         lines = ["`/event create` · `/event cancel`",
                  "`/setup roles` · `/setup panel` · `/setup check`",
                  "`/suggestion status` · `/mod raid` · `/mod automod`",
-                 "`/release announce` · `/release notes`",
+                 "`/diary post` · `/release announce` · `/release notes`",
                  "`/staff ...` · `/health now` · `/health dm`"]
         if cfg.live:
             lines += ["`/admin ...` · `/link-admin` · `/pickup end` · `/pickup reset` · `/pickup servers`",

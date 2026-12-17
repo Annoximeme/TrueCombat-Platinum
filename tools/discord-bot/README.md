@@ -19,6 +19,7 @@ so members never see a command that cannot answer.
 |---|---|
 | **Welcome** | New members get a welcome card with the short version of what Hard Cover is, where to read up and the ping buttons. |
 | **Pings** | Opt-in roles through `/notify` or the get-started panel: **Dev updates**, **Playtester** and **Event alerts**. |
+| **Dev diary** | Every new entry on the website's updates page is posted as a card in the devlog channel within a few minutes: picture, title, opening lines, pull quote, the numbers, a link to the full entry and a **Notify me** button for the Dev updates role. `/diary post` posts an entry again or by hand. |
 | **Events and playtests** | `/event create` posts a card with Going / Maybe / Can't make it buttons, a live roster, a slot limit with an automatic waitlist, a matching Discord scheduled event and a reminder 15 minutes before. Times are entered in Belgian time and shown to everyone in their own. |
 | **Bug reports** | `/bug` opens a short form. Reports land in a private tracker channel as cards staff move through Confirmed, Fixed, Can't reproduce and so on; the reporter gets a DM on every change. Optionally one click files it as a GitHub issue. |
 | **Suggestions** | `/suggest` posts an idea with 👍 / 👎 buttons (one vote per member). Staff mark it Planned, In progress, Shipped or Not planned, and `/suggestion top` lists the most wanted. |
@@ -33,7 +34,7 @@ feature, so the voice stays consistent.
 
 | Phase | Everyone | Staff (Manage Server) |
 |---|---|---|
-| Both | `/help` · `/notify` · `/events` · `/ask` · `/bug` · `/suggest` · `/suggestion top` | `/setup roles` · `panel` · `check`, `/event create` · `cancel`, `/suggestion status`, `/mod raid` · `automod`, `/staff ...`, `/health now` · `dm`, `/release announce` · `notes` |
+| Both | `/help` · `/notify` · `/events` · `/ask` · `/bug` · `/suggest` · `/suggestion top` | `/setup roles` · `panel` · `check`, `/event create` · `cancel`, `/suggestion status`, `/mod raid` · `automod`, `/staff ...`, `/health now` · `dm`, `/release announce` · `notes`, `/diary post` |
 | Live only | `/profile` · `/top` · `/compare` · `/servers` · `/matches` · `/link` · `/unlink` · `/season` · `/recap` · `/achievements` · `/alerts` · `/pickup` · `/team` · `/scrim` · `/tournament` · `/clan` · `/lfc` · `/chat` · `/appeal` | `/admin`, `/link-admin`, `/account`, `/mapvote`, `/pickup end` · `reset` · `servers` |
 
 Staff commands are hidden from members by default. Server owners can fine-tune who sees what under
@@ -77,6 +78,7 @@ starter; `tcpbot/config.py` lists every option with its default. The ones worth 
 | `staff_role_ids` | none | Roles that count as staff besides Manage Server |
 | `moderation.raid_joins` / `raid_seconds` | 8 / 60 | What counts as a join wave |
 | `feedback.github_repo` | "" | `owner/repo` to enable **File on GitHub** on bug cards; the token is stored with `install.sh --secret-stdin github-token` |
+| `diary.enabled` / `page` | on / `updates.html` | The dev diary watcher; reads the page from `devlog.site_root` and posts to `channels.devlog` |
 | `releases.enabled` / `repo` / `mode` | off / "" / `draft` | Patch-note posts from a GitHub repository's releases. `draft` waits for Publish in the staff channel |
 | `timezone` | Europe/Brussels | How staff-entered event times are read |
 

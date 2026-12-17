@@ -23,7 +23,7 @@ import discord
 from discord import app_commands
 from discord.ext import commands, tasks
 
-from .. import briefing, cards, embeds
+from .. import briefing, cards, diary, embeds
 from ..bot import UserFacingError, staff_only
 from ..sources import article_meta, load_devlog, release_download, release_page_ready, release_version
 from ..text import split_notes
@@ -134,6 +134,7 @@ class News(commands.Cog):
         self.cfg = bot.cfg
         self.release_loop.change_interval(minutes=max(2, int(self.cfg["releases"]["interval_minutes"])))
         self.devlog_loop.change_interval(minutes=max(2, int(self.cfg["devlog"]["interval_minutes"])))
+        self.diary_loop.change_interval(minutes=max(1, int(self.cfg["diary"]["interval_minutes"])))
 
     async def cog_load(self):
         self.bot.add_dynamic_items(DraftButton)
@@ -141,10 +142,13 @@ class News(commands.Cog):
             self.release_loop.start()
         if self.cfg["devlog"]["enabled"]:
             self.devlog_loop.start()
+        if self.cfg["diary"]["enabled"]:
+            self.diary_loop.start()
 
     async def cog_unload(self):
         self.release_loop.cancel()
         self.devlog_loop.cancel()
+        self.diary_loop.cancel()
 
     # ------------------------------------------------------------ draft storage
     def draft(self, rid: int) -> dict | None:
@@ -314,6 +318,91 @@ class News(commands.Cog):
             seen.append(entry["id"])
             self.bot.store.set("devlog_seen", seen[-200:])
             log.info("devlog posted: %s", entry["url"])
+
+    # ------------------------------------------------------------ dev diary
+    @tasks.loop(minutes=5)
+    async def diary_loop(self):
+        try:
+            await self.check_diary()
+        except Exception:  # noqa: BLE001
+            log.exception("dev diary check failed")
+
+    @diary_loop.before_loop
+    async def before_diary(self):
+        await self.bot.wait_until_ready()
+
+    def diary_entries(self) -> list[dict]:
+        return diary.load(self.cfg["devlog"]["site_root"], self.cfg.site, self.cfg["diary"]["page"])
+
+    async def post_diary(self, entry: dict, ping: bool = True) -> discord.Message:
+        """Posts one diary entry as a card in the devlog channel."""
+        channel = self.bot.text_channel(self.cfg.channel("devlog", "announcements"))
+        if channel is None:
+            raise UserFacingError("There is no channel for the dev diary: set `channels.devlog`.")
+        role = (int(self.cfg["diary"].get("ping_role_id") or 0) or self.bot.role_id("devlog")) if ping else 0
+        notify = OptInButton("devlog", "Notify me") if self.bot.role_id("devlog") else None
+        msg = await channel.send(
+            view=diary.layout(entry, ("<@&%d>" % role) if role else "", notify),
+            allowed_mentions=discord.AllowedMentions(roles=bool(role), users=False, everyone=False))
+        if getattr(channel, "is_news", lambda: False)():
+            try:
+                await msg.publish()
+            except discord.HTTPException:
+                pass
+        return msg
+
+    async def check_diary(self):
+        """Posts entries that are new on the page, oldest first. On the very first run only the newest
+        entry is posted and the older ones count as seen."""
+        entries = self.diary_entries()
+        if not entries:
+            return
+        seen = self.bot.store.get("diary_seen")
+        if seen is None:
+            seen = [e["id"] for e in entries[1:]]
+        for entry in reversed(entries):
+            if entry["id"] in seen:
+                continue
+            try:
+                await self.post_diary(entry)
+            except UserFacingError as e:
+                log.warning("dev diary #%s not posted: %s", entry["id"], e)
+                return
+            except discord.HTTPException as e:
+                log.warning("dev diary #%s not posted: %s", entry["id"], e)
+                return
+            seen.append(entry["id"])
+            self.bot.store.set("diary_seen", seen[-500:])
+            log.info("dev diary posted: #%s %s", entry["id"], entry["title"])
+        if self.bot.store.get("diary_seen") is None:
+            self.bot.store.set("diary_seen", seen)
+
+    diary_cmd = app_commands.Group(name="diary", description="The dev diary on Discord (staff)",
+                                   default_permissions=discord.Permissions(manage_guild=True))
+
+    @diary_cmd.command(name="post", description="Post a dev diary entry from the website again, or by hand")
+    @app_commands.describe(entry="Its number on the updates page, e.g. 001 (default: the newest)",
+                           ping="Ping the Dev updates role with it")
+    @staff_only()
+    async def diary_post(self, interaction: discord.Interaction, entry: str | None = None, ping: bool = False):
+        entries = self.diary_entries()
+        if not entries:
+            raise UserFacingError("I can't find any entries on the updates page.")
+        want = (entry or "").strip().lstrip("#")
+        found = next((e for e in entries if e["id"] == want or e["id"].lstrip("0") == want.lstrip("0")), None) \
+            if want else entries[0]
+        if found is None:
+            raise UserFacingError("There is no entry **#%s** on the updates page." % want)
+        await interaction.response.defer(ephemeral=True, thinking=True)
+        try:
+            msg = await self.post_diary(found, ping)
+        except discord.HTTPException as e:
+            raise UserFacingError("Discord refused the post: %s" % e) from e
+        seen = list(self.bot.store.get("diary_seen") or [])
+        if found["id"] not in seen:
+            self.bot.store.set("diary_seen", seen + [found["id"]])
+        await interaction.followup.send(embed=embeds.notice(
+            "Posted", "Entry #%s is up: %s" % (found["id"], msg.jump_url), embeds.GREEN), ephemeral=True)
 
     # ------------------------------------------------------------ staff commands
     release = app_commands.Group(name="release", description="Release announcements (staff)",
