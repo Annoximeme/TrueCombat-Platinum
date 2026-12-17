@@ -266,6 +266,7 @@ footer .links a:hover{color:var(--ivory)}
       <a class="ln" href="#sides">Two sides</a>
       <a class="ln" href="#features">Features</a>
       <a class="ln" href="#engine">Engine</a>
+      <a class="ln" href="team.html">Team</a>
       <a class="btn pri" href="https://discord.gg/7Dg4yhhvGF" rel="noopener">Discord</a>
     </nav>
   </div>
@@ -416,13 +417,14 @@ footer .links a:hover{color:var(--ivory)}
       <p>Unreal and Unreal Engine are trademarks or registered trademarks of Epic Games, Inc. in the United States of America and elsewhere.</p>
     </div>
     <nav class="links" aria-label="Footer">
+      <a href="team.html">Team</a>
       <a href="https://discord.gg/7Dg4yhhvGF" rel="noopener">Discord</a>
       <a href="#main">Top</a>
     </nav>
   </div>
 </footer>
 <script>{
-const links=[...document.querySelectorAll('header a.ln')];
+const links=[...document.querySelectorAll('header a.ln[href^="#"]')];
 const map=new Map(links.map(a=>[a.hash.slice(1),a]));
 const rv=document.querySelectorAll('.rv');
 if('IntersectionObserver' in window){
