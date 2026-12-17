@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The team | Hard Cover</title>
-<meta name="description" content="Hard Cover is made by Team Terminus: Gianni on development and RavoC on community. Meet the two people behind the game.">
+<meta name="description" content="Hard Cover is made by Team Terminus: Gianni on development and RavoC on community. Meet the two of us and read what we stand for.">
 <meta name="theme-color" content="#0B0D10">
 <link rel="canonical" href="https://hardcovergame.com/team">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Hard Cover">
 <meta property="og:title" content="The team | Hard Cover">
-<meta property="og:description" content="Meet the two people behind Hard Cover.">
+<meta property="og:description" content="Meet the two people behind Hard Cover, and what they stand for.">
 <meta property="og:url" content="https://hardcovergame.com/team">
 <meta property="og:image" content="https://hardcovergame.com/img/hc/og-hard-cover.jpg">
 <meta property="og:image:width" content="1200">
@@ -57,9 +57,6 @@ p{margin:0 0 16px;max-width:62ch}
 .btn.pri{background:var(--crimson);color:var(--ivory)}
 .btn:active{transform:translateY(1px)}
 .btn.pri:hover{background:#A3081F}
-.btn.sec{border:1px solid rgba(250,247,238,.35);color:var(--ivory)}
-.btn.sec:hover{border-color:var(--ivory)}
-.btn svg{width:20px;height:20px;flex:none}
 
 
 /* top bar */
@@ -68,7 +65,7 @@ header .wrap{display:flex;align-items:center;justify-content:space-between;gap:2
 header .brand{display:flex;align-items:center;min-height:44px}
 header .brand img{width:150px}
 header nav{display:flex;align-items:center;gap:clamp(14px,2.4vw,32px)}
-header nav a.ln{font:400 13px/1 var(--label);letter-spacing:.14em;text-transform:uppercase;color:var(--steel);text-decoration:none;padding:14px 0}
+header nav a.ln{font:400 13px/1 var(--label);letter-spacing:.14em;text-transform:uppercase;color:var(--steel);text-decoration:none;padding:16px 0}
 header nav a.ln:hover,header nav a.ln[aria-current]{color:var(--ivory)}
 header nav a.ln[aria-current]{box-shadow:inset 0 -2px var(--signal)}
 header .btn{min-height:44px;padding:0 18px;font-size:14px}
@@ -112,7 +109,9 @@ header .btn{min-height:44px;padding:0 18px;font-size:14px}
 .creed h2,.aim h2{font-size:clamp(48px,8vw,120px);line-height:.88;margin:0}
 .creed .top p:not(.lbl){font-size:clamp(17px,1.5vw,20px);color:var(--frost);margin:0}
 .vals{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:rgba(149,155,162,.22);border:1px solid rgba(149,155,162,.22)}
-.vals li{background:var(--graphite);padding:clamp(24px,3vw,40px);transition:background .2s}
+.vals li{position:relative;background:var(--graphite);padding:clamp(24px,3vw,40px);transition:background .2s}
+.vals li::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(280px circle at var(--mx,50%) var(--my,50%),rgba(250,247,238,.07),transparent 70%);opacity:0;transition:opacity .25s}
+.vals li:hover::after{opacity:1}
 .vals li:hover{background:#252b33}
 .vals .n{display:flex;align-items:center;gap:12px;font:400 13px/1 var(--label);letter-spacing:.14em;color:var(--ivory);margin:0 0 clamp(28px,4vw,56px)}
 .vals .n::before{content:"";width:22px;height:2px;background:var(--signal)}
@@ -169,13 +168,13 @@ footer .links a:hover{color:var(--ivory)}
   .vals .n{margin-bottom:22px}
   footer .wrap{grid-template-columns:minmax(0,1fr)}
 }
+@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   .btn,.shot img{transition:none}
   .js .rv{opacity:1;transform:none;transition:none}
 }
 /* truecombat.eu shows only this notice */
-.moved{display:none}
 .tc,.tc body{height:100%}
 .tc body{display:block;padding:0;overflow:hidden}
 .tc body>:not(.moved){display:none!important}
@@ -191,16 +190,11 @@ footer .links a:hover{color:var(--ivory)}
 .moved a:focus-visible{outline:2px solid #FAF7EE;outline-offset:3px}
 .moved a svg{width:20px;height:20px;flex:none}
 </style>
-<script>if(/(^|\.)truecombat\.eu$/.test(location.hostname)){document.documentElement.classList.add('tc');document.title='Hard Cover has moved'}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Team Terminus","url":"https://hardcovergame.com/team","logo":"https://hardcovergame.com/hc-512.png","sameAs":["https://discord.gg/7Dg4yhhvGF"]}</script>
+<script>if(/(^|\.)truecombat\.eu$/.test(location.hostname)){document.documentElement.classList.add('tc');document.title='Hard Cover has moved';document.head.insertAdjacentHTML('beforeend','<meta name="robots" content="noindex">')}</script>
 </head>
 <body>
-<div class="moved" role="main">
-  <img src="/img/hc/hc-primary-night.svg" width="1536" height="816" alt="Hard Cover">
-  <p class="k">New address</p>
-  <h1>We&rsquo;ve moved</h1>
-  <p class="t">Hard Cover has a home of its own now. Everything about the game lives there.</p>
-  <a href="https://hardcovergame.com/team">Go to hardcovergame.com<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" d="M4 12h15m-6-6 6 6-6 6"/></svg></a>
-</div>
+<script>if(document.documentElement.classList.contains('tc'))document.body.insertAdjacentHTML('afterbegin',"<div class=\"moved\" role=\"main\"><img src=\"/img/hc/hc-primary-night.svg\" width=\"1536\" height=\"816\" alt=\"Hard Cover\"><p class=\"k\">New address<\/p><h1>We’ve moved<\/h1><p class=\"t\">Hard Cover has a home of its own now. Everything about the game lives there.<\/p><a href=\"https://hardcovergame.com/team\">Go to hardcovergame.com<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" d=\"M4 12h15m-6-6 6 6-6 6\"/><\/svg><\/a><\/div>")</script>
 <script>document.documentElement.classList.add('js')</script>
 <a class="skip" href="#main">Skip to content</a>
 
@@ -319,6 +313,10 @@ if('IntersectionObserver' in window){
   const show=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){e.target.classList.add('in');show.unobserve(e.target)}},{rootMargin:'0px 0px -8% 0px'});
   rv.forEach(el=>show.observe(el));
 }else rv.forEach(el=>el.classList.add('in'));
+if(matchMedia('(hover:hover) and (pointer:fine)').matches){
+  document.querySelectorAll('.vals li').forEach(el=>el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect();el.style.setProperty('--mx',(e.clientX-r.left)+'px');el.style.setProperty('--my',(e.clientY-r.top)+'px')}));
+}
+if(!document.documentElement.classList.contains('tc'))console.log('%cHARD COVER%c\nReading the source? Good instinct. Check your corners.\nWe talk shop on the Discord: https://discord.gg/7Dg4yhhvGF','font:700 28px Impact,sans-serif;color:#EB102D','font:13px monospace;color:#959BA2');
 }</script>
 </body>
 </html>
