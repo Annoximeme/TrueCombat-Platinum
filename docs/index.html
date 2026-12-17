@@ -61,11 +61,6 @@ p{margin:0 0 16px;max-width:62ch}
 .btn.sec:hover{border-color:var(--ivory)}
 .btn svg{width:20px;height:20px;flex:none}
 
-/* domain notice (truecombat.eu copy only) */
-.move[hidden]{display:none}
-.move{background:var(--graphite);border-bottom:1px solid rgba(149,155,162,.14);padding:10px var(--gut);text-align:center;font-size:15px;color:var(--frost)}
-.move a{color:var(--ivory);font-weight:700;text-decoration:underline;text-decoration-color:var(--signal);text-underline-offset:4px;text-decoration-thickness:2px;white-space:nowrap}
-.move a:hover{color:#fff}
 
 /* top bar */
 header{position:sticky;top:0;z-index:5;background:rgba(11,13,16,.88);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid rgba(149,155,162,.14)}
@@ -264,14 +259,36 @@ footer .links a:hover{color:var(--ivory)}
   .hero .bg,.tick .run{animation:none}
   .js .rv{opacity:1;transform:none;transition:none}
 }
+/* truecombat.eu shows only this notice */
+.moved{display:none}
+.tc,.tc body{height:100%}
+.tc body{display:block;padding:0;overflow:hidden}
+.tc body>:not(.moved){display:none!important}
+.tc .moved{position:relative;isolation:isolate;display:flex;flex-direction:column;align-items:center;height:100%;padding:40px 24px;text-align:center;background:#0B0D10;overflow:auto}
+.moved::before{content:"";position:absolute;inset:0;z-index:-2;background:url(/img/hc/hc-contours-night.svg) center/cover no-repeat}
+.moved::after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(60% 55% at 50% 40%,rgba(190,10,36,.16),transparent 70%)}
+.moved img{width:min(440px,82vw,60vh);max-width:none;height:auto;margin:auto 0 clamp(24px,5vh,48px);display:block}
+.moved .k{font:400 13px/1.4 "DM Mono",ui-monospace,Menlo,monospace;letter-spacing:.14em;text-transform:uppercase;color:#959BA2;margin:0 0 14px;max-width:none}
+.moved h1{font:700 clamp(48px,9vw,96px)/.9 "Barlow Condensed",Impact,sans-serif;text-transform:uppercase;letter-spacing:0;color:#FAF7EE;margin:0 0 18px}
+.moved .t{font:400 clamp(17px,1.5vw,20px)/1.6 "IBM Plex Sans",Arial,sans-serif;color:#E0E4E7;margin:0 0 32px;max-width:34ch}
+.moved a{margin-bottom:auto;display:inline-flex;align-items:center;gap:12px;min-height:60px;padding:0 clamp(18px,6vw,30px);white-space:nowrap;background:#BE0A24;color:#FAF7EE;font:700 clamp(16px,4.6vw,18px)/1 "IBM Plex Sans",Arial,sans-serif;text-decoration:none;transition:background .15s}
+.moved a:hover{background:#A3081F}
+.moved a:focus-visible{outline:2px solid #FAF7EE;outline-offset:3px}
+.moved a svg{width:20px;height:20px;flex:none}
 </style>
+<script>if(/(^|\.)truecombat\.eu$/.test(location.hostname)){document.documentElement.classList.add('tc');document.title='Hard Cover has moved'}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"Hard Cover","url":"https://hardcovergame.com/","description":"One life a round and no respawns. A tactical shooter, realized in Unreal Engine 5.9.","genre":["Tactical shooter","First-person shooter"],"gamePlatform":"PC","playMode":"MultiPlayer","image":"https://hardcovergame.com/img/hc/og-hard-cover.jpg","author":{"@type":"Organization","name":"Team Terminus"},"publisher":{"@type":"Organization","name":"Team Terminus"}}</script>
 </head>
 <body>
+<div class="moved" role="main">
+  <img src="/img/hc/hc-primary-night.svg" width="1536" height="816" alt="Hard Cover">
+  <p class="k">New address</p>
+  <h1>We&rsquo;ve moved</h1>
+  <p class="t">Hard Cover has a home of its own now. Everything about the game lives there.</p>
+  <a href="https://hardcovergame.com/">Go to hardcovergame.com<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" d="M4 12h15m-6-6 6 6-6 6"/></svg></a>
+</div>
 <script>document.documentElement.classList.add('js')</script>
 <a class="skip" href="#main">Skip to content</a>
-<div class="move" id="move" role="note" hidden>Hard Cover has moved. Find us at <a href="https://hardcovergame.com/">hardcovergame.com</a></div>
-<script>{const h=location.hostname;if(/(^|\.)truecombat\.eu$/.test(h))document.getElementById('move').hidden=false}</script>
 
 <header>
   <div class="wrap">
