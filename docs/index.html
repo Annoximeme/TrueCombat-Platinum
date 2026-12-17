@@ -92,6 +92,8 @@ header .btn{min-height:44px;padding:0 18px;font-size:14px}
 .hero h1 img{width:100%}
 .hero .lead{font:400 clamp(19px,2.1vw,26px)/1.4 var(--body);color:var(--ivory);margin:clamp(28px,3.5vw,44px) auto 0;max-width:30ch}
 .hero .lbl{margin:18px 0 0}
+.hero .lbl a{color:var(--frost);text-decoration:underline;text-decoration-color:var(--signal);text-underline-offset:5px;text-decoration-thickness:1px;padding:12px 0;white-space:nowrap}
+.hero .lbl a:hover{color:var(--ivory)}
 .hero .cta{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;margin-top:clamp(28px,3.5vw,40px)}
 
 /* ticker */
@@ -181,6 +183,18 @@ header .btn{min-height:44px;padding:0 18px;font-size:14px}
 .specs span{color:var(--steel);font-size:16px}
 
 /* call to action */
+/* team pointer */
+.crew-link{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:14px 24px;padding:26px var(--gut);background:var(--graphite);border-top:1px solid rgba(149,155,162,.14);color:var(--frost);text-decoration:none;font-size:17px;text-align:center}
+.crew-link .faces{display:flex;flex:none}
+.crew-link .faces img{width:48px;height:48px;border-radius:50%;object-fit:cover;filter:grayscale(1);border:2px solid var(--graphite);background:var(--ink);transition:filter .25s}
+.crew-link .faces img+img{margin-left:-14px}
+.crew-link b{color:var(--ivory)}
+.crew-link .go{display:inline-flex;align-items:center;gap:10px;font:400 13px/1 var(--label);letter-spacing:.14em;text-transform:uppercase;color:var(--ivory);box-shadow:inset 0 -2px var(--signal);padding:10px 0}
+.crew-link .go svg{width:18px;height:18px;transition:transform .2s}
+.crew-link:hover .faces img{filter:none}
+.crew-link:hover .go svg{transform:translateX(4px)}
+.crew-link:focus-visible{outline-offset:-4px}
+
 .status{position:relative;background:linear-gradient(rgba(162,8,33,.6),rgba(162,8,33,.6)),var(--crimson) url(img/hc/hc-contours-signal.svg) center/cover no-repeat;color:var(--ivory);text-align:center}
 .status .lbl{color:var(--ivory)}
 .status h2{font-size:clamp(56px,11.5vw,176px);line-height:.86;margin:0 0 clamp(20px,2.4vw,32px)}
@@ -214,7 +228,8 @@ footer .links a:hover{color:var(--ivory)}
 .js .side img.rv.in{transform:none}
 
 @media (max-width:1000px){
-  header nav a.ln{display:none}
+  header nav a.ln:not(.keep){display:none}
+  header nav a.keep{padding:16px 4px}
   .game .intro,.feat .top{grid-template-columns:minmax(0,1fr);gap:16px}
   .rules li{grid-template-columns:72px minmax(0,1fr);align-items:start;row-gap:8px}
   .rules p{grid-column:2}
@@ -266,7 +281,7 @@ footer .links a:hover{color:var(--ivory)}
       <a class="ln" href="#sides">Two sides</a>
       <a class="ln" href="#features">Features</a>
       <a class="ln" href="#engine">Engine</a>
-      <a class="ln" href="team.html">Team</a>
+      <a class="ln keep" href="team.html">Team</a>
       <a class="btn pri" href="https://discord.gg/7Dg4yhhvGF" rel="noopener">Discord</a>
     </nav>
   </div>
@@ -280,7 +295,7 @@ footer .links a:hover{color:var(--ivory)}
     <div class="wrap">
       <h1 id="hero-title"><img src="img/hc/hc-primary-night.svg" width="1536" height="816" alt="Hard Cover"></h1>
       <p class="lead">A tactical shooter, realized in Unreal&nbsp;Engine&nbsp;5.9.</p>
-      <p class="lbl">In development &middot; Team Terminus</p>
+      <p class="lbl">In development &middot; <a href="team.html">Team Terminus</a></p>
       <div class="cta">
         <a class="btn pri" href="https://discord.gg/7Dg4yhhvGF" rel="noopener">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.3 4.4A19.6 19.6 0 0 0 15.4 3l-.6 1.3a18.3 18.3 0 0 0-5.6 0L8.6 3a19.5 19.5 0 0 0-4.9 1.5C.6 9.1-.3 13.6.1 18.1a19.8 19.8 0 0 0 6 3l1.3-2.1a12.8 12.8 0 0 1-2-1l.5-.4a14 14 0 0 0 12.2 0l.5.4c-.6.4-1.3.7-2 1l1.3 2.1a19.7 19.7 0 0 0 6-3c.5-5.2-.9-9.7-3.6-13.7ZM8 15.3c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4Zm8 0c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4Z"/></svg>
@@ -398,6 +413,12 @@ footer .links a:hover{color:var(--ivory)}
       </ul>
     </div>
   </section>
+
+  <a class="crew-link" href="team.html">
+    <span class="faces" aria-hidden="true"><img src="img/hc/team-gianni.webp" width="640" height="640" alt="" loading="lazy"><img src="img/hc/team-ravoc.webp" width="368" height="368" alt="" loading="lazy"></span>
+    <span class="txt"><b>Two people make Hard Cover.</b> No publisher, no committee.</span>
+    <span class="go">Meet the team<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" d="M4 12h15m-6-6 6 6-6 6"/></svg></span>
+  </a>
 
   <section class="status band" id="status" aria-labelledby="status-title">
     <div class="wrap rv">
