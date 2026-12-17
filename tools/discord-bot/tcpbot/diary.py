@@ -23,6 +23,45 @@ def _text(fragment: str) -> str:
     return " ".join(html.unescape(re.sub(r"<[^>]+>", " ", fragment or "")).split())
 
 
+MD_SPECIAL = re.compile(r"([\\*_~|`])")
+
+
+def _esc(text: str) -> str:
+    """Plain text that Discord shows as written: no stray bold, italics, strike-through or spoilers."""
+    return MD_SPECIAL.sub(r"\\\1", text)
+
+
+def _md(fragment: str) -> str:
+    """HTML to one line of Discord markdown: bold and italics kept, anything else that markdown would read escaped."""
+    marked = re.sub(r"</?(?:b|strong)\b[^>]*>", "\x01", fragment or "")
+    marked = re.sub(r"</?(?:em|i)\b[^>]*>", "\x02", marked)
+    text = _esc(_text(marked))
+    text = re.sub("\x01(\\s*)\x01", r"\1", text).replace("\x01", "**")
+    text = re.sub("\x02(\\s*)\x02", r"\1", text).replace("\x02", "*")
+    text = re.sub(r"^(?=[#>-])", r"\\", text)                 # a paragraph must not turn into a heading, quote or list
+    return re.sub(r"^(\d+)\.(?=\s)", r"\1\\.", text)
+
+
+def _excerpt(body: str, want: int = 300, most: int = 750) -> list[str]:
+    """The opening paragraphs, whole, until there is enough to read: at least ``want`` characters, at most ``most``."""
+    out, size = [], 0
+    for cls, inner in re.findall(r'<p(?=[\s>])(?:\s+class="([^"]*)")?[^>]*>(.*?)</p>', body, re.S):
+        if cls and "first" not in cls.split():
+            continue
+        para = _md(inner)
+        if not para:
+            continue
+        if len(para) > most:                                    # clipped as plain text, so no bold is cut in half
+            para = _clip(_esc(_text(inner)), most)
+        if out and size + len(para) > most:
+            break
+        out.append(para)
+        size += len(para)
+        if size >= want:
+            break
+    return out
+
+
 def _first(pattern: str, body: str) -> str:
     m = re.search(pattern, body, re.S)
     return m.group(1) if m else ""
@@ -61,9 +100,12 @@ def parse(page: str, site: str, path: str = "updates") -> list[dict]:
             "tags": [_text(t) for t in re.findall(r"<li>(.*?)</li>", _first(r'<ul class="tags"[^>]*>(.*?)</ul>', body),
                                                   re.S)],
             "lead": _text(_first(r'<p class="first"[^>]*>(.*?)</p>', body)) or _text(_first(r"<p>(.*?)</p>", body)),
+            "excerpt": _excerpt(body),
             "nums": nums[:4],
+            "nums_title": _text(_first(r'<ul class="nums"[^>]*\baria-label="([^"]*)"', body)),
             "quote": _text(_first(r"<blockquote[^>]*>(.*?)</blockquote>", body)),
             "next": _text(_first(r'<p class="next"[^>]*>(.*?)</p>', body)),
+            "next_md": _md(_first(r'<p class="next"[^>]*>(.*?)</p>', body)),
             "author": _text(_first(r'<p class="sig"[^>]*>.*?<b>(.*?)</b>', body)),
             "role": _text(_first(r'<p class="sig"[^>]*>.*?</b>(.*?)</span>', body)),
             "portrait": _absolute(site, portrait) if portrait else "",
@@ -97,7 +139,7 @@ def _clip(text: str, limit: int) -> str:
 
 
 def layout(entry: dict, ping: str = "", notify=None):
-    """The card: picture, title and opening lines, the pull quote, the numbers, who wrote it, buttons.
+    """The card: picture, title and opening paragraphs, the pull quote, the numbers, who wrote it, buttons.
     ``ping`` is a role mention shown above the card, ``notify`` an optional button (the opt-in toggle)."""
     import discord
 
@@ -109,24 +151,32 @@ def layout(entry: dict, ping: str = "", notify=None):
         src, alt = entry["images"][0]
         parts.append(ui.MediaGallery(discord.MediaGalleryItem(src, description=_clip(alt, 250) or None)))
     facts = [x for x in (_date(entry["date"]), "%d min read" % entry["minutes"] if entry["minutes"] else "",
-                         ", ".join(_clip(t, 30) for t in entry["tags"][:5])) if x]
-    head = "-# DEV DIARY  ·  #%s\n# %s" % (entry["id"], _clip(entry["title"], 200))
+                         ", ".join(_esc(_clip(t, 30)) for t in entry["tags"][:5])) if x]
+    head = "-# DEV DIARY  \u00b7  ENTRY %s\n# %s" % (entry["id"], _esc(_clip(entry["title"], 200)))
     if facts:
-        head += "\n-# %s" % "  ·  ".join(facts)
+        head += "\n-# %s" % "  \u00b7  ".join(facts)
     parts.append(ui.TextDisplay(head))
-    parts.append(ui.TextDisplay(_clip(entry["lead"], 700)))
+    paras = entry.get("excerpt") or ([_esc(entry["lead"])] if entry["lead"] else [])
+    if paras:
+        parts.append(ui.TextDisplay(_clip("\n\n".join(paras), 900)))
     if entry["quote"]:
-        parts.append(ui.TextDisplay("> *%s*" % _clip(entry["quote"], 400)))
+        quote = _esc(_clip(entry["quote"], 400))
+        parts.append(ui.TextDisplay("> ### \u201c%s\u201d" % quote if len(quote) <= 90 else "> *%s*" % quote))
     if entry["nums"]:
-        nums = ["**%s** %s" % (v, _clip(label, 40).lower()) for v, label in entry["nums"]]
-        parts.append(ui.Separator())
-        parts.append(ui.TextDisplay("\n".join("  ·  ".join(nums[i:i + 2]) for i in range(0, len(nums), 2))))
-    parts.append(ui.Separator())
-    by = "**%s**" % (entry["author"] or "Team Terminus")
+        nums = ["**%s** %s" % (_esc(_clip(v, 12)), _esc(_clip(label, 40).lower())) for v, label in entry["nums"]]
+        title = (entry.get("nums_title") or "In numbers").upper()
+        parts.append(ui.Separator(spacing=discord.SeparatorSpacing.large))
+        parts.append(ui.TextDisplay("-# %s\n%s" % (_esc(_clip(title, 60)), "\n".join(
+            "\u2003\u00b7\u2003".join(nums[i:i + 2]) for i in range(0, len(nums), 2)))))
+    parts.append(ui.Separator(spacing=discord.SeparatorSpacing.large))
+    by = "**%s**" % _esc(_clip(entry["author"] or "Team Terminus", 80))
     if entry["role"]:
-        by += "\n-# %s" % entry["role"]
-    if entry["next"]:
-        by += "\n-# %s" % _clip(entry["next"], 200)
+        by += "\n-# %s" % _esc(_clip(entry["role"], 80))
+    nxt = entry.get("next_md") or ""
+    if len(nxt) > 200 or not nxt:                               # too long to clip safely, or no markdown version
+        nxt = _esc(_clip(entry["next"], 200)) if entry["next"] else ""
+    if nxt:
+        by += "\n\n\u25b8 %s" % nxt
     if entry["portrait"]:
         parts.append(ui.Section(ui.TextDisplay(by), accessory=ui.Thumbnail(entry["portrait"],
                                                                          description=entry["author"] or None)))

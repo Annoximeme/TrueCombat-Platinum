@@ -41,6 +41,8 @@ def test_entries_are_read_from_the_page():
     assert e["portrait"] == SITE + "/img/hc/team-gianni.webp"
     assert e["images"] == [(SITE + "/img/hc/diary-002.webp", "A grey & empty room")]
     assert e["url"] == SITE + "/updates#002"
+    assert e["excerpt"] == ["First line, with an *accent* & an @everyone.", "Second paragraph."]
+    assert e["nums_title"] == "This week in numbers" and e["next_md"] == "Next entry: **making a rifle kick**"
     bare = entries[1]
     assert bare["nums"] == [] and bare["quote"] == "" and bare["images"] == [] and bare["portrait"] == ""
     assert diary.parse('<article id="9" class="rv entry"><h2>T</h2></article>', SITE)[0]["id"] == "9"
@@ -48,10 +50,33 @@ def test_entries_are_read_from_the_page():
     assert diary.load("/nonexistent", SITE) == [] and diary.load("/tmp", SITE, "../etc/passwd") == []
 
 
+def test_markdown_from_the_page_is_kept_or_escaped():
+    assert diary._md("<b>a</b> <b>b</b> x_y *z* <i>it</i>") == "**a b** x\\_y \\*z\\* *it*"
+    assert diary._md("# no heading") == "\\# no heading" and diary._md("3. no list") == "3\\. no list"
+    assert diary._md("<img src=x><br>plain") == "plain"
+    body = '<pre>code</pre><p class="first rv">One.</p><p class="meta">skip</p><p>Two.</p><p>%s</p>' % ("x " * 400)
+    assert diary._excerpt(body) == ["One.", "Two."]                    # a paragraph that would overflow is left out
+    ex = diary._excerpt("<p>%s</p><p>Two.</p>" % ("<b>w</b> x " * 400))
+    assert len(ex) == 1 and len(ex[0]) == 750 and ex[0].endswith("\u2026") and "**" not in ex[0]
+    assert diary._excerpt("<p>%s</p><p>Two.</p>" % ("x" * 120), want=100) == ["x" * 120]
+
+
+def test_the_card_for_the_first_entry():
+    e = diary.parse(page(article("001", "Grey *boxes*")), SITE)[0]
+    texts = [c["content"] for c in walk(diary.layout(e).to_components()) if c.get("type") == 10]
+    assert texts[0].startswith("-# DEV DIARY  \u00b7  ENTRY 001\n# Grey \\*boxes\\*\n-# 17 December 2026")
+    assert texts[1] == "First line, with an *accent* & an @everyone.\n\nSecond paragraph."
+    assert texts[2] == "> ### \u201cGreat feature if you\u2019re a ghost.\u201d"
+    assert texts[3] == "-# THIS WEEK IN NUMBERS\n**554** grey boxes\u2003\u00b7\u2003**15s** attackers to site"
+    assert texts[4].endswith("\u25b8 Next entry: **making a rifle kick**")
+
+
 def test_card_stays_inside_discords_limits():
     for extras in (True, False):
         e = diary.parse(page(article("001", "T" * 400, extras)), SITE)[0]
         e["lead"] = "x" * 5000
+        e["excerpt"] = ["y" * 5000]
+        e["quote"] = "q" * 5000
         comps = diary.layout(e, "<@&5>").to_components()
         text = json.dumps(comps)
         assert comps[0]["content"] == "<@&5>" and comps[1]["type"] == 17
