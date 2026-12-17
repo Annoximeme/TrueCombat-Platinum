@@ -42,10 +42,6 @@ RED = _token("red", (235, 16, 45))
 AMBER = _token("amber", (217, 164, 65))
 GREEN = _token("ok", (95, 185, 138))
 FROST = _token("frost", (224, 228, 231))
-GOLD = (201, 162, 39)
-BLUE = (91, 155, 213)
-SILVER = (176, 186, 199)
-BRONZE = (184, 115, 51)
 GREY = (110, 118, 132)
 
 TEAM_COLOURS = {"specops": FROST, "blue": FROST, "terrorists": RED, "red": RED}
@@ -63,7 +59,6 @@ def insignia(level: int, size: int = 128) -> Image.Image:
     return pic if size == 128 else pic.resize((size, size), Image.LANCZOS)
 
 
-TIER_COLOURS = {k: ((c >> 16) & 255, (c >> 8) & 255, c & 255) for k, _n, _f, c in T.RANK_TIERS}
 
 
 # ================================================================ basics
@@ -102,7 +97,13 @@ def _mix(a, b, t: float):
 def _background(w: int, h: int, art: Path | None = None, dim: float = 0.28) -> Image.Image:
     """Dark panel, or the map's artwork dimmed and blurred behind the content."""
     img = Image.new("RGB", (w, h), INK)
-    if art and art.is_file():
+    if not (art and art.is_file()):
+        art, dim = BRAND / "contours-night.jpg", 0.55
+        try:
+            img = Image.blend(img, _cover(Image.open(art).convert("RGB"), w, h), dim)
+        except OSError:
+            pass
+    elif art.is_file():
         try:
             pic = Image.open(art).convert("RGB")
             scale = max(w / pic.width, h / pic.height)
@@ -120,15 +121,26 @@ def _background(w: int, h: int, art: Path | None = None, dim: float = 0.28) -> I
     return img
 
 
-def _header(d: ImageDraw.ImageDraw, w: int, kicker: str, title: str, accent=RED, right: str = "") -> int:
-    d.rectangle((0, 0, w, 6), fill=accent)
-    d.rectangle((40, 38, 46, 92), fill=accent)
-    d.text((62, 34), kicker.upper(), font=font("body", 20, 600), fill=MUTED)
-    d.text((60, 56), _fit(title, font("head", 46), w - 380), font=font("head", 46), fill=TEXT)
+def _label(d: ImageDraw.ImageDraw, x: float, y: float, text: str, size: int = 15, fill=MUTED, right: bool = False):
+    """A small mono label in capitals, letter-spaced as in the brand kit. With right, x is its right edge."""
+    f, text = font("mono", size), text.upper()
     if right:
-        f = font("head", 26)
-        d.text((w - 40 - f.getlength(right), 50), right, font=f, fill=MUTED)
-    return 120
+        x -= _spaced_len(text, f, 1.5)
+    _spaced(d, x, y, text, f, fill, 1.5)
+
+
+def _header(d: ImageDraw.ImageDraw, w: int, kicker: str, title: str, right: str = "") -> int:
+    """Red rule and mono kicker, the title in capitals under it, a corner bracket, an optional note on the right."""
+    d.rectangle((40, 44, 86, 46), fill=RED)
+    _label(d, 100, 35, kicker, 17)
+    f = font("head", 56)
+    d.text((40, 58), _fit(title.upper(), f, w - 400), font=f, fill=TEXT)
+    s, b = 26, 2                                    # corner bracket, top right
+    d.rectangle((w - 24 - s, 24, w - 24, 24 + b), fill=LINE)
+    d.rectangle((w - 24 - b, 24, w - 24, 24 + s), fill=LINE)
+    if right:
+        _label(d, w - 64, 78, right, 20, FROST, right=True)
+    return 130
 
 
 BRAND = ASSETS / "brand"
@@ -297,7 +309,7 @@ def _bar(d, x, y, w, h, share, colour, back=PANEL_HI):
 
 
 def _stat(d, x, y, label, value, colour=TEXT, w=230):
-    d.text((x, y), label.upper(), font=font("body", 17, 600), fill=MUTED)
+    _label(d, x, y, label)
     d.text((x, y + 22), _fit(value, font("head", 40), w), font=font("head", 40), fill=colour)
 
 
@@ -309,8 +321,8 @@ def profile_card(p: dict, site_root: str | None = None) -> bytes:
     d = ImageDraw.Draw(img)
     rank = p.get("rank") or {}
     pos = p.get("position")
-    _header(d, W, "Player profile", T.clean(p.get("name"), 32) or "Unknown", RED,
-            ("#%d" % pos) if pos else "Unranked")
+    _header(d, W, "Player profile", T.clean(p.get("name"), 32) or "Unknown",
+            ("Rank #%d" % pos) if pos else "Unranked")
 
     # rank block
     _tier_badge(img, rank.get("level") or 1, 40, 140, 120)
@@ -318,13 +330,13 @@ def profile_card(p: dict, site_root: str | None = None) -> bytes:
     d.text((180, 192), "Level %d" % (rank.get("level") or 1), font=font("body", 22, 500), fill=MUTED)
     xp, lo, hi = rank.get("xp") or 0, rank.get("xpThis") or 0, rank.get("xpNext")
     share = 1.0 if not hi or hi <= lo else (xp - lo) / float(hi - lo)
-    _bar(d, 180, 232, 560, 14, share, TIER_COLOURS.get(T.tier_for_level(rank.get("level") or 1), RED))
+    _bar(d, 180, 232, 560, 14, share, FROST)
     d.text((750, 226), ("%s / %s XP" % (T.num(xp), T.num(hi))) if hi else "%s XP · top rank" % T.num(xp),
            font=font("mono", 18), fill=MUTED)
 
     # headline stats
     matches = p.get("matches") or 0
-    stats = [("Skill rating", T.num(p.get("rating")), AMBER),
+    stats = [("Skill rating", T.num(p.get("rating")), TEXT),
              ("K/D", str(p.get("kd", 0)), TEXT),
              ("Win rate", T.pct(p.get("wins", 0), matches), TEXT),
              ("Headshots", T.pct(p.get("headshots", 0), p.get("kills", 0)), TEXT),
@@ -335,7 +347,7 @@ def profile_card(p: dict, site_root: str | None = None) -> bytes:
         x += 228
 
     # weapons
-    d.text((40, 384), "WEAPONS", font=font("body", 17, 600), fill=MUTED)
+    _label(d, 40, 386, "Weapons")
     weapons = [w for w in p.get("weapons") or [] if w.get("kills")][:4]
     top = max([w["kills"] for w in weapons] or [1])
     y = 414
@@ -348,12 +360,13 @@ def profile_card(p: dict, site_root: str | None = None) -> bytes:
         d.text((40, y), "No kills recorded yet", font=font("body", 22), fill=MUTED)
 
     # recent form
-    d.text((640, 384), "RECENT MATCHES", font=font("body", 17, 600), fill=MUTED)
+    _label(d, 640, 386, "Recent matches")
     y = 414
     for m in recent[:4]:
         won = m.get("won")
-        d.rounded_rectangle((640, y, 676, y + 28), radius=5, fill=GREEN if won else _tint(RED, 0.85))
-        d.text((658, y + 14), "W" if won else "L", font=font("head", 24), fill=INK, anchor="mm")
+        d.polygon([(640, y), (670, y), (676, y + 6), (676, y + 28), (646, y + 28), (640, y + 22)],
+                  fill=FROST if won else LINE)
+        d.text((658, y + 14), "W" if won else "L", font=font("head", 24), fill=INK if won else MUTED, anchor="mm")
         d.text((690, y + 1), T.map_label(m.get("map")), font=font("body", 22, 500), fill=TEXT)
         d.text((860, y + 2), "%d-%d" % (m.get("kills", 0), m.get("deaths", 0)), font=font("mono", 19), fill=MUTED)
         ch = int(m.get("ratingChange") or 0)
@@ -374,12 +387,12 @@ def leaderboard_card(board: dict, sort: str = "rating", period: str = "all") -> 
     img = _background(W, H)
     d = ImageDraw.Draw(img)
     label = T.SORT_LABELS.get(sort, "Skill rating")
-    _header(d, W, "Leaderboard" + (" · last 30 days" if period == "30d" else ""), label, GOLD,
+    _header(d, W, "Leaderboard" + ("  /  last 30 days" if period == "30d" else ""), label,
             "%s matches" % T.num(board.get("matches")) if board.get("matches") else "")
     y = 140
     cols = [(40, "#"), (120, "PLAYER"), (640, "RANK"), (960, label.split(" ")[0].upper())]
     for x, t in cols:
-        d.text((x, y), t, font=font("body", 16, 600), fill=MUTED)
+        _label(d, x, y, t)
     y += 34
 
     def value(p):
@@ -398,13 +411,12 @@ def leaderboard_card(board: dict, sort: str = "rating", period: str = "all") -> 
             img.paste(m, (36, y - 1), m)
         else:
             d.text((44, y), str(place), font=font("head", 32), fill=MUTED)
-        name_col = TEXT if place > 3 else (GOLD, SILVER, BRONZE)[place - 1]
-        d.text((120, y), _fit(T.clean(p["name"], 32), font("head", 32), 500), font=font("head", 32), fill=name_col)
+        d.text((120, y), _fit(T.clean(p["name"], 32), font("head", 32), 500), font=font("head", 32), fill=TEXT)
         _tier_badge(img, p["rank"].get("level") or 1, 640, y, 36)
         d.text((686, y + 4), _fit(p["rank"]["title"], font("body", 22, 500), 260), font=font("body", 22, 500), fill=TEXT)
         v = value(p)
         f = font("head", 32)
-        d.text((W - 60 - f.getlength(v), y), v, font=f, fill=AMBER if i == 0 else TEXT)
+        d.text((W - 60 - f.getlength(v), y), v, font=f, fill=TEXT)
         y += 56
     _footer(d, W, H)
     return png(img)
@@ -422,9 +434,9 @@ def match_card(row: dict, detail: dict | None, site_root: str | None = None) -> 
     W, H = 1200, 300 + 44 * max(rows, 1) + 120
     img = _background(W, H, map_art(site_root, m.get("map")), 0.35)
     d = ImageDraw.Draw(img)
-    sub = " · ".join(x for x in (m.get("mode"), "%d rounds" % m["rounds"] if m.get("rounds") else "",
+    sub = "  /  ".join(x for x in (m.get("mode"), "%d rounds" % m["rounds"] if m.get("rounds") else "",
                                  T.duration(m["duration"]) if m.get("duration") else "") if x)
-    _header(d, W, "Match report" + (" · " + sub if sub else ""), T.map_label(m.get("map")), GOLD)
+    _header(d, W, "Match report" + ("  /  " + sub if sub else ""), T.map_label(m.get("map")))
 
     # scoreline
     score = (detail or {}).get("score") or {}
@@ -448,10 +460,7 @@ def match_card(row: dict, detail: dict | None, site_root: str | None = None) -> 
         ix = int(tx - 70) if align == "r" else int(tx + fh.getlength(label) + 14)
         img.paste(icon, (ix, 143), icon)
         if t == winner:
-            tag = "WINNER"
-            ft = font("body", 16, 700)
-            wx = x - ft.getlength(tag) if align == "r" else x
-            d.text((wx, 194), tag, font=ft, fill=GOLD)
+            _label(d, x, 196, "Winner", 15, RED, right=align == "r")
 
     # team tables
     y0 = 250
@@ -461,14 +470,14 @@ def match_card(row: dict, detail: dict | None, site_root: str | None = None) -> 
         wcol = cx - 60
         col = TEAM_COLOURS.get(t, GREY)
         d.rectangle((x0, y0, x0 + wcol, y0 + 4), fill=col)
-        d.text((x0, y0 + 12), "PLAYER", font=font("body", 15, 600), fill=MUTED)
-        for lx, lab in ((x0 + wcol - 190, "K-D"), (x0 + wcol - 70, "RATING")):
-            d.text((lx, y0 + 12), lab, font=font("body", 15, 600), fill=MUTED)
+        _label(d, x0, y0 + 14, "Player", 14)
+        for lx, lab in ((x0 + wcol - 190, "K-D"), (x0 + wcol - 70, "Rating")):
+            _label(d, lx, y0 + 14, lab, 14)
         y = y0 + 40
         for p in sorted(teams.get(t, []), key=lambda p: (-p["kills"], p["deaths"]))[:8]:
             star = best is not None and p is best
             nm = _fit(T.clean(p["name"], 24), font("body", 24, 500), wcol - 250)
-            d.text((x0, y), nm, font=font("body", 24, 500), fill=GOLD if star else TEXT)
+            d.text((x0, y), nm, font=font("body", 24, 500), fill=TEXT)
             if star:
                 s = star_icon().resize((24, 24), Image.LANCZOS)
                 img.paste(s, (int(x0 + font("body", 24, 500).getlength(nm) + 8), y + 5), s)
@@ -488,7 +497,7 @@ def match_card(row: dict, detail: dict | None, site_root: str | None = None) -> 
         y = H - 100
         s = star_icon().resize((30, 30), Image.LANCZOS)
         img.paste(s, (40, y + 2), s)
-        d.text((80, y), "PLAYER OF THE MATCH", font=font("body", 16, 700), fill=GOLD)
+        _label(d, 80, y, "Player of the match", 14)
         d.text((80, y + 20), "%s · %s" % (T.clean(best["name"], 32), ", ".join(bits)), font=font("body", 22, 500),
                fill=TEXT)
     _footer(d, W, H)
