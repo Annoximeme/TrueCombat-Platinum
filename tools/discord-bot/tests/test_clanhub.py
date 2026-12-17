@@ -22,12 +22,12 @@ H = "ab" * 32
 
 
 def test_clan_card_logo_roster_and_escaping():
-    cfg = make_cfg()
+    cfg = make_cfg(clans={"media_url": "https://media.hardcovergame.com/clan/"})
     roster = [{"name": "P%d" % i, "role": "member"} for i in range(25)]
     e = clanhub.clan_card(cfg, {"tag": "NRV", "name": "Nerve *Unit*", "colour": 4, "logo": H, "members": 40, "roster": roster,
                                 "region": "EU", "recruit": "apply", "created": 1700000000})
     assert e.title == "[NRV] Nerve \\*Unit\\*" and e.colour.value == clanhub.COLOURS[4]
-    assert e.thumbnail.url == "https://media.truecombat.eu/clan/%s-128.png" % H
+    assert e.thumbnail.url == "https://media.hardcovergame.com/clan/%s-128.png" % H
     fields = {f.name: f.value for f in e.fields}
     assert fields["Members"] == "40" and "and 20 more" in fields["Roster"] and fields["Recruiting"] == "Taking applications"
     for bad in ("AB" * 32, H[:-1], "../x", None, 7):
@@ -184,14 +184,14 @@ def test_roster_rows_never_end_bare():
 def test_clan_card_shows_the_record_from_verified_matches():
     cfg = make_cfg()
     st = {"together": {"all": 24, "d30": 14, "wins": 15}, "rating": {"mean": 1184},
-          "recent": [{"id": "00000000000003e8", "ended": "2026-12-03T20:11:00Z", "map": "obj_village", "mode": "Objective", "won": True,
+          "recent": [{"id": "00000000000003e8", "ended": "2026-12-03T20:11:00Z", "map": "obj_hamlet", "mode": "Objective", "won": True,
                       "members": [{"id": None, "name": None}]},
-                     {"id": "bad id](x)", "ended": "2026-12-02T20:11:00Z", "map": "obj_delta", "mode": "Team *elimination*", "won": False}]}
+                     {"id": "bad id](x)", "ended": "2026-12-02T20:11:00Z", "map": "obj_depot", "mode": "Team *elimination*", "won": False}]}
     f = {x.name: x.value for x in clanhub.clan_card(cfg, {"tag": "OWL", "name": "Night Owls"}, stats=st).fields}
     assert f["Record"] == "**24** matches together · **14** in the last 30 days · **63%** won · average member rating **1,184**"
     rec = f["Recent"].split("\n")
-    assert rec[0] == "🟢 Win [Village · Objective](%s/match?id=00000000000003e8) · <t:1796328660:d>" % cfg.site
-    assert rec[1].startswith("⚫ Loss Delta · ") and "](x)" not in rec[1] and "*elimination*" not in rec[1]
+    assert rec[0] == "🟢 Win [Hamlet · Objective](%s/match?id=00000000000003e8) · <t:1796328660:d>" % cfg.site
+    assert rec[1].startswith("⚫ Loss Depot · ") and "](x)" not in rec[1] and "*elimination*" not in rec[1]
     few = {x.name: x.value for x in clanhub.clan_card(cfg, {"tag": "OWL", "name": "N"}, stats={"together": {"all": 2}}).fields}
     assert few["Record"] == "No matches together yet." and "Recent" not in few
     none = {x.name for x in clanhub.clan_card(cfg, {"tag": "OWL", "name": "N"}, stats=None).fields}

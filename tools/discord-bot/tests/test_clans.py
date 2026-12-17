@@ -48,7 +48,7 @@ class FakePickup:
     async def start_custom(self, owner, label, red, blue, names, channel_id=0, mapname=None, meta=None):
         if not self.free:
             return None
-        m = {"id": len(self.started) + 1, "red": red, "blue": blue, "meta": meta, "label": label, "map": mapname or "obj_snow"}
+        m = {"id": len(self.started) + 1, "red": red, "blue": blue, "meta": meta, "label": label, "map": mapname or "obj_ridge"}
         self.started.append(m)
         self.matches[str(m["id"])] = m
         return m
@@ -106,7 +106,7 @@ def scoreboard(cog, winners, losers):
 def test_scrim_from_challenge_to_ladder():
     cog, bot, ch, _ = make()
     a, b = team(cog, "Alpha", "ALP", 1, 2), team(cog, "Bravo", "BRV", 3, 4)
-    d = cog.store.doc("scrim", cog.store.doc_add("scrim", {"a": a, "b": b, "map": "obj_snow", "message": 0, "channel": 0,
+    d = cog.store.doc("scrim", cog.store.doc_add("scrim", {"a": a, "b": b, "map": "obj_ridge", "message": 0, "channel": 0,
                                                            "expires": 2 ** 40}))
     run(cog.refresh_scrim(d))
     assert ch.sent[0].kwargs["content"] == "<@3>" and ch.sent[0].kwargs["view"] is not None
@@ -211,18 +211,18 @@ def test_scrim_on_a_real_match_server(tmp_path):
         board = scoreboard(cog, [1, 2], [3])
 
         async def recent(fresh=False):
-            return {"matches": [{"id": "m1", "map": "obj_snow", "ended": "2099-01-01T00:00:00Z",
+            return {"matches": [{"id": "m1", "map": "obj_ridge", "ended": "2099-01-01T00:00:00Z",
                                  "server": "Pickup #1"}]}
 
         async def match(mid):
             return board
         bot.stats = types.SimpleNamespace(recent=recent, match=match)
-        d = cog.store.doc("scrim", cog.store.doc_add("scrim", {"a": a, "b": b, "map": "obj_snow", "message": 0,
+        d = cog.store.doc("scrim", cog.store.doc_add("scrim", {"a": a, "b": b, "map": "obj_ridge", "message": 0,
                                                                "channel": 0, "expires": 2 ** 40}))
         await cog.refresh_scrim(d)
         await cog.on_yes(user(3), d["id"])
         m = list(pk.state()["matches"].values())[0]
-        assert 'match name r "Alpha Squad"' in srv.commands and "map obj_snow" in srv.commands
+        assert 'match name r "Alpha Squad"' in srv.commands and "map obj_ridge" in srv.commands
         assert set(dms) == {1, 2, 3} and "tcp_team b" in dms[3][0].description
         card = [x for x in ch.sent if x.kwargs.get("embed") and x.kwargs["embed"].title.startswith("Scrim #1 · ALP vs BRV")]
         assert card and m["password"] not in str(card[0].kwargs["embed"].to_dict())

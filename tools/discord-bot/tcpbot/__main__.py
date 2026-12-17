@@ -85,7 +85,7 @@ def cmd_run(cfg) -> int:
 
 
 def main(argv=None) -> int:
-    ap = argparse.ArgumentParser(prog="tcpbot", description="TrueCombat: Platinum Discord bot %s" % __version__)
+    ap = argparse.ArgumentParser(prog="tcpbot", description="Hard Cover Discord bot %s" % __version__)
     ap.add_argument("command", choices=("run", "check", "preview"))
     ap.add_argument("--config", help="config file (default /etc/tcp-discord-bot/config.json)")
     ap.add_argument("-v", "--verbose", action="store_true")

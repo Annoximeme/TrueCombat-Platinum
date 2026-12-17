@@ -71,7 +71,7 @@ def test_bug_goes_to_the_tracker_and_reporter_hears_back():
 
 def test_suggestion_votes_are_one_per_member():
     cog, bot, chans, users = make(suggestions=50)
-    run(cog.new_idea(inter(7), "Night version of Snow", "Flares and muzzle flashes would look incredible."))
+    run(cog.new_idea(inter(7), "Night version of Ridge", "Flares and muzzle flashes would look incredible."))
     card = chans[50].sent[0].kwargs["embed"]
     check_embed(card)
     assert "👍 1 · 👎 0" in card.fields[0].value

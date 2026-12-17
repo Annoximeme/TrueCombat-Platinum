@@ -1,5 +1,5 @@
 [Unit]
-Description=TrueCombat: Platinum Discord bot
+Description=Hard Cover Discord bot
 Documentation=file:///opt/tcp/discord-bot/README.md
 After=network-online.target tcp-bridge.service
 Wants=network-online.target

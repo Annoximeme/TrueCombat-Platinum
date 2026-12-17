@@ -139,38 +139,6 @@ class Stats(commands.Cog):
         await interaction.response.defer(thinking=True)
         await interaction.followup.send(embed=embeds.recent_matches(self.cfg, await self.bot.stats.recent()))
 
-    @app_commands.command(name="help", description="What this bot can do")
-    async def help(self, interaction: discord.Interaction):
-        e = discord.Embed(title="TrueCombat: Platinum bot", colour=embeds.RED)
-        e.description = (
-            "`/profile` · rank, rating and recent form, yours or anyone's\n"
-            "`/top` · `/season` · the all-time board and this season's race\n"
-            "`/achievements` · what you've unlocked and what's next\n"
-            "`/compare` · two players side by side\n"
-            "`/servers` · `/matches` · `/recap` · who is on, the latest matches, the week in numbers\n"
-            "`/link` · connect your game profile for your rank role")
-        e.add_field(name="Play together", value=(
-            "`/pickup join` · queue for a balanced competitive match\n"
-            "`/team create` · `/team invite` · `/team list` · teams and the team ladder\n"
-            "`/scrim challenge` · `/tournament bracket` · `/tournament play`\n"
-            "`/events` · upcoming events and playtests"), inline=False)
-        e.add_field(name="Stay in the loop", value=(
-            "`/notify` · match, event and playtest pings\n"
-            "`/alerts player` · `/alerts map` · `/alerts rank` · personal alerts by DM"), inline=False)
-        e.add_field(name="Help and feedback", value=(
-            "`/ask` · instant answers about the game\n"
-            "`/bug` · `/suggest` · `/suggestion top`\n"
-            "`/appeal` · appeal a game ban"), inline=False)
-        if self.bot.is_staff(interaction.user):
-            e.add_field(name="Staff", value=(
-                "`/event create` · `/event cancel` · `/release announce` · `/release notes`\n"
-                "`/setup roles` · `/setup panel` · `/setup check` · `/link-admin`\n"
-                "`/admin ...` · `/pickup end` · `/pickup reset` · `/pickup servers`\n"
-                "`/tournament create` · `start` · `result` · `cancel` · `/scrim result`\n"
-                "`/suggestion status` · `/mapvote start` · `/mapvote close` · `/chat`\n"
-                "`/mod raid` · `/mod automod`"), inline=False)
-        await interaction.response.send_message(embed=e, ephemeral=True)
-
 
 async def setup(bot):
     await bot.add_cog(Stats(bot))

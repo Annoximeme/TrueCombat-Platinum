@@ -19,14 +19,20 @@ from ..text import RANK_TIERS, TimeError, clean, parse_when, tier_for_level
 
 log = logging.getLogger("tcpbot.community")
 
-# Opt-in roles members toggle themselves
+# Opt-in roles members toggle themselves: name, colour, what it gets you
 OPT_IN = {
-    "alerts": ("Match alerts", 0xD63B3B, "a ping when a match is filling up"),
-    "playtester": ("Playtester", 0xE7A73C, "early builds and playtest sessions"),
-    "events": ("Event alerts", 0x5B9BD5, "scrims, community nights and tournaments"),
-    "patchnotes": ("Patch notes", 0xC9A227, "a ping the moment a new update is out"),
-    "devlog": ("Devlog", 0x4FBF7A, "a ping when a new devlog article goes live"),
+    "devlog": ("Dev updates", 0xE0E4E7, "progress updates and first footage, as they land"),
+    "playtester": ("Playtester", 0xEB102D, "playtest invites, before anyone else gets one"),
+    "events": ("Event alerts", 0x959BA2, "community nights and match nights"),
+    "alerts": ("Match alerts", 0xBE0A24, "a ping when a match is filling up"),
+    "patchnotes": ("Patch notes", 0x555F69, "a ping the moment a new update is out"),
 }
+# Offered while the game is in development; the rest join them when the servers are up.
+PRELAUNCH_OPT_IN = ("devlog", "playtester", "events")
+
+
+def opt_in_keys(cfg) -> tuple[str, ...]:
+    return tuple(OPT_IN) if cfg.live else PRELAUNCH_OPT_IN
 # Roles the bot assigns
 EARNED = {
     "verified": ("Verified player", 0x4FBF7A),
@@ -43,7 +49,8 @@ EVENT_LENGTH = 2 * 3600
 
 
 # ================================================================ opt-in buttons
-class OptInButton(discord.ui.DynamicItem[discord.ui.Button], template=r"tcp:role:(?P<key>alerts|playtester|events|patchnotes|devlog)"):
+class OptInButton(discord.ui.DynamicItem[discord.ui.Button],
+                  template=r"tcp:role:(?P<key>alerts|playtester|events|patchnotes|devlog)"):
     def __init__(self, key: str, label: str | None = None, emoji: str | None = None):
         super().__init__(discord.ui.Button(label=label or OPT_IN[key][0], style=discord.ButtonStyle.secondary,
                                            emoji=emoji, custom_id="tcp:role:%s" % key))
@@ -74,6 +81,10 @@ class OptInButton(discord.ui.DynamicItem[discord.ui.Button], template=r"tcp:role
 
 
 def _link_row(cfg) -> discord.ui.ActionRow:
+    if not cfg.live:
+        return discord.ui.ActionRow(
+            discord.ui.Button(label="The game", url=cfg.site + "/"),
+            discord.ui.Button(label="Meet the team", url=cfg.site + "/team"))
     return discord.ui.ActionRow(
         discord.ui.Button(label="Download", url=cfg.site + "/download", emoji="\N{DOWNWARDS BLACK ARROW}"),
         discord.ui.Button(label="Player guide", url=cfg.site + "/guide"),
@@ -81,24 +92,26 @@ def _link_row(cfg) -> discord.ui.ActionRow:
         discord.ui.Button(label="Leaderboards", url=cfg.site + "/leaderboards"))
 
 
-def _opt_in_lines() -> str:
-    return "\n".join("**%s** · %s" % (name, about) for name, _c, about in OPT_IN.values())
+def _opt_in_lines(cfg) -> str:
+    return "\n".join("**%s** · %s" % (OPT_IN[k][0], OPT_IN[k][2]) for k in opt_in_keys(cfg))
 
 
 def panel_layout(cfg) -> discord.ui.LayoutView:
     """The get-started panel in Discord's newer layout: banner, choices and buttons in one framed card."""
     v = discord.ui.LayoutView(timeout=None)
     v.add_item(discord.ui.Container(
-        discord.ui.MediaGallery(discord.MediaGalleryItem(cfg.site + "/img/og.jpg")),
-        discord.ui.TextDisplay("## Get set up\nPick what you want to hear about. Press a button again to turn "
-                               "it off, any time."),
+        discord.ui.MediaGallery(discord.MediaGalleryItem(embeds.banner(cfg, "cover"))),
+        discord.ui.TextDisplay("## Pick your pings\nChoose what you want to hear about. Press a button again to "
+                               "turn it off, any time."),
         discord.ui.Separator(),
-        discord.ui.TextDisplay(_opt_in_lines()),
-        discord.ui.ActionRow(*(OptInButton(k) for k in OPT_IN)),
+        discord.ui.TextDisplay(_opt_in_lines(cfg)),
+        discord.ui.ActionRow(*(OptInButton(k) for k in opt_in_keys(cfg))),
         discord.ui.Separator(),
-        discord.ui.TextDisplay("-# Link your game profile with `/link` for your rank role and `/profile`."),
+        discord.ui.TextDisplay("-# Link your game profile with `/link` for your rank role and `/profile`."
+                               if cfg.live else
+                               "-# Got a question? `/ask` answers the common ones on the spot."),
         _link_row(cfg),
-        accent_colour=0xD63B3B))
+        accent_colour=embeds.RED))
     return v
 
 
@@ -106,31 +119,29 @@ def welcome_layout(cfg, member: discord.Member) -> discord.ui.LayoutView:
     v = discord.ui.LayoutView(timeout=None)
     v.add_item(discord.ui.Container(
         discord.ui.Section(
-            discord.ui.TextDisplay("## Welcome to the front, %s" % member.mention),
-            discord.ui.TextDisplay("TrueCombat: Platinum is the modern return of TrueCombat: Elite, the tactical "
-                                   "shooter built on Wolfenstein: Enemy Territory. Here is how to get into a match."),
+            discord.ui.TextDisplay("## %s, %s" % (embeds.WELCOME_TITLE, member.mention)),
+            discord.ui.TextDisplay(embeds.welcome_intro(cfg)),
             accessory=discord.ui.Thumbnail(member.display_avatar.url)),
         discord.ui.Separator(),
-        discord.ui.TextDisplay(
-            "**1 · Install** · [Download the installer](%s/download). The launcher keeps the game up to date.\n"
-            "**2 · Learn the basics** · Start with the [player guide](%s/guide), then warm up against bots with "
-            "**Practice** in the launcher.\n"
-            "**3 · Find a match** · `/servers` shows who is playing right now.\n"
-            "**4 · Make it yours** · `/link` connects your game profile for your rank role and `/profile`."
-            % (cfg.site, cfg.site)),
-        discord.ui.MediaGallery(discord.MediaGalleryItem(cfg.site + "/img/og.jpg")),
-        discord.ui.TextDisplay("-# Choose your alerts:"),
-        discord.ui.ActionRow(*(OptInButton(k) for k in OPT_IN)),
-        accent_colour=0xD63B3B))
+        discord.ui.TextDisplay("\n".join("**%d · %s** · %s" % (i, head, body)
+                                         for i, (head, body) in enumerate(embeds.welcome_steps(cfg), 1))),
+        discord.ui.MediaGallery(discord.MediaGalleryItem(embeds.banner(cfg, "cover"))),
+        discord.ui.TextDisplay("-# Pick your pings:"),
+        discord.ui.ActionRow(*(OptInButton(k) for k in opt_in_keys(cfg))),
+        accent_colour=embeds.RED))
     return v
 
 
 def opt_in_view(cfg) -> discord.ui.View:
     v = discord.ui.View(timeout=None)
-    for key in OPT_IN:
+    for key in opt_in_keys(cfg):
         v.add_item(OptInButton(key))
-    v.add_item(discord.ui.Button(label="Download", url=cfg.site + "/#download", row=1))
-    v.add_item(discord.ui.Button(label="Player guide", url=cfg.site + "/guide.html", row=1))
+    if cfg.live:
+        v.add_item(discord.ui.Button(label="Download", url=cfg.site + "/download", row=1))
+        v.add_item(discord.ui.Button(label="Player guide", url=cfg.site + "/guide", row=1))
+    else:
+        v.add_item(discord.ui.Button(label="The game", url=cfg.site + "/", row=1))
+        v.add_item(discord.ui.Button(label="Meet the team", url=cfg.site + "/team", row=1))
     return v
 
 
@@ -172,7 +183,8 @@ class Community(commands.Cog):
 
     async def cog_load(self):
         self.bot.add_dynamic_items(OptInButton, RSVPButton)
-        self.role_loop.start()
+        if self.cfg.live:               # rank, Top 10 and badge roles come from stats and accounts
+            self.role_loop.start()
         self.event_loop.start()
 
     async def cog_unload(self):
@@ -197,7 +209,7 @@ class Community(commands.Cog):
                 await member.send(embed=e)
             except discord.HTTPException:
                 pass
-        if self.bot.store.linked_player(member.id):     # someone who left and came back
+        if self.cfg.live and self.bot.store.linked_player(member.id):     # someone who left and came back
             await self.sync_member_roles(member.id)
 
     # ------------------------------------------------------------ /notify
@@ -210,16 +222,16 @@ class Community(commands.Cog):
     setup = app_commands.Group(name="setup", description="Set the bot up on this server (staff)",
                                default_permissions=discord.Permissions(manage_guild=True))
 
-    @setup.command(name="roles", description="Create any missing bot roles (alerts, playtester, rank tiers, Top 10)")
+    @setup.command(name="roles", description="Create any missing bot roles and rename the ones whose name changed")
     @staff_only()
     async def setup_roles(self, interaction: discord.Interaction):
         await interaction.response.defer(ephemeral=True, thinking=True)
         guild = interaction.guild
         ids = dict(self.bot.store.get("roles") or {})
-        created, kept = [], []
-        wanted = {k: (v[0], v[1]) for k, v in OPT_IN.items()}
+        created, kept, renamed, blocked = [], [], [], []
+        wanted = {k: OPT_IN[k][:2] for k in opt_in_keys(self.cfg)}
         roles_cfg = self.cfg["roles"]
-        for k, v in EARNED.items():
+        for k, v in EARNED.items() if self.cfg.live else ():
             if (k == "verified" and not roles_cfg["verified"]) or (k == "top10" and not roles_cfg["top10"]) \
                     or (k.startswith("tier_") and not roles_cfg["rank_tiers"]) \
                     or (k in BADGE_ROLES and not roles_cfg.get("badges", True)) \
@@ -233,11 +245,18 @@ class Community(commands.Cog):
                     role = await guild.create_role(name=name, colour=discord.Colour(colour),
                                                    mentionable=key in OPT_IN,
                                                    hoist=key in ("top10",),
-                                                   reason="TrueCombat bot setup")
+                                                   reason="Hard Cover bot setup")
                 except discord.Forbidden as e:
                     raise UserFacingError("I need the **Manage Roles** permission to create roles.") from e
                 created.append(role)
             else:
+                if key in OPT_IN and role.name != name:     # an opt-in role whose name changed with the bot
+                    old = role.name
+                    try:
+                        await role.edit(name=name, reason="Hard Cover bot setup")
+                        renamed.append("%s (was %s)" % (role.mention, old))
+                    except discord.HTTPException:
+                        blocked.append(role)
                 kept.append(role)
             ids[key] = role.id
         self.bot.store.set("roles", ids)
@@ -246,13 +265,19 @@ class Community(commands.Cog):
             lines.append("Created: " + ", ".join(r.mention for r in created))
         if kept:
             lines.append("Already there: " + ", ".join(r.mention for r in kept))
+        if renamed:
+            lines.append("Renamed: " + ", ".join(renamed))
+        if blocked:
+            lines.append("Could not rename %s: move my role above %s, then run this again." % (
+                ", ".join(r.mention for r in blocked), "it" if len(blocked) == 1 else "them"))
         me = guild.me
         low = [r for r in created + kept if r >= me.top_role]
         if low:
             lines.append("\n**One step left:** in Server Settings → Roles, drag my role above %s so I can "
                          "assign them." % ", ".join(r.mention for r in low))
         await interaction.followup.send(embed=embeds.notice("Roles ready", "\n".join(lines)), ephemeral=True)
-        self.role_loop.restart()
+        if self.cfg.live:
+            self.role_loop.restart()
 
     @setup.command(name="panel", description="Post the get-started panel with alert buttons in this channel")
     @staff_only()
@@ -270,8 +295,12 @@ class Community(commands.Cog):
         for problem in cfg.problems:
             lines.append("✗ " + problem)
         need = ("send_messages", "embed_links", "view_channel")
-        for name in ("status", "feed", "announcements", "devlog", "welcome", "staff", "events", "reports",
-                     "matches", "teams", "bugs", "suggestions", "votes", "support"):
+        names = ("status", "feed", "announcements", "devlog", "welcome", "staff", "events", "reports",
+                 "matches", "teams", "bugs", "suggestions", "votes", "support")
+        if not cfg.live:
+            lines.append("· Phase: pre-launch. Game, stats and account features are switched off.")
+            names = ("announcements", "devlog", "welcome", "staff", "events", "bugs", "suggestions", "support")
+        for name in names:
             cid = cfg.channel(name)
             if not cid:
                 lines.append("· channels.%s is not set%s" % (name, {
@@ -288,7 +317,7 @@ class Community(commands.Cog):
             missing = [x for x in need if not getattr(p, x)]
             lines.append(("✗ %s missing %s" % (ch.mention, ", ".join(missing))) if missing else "✓ %s" % ch.mention)
         if not me.guild_permissions.manage_roles:
-            lines.append("✗ Manage Roles is missing (rank and alert roles won't work)")
+            lines.append("✗ Manage Roles is missing (alert roles won't work)")
         if not me.guild_permissions.manage_events:
             lines.append("· Manage Events is missing (events won't appear in the Discord event list)")
         if not me.guild_permissions.manage_guild:
@@ -296,7 +325,9 @@ class Community(commands.Cog):
         ids = self.bot.store.get("roles") or {}
         if not ids:
             lines.append("· Roles not set up yet: run `/setup roles`")
-        elif cfg["seasons"]["enabled"] and cfg["seasons"]["champion_role"] and not ids.get("champion"):
+        elif any(not ids.get(k) for k in opt_in_keys(cfg)):
+            lines.append("· Some alert roles are missing: run `/setup roles` again")
+        elif cfg.live and cfg["seasons"]["enabled"] and cfg["seasons"]["champion_role"] and not ids.get("champion"):
             lines.append("· Season champion role missing: run `/setup roles` again")
         await interaction.response.send_message(embed=embeds.notice("Setup check", "\n".join(lines) or "All good."),
                                                 ephemeral=True)
@@ -416,7 +447,7 @@ class Community(commands.Cog):
 
     @event.command(name="create", description="Announce an event or playtest with sign-up buttons")
     @app_commands.describe(
-        title="For example: Friday night scrims",
+        title="For example: Friday match night",
         when="Start time in Belgian time, e.g. sat 20:00, tomorrow 21:30 or 2026-11-15 20:00",
         kind="Event or playtest (playtests ping the Playtester role)",
         details="What it's about, rules, what to bring",
@@ -451,7 +482,7 @@ class Community(commands.Cog):
                 se = await interaction.guild.create_scheduled_event(
                     name=title.strip()[:100], start_time=starts, end_time=starts + dt.timedelta(seconds=EVENT_LENGTH),
                     entity_type=discord.EntityType.external, privacy_level=discord.PrivacyLevel.guild_only,
-                    location=("/connect " + server) if server else "TrueCombat: Platinum",
+                    location=("/connect " + server) if server else "Hard Cover",
                     description=(details.strip() + "\n\nSign up: " + msg.jump_url)[:1000])
                 fields["scheduled_id"] = se.id
             except discord.HTTPException as e:
@@ -497,7 +528,8 @@ class Community(commands.Cog):
         rows = self.bot.store.open_events()
         e = discord.Embed(title="Upcoming", colour=embeds.RED)
         if not rows:
-            e.description = "Nothing scheduled right now. Turn on **Event alerts** with `/notify` to hear first."
+            e.description = ("Nothing scheduled right now. Turn on **Playtester** and **Event alerts** with "
+                             "`/notify` to hear first.")
         else:
             lines = []
             for ev in rows[:10]:

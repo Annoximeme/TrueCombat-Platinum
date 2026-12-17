@@ -5,14 +5,14 @@ import asyncio
 from tcpbot import embeds
 from tcpbot.sources import AccountsAPI, AccountsRefused
 
-SITE = "https://truecombat.eu"
+SITE = "https://hardcovergame.com"
 
 
 def test_clan_line_shapes():
     c = {"tag": "OWL", "showTag": True, "name": "Night Owls", "role": "officer"}
-    assert embeds.clan_line(SITE, c) == "Clan · [OWL Night Owls](https://truecombat.eu/clans?tag=OWL) · Officer"
+    assert embeds.clan_line(SITE, c) == "Clan · [OWL Night Owls](https://hardcovergame.com/clans?tag=OWL) · Officer"
     hidden = dict(c, showTag=False, name="Clan under review", role="recruit")
-    assert embeds.clan_line(SITE, hidden) == "Clan · [Clan under review](https://truecombat.eu/clans?tag=OWL) · Recruit"
+    assert embeds.clan_line(SITE, hidden) == "Clan · [Clan under review](https://hardcovergame.com/clans?tag=OWL) · Recruit"
     tricky = dict(c, name="Owls](https://evil.example) *x*", role="boss")
     line = embeds.clan_line(SITE, tricky)
     assert "evil.example)" not in line.split("](")[0] and line.count("](") == 1 and line.endswith("?tag=OWL)")

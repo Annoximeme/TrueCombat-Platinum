@@ -14,10 +14,9 @@ from zoneinfo import ZoneInfo
 COLOUR_CODE = re.compile(r"\^[0-9A-Za-z]")
 MD_SPECIAL = re.compile(r"([\\*_~`|>#\[\]()-])")
 
-MAP_NAMES = {
-    "obj_delta": "Delta", "obj_northport": "Northport", "obj_railhouse": "Railhouse",
-    "obj_snow": "Snow", "obj_stadtrand": "Stadtrand", "obj_village": "Village",
-}
+# Display names of the game's maps, and so the maps the website has artwork for (img/maps/<name>-hd.webp).
+# Filled from the config's "maps" table when it loads; map_label() derives a name for anything else.
+MAP_NAMES: dict[str, str] = {}
 
 # Rank tiers used for Discord roles. Levels follow tools/server-bridge/tcp_stats.py
 # (1 Recruit ... 21 General).
@@ -139,7 +138,7 @@ def table(rows: Iterable[Iterable[str]], align: str) -> str:
 # ---------------------------------------------------------------- release notes
 NOTES_SPLIT = re.compile(r"^-{3,}\s*NEXT DISCORD MESSAGE\s*-{3,}\s*$", re.M | re.I)
 BOLD_LINE = re.compile(r"^\*\*(.+?)\*\*\s*(.*)$")
-TITLE_HINT = re.compile(r"TRUECOMBAT|\bv?\d+\.\d+\.\d+")
+TITLE_HINT = re.compile(r"HARD COVER|\bv?\d+\.\d+\.\d+")
 
 
 def parse_release_body(body: str) -> dict:

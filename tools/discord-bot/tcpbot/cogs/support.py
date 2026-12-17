@@ -23,7 +23,9 @@ from .. import text as T
 from ..bot import UserFacingError, staff_only
 
 log = logging.getLogger("tcpbot.support")
-RULE_PREFIX = "TrueCombat · "
+RULE_PREFIX = "Hard Cover · "
+# Rules created by earlier versions keep their old names; they count as present so none is made twice.
+OLD_RULE_PREFIXES = ("TrueCombat · ",)
 
 
 def plain(text: str) -> str:
@@ -96,6 +98,7 @@ class Support(commands.Cog):
         self.bot = bot
         self.cfg = bot.cfg
         self.mc = bot.cfg["moderation"]
+        faq.select(bot.cfg["phase"])
         self.joins: collections.deque = collections.deque(maxlen=200)
         self.alerted = 0.0
 
@@ -203,7 +206,7 @@ class Support(commands.Cog):
         lines = []
         for name, trigger, actions in self.automod_rules(self.staff_channel()):
             full = RULE_PREFIX + name
-            if full in have:
+            if full in have or any(old + name in have for old in OLD_RULE_PREFIXES):
                 lines.append("**%s**: already there" % name)
                 continue
             try:
@@ -220,6 +223,9 @@ class Support(commands.Cog):
     # ------------------------------------------------------------ appeals
     @app_commands.command(name="appeal", description="Appeal a ban from the game servers")
     async def cmd_appeal(self, interaction: discord.Interaction):
+        if not self.cfg.live:
+            raise UserFacingError("Appeals are for bans from the game servers, and the game isn't out yet. "
+                                  "For anything about this Discord, message a member of staff.")
         if self.support_channel() is None:
             raise UserFacingError("Appeals aren't set up yet. Message a staff member directly.")
         mine = self.bot.store.docs("appeal", owner=interaction.user.id, limit=5)
@@ -334,7 +340,7 @@ class Support(commands.Cog):
         e = embeds.notice("Question for staff", T.clip(d["q"], 1000), embeds.BLUE)
         e.add_field(name="From", value=interaction.user.mention, inline=True)
         e.add_field(name="Bot had an answer", value="Yes, but it didn't help" if d.get("answered") else "No", inline=True)
-        e.set_footer(text="Worth adding to tcpbot/faq.py if it comes up again.")
+        e.set_footer(text="Worth adding to the /ask answers if it comes up again.")
         await ch.send(embed=e)
         await interaction.response.send_message(embed=embeds.notice(
             "Passed on", "Staff have your question and will get back to you here on Discord.", embeds.GREEN), ephemeral=True)

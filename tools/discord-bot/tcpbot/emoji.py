@@ -1,4 +1,4 @@
-"""The bot's own emoji: rank insignia, medals, team crests and status lights.
+"""The bot's own emoji: rank marks, medals, team plates and status pips.
 
 They are application emoji, owned by the bot rather than the server, so they
 take none of the server's emoji slots and work in every channel. The art is
@@ -17,22 +17,26 @@ import discord
 
 log = logging.getLogger("tcpbot.emoji")
 
+PREFIX = "hc_"
+# Emoji uploaded by earlier versions of the bot under this prefix are removed from the application on start.
+RETIRED_PREFIX = "tcp_"
+
 _ids: dict[str, int] = {}
 
 
 def get(name: str, fallback: str = "") -> str:
-    """Inline emoji markup for `name` (without the tcp_ prefix), or the fallback."""
-    eid = _ids.get("tcp_" + name)
-    return "<:tcp_%s:%d>" % (name, eid) if eid else fallback
+    """Inline emoji markup for `name` (without the prefix), or the fallback."""
+    eid = _ids.get(PREFIX + name)
+    return "<:%s%s:%d>" % (PREFIX, name, eid) if eid else fallback
 
 
 def partial(name: str) -> discord.PartialEmoji | None:
-    eid = _ids.get("tcp_" + name)
-    return discord.PartialEmoji(name="tcp_" + name, id=eid) if eid else None
+    eid = _ids.get(PREFIX + name)
+    return discord.PartialEmoji(name=PREFIX + name, id=eid) if eid else None
 
 
 def tier(level: int) -> str:
-    """The game's rank insignia for a player level."""
+    """The rank mark for a player level."""
     from .cards import insignia_key
     return get(insignia_key(level))
 
@@ -42,8 +46,9 @@ def medal(place: int) -> str:
 
 
 def team(key: str | None) -> str:
-    k = (key or "").lower()
-    return get(k) if k in ("specops", "terrorists") else ""
+    k = {"terrorists": "insurgents", "axis": "insurgents", "allies": "specops"}.get((key or "").lower(),
+                                                                                     (key or "").lower())
+    return get(k) if k in ("specops", "insurgents") else ""
 
 
 def load(mapping: dict[str, int]):
@@ -59,6 +64,14 @@ async def sync(bot) -> None:
         art = await asyncio.to_thread(lambda: {n: cards.png(img) for n, img in cards.icon_set().items()})
         existing = {e.name: e for e in await bot.fetch_application_emojis()}
         known = bot.store.get("emoji_hashes") or {}
+        for name, old in list(existing.items()):
+            if name.startswith(RETIRED_PREFIX):
+                try:
+                    await old.delete()
+                    log.info("removed retired emoji %s", name)
+                except discord.HTTPException as e:
+                    log.warning("could not remove retired emoji %s: %s", name, e)
+                known.pop(name, None)
         mapping = {}
         for name, data in art.items():
             digest = hashlib.sha256(data).hexdigest()[:16]

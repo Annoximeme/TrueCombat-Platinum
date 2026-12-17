@@ -97,7 +97,7 @@ class Clans(commands.Cog):
     def open_teams(self) -> None:
         """1.6.0: after the move to account clans the old teams take no new players and no new teams."""
         if self.tc.get("closed"):
-            raise UserFacingError("Teams are now clans. Use `/clan` here, or truecombat.eu/clans.")
+            raise UserFacingError("Teams are now clans. Use `/clan` here, or the clans page on the website.")
 
     def my_captaincy(self, uid: int):
         t = self.my_team(uid)

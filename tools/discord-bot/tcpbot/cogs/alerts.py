@@ -190,7 +190,7 @@ class Alerts(commands.Cog):
         if not key.replace("_", "").isalnum():
             raise UserFacingError("That doesn't look like a map name.")
         if "_" not in key:
-            key = next((m for m in await self._known() if T.map_label(m).lower() == key), "obj_" + key)
+            key = next((m for m in await self._known() if T.map_label(m).lower() == key), key)
         self.bot.store.alert_add(interaction.user.id, "map", key, T.map_label(key))
         await interaction.response.send_message(embed=embeds.notice(
             "Alert set", "I'll DM you when **%s** loads on an official server with at least %d playing."

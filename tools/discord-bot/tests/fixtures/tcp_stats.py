@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""TrueCombat: Platinum stats service: persistent player stats and ranks.
+"""Hard Cover stats service: persistent player stats and ranks.
 
 Game servers write one tcp-match/1 report per finished match (see README.md).
 This module stores them in SQLite, keeps per-player totals, an XP rank and a
@@ -715,7 +715,7 @@ def main(argv=None):
     sub = ap.add_subparsers(dest="cmd", required=True)
     s = sub.add_parser("serve")
     s.add_argument("--listen", default="127.0.0.1:8091")
-    s.add_argument("--cors", default="https://truecombat.eu,https://www.truecombat.eu")
+    s.add_argument("--cors", default="https://hardcovergame.com,https://www.hardcovergame.com")
     s.add_argument("--import-dir", default="", help="also import this folder every minute (trusted)")
     s.add_argument("--ratings-file", action="append", default=[],
                    help="keep this ratings.txt current for skill-based team balance (repeatable)")

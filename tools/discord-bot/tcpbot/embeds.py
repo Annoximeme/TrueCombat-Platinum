@@ -15,26 +15,25 @@ from . import emoji as E
 from . import text as T
 from .sources import is_bot, release_download, release_notes_url, release_version
 
-# Brand palette, taken from the website (docs/style.css)
-from .cards import GREEN as _GREEN, AMBER as _AMBER, RED as _RED  # shared design tokens
-RED = (_RED[0] << 16) | (_RED[1] << 8) | _RED[2]          # launcher PLAY red
-AMBER = (_AMBER[0] << 16) | (_AMBER[1] << 8) | _AMBER[2]  # HUD compass lamp
+# Brand palette (assets/tokens.json, from the brand kit), shared with the image cards
+from .cards import GREEN as _GREEN, AMBER as _AMBER, RED as _RED, FROST as _FROST
+RED = (_RED[0] << 16) | (_RED[1] << 8) | _RED[2]          # signal red: news and anything that wants attention
+AMBER = (_AMBER[0] << 16) | (_AMBER[1] << 8) | _AMBER[2]
 GREEN = (_GREEN[0] << 16) | (_GREEN[1] << 8) | _GREEN[2]
-STEEL = 0x262E3B
+FROST = (_FROST[0] << 16) | (_FROST[1] << 8) | _FROST[2]
+STEEL = 0x20252C       # graphite: routine and closed cards
 GOLD = 0xC9A227
-BLUE = 0x5B9BD5
-GREY = 0x6E7684
-ORANGE = 0xF29D1F      # Spec Ops orange from the game's team emblem
+BLUE = 0x959BA2        # steel: staff notices
+GREY = 0x555F69        # slate
 
 # One meaning per colour, used on every card
 LIVE, FILLING, EMPTY, DOWN = GREEN, AMBER, GREY, RED
-TEAM_COLOURS = {"specops": ORANGE, "terrorists": RED, "blue": BLUE, "red": RED}
+TEAM_COLOURS = {"specops": FROST, "terrorists": RED, "blue": FROST, "red": RED}
 
-FOOTER = "TrueCombat: Platinum"
-# The studio crest, used as the small icon on every card's footer.
-SITE_ICON = "https://truecombat.eu/img/icon-192.png"
-# The Team Terminus plate mark (brand kit, 128 px), signing release posts and the devlog.
-STUDIO_ICON = "https://truecombat.eu/img/team-terminus-icon-128.png"
+FOOTER = "Hard Cover"
+# The monogram, used as the small icon on every card's footer and on signed posts.
+SITE_ICON = "https://hardcovergame.com/hc-192.png"
+STUDIO_ICON = SITE_ICON
 
 
 def _now():
@@ -163,7 +162,7 @@ def how_to_join(cfg, server: dict) -> discord.Embed:
     e.description = (
         "**From the launcher**\nOpen the **Servers** tab, find the server in the list and press **Join**.\n\n"
         "**From the game console**\nPress `~` and enter:\n```\n/connect %s\n```"
-        "Don't have the game yet? [Download TrueCombat: Platinum](%s/#download)." % (addr, cfg.site))
+        "Don't have the game yet? [Download Hard Cover](%s/download)." % (addr, cfg.site))
     return e
 
 
@@ -178,7 +177,7 @@ def new_leader(cfg, new: dict, old: dict | None) -> discord.Embed:
     e.add_field(name="K/D", value=str(new.get("kd", 0)), inline=True)
     if new.get("topWeapon"):
         e.add_field(name="Weapon of choice", value=new["topWeapon"], inline=True)
-    return _brand(e, "Full standings at truecombat.eu/leaderboards")
+    return _brand(e, "Full standings at %s/leaderboards" % cfg.site_label)
 
 
 def match_on(cfg, server: dict, status: dict, humans: int) -> discord.Embed:
@@ -241,7 +240,7 @@ def profile(cfg, p: dict, member: discord.abc.User | None = None, unlocked: dict
             e.add_field(name="Achievements · %d of %d" % (len(best), len(A.ALL)),
                         value=T.clip("  ".join(A.label(k) for k in best[:6]), 1000) +
                         ("\nSee them all with `/achievements`." if len(best) > 6 else ""), inline=False)
-        return _brand(e, "Full profile on truecombat.eu")
+        return _brand(e, "Full profile on %s" % cfg.site_label)
 
     rating = T.num(p["rating"])
     if p.get("peakRating") and p["peakRating"] > p["rating"]:
@@ -276,7 +275,7 @@ def profile(cfg, p: dict, member: discord.abc.User | None = None, unlocked: dict
         e.add_field(name="Achievements · %d of %d" % (len(best), len(A.ALL)),
                     value=T.clip("  ".join(A.label(k) for k in best[:6]), 1000) +
                     ("\nSee them all with `/achievements`." if len(best) > 6 else ""), inline=False)
-    return _brand(e, "Full profile on truecombat.eu")
+    return _brand(e, "Full profile on %s" % cfg.site_label)
 
 
 def leaderboard(cfg, board: dict, sort: str, period: str, card: str | None = None) -> discord.Embed:
@@ -305,7 +304,7 @@ def leaderboard(cfg, board: dict, sort: str, period: str, card: str | None = Non
                                                          profile_url(cfg.site, top["id"]), top["rank"]["title"]),
                 inline=True)
     e.add_field(name="Matches counted", value=T.num(board.get("matches")), inline=True)
-    return _brand(e, "Full standings at truecombat.eu/leaderboards")
+    return _brand(e, "Full standings at %s/leaderboards" % cfg.site_label)
 
 
 def server_list(cfg, data: dict) -> discord.Embed:
@@ -412,7 +411,7 @@ def link_done(cfg, name: str, pid: str) -> discord.Embed:
 
 # ================================================================ releases & devlog
 def patch_notes_url(cfg, rel: dict) -> str:
-    """The release's patch notes on truecombat.eu (never GitHub)."""
+    """The release's patch notes on the website (never GitHub)."""
     return release_notes_url(cfg.site, cfg["devlog"]["site_root"], rel)
 
 
@@ -420,9 +419,9 @@ def release_announcement(cfg, rel: dict) -> discord.Embed:
     version = release_version(rel)
     parsed = T.parse_release_body(rel.get("body") or "")
     notes_url = patch_notes_url(cfg, rel)
-    e = discord.Embed(title="TrueCombat: Platinum %s is out" % version, url=notes_url, colour=RED)
+    e = discord.Embed(title="Hard Cover %s is out" % version, url=notes_url, colour=RED)
     e.set_author(name="Patch notes", url=notes_url, icon_url=site_icon(cfg))
-    e.set_image(url=banner(cfg, "og-news"))
+    e.set_image(url=banner(cfg, "cover"))
     intro = parsed["intro"] or "A new update is ready to download."
     e.description = T.clip(intro, 1200)
     shown = 0
@@ -453,12 +452,12 @@ DEVLOG_COLOURS = {"roadmap": GOLD, "community": BLUE, "bots": GREEN, "gunplay": 
 
 
 def site_icon(cfg) -> str:
-    return cfg.site + "/img/icon-192.png"
+    return cfg.site + "/hc-192.png"
 
 
-def banner(cfg, name: str) -> str:
-    """One of the website's 1200x630 share images, used as a card's cover."""
-    return "%s/img/%s.jpg" % (cfg.site, name)
+def banner(cfg, name: str = "cover") -> str:
+    """The website's 1200x630 share image, used as a card's cover. The site has one, so every name gets it."""
+    return cfg.site + "/img/hc/og-hard-cover.jpg"
 
 
 def hook(text: str, limit: int = 320) -> str:
@@ -503,7 +502,7 @@ def devlog_post(cfg, article: dict, meta: dict | str | None = None) -> discord.E
         e.add_field(name="Status", value=meta["state"], inline=True)
     if meta.get("image"):
         e.set_image(url=meta["image"])
-    e.set_footer(text="Team Terminus · truecombat.eu/devlog", icon_url=STUDIO_ICON)
+    e.set_footer(text="Team Terminus · %s" % cfg.site_label, icon_url=STUDIO_ICON)
     e.timestamp = _published(article.get("published", "")) or _now()
     return e
 
@@ -526,36 +525,53 @@ def release_draft_notice(cfg, rel: dict, has_notes: bool) -> str:
 
 
 # ================================================================ community
+WELCOME_TITLE = "Welcome in"
+
+
+def welcome_intro(cfg) -> str:
+    if cfg.live:
+        return ("Hard Cover is a tactical shooter for PC. One life a round, no respawns, and nowhere to hide a bad "
+                "decision. Here is how to get into a match.")
+    return ("Hard Cover is a tactical shooter for PC. One life a round, no respawns, and nowhere to hide a bad "
+            "decision. It's in development, and this is where you see it first.")
+
+
+def welcome_steps(cfg) -> list[tuple[str, str]]:
+    """The numbered steps on the welcome card: (heading, text)."""
+    if cfg.live:
+        return [
+            ("Install", "[Download the installer](%s/download). The launcher keeps the game up to date." % cfg.site),
+            ("Find a match", "`/servers` shows who is playing right now, and the **Match alerts** role pings you "
+                             "when a game is filling up."),
+            ("Make it yours", "`/link` connects your game profile to Discord for your rank role and `/profile`."),
+        ]
+    return [
+        ("Pick your pings", "The buttons below. **Dev updates** for progress and first footage, **Playtester** if "
+                            "you want in before everyone else."),
+        ("Read up", "[%s](%s) has the game, the two sides and the two people making it." % (cfg.site_label, cfg.site)),
+        ("Say something", "`/suggest` an idea or `/ask` a question. We read all of it."),
+    ]
+
+
 def welcome(cfg, member: discord.Member) -> discord.Embed:
     e = discord.Embed(colour=RED)
-    e.title = "Welcome to the front, %s" % member.display_name
-    e.description = (
-        "TrueCombat: Platinum is the modern return of TrueCombat: Elite, the tactical shooter "
-        "built on Wolfenstein: Enemy Territory. Here is how to get into a match:")
-    e.add_field(name="1 · Install", value="[Download the installer](%s/#download). The launcher keeps the game "
-                "up to date for you." % cfg.site, inline=False)
-    e.add_field(name="2 · Learn the basics", value="Start with the [player guide](%s/guide.html), then warm up "
-                "against bots with **Practice** in the launcher." % cfg.site, inline=False)
-    e.add_field(name="3 · Find a match", value="`/servers` shows who is playing right now, and the **Match alerts** "
-                "role pings you when a game is filling up.", inline=False)
-    e.add_field(name="4 · Make it yours", value="`/link` connects your game profile to Discord for your rank "
-                "role and `/profile`.", inline=False)
+    e.title = "%s, %s" % (WELCOME_TITLE, member.display_name)
+    e.description = welcome_intro(cfg)
+    for i, (head, body) in enumerate(welcome_steps(cfg), 1):
+        e.add_field(name="%d · %s" % (i, head), value=body, inline=False)
     e.set_thumbnail(url=member.display_avatar.url)
-    e.set_image(url=banner(cfg, "og"))
+    e.set_image(url=banner(cfg, "cover"))
     return _brand(e, stamp=False)
 
 
 def onboarding_panel(cfg) -> discord.Embed:
-    e = discord.Embed(title="Get set up", colour=RED)
+    from .cogs.community import OPT_IN, opt_in_keys
+    e = discord.Embed(title="Pick your pings", colour=RED)
     e.description = (
-        "Pick what you want to hear about. You can change this any time.\n\n"
-        "**Match alerts** · a ping when a match is filling up on an official server\n"
-        "**Playtester** · early builds and playtest sessions before a release\n"
-        "**Event alerts** · scrims, community nights and tournaments\n"
-        "**Patch notes** · a ping the moment a new update is out\n"
-        "**Devlog** · a ping when a new behind-the-scenes article goes live\n\n"
-        "Link your game profile with `/link` to get your rank role.")
-    e.set_image(url=banner(cfg, "og"))
+        "Choose what you want to hear about. You can change this any time.\n\n"
+        + "\n".join("**%s** · %s" % (OPT_IN[k][0], OPT_IN[k][2]) for k in opt_in_keys(cfg))
+        + ("\n\nLink your game profile with `/link` to get your rank role." if cfg.live else ""))
+    e.set_image(url=banner(cfg, "cover"))
     return _brand(e, stamp=False)
 
 
@@ -585,8 +601,8 @@ def event_card(cfg, ev, rsvps: dict[str, list[int]], host: str | None = None) ->
 
 
 # ---------------------------------------------------------------- matches, recap, seasons
-TEAM_LABELS = {"specops": "Special Ops", "terrorists": "Terrorists", "red": "Red", "blue": "Blue",
-               "axis": "Terrorists", "allies": "Special Ops"}
+TEAM_LABELS = {"specops": "Special Operations", "terrorists": "Insurgents", "red": "Red", "blue": "Blue",
+               "axis": "Insurgents", "allies": "Special Operations"}
 
 
 def team_label(key: str | None) -> str:
@@ -670,7 +686,7 @@ def match_report(cfg, row: dict, detail: dict | None, unlocked: list[tuple[str, 
 
 def weekly_recap(cfg, r: dict) -> discord.Embed:
     days = r.get("days", 7)
-    e = discord.Embed(title="The week in TrueCombat" if days == 7 else "The last %d days in TrueCombat" % days,
+    e = discord.Embed(title="The week in Hard Cover" if days == 7 else "The last %d days in Hard Cover" % days,
                       colour=RED, url=cfg.site + "/leaderboards.html")
     if not r.get("matches"):
         e.description = "A quiet one: no ranked matches were finished. The servers are up, bring a friend."
@@ -698,7 +714,7 @@ def weekly_recap(cfg, r: dict) -> discord.Embed:
     if r.get("maps"):
         e.add_field(name="Most played maps", value=" · ".join(
             "%s (%d)" % (T.map_label(x["map"]), x["matches"]) for x in r["maps"]), inline=False)
-    return _brand(e, "Every ranked match counts · truecombat.eu/leaderboards")
+    return _brand(e, "Every ranked match counts · %s/leaderboards" % cfg.site_label)
 
 
 def season_board(cfg, board: dict, season: dict, final: bool = False, champion: int | None = None) -> discord.Embed:

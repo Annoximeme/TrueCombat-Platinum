@@ -14,7 +14,7 @@ from tcpbot.store import Store
 def make_cfg():
     d = tempfile.mkdtemp()
     p = pathlib.Path(d) / "config.json"
-    p.write_text(json.dumps({"guild_id": 123, "channels": {"status": 1}}))
+    p.write_text(json.dumps({"guild_id": 123, "phase": "live", "channels": {"status": 1}}))
     return config.load(str(p))
 
 

@@ -1,6 +1,6 @@
-"""Clans in Discord (bot 1.6.0): a window onto the account clans of truecombat.eu.
+"""Clans in Discord (bot 1.6.0): a window onto the account clans of the website.
 
-A clan belongs to TrueCombat accounts (the account service's tcp_clans.py), so it is the same on the website, in the
+A clan belongs to player accounts (the account service's tcp_clans.py), so it is the same on the website, in the
 launcher and here. /clan shows a clan card (with its approved logo) and lets a member act as the account their
 Discord id signs in to: invite, join, apply, leave. Starting a clan and its settings stay on the website, where
 names, tags and logos are checked. /clan migrate (staff) moves the bot's old teams into account clans once.
@@ -42,9 +42,10 @@ def safe(text, limit: int = 36) -> str:
 def logo_url(cfg, card: dict, size: int = 128) -> str | None:
     """The approved logo on the media host, only for a well-formed hash (the card's own field, from our service)."""
     h = card.get("logo")
-    if not isinstance(h, str) or not HASH.fullmatch(h):
+    base = str(cfg["clans"]["media_url"]).rstrip("/")
+    if not base or not isinstance(h, str) or not HASH.fullmatch(h):
         return None
-    return "%s/%s-%d.png" % (str(cfg["clans"]["media_url"]).rstrip("/"), h, size)
+    return "%s/%s-%d.png" % (base, h, size)
 
 
 def clan_url(cfg, tag: str) -> str:
@@ -103,7 +104,7 @@ def clan_card(cfg, c: dict, mine: bool = False, stats: dict | None = None) -> di
         shown = roster[:20]
         lines = ["%s · %s" % (safe(m.get("name")) or "Member", ROLES.get(m.get("role"), "Member")) for m in shown]
         if members > len(shown):
-            lines.append("and %d more on [truecombat.eu](%s)" % (members - len(shown), clan_url(cfg, c.get("tag", ""))))
+            lines.append("and %d more on [%s](%s)" % (members - len(shown), cfg.site_label, clan_url(cfg, c.get("tag", ""))))
         e.add_field(name="Roster", value="\n".join(lines)[:1024], inline=False)
     rec = record_lines(cfg, stats)
     if rec:
@@ -113,7 +114,7 @@ def clan_card(cfg, c: dict, mine: bool = False, stats: dict | None = None) -> di
     url = logo_url(cfg, c)
     if url:
         e.set_thumbnail(url=url)
-    e.set_footer(text="Clans are run on truecombat.eu/clans and in the launcher")
+    e.set_footer(text="Clans are run on %s/clans and in the launcher" % cfg.site_label)
     return e
 
 
@@ -121,7 +122,7 @@ def directory_card(cfg, data: dict, q: str = "") -> discord.Embed:
     rows = data.get("clans") or []
     e = discord.Embed(title="Clans" + (" matching “%s”" % safe(q, 24) if q else ""), colour=embeds.RED, url=cfg.site + "/clans")
     if not rows:
-        e.description = "No clan found." if q else "No clans yet. Start one on [truecombat.eu/clans](%s/clans)." % cfg.site
+        e.description = "No clan found." if q else "No clans yet. Start one on [the clans page](%s/clans)." % cfg.site
         return e
     lines = []
     for c in rows[:15]:
@@ -131,7 +132,7 @@ def directory_card(cfg, data: dict, q: str = "") -> discord.Embed:
                                                              RECRUIT.get(c.get("recruit"), "")))
     e.description = "\n".join(lines)
     if data.get("more") or len(rows) > 15:
-        e.set_footer(text="More on truecombat.eu/clans")
+        e.set_footer(text="More on %s/clans" % cfg.site_label)
     return e
 
 
@@ -150,7 +151,7 @@ def lfc_card(cfg, v: dict) -> discord.Embed:
         e.description = why
         return e
     if not li:
-        e.description = ("You're not listed. Set up your listing on [truecombat.eu/account](%s/account#lfc): region, languages, "
+        e.description = ("You're not listed. Set up your listing on [your account page](%s/account#lfc): region, languages, "
                          "when you play (in your own time zone) and a short note. Recruiting clans then see you." % cfg.site)
     else:
         until = li.get("expires") if isinstance(li.get("expires"), int) else 0
@@ -267,7 +268,7 @@ class ClanHub(commands.Cog):
         await interaction.response.defer(ephemeral=True)
         await self._lfc(interaction.user.id, {"action": "end"})
         await interaction.followup.send(embed=embeds.notice("Looking for a clan", "You're off the list. Set it up again any time on "
-                                                            "[truecombat.eu/account](%s/account#lfc)." % self.cfg.site), ephemeral=True)
+                                                            "[your account page](%s/account#lfc)." % self.cfg.site), ephemeral=True)
 
     @lfc.command(name="browse", description="Suggested players for your clan (leader and officers)")
     async def lfc_browse(self, interaction: discord.Interaction):
@@ -286,7 +287,7 @@ class ClanHub(commands.Cog):
             c = v.get("clan")
             if not c:
                 n = len(v.get("invites") or [])
-                text = "You're not in a clan. Find one with `/clan list` or on [truecombat.eu/clans](%s/clans)." % self.cfg.site
+                text = "You're not in a clan. Find one with `/clan list` or on [the clans page](%s/clans)." % self.cfg.site
                 if n:
                     text += " You have %d clan invite%s: `/clan join`." % (n, "" if n == 1 else "s")
                 await interaction.followup.send(embed=embeds.notice("Clans", text), ephemeral=True)
@@ -317,7 +318,7 @@ class ClanHub(commands.Cog):
         await interaction.followup.send(embed=directory_card(self.cfg, data, search))
 
     @group.command(name="invite", description="Invite a member to your clan (officers and the leader)")
-    @app_commands.describe(member="The Discord member to invite; they need a TrueCombat account")
+    @app_commands.describe(member="The Discord member to invite; they need a Hard Cover account")
     async def invite(self, interaction: discord.Interaction, member: discord.Member):
         await interaction.response.defer(ephemeral=True)
         self._need()
@@ -326,7 +327,7 @@ class ClanHub(commands.Cog):
         except AccountsUnavailable as e:
             raise UserFacingError("The clan service did not answer. Try again in a minute.") from e
         if not target or not target.get("name"):
-            raise UserFacingError("%s has no TrueCombat account yet. They can make one on %s/account." % (member.mention, self.cfg.site))
+            raise UserFacingError("%s has no Hard Cover account yet. They can make one on %s/account." % (member.mention, self.cfg.site))
         v = await self._act(interaction.user.id, "invite", {"who": target["name"]})
         tag = (v.get("clan") or {}).get("tag", "")
         text = "%s is invited to **[%s]**. They accept with `/clan join %s`, on the website or in the launcher." % (
@@ -334,7 +335,7 @@ class ClanHub(commands.Cog):
         await interaction.followup.send(embed=embeds.notice("Invite sent", text, embeds.GREEN), ephemeral=True)
         try:
             await member.send(embed=embeds.notice("Clan invite", "**%s** invited you to **[%s] %s**. Accept with `/clan join %s` "
-                                                  "or on [truecombat.eu/clans](%s)." % (
+                                                  "or on [the clans page](%s)." % (
                                                       safe(interaction.user.display_name), safe(tag, 5),
                                                       safe((v.get("clan") or {}).get("name"), 24), safe(tag, 5), clan_url(self.cfg, tag))))
         except (discord.Forbidden, discord.HTTPException):
@@ -433,7 +434,7 @@ class ClanHub(commands.Cog):
                 try:
                     await user.send(embed=embeds.notice(
                         "Your team is now a clan",
-                        "**[%s] %s** moved to TrueCombat clans. Make a free account on %s/account within 30 days and ask an officer "
+                        "**[%s] %s** moved to Hard Cover clans. Make a free account on %s/account within 30 days and ask an officer "
                         "for an invite to stay on the roster." % (safe(x.get("tag"), 5), safe(x.get("name"), 24), self.cfg.site)))
                     told += 1
                 except (discord.Forbidden, discord.HTTPException):
