@@ -12,8 +12,8 @@ from tcpbot import cards
 
 HERE = pathlib.Path(__file__).parent
 BODY = (HERE / "fixtures" / "release-0.38.0.md").read_text(encoding="utf-8")
-SITE = "https://truecombat.eu"
-REL = {"id": 9, "tag_name": "v0.38.0-sandbox34", "name": "TrueCombat: Platinum v0.38.0", "body": BODY, "assets": []}
+SITE = "https://hardcovergame.com"
+REL = {"id": 9, "tag_name": "v0.38.0-sandbox34", "name": "Hard Cover v0.38.0", "body": BODY, "assets": []}
 
 
 def walk(components):
@@ -31,33 +31,33 @@ def texts(view) -> list[str]:
 
 def test_parse_title_case_sections_and_leads():
     p = B.parse(BODY)
-    assert p["header"][0].startswith("TRUECOMBAT: PLATINUM") and len(p["header"]) == 3
+    assert p["header"][0].startswith("HARD COVER") and len(p["header"]) == 3
     assert p["intro"].startswith("Our biggest update yet.")
     titles = [s["title"] for s in p["sections"]]
-    assert titles == ["Experimental: TrueCombat: CQB comes to Platinum", "New Features", "Aim and Performance",
+    assert titles == ["Experimental: Close Quarters comes to Hard Cover", "New Features", "Aim and Performance",
                       "Firefights", "HUD", "Weapons and Visuals", "Bots", "Launcher and Installer",
                       "Fixes and Stability"]
     cqb = p["sections"][0]
-    assert cqb["lead"].startswith("Content from TrueCombat: CQB") and len(cqb["items"]) == 5
+    assert cqb["lead"].startswith("Content from Close Quarters") and len(cqb["items"]) == 5
     assert cqb["items"][0]["title"] == "Harbour"
     assert sum(len(s["items"]) for s in p["sections"]) == 41
     assert any("<location>" in it["text"] for it in p["sections"][4]["items"])      # entities decoded
-    assert p["outro"][0].startswith("Thanks to GrooveSix")
+    assert p["outro"][0].startswith("Thanks to the mapping community")
 
 
 def test_auto_plan_for_0380():
     b = B.plan(REL, SITE, "", SITE + "/release-0-38-0")
     assert b.version == "0.38.0" and b.changes == 41 and b.title == ""
-    assert b.heading == "Our biggest update yet" and b.intro.startswith("Content from TrueCombat: CQB arrives")
-    assert [h["title"] for h in b.headlines] == ["Experimental: TrueCombat: CQB comes to Platinum",
+    assert b.heading == "Our biggest update yet" and b.intro.startswith("Content from Close Quarters arrives")
+    assert [h["title"] for h in b.headlines] == ["Experimental: Close Quarters comes to Hard Cover",
                                                  "Battlefield pickups", "Firing range", "Vaulting"]
     assert b.chips == ["Harbour", "Battlefield pickups", "Firing range", "Vaulting"]
     names = [n for n, _ in b.summaries]
-    assert names[0] == "Also new" and "Experimental: TrueCombat: CQB comes to Platinum" not in names
+    assert names[0] == "Also new" and "Experimental: Close Quarters comes to Hard Cover" not in names
     also = dict(b.summaries)["Also new"]
     assert "Know when to jump in" in also and "Battlefield pickups" not in also
     assert all(len(line) <= 200 for _, line in b.summaries)
-    assert b.thanks.startswith("Thanks to GrooveSix")
+    assert b.thanks.startswith("Thanks to the mapping community")
     assert B.text_size(b) <= B.TEXT_BUDGET
 
 
@@ -75,7 +75,7 @@ headline: Battlefield pickups | Weapons drop when a player falls. Press Use to t
 headline: Firing range | Sight in every weapon from 10 to 100 metres.
 headline: Vaulting | Over walls, crates and windows. | missing.webp
 summary: Aim and Performance | Instant ADS zoom · Aim speed option
-devlog: https://truecombat.eu/devlog/cqb
+devlog: https://hardcovergame.com/devlog/cqb
 -->"""
     b = B.plan(dict(REL, body=body), SITE, str(tmp_path), SITE + "/release-0-38-0")
     assert b.title == "Close Quarters" and b.devlog_url.endswith("/devlog/cqb")
@@ -114,7 +114,7 @@ def test_layout_fits_discord_limits():
 def test_layout_with_a_huge_release_stays_under_the_text_cap():
     items = "\n".join("- A long change line number %d that keeps on going about details, " % i + "x" * 160
                       for i in range(60))
-    body = "**TRUECOMBAT: PLATINUM v9.9.9**\n\nShort intro. More.\n\n" + "\n\n".join(
+    body = "**HARD COVER v9.9.9**\n\nShort intro. More.\n\n" + "\n\n".join(
         "**Section %d**\n%s" % (n, items) for n in range(12))
     b = B.plan({"tag_name": "v9.9.9", "body": body, "assets": []}, SITE, "", SITE)
     v = B.layout(b, SITE + "/img/og-news.jpg")

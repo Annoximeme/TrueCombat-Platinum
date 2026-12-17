@@ -64,7 +64,7 @@ def weekly_embed(cfg, name: str, stats_id: str, w: dict) -> discord.Embed:
     medals = w.get("newMedals") or []
     if medals:
         e.add_field(name="New medals", inline=False, value=", ".join("**%s**" % m["name"] for m in medals[:10]))
-    e.set_footer(text="Turn this report off on truecombat.eu/account")
+    e.set_footer(text="Turn this report off on %s/account" % cfg.site_label)
     return e
 
 
@@ -82,7 +82,7 @@ def lfs_embed(cfg, players: list[dict]) -> discord.Embed:
             line += " · until <t:%d:t>" % int(p.get("until") or 0)
             lines.append(line)
         e.description = "\n".join(lines)
-    e.set_footer(text="Updated every few minutes · truecombat.eu/account")
+    e.set_footer(text="Updated every few minutes · %s/account" % cfg.site_label)
     e.timestamp = dt.datetime.now(dt.timezone.utc)
     return e
 
@@ -90,7 +90,7 @@ def lfs_embed(cfg, players: list[dict]) -> discord.Embed:
 def idle_embed(cfg, name: str, delete_after: int) -> discord.Embed:
     """The one warning before an idle account is deleted."""
     e = discord.Embed(
-        title="Your TrueCombat: Platinum account will be deleted",
+        title="Your Hard Cover account will be deleted",
         description=("Your account **%s** has not been used for almost two years. To protect your data, we delete "
                      "accounts that stay idle, and yours is due on <t:%d:D>.\n\n"
                      "To keep it, sign in once at %s or play a match on a linked PC. "

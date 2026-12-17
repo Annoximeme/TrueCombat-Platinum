@@ -38,7 +38,7 @@ def event_embed(cfg, e: dict) -> discord.Embed:
     em = discord.Embed(title="%s · %s" % (e.get("title") or e["name"], word), description=str(e.get("detail") or "")[:1000],
                        colour=colour)
     em.add_field(name="Since", value="<t:%d:R>" % int(e["at"]), inline=True)
-    portal = (cfg.get("portal") or {}).get("public_url", "https://staff.truecombat.eu").rstrip("/")
+    portal = str(cfg["portal"]["public_url"]).rstrip("/")
     em.add_field(name="Details", value="[Health in the staff portal](%s/#/health)" % portal, inline=True)
     return embeds._brand(em, "Service alert", stamp=False)
 

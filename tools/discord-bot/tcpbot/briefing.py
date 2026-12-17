@@ -1,9 +1,9 @@
 """The "Briefing" release post: one framed card in Discord's newer message layout.
 
-Command banner on top, the update's headline and intro, up to four headline
+Banner on top, the update's headline and intro, up to four headline
 features (each with an in-game thumbnail when the site has one), a one-line
-summary per remaining section, and buttons. The full notes stay on
-truecombat.eu.
+summary per remaining section, and buttons. The full notes stay on the
+website.
 
 Everything is read from the GitHub release body. An optional block in an HTML
 comment (invisible on GitHub) lets the release writer choose the banner title,
@@ -11,10 +11,10 @@ the headline features, their pictures and the short summaries:
 
     <!-- discord
     title: Close Quarters
-    chips: Harbour | Battlefield pickups | Firing range | Vaulting
+    chips: Battlefield pickups | Firing range | Vaulting
     headline: Battlefield pickups | Weapons now drop when a player falls. ... | pickups.webp
     summary: Aim and Performance | Instant ADS zoom · Aim speed option · 60 to 500 FPS limit
-    devlog: https://truecombat.eu/devlog/cqb
+    devlog: https://hardcovergame.com/updates
     -->
 
 Pictures are file names in the site's img/releases/<release slug>/ folder (or
@@ -348,7 +348,7 @@ def layout(b: Briefing, banner: str, ping: str = "", notify=None):
     import discord
 
     ui = discord.ui
-    parts = [ui.MediaGallery(discord.MediaGalleryItem(banner, description="TrueCombat: Platinum %s" % b.version)),
+    parts = [ui.MediaGallery(discord.MediaGalleryItem(banner, description="Hard Cover %s" % b.version)),
              ui.TextDisplay("-# PATCH NOTES · `v%s` · %d changes\n## %s\n%s" % (
                  b.version, b.changes, b.heading, b.intro)),
              ui.Separator(spacing=discord.SeparatorSpacing.large)]

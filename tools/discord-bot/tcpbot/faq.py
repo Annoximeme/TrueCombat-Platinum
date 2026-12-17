@@ -1,9 +1,12 @@
 """The answers behind /ask.
 
-Curated by hand from the website's questions page and guide, plus how things
-work on this Discord. No language model: a question is matched on its words,
-so an answer is always one the team wrote. Keep entries short and current;
-{site} and {invite} are filled in from the config.
+Written by hand, from what the website says and how things work on this Discord.
+No language model: a question is matched on its words, so an answer is always one
+the team wrote. Keep entries short and current, and never answer what has not
+been announced. {site} and {invite} are filled in from the config.
+
+There are two sets. COMMON is always on. PRELAUNCH is added while the game is in
+development; LIVE replaces it once the servers are up (config "phase").
 """
 
 from __future__ import annotations
@@ -12,129 +15,109 @@ import math
 import re
 
 # (question, answer, extra words that should also find it, page on the site)
-ENTRIES = [
-    ("What is TrueCombat: Platinum?",
-     "A native 64-bit Windows rebuild of TrueCombat: Elite, the realistic modern-combat total conversion for Enemy "
-     "Territory. It has a DirectX 12 renderer, the original maps, soldiers and HUD, and a launcher that hosts servers "
-     "and installs signed updates.", "about game tce elite remake", "/faq.html"),
-    ("Is it free?",
-     "Yes. There is no store and nothing to unlock with money, and every weapon is available from your first match.",
-     "cost price pay buy money unlock", "/faq.html"),
-    ("Do I need TrueCombat: Elite or Enemy Territory installed?",
-     "No. The download contains everything needed to play.", "require original wolfenstein et install", "/faq.html"),
+COMMON = [
+    ("What is Hard Cover?",
+     "A tactical shooter for PC. One life a round, no respawns and no recharging health. Special Operations against "
+     "Insurgents in close fights where a rifle puts you down in one or two hits, so the better corner usually beats "
+     "the faster trigger.", "about game shooter tactical what kind genre", "/"),
+    ("Who makes it?",
+     "Team Terminus, which is two people. Gianni builds the game: engine, gameplay code, netcode and servers. RavoC "
+     "runs everything with people in it: this Discord, the playtests and the feedback. No publisher, no committee.",
+     "developer team who made author terminus studio gianni ravoc dev", "/team"),
+    ("What makes it different from other shooters?",
+     "Sound you can hunt by: footsteps come through floors and walls. Rounds go through doors, thin walls and "
+     "crates. You can shoot out the lights and take a room in the dark. And there is nothing to unlock: every weapon "
+     "is on the table from your first round.", "features different special unique why sound ballistics penetration "
+     "lights dark wallbang", "/#features"),
+    ("Is there anything to unlock or grind?",
+     "No. Every weapon is available from your first round. No grind, no daily chores, no login streaks.",
+     "unlock grind progression battle pass skins loot weapons level", "/#features"),
+    ("Which game modes are there?",
+     "Seven, from Team Elimination to Bomb. Kills alone don't win rounds; the objective does.",
+     "mode modes bomb elimination objective flag gametype", "/#features"),
+    ("Does it have bots?",
+     "Yes. The bots move in bounds, cover each other and clear rooms as a fireteam, and you can play them offline.",
+     "bots offline singleplayer practice solo training ai", "/#features"),
+    ("Is there a mode for clan matches?",
+     "Yes, and it needs no plugins. Ready up, knife for sides, swap at half-time and call a timeout that freezes the "
+     "whole match. Every match is recorded.", "clan war match mode competitive scrim knife timeout ready esport "
+     "league", "/#features"),
+    ("How do I suggest a feature?",
+     "Use `/suggest`. Your idea goes up in the suggestions channel where everyone gets one vote, and the team marks "
+     "what is planned. `/suggestion top` shows the most wanted.", "suggest suggestion idea feature request wish vote",
+     ""),
+    ("How do I report a bug?",
+     "Use `/bug` here. It asks what happened and how to make it happen again, and you get a DM when the team has "
+     "looked at it. Screenshots and clips are welcome in chat afterwards.", "bug report issue problem glitch broken "
+     "error crash", ""),
+    ("How do I choose which pings I get?",
+     "`/notify` shows every alert role with a button each. Press one to turn it on, press again to turn it off.",
+     "notify notification ping role alert mute pings opt", ""),
+]
+
+PRELAUNCH = [
+    ("When does it come out?",
+     "There is no date yet, and we won't give one until we can keep it. Hard Cover is in development. The first "
+     "people to play it will be playtesters from this Discord.", "release date when out launch coming soon eta "
+     "early access", "/"),
+    ("Can I play it now?",
+     "Not yet. There is no public build. Playtest invites go out here first: take the **Playtester** role with "
+     "`/notify` and you'll be pinged when a session opens.", "play download install get build demo beta alpha "
+     "access key", "/"),
+    ("How do I get into a playtest?",
+     "Take the **Playtester** role with `/notify`. When a session is planned it appears under `/events` with sign-up "
+     "buttons, and everyone with the role gets a ping. Slots are limited, so sign up early.",
+     "playtest playtester test tester session invite sign up signup join beta", ""),
+    ("Which engine does it run on?",
+     "Unreal Engine 5.9, with fully real-time lighting. A dark stairwell stays dark until somebody opens the door.",
+     "engine unreal ue5 graphics lumen nanite tech technology made built", "/#engine"),
     ("What do I need to run it?",
-     "Windows 10 or 11, 64-bit, a DirectX 12 graphics card and about 2.3 GB of free disk space. Older cards can use "
-     "**Safe start**, which runs the game on OpenGL.", "requirements specs system pc hardware gpu minimum", "/faq.html"),
-    ("How do I install it?",
-     "Download the installer from the download page, choose a folder and let the launcher fetch the game. After that "
-     "the launcher keeps the game and itself up to date.", "download setup installer get launcher", "/download.html"),
-    ("How do I update the game?",
-     "Start the launcher. It checks for a new version every time, downloads only what changed and verifies the update's "
-     "signature before installing it.", "update patch new version latest upgrade", "/news.html"),
-    ("I'm new. Where do I start?",
-     "Read the beginner's guide for the controls, game modes and a few tips that keep you alive longer. The weapons "
-     "page lists every gun, and the maps page has an overhead layout of every map.",
-     "beginner newbie learn controls tutorial tips guide how play", "/guide.html"),
-    ("Can I play online? Which servers are there?",
-     "Yes. Two official EU servers run around the clock: **Official #1** is ranked, and **Official #2** is unranked "
-     "with bots filling the empty slots. Both are in the launcher's Servers tab next to every other public server, and "
-     "`/servers` shows who is on right now.", "multiplayer server official join connect ip address", "/servers.html"),
-    ("Can I host my own server?",
-     "Yes. Press **Host a server** in the launcher and pick the mode, map rotation and player limit. Switch on "
-     "**List publicly** to appear on the server list. Players outside your home network need UDP port 27971 forwarded "
-     "to the hosting PC.", "host dedicated own private port forward lan", "/faq.html"),
+     "A PC. Exact system requirements come later, when the game is far enough along for the numbers to mean "
+     "something.", "requirements specs system pc hardware gpu minimum recommended console platform", ""),
+    ("How much will it cost?",
+     "Not announced yet. What we can say now: nothing in the game is unlocked with time or money.",
+     "cost price pay buy money free paid store steam", ""),
+    ("How do I report someone on this Discord?",
+     "Message a member of staff, with a link to the message if you have one. Please don't call people out in "
+     "public; it never ends well.", "report player member user someone harass harassment toxic spam rude abuse", ""),
+    ("How do I follow development?",
+     "Right here. Progress updates and first footage are posted in this Discord before anywhere else. `/notify` "
+     "lets you pick which of them ping you.", "follow news update progress devlog development roadmap status "
+     "footage trailer", "/"),
+]
+
+LIVE = [
     ("How do the leaderboards and ranks work?",
      "Every completed match on a ranked server counts. You earn XP for kills, headshots, rounds won, objectives and "
      "finishing matches, and XP moves you up the ranks. Your skill rating goes up when you win and down when you lose, "
-     "by more when the result was a surprise. You appear on the board after your first completed match. `/profile` "
-     "and `/top` show it here.", "leaderboard rank ranking rating elo xp experience level points stats", "/leaderboards.html"),
-    ("How is XP calculated?",
-     "10 per kill, 5 more for a headshot kill, 20 per round won, 30 per objective, 100 for a match win (25 otherwise) "
-     "and 2 per minute played. A team kill costs 25.", "xp experience points formula earn score", "/leaderboards.html"),
-    ("Why am I not on the leaderboard?",
-     "Only completed matches on a **ranked** server count, so leaving early or playing on the unranked server doesn't "
-     "put you on the board. Official #1 is the ranked one. A ranked match ends after 10 rounds or 20 minutes.",
-     "missing leaderboard unranked not showing profile stats empty", "/leaderboards.html"),
+     "by more when the result was a surprise. `/profile` and `/top` show it here.",
+     "leaderboard rank ranking rating elo xp experience level points stats", ""),
     ("How do I link my Discord account to my game profile?",
-     "Use `/link` here to get a one-time code, then type `/link CODE` in the game console (or `!link CODE` in chat) "
-     "while you're on an official server. Discord confirms within seconds. No password and no sign-up: the key file on "
-     "your PC stays your identity.", "link connect account verify verified role profile discord", ""),
+     "Use `/link` here to get a one-time code and enter it in the game while you're on an official server. Discord "
+     "confirms within seconds. No password and no sign-up.", "link connect account verify verified role profile "
+     "discord", ""),
     ("How do the seasons work?",
      "A season follows the calendar. Everyone starts from zero, and the XP you earn in ranked matches during the "
-     "season is your season score. The winner gets the Season champion role until the next one. `/season` shows the "
-     "standings.", "season reset champion monthly standings", ""),
+     "season is your season score. The winner holds the Season champion role until the next one. `/season` shows "
+     "the standings.", "season reset champion monthly standings", ""),
     ("What are achievements?",
-     "Milestones the bot hands out for what you do in ranked matches: first win, kill counts, win streaks, standout "
-     "matches and more. `/achievements` shows yours and what to go for next.", "achievement badge milestone medal unlock", ""),
+     "Milestones for what you do in ranked matches: first win, kill counts, win streaks, standout matches and more. "
+     "`/achievements` shows yours and what to go for next.", "achievement badge milestone medal unlock", ""),
     ("How does the pickup queue work?",
      "Press **Join queue** in the pickup channel (or `/pickup join`). When two full teams are in, everyone gets a "
      "60-second ready check. The bot balances the teams on skill rating, sets up a private match server and sends you "
-     "your team and a join line by DM.", "pickup pug queue match find game competitive mix", "/competitive.html"),
-    ("Is there a mode for clan matches?",
-     "Yes. Match mode adds ready-up, a knife round for sides, half-time and tactical timeouts that freeze the whole "
-     "match. It is built into every server. On Discord, teams challenge each other with `/scrim challenge` and the bot "
-     "sets the server up.", "clan war match mode competitive scrim knife timeout ready", "/competitive.html"),
-    ("How do I create or join a team?",
-     "`/team create` starts a team with you as captain, and `/team invite` adds players. A player accepts with the "
-     "button in their DM or `/team join`. `/team list` is the team ladder; scrims and tournament matches move it.",
-     "team clan create join invite roster captain ladder", ""),
-    ("How do tournaments work?",
-     "Staff open a tournament and captains sign their team up with the button on its card. The bracket is single "
-     "elimination, seeded on team rating. When both teams are ready a captain starts the match with "
-     "`/tournament play`, and the winner moves on automatically.", "tournament cup bracket sign up signup competition", ""),
-    ("Can I play offline?",
-     "Yes. **Practice offline with bots** in the launcher starts a match in one click, with no connection needed.",
-     "offline bots singleplayer practice solo training", "/faq.html"),
+     "your team and a join line by DM.", "pickup pug queue match find game competitive mix", ""),
     ("Where do I find players? When are people online?",
      "Right here. Take the **Match alerts** role with `/notify` to get a ping when a match is filling up, follow a "
-     "friend with `/alerts player`, and keep an eye on the live server cards. Evenings in Europe are the busiest.",
-     "players empty nobody online when active population find people", "/servers.html"),
-    ("DirectX 12 won't start or the game crashes on launch. What now?",
-     "Press **Safe start** in the launcher. It runs the game on OpenGL in a 1280 × 720 window, and the game also falls "
-     "back to OpenGL by itself if DirectX 12 fails. If it still won't start, send a `/bug` report with your graphics "
-     "card and Windows version.", "crash start launch black screen dx12 directx error won't open broken", "/faq.html"),
-    ("Can I keep the original look?",
-     "Yes. The **Low** preset is the original look, with stock filtering and no added effects. **High** is the "
-     "default, and **Ultra** adds modern lighting and real-time sun shadows. You can switch at any time from the "
-     "launcher.", "graphics preset original classic look low high ultra settings quality", "/faq.html"),
-    ("Does it support DLSS?",
-     "Yes. NVIDIA DLSS and DLAA are optional on RTX cards. Everything else runs on any DirectX 12 card.",
-     "dlss dlaa nvidia rtx upscaling fsr", "/faq.html"),
-    ("Does it support ultrawide monitors?",
-     "Yes. The field of view widens on 21:9 and 32:9 screens instead of cropping, and the HUD stays centred.",
-     "ultrawide widescreen 21:9 32:9 fov resolution monitor", "/faq.html"),
-    ("Is there a Linux or Mac version?",
-     "The dedicated server runs natively on Linux, and both official servers use it. The game itself is for Windows.",
-     "linux mac macos steam deck proton", "/faq.html"),
-    ("Is this complete TC:E?",
-     "Very nearly. Every weapon, all seven game modes, the original movement speed, leaning, ladders and swimming are "
-     "in. The roadmap shows what is playable now and what follows.", "complete finished missing features roadmap status", "/news.html"),
-    ("Is it an official TrueCombat release? Who makes it?",
-     "TrueCombat: Elite was created by Team Terminator. TrueCombat: Platinum is a fan project by Team Terminus, two "
-     "TC:E veterans: RaziC* leads development and RavoC leads the community. It is not affiliated with or endorsed by "
-     "the original team.", "official developer team who made author terminus terminator studio", "/studio.html"),
-    ("How do I follow development? When is the next update?",
-     "The devlog explains what is being built and why, the patch notes list every change, and new versions are "
-     "announced here on Discord first. We don't promise dates: an update ships when it passes the full test run.",
-     "devlog news update release date when next patch notes roadmap", "/devlog.html"),
-    ("How can I support the project?",
-     "Playing and bringing a friend helps most. If you want to chip in towards the servers, the support page shows "
-     "where every euro goes. Nothing in the game is sold.", "donate donation support kofi ko-fi money help contribute", "/support.html"),
-    ("How do I report a bug?",
-     "Use `/bug` here. It asks what happened and how to make it happen again, and you get a DM when the team has "
-     "looked at it. Screenshots and clips are welcome in chat afterwards.", "bug report issue problem glitch broken error", ""),
+     "friend with `/alerts player`, and keep an eye on the live server cards.",
+     "players empty nobody online when active population find people", ""),
     ("How do I report a cheater or a player?",
-     "Type `/report` in the game console while you're on the server with them. The report reaches staff with the "
-     "match details attached. Please don't accuse players in public channels.", "cheater cheat hacker report player abuse aimbot wallhack toxic", ""),
+     "Use the report command in the game while you're on the server with them. The report reaches staff with the "
+     "match details attached. Please don't accuse players in public channels.", "cheater cheat hacker report player "
+     "abuse aimbot wallhack toxic", ""),
     ("I was banned. Can I appeal?",
      "Yes. Use `/appeal` here and tell us what happened. Staff read every appeal and you get the answer by DM.",
      "ban banned appeal unban kicked", ""),
-    ("How do I suggest a feature or a map?",
-     "Use `/suggest`. Your idea goes up in the suggestions channel where everyone gets one vote, and the team marks "
-     "what is planned. `/suggestion top` shows the most wanted.", "suggest suggestion idea feature request wish map vote", ""),
-    ("I want to write about it or make a video",
-     "Grab the press kit with logos, unedited screenshots and a fact sheet. Videos and streams are welcome, no "
-     "permission needed.", "press media video stream youtube twitch article logo screenshots", "/press.html"),
 ]
 
 STOP = set("a an and are as at be but by can do does for from have how i i'm if in is it it's me my of on or so that the "
@@ -155,12 +138,23 @@ def words(text: str) -> list[str]:
     return out
 
 
-INDEX = [(set(words(q)), set(words(extra)), set(words(a))) for q, a, extra, _url in ENTRIES]
-# A word found in many entries ("game", "server") says little; a rare one ("dlss") says a lot.
+ENTRIES: list[tuple[str, str, str, str]] = []
+INDEX: list[tuple[set, set, set]] = []
+# A word found in many entries ("game", "server") says little; a rare one ("engine") says a lot.
 _SEEN: dict[str, int] = {}
-for _t, _x, _b in INDEX:
-    for _w in _t | _x | _b:
-        _SEEN[_w] = _SEEN.get(_w, 0) + 1
+
+
+def select(phase: str) -> None:
+    """Chooses the answers for a phase ("prelaunch" or "live") and rebuilds the search index."""
+    ENTRIES[:] = COMMON + (LIVE if phase == "live" else PRELAUNCH)
+    INDEX[:] = [(set(words(q)), set(words(extra)), set(words(a))) for q, a, extra, _url in ENTRIES]
+    _SEEN.clear()
+    for t, x, b in INDEX:
+        for w in t | x | b:
+            _SEEN[w] = _SEEN.get(w, 0) + 1
+
+
+select("prelaunch")
 
 
 def _weight(word: str) -> float:

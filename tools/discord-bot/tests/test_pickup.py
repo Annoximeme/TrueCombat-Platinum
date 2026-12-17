@@ -38,7 +38,7 @@ def test_balance_ten_players_and_unrated():
 
 
 class FakeServer(asyncio.DatagramProtocol):
-    """Answers getstatus and rcon like a TrueCombat server."""
+    """Answers getstatus and rcon like a game server."""
 
     def __init__(self, rcon_password="s3cret"):
         self.players = []
@@ -51,7 +51,7 @@ class FakeServer(asyncio.DatagramProtocol):
     def datagram_received(self, data, addr):
         if data == b"\xff\xff\xff\xffgetstatus":
             body = b"\n".join(b'%d %d "%s"' % (s, p, n.encode()) for n, s, p in self.players)
-            self.transport.sendto(b"\xff\xff\xff\xffstatusResponse\n\\mapname\\obj_snow\\sv_maxclients\\12\n" + body, addr)
+            self.transport.sendto(b"\xff\xff\xff\xffstatusResponse\n\\mapname\\obj_ridge\\sv_maxclients\\12\n" + body, addr)
         elif data.startswith(b"\xff\xff\xff\xffrcon "):
             _, pw, cmd = data[9:].decode().split(" ", 2) if data[9:].count(b" ") >= 1 else ("", "", "")
             pw, cmd = data[9:].decode().split(" ", 1)
@@ -93,7 +93,7 @@ def test_full_pickup_flow(tmp_path):
         rfile = tmp_path / "rcon-match1"
         rfile.write_text("s3cret\n")
         cfg = make_cfg(pickup={"enabled": True, "channel": 50, "team_size": 2, "map_load_seconds": 0,
-                               "join_url": "https://truecombat.eu/join.html",
+                               "join_url": "https://hardcovergame.com/join.html",
                                "servers": [{"key": "match1", "host": "127.0.0.1", "port": port,
                                             "public_address": "2.24.59.195:27963", "rcon_file": str(rfile)}]})
         ch = FakeChannel(50)

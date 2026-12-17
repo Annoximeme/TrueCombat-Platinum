@@ -1,4 +1,4 @@
-**TRUECOMBAT: PLATINUM — v0.33.0**
+**HARD COVER — v0.33.0**
 **Patch Notes #54**
 **Packaged Native Sandbox** 0.33.0-sandbox24
 
@@ -24,7 +24,7 @@ Our biggest visual update yet. The new Ultra preset brings modern lighting, real
 - Original impact sounds, plus the crack of a near miss as rounds fly past.
 - New first-person muzzle flash for every weapon.
 - Sniper scope overlay when aiming down a scoped rifle.
-- First-person animations rebuilt from the original TC:E set: last-shot slide lock, alternating akimbo hands, separate partial and empty reloads, and shell-by-shell shotgun reloads.
+- First-person animations rebuilt from the original the old build set: last-shot slide lock, alternating akimbo hands, separate partial and empty reloads, and shell-by-shell shotgun reloads.
 - Switching weapons now lowers the old weapon before raising the new one.
 
 **MOVEMENT**
@@ -35,7 +35,7 @@ Our biggest visual update yet. The new Ultra preset brings modern lighting, real
 - Smarter movement: bots slow down near danger, stop to shoot, strafe at close range, reload behind cover and spread out across routes.
 - Real teamwork: shared callouts, support pushes, trading kills, and buddy pairs in Team Deathmatch and Elimination.
 - Bomb and Capture the Flag objective play stays as sharp as before.
-- Fixed bots standing idle on Delta.
+- Fixed bots standing idle on Depot.
 
 **INTERFACE AND LAUNCHER**
 - New Esc pause menu, centred and dimmed on every screen shape.
@@ -47,7 +47,7 @@ Our biggest visual update yet. The new Ultra preset brings modern lighting, real
 - The console log is now written in the background, removing hitches on slow disks.
 
 **FIXES**
-- Fixed the black void below the water on Northport. Looking up from underwater now shows the water's colour, on DirectX 12 and OpenGL.
+- Fixed the black void below the water on Quarry. Looking up from underwater now shows the water's colour, on DirectX 12 and OpenGL.
 - Fixed the console log being cut short when the game closed after an error.
 - The cheat detection recognises the new materials pack and the updated interface files.
 
@@ -56,4 +56,4 @@ Our biggest visual update yet. The new Ultra preset brings modern lighting, real
 - Coming next: shadows from muzzle flashes and explosions, a full launcher redesign, and voice commands.
 
 **DEVELOPMENT**
-- Developed by RaziC* — Team Terminus.
+- Developed by Gianni — Team Terminus.

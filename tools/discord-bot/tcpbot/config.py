@@ -16,15 +16,23 @@ from pathlib import Path
 
 DEFAULT_CONFIG_PATH = "/etc/tcp-discord-bot/config.json"
 
+# What the bot offers. "prelaunch": the game is in development, so the community features run (welcome, roles,
+# news, events and playtests, suggestions, bug reports, support) and everything that needs game servers, stats or
+# player accounts stays unloaded. "live": all of it.
+PHASES = ("prelaunch", "live")
+
 DEFAULTS: dict = {
     "guild_id": 0,
-    "site_url": "https://truecombat.eu",
+    "phase": "prelaunch",
+    "site_url": "https://hardcovergame.com",
     "api_url": "http://127.0.0.1:8090",
-    "discord_invite": "https://discord.gg/8kcHdg2Hch",
+    "discord_invite": "https://discord.gg/7Dg4yhhvGF",
     "timezone": "Europe/Brussels",
     "state_db": "/var/lib/tcp-discord-bot/bot.db",
     "avatar": "/opt/tcp/discord-bot/assets/avatar.png",
-    "presence": "truecombat.eu",
+    "presence": "hardcovergame.com",
+    # The bot's account name on Discord, set on start when it differs (Discord allows two changes an hour).
+    "bot_name": "Hard Cover",
     "staff_role_ids": [],
     "channels": {
         # Live server cards. Separate channels per server are fine too, see "servers".
@@ -63,7 +71,7 @@ DEFAULTS: dict = {
     "servers": [
         {
             "key": "official1",
-            "name": "TrueCombat: Platinum | Official #1 Ranked (EU)",
+            "name": "Hard Cover | Official #1 Ranked (EU)",
             "host": "127.0.0.1",
             "port": 27960,
             "public_address": "2.24.59.195:27960",
@@ -75,6 +83,9 @@ DEFAULTS: dict = {
         },
     ],
     "bot_name_pattern": "^TCPStress",
+    # The game's maps: file name as the server reports it -> display name. The website is expected to carry
+    # artwork for each at img/maps/<display name, lower case>-hd.webp. Empty until the game has its maps.
+    "maps": {},
     "status": {
         "interval_seconds": 60,
         "refresh_minutes": 5,
@@ -85,21 +96,23 @@ DEFAULTS: dict = {
     "leader": {"enabled": True, "confirm_checks": 2},
     "match_alerts": {"enabled": True, "min_players": 4, "cooldown_minutes": 180},
     "releases": {
-        "enabled": True,
-        "repo": "Annoximeme/TrueCombat-Platinum",
+        # Off until Hard Cover has public builds: set the repository that carries its releases and turn this on.
+        "enabled": False,
+        "repo": "",
         "interval_minutes": 10,
         # "draft": new releases wait in the staff channel for a Publish click.
         # "auto": they are announced straight away (the release itself is the approval).
         "mode": "draft",
-        # "briefing": one Command-style card (banner, headline features, summaries, buttons).
+        # "briefing": one card (banner, headline features, summaries, buttons).
         # "classic": the older embed with the first sections listed.
         "style": "briefing",
         "ping_role_id": 0,   # 0 = the "Patch notes" opt-in role from /setup roles
     },
-    # Image cards for /profile, /top and match reports (drawn with Pillow, map art from the site copy)
+    # Image cards for /profile, /top and match reports (drawn with Pillow, map art from the site copy when it has any)
     "cards": {"enabled": True},
     "devlog": {
-        "enabled": True,
+        # Off until the website carries an Atom feed of its updates page; then point "feed" at it and turn this on.
+        "enabled": False,
         "feed": "/var/www/truecombat/devlog.xml",
         "site_root": "/var/www/truecombat",
         "interval_minutes": 10,
@@ -109,13 +122,13 @@ DEFAULTS: dict = {
     "linking": {
         "enabled": True,
         # Folders where game servers drop link requests (<game home>/<fs_game>/links)
-        "dirs": ["/var/lib/tcpgame/home/tcetest/links"],
+        "dirs": [],
         "code_minutes": 15,
     },
     "reports": {
         "enabled": True,
         # Folders where game servers write /report files (<game home>/<fs_game>/reports)
-        "dirs": ["/var/lib/tcpgame/home/tcetest/reports"],
+        "dirs": [],
         # Server demos sit next to reports (../svdemos); their names use the server's local time
         "demo_timezone": "UTC",
     },
@@ -133,13 +146,13 @@ DEFAULTS: dict = {
         "require_link": False,
         # name the match servers report under in the stats service, to find the result
         "stats_server": "",
-        # Website page that hands the join link to the launcher (truecombat://join/...), once launcher 1.5.0 ships:
-        # "https://truecombat.eu/join.html". Empty = console instructions only.
+        # Website page that hands the join link to the launcher. Empty = console instructions only.
         "join_url": "",
-        "maps": ["obj_delta", "obj_northport", "obj_railhouse", "obj_snow", "obj_stadtrand", "obj_village"],
+        # Map names as the server knows them; filled in when the game has its maps.
+        "maps": [],
         # [{"key": "match1", "host": "127.0.0.1", "port": 27963, "public_address": "2.24.59.195:27963",
         #   "rcon_credential": "rcon-match1",   (stored with install.sh --rcon-from-cfg)
-        #   "stats_name": "TrueCombat: Platinum | Pickup #1"}]
+        #   "stats_name": "Hard Cover | Pickup #1"}]
         "servers": [],
     },
     "roles": {
@@ -150,7 +163,7 @@ DEFAULTS: dict = {
         # Clean record and Trusted player roles from player accounts
         "badges": True,
     },
-    # Player accounts (truecombat.eu/account). The token is the service's internal token, stored as the
+    # Player accounts (the account page on the website). The token is the service's internal token, stored as the
     # systemd credential named here (install.sh --secret-stdin accounts-token). Without it all of this is off.
     "accounts": {
         "url": "http://127.0.0.1:8095",
@@ -161,7 +174,9 @@ DEFAULTS: dict = {
     },
     # /staff commands through the staff portal (loopback). The token is the systemd credential named here, written by
     # the portal's install.sh bot-link into /etc/tcp-discord-bot/portal-token. Without it /staff says it is not linked.
-    "portal": {"url": "http://127.0.0.1:8097", "token_credential": "portal-token", "public_url": "https://staff.truecombat.eu"},
+    # public_url is the portal's own address, shown to staff only; it moves when the portal does.
+    "portal": {"url": "http://127.0.0.1:8097", "token_credential": "portal-token",
+               "public_url": "https://staff.truecombat.eu"},
     "welcome": {"enabled": True, "dm": False},
     # A report card after every finished match on the listed stats servers (empty = every server)
     "match_reports": {"enabled": True, "min_players": 4, "servers": []},
@@ -178,16 +193,16 @@ DEFAULTS: dict = {
               # 1.6.0: true once the teams moved to account clans (/clan migrate): no new teams or roster changes here;
               # scrims and tournaments keep using the old teams until clan matches open
               "closed": False},
-    # 1.6.0: clans live in the player accounts (truecombat.eu/clans). /clan reads and acts through the account service.
+    # 1.6.0: clans live in the player accounts (the clans page on the website). /clan reads and acts through the account service.
     # Approved clan logos come from the media host by their SHA-256.
-    "clans": {"enabled": True, "media_url": "https://media.truecombat.eu/clan"},
+    "clans": {"enabled": True, "media_url": ""},
     # Bug reports can also be filed as GitHub issues: "owner/repo" plus a token stored as a systemd
     # credential (install.sh --secret-stdin github-token). Leave empty to keep them in Discord only.
     "feedback": {"github_repo": "", "github_credential": "github-token", "bug_cooldown_minutes": 5},
     # Map votes: weekday 4 = Friday. apply "notice" tells staff the result; "rcon" also sets the
     # rotation on the listed servers (keys from "servers") with rotation_command.
     "map_votes": {"enabled": False, "weekday": 4, "hour": 18, "hours_open": 48, "votes_per_member": 3, "winners": 4,
-                  "maps": ["obj_delta", "obj_northport", "obj_railhouse", "obj_snow", "obj_stadtrand", "obj_village"],
+                  "maps": [],
                   "apply": "notice", "servers": [], "rotation_command": 'set sv_mapRotation "{maps}"'},
     # Game chat in a Discord channel. Each entry: {"key": "official1", "channel": 0, "log": "/path/to/console.log"}
     # or {"key": ..., "unit": "tcp-official1"} to follow the service's journal. relay_to_game: "off", "staff" or "linked".
@@ -232,6 +247,15 @@ class Config:
     def site(self) -> str:
         return self.raw["site_url"].rstrip("/")
 
+    @property
+    def site_label(self) -> str:
+        """The website's address as people say it: no scheme, no trailing slash."""
+        return re.sub(r"^https?://", "", self.site)
+
+    @property
+    def live(self) -> bool:
+        return self.raw.get("phase") == "live"
+
     def channel(self, name: str, fallback: str | None = None) -> int:
         cid = int(self.raw["channels"].get(name) or 0)
         if not cid and fallback:
@@ -257,27 +281,35 @@ def load(path: str | None = None) -> Config:
     raw["servers"] = [_merge(base_server, s) for s in user.get("servers", DEFAULTS["servers"])]
     cfg = Config(raw=raw, path=path)
     cfg.problems = validate(raw)
+    from . import text
+    text.MAP_NAMES.clear()
+    text.MAP_NAMES.update({str(k).lower(): str(v) for k, v in raw["maps"].items()})
     return cfg
 
 
 def validate(raw: dict) -> list[str]:
     problems = []
+    if raw.get("phase") not in PHASES:
+        problems.append('phase must be "prelaunch" or "live"')
+    live = raw.get("phase") == "live"
     if not int(raw.get("guild_id") or 0):
         problems.append("guild_id is not set: slash commands need the server (guild) id")
     keys = [s.get("key") for s in raw["servers"]]
     if len(keys) != len(set(keys)):
         problems.append("servers: every entry needs a unique key")
-    for s in raw["servers"]:
+    for s in raw["servers"] if live else []:
         if not (s.get("channel") or raw["channels"].get("status")):
             problems.append("servers[%s]: no channel and no channels.status" % s.get("key"))
     pk = raw["pickup"]
-    if pk["enabled"]:
+    if pk["enabled"] and live:
         if not int(pk.get("channel") or 0):
             problems.append("pickup.channel is not set")
         if not pk["servers"]:
             problems.append("pickup.servers is empty: the queue needs at least one match server")
         if not 1 <= int(pk["team_size"]) <= 8:
             problems.append("pickup.team_size must be 1-8")
+        if not pk["maps"]:
+            problems.append("pickup.maps is empty: the queue needs at least one map")
         for s in pk["servers"]:
             missing = [k for k in ("key", "host", "port", "public_address") if not s.get(k)]
             if not (s.get("rcon_credential") or s.get("rcon_file") or s.get("rcon_password_file")):
@@ -307,6 +339,8 @@ def validate(raw: dict) -> list[str]:
                 problems.append("chat_bridge.patterns: every pattern needs a (?P<text>...) group")
         except re.error as e:
             problems.append("chat_bridge.patterns: %s" % e)
+    if raw["releases"]["enabled"] and not re.fullmatch(r"[\w.-]+/[\w.-]+", raw["releases"].get("repo") or ""):
+        problems.append('releases.repo must be "owner/repository" when releases.enabled is true')
     if raw["releases"]["mode"] not in ("draft", "auto"):
         problems.append("releases.mode must be \"draft\" or \"auto\"")
     if raw["releases"].get("style", "briefing") not in ("briefing", "classic"):

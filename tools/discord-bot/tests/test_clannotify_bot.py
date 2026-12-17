@@ -32,7 +32,7 @@ class Acc:
     async def clan_dm_batch(self):
         if self.down:
             raise AccountsUnavailable("down")
-        return {"players": self.players, "site": "https://truecombat.eu"}
+        return {"players": self.players, "site": "https://hardcovergame.com"}
 
     async def clan_dm_sent(self, sent, closed):
         self.acks.append((sent, closed))
@@ -58,7 +58,7 @@ def test_a_burst_is_one_dm_with_one_button():
     (em, view), = users[11].got
     assert em.title == "3 new applications to [OWL] Night \\*Owls\\*"
     assert em.description.count("applied to join") == 3
-    assert [b.url for b in view.children] == ["https://truecombat.eu/clans?tag=OWL"] and view.children[0].label == "Review applications"
+    assert [b.url for b in view.children] == ["https://hardcovergame.com/clans?tag=OWL"] and view.children[0].label == "Review applications"
     assert bot.accounts.acks == [([1, 2, 3], [])]
 
 

@@ -30,18 +30,18 @@ def test_player_and_map_alerts_with_cooldown():
     cog, bot, users = make()
     server = cog.cfg["servers"][0]
     bot.store.alert_add(1, "player", alerts.name_key("^1Red^7Fox"), "RedFox")
-    bot.store.alert_add(2, "map", "obj_snow", "Snow")
-    run(cog.check_server(server, status("obj_village", "RedFox", "A")))      # first look after a restart: silent
+    bot.store.alert_add(2, "map", "obj_ridge", "Ridge")
+    run(cog.check_server(server, status("obj_hamlet", "RedFox", "A")))      # first look after a restart: silent
     assert not users[1].dms
-    run(cog.check_server(server, status("obj_village", "A")))
-    run(cog.check_server(server, status("obj_village", "A", "^1Red^7Fox")))
+    run(cog.check_server(server, status("obj_hamlet", "A")))
+    run(cog.check_server(server, status("obj_hamlet", "A", "^1Red^7Fox")))
     assert len(users[1].dms) == 1 and "RedFox" in users[1].dms[0].title
-    run(cog.check_server(server, status("obj_village", "A")))
-    run(cog.check_server(server, status("obj_snow", "A", "RedFox")))         # rejoin inside the cooldown
+    run(cog.check_server(server, status("obj_hamlet", "A")))
+    run(cog.check_server(server, status("obj_ridge", "A", "RedFox")))         # rejoin inside the cooldown
     assert len(users[1].dms) == 1
-    assert len(users[2].dms) == 1 and "Snow" in users[2].dms[0].title
-    run(cog.check_server(server, status("obj_delta")))
-    run(cog.check_server(server, status("obj_snow")))                        # nobody playing: no map alert
+    assert len(users[2].dms) == 1 and "Ridge" in users[2].dms[0].title
+    run(cog.check_server(server, status("obj_depot")))
+    run(cog.check_server(server, status("obj_ridge")))                        # nobody playing: no map alert
     assert len(users[2].dms) == 1
 
 

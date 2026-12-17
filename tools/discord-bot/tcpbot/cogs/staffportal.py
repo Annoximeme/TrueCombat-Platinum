@@ -85,7 +85,7 @@ class StaffPortal(commands.Cog):
         self.bot = bot
         cfg = bot.cfg.get("portal") or {}
         self.api = PortalAPI(bot.http_session, cfg.get("url", "http://127.0.0.1:8097"), secret(cfg.get("token_credential", "portal-token")))
-        self.public = cfg.get("public_url", "https://staff.truecombat.eu")
+        self.public = str(bot.cfg["portal"]["public_url"]).rstrip("/")
 
     async def online(self, member) -> list:
         return (await self.api.call(member, "GET", "online")).get("servers", [])

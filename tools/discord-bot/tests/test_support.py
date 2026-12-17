@@ -13,8 +13,8 @@ from test_feedback import DMUser, inter
 from test_flows import FakeBot, FakeChannel, make_cfg, run
 
 
-def make():
-    cfg = make_cfg()
+def make(**extra):
+    cfg = make_cfg(**extra)
     staff = FakeChannel(30)
     bot = FakeBot(cfg, {30: staff})
     users = {7: DMUser()}
@@ -59,24 +59,7 @@ def test_appeal_flow():
         run(cog.decide(inter(1), 1, "accepted"))                # decided once
 
 
-def test_ask_finds_the_right_answers():
-    cog, bot, staff, _ = make()
-    cases = {
-        "how do i install the game": "How do I install it?",
-        "is this free to play?": "Is it free?",
-        "game crashes when starting with directx": "DirectX 12 won't start",
-        "why am i not showing on the leaderboard": "Why am I not on the leaderboard?",
-        "how can i link my discord": "How do I link my Discord account",
-        "can I donate": "How can I support the project?",
-        "there is a cheater on the server": "How do I report a cheater",
-        "does it run on linux": "Is there a Linux or Mac version?",
-        "how do I host a server for my friends": "Can I host my own server?",
-        "what are the system requirements": "What do I need to run it?",
-        "how does xp work": "How is XP calculated?",
-        "I got banned": "I was banned. Can I appeal?",
-        "pug queue": "How does the pickup queue work?",
-        "when is the next update": "How do I follow development?",
-    }
+def _ask(cog, cases):
     for q, want in cases.items():
         e = cog.answer(q)
         assert e is not None and e.title.startswith(want), (q, e and e.title)
@@ -84,6 +67,52 @@ def test_ask_finds_the_right_answers():
     assert cog.answer("what is the airspeed of an unladen swallow") is None
     assert cog.answer("???") is None
     assert all(len(q) <= 100 and len(a) < 900 for q, a, _x, _u in faq.ENTRIES)
+    assert len({q for q, _a, _x, _u in faq.ENTRIES}) == len(faq.ENTRIES)
+
+
+def test_ask_finds_the_right_answers_before_launch():
+    cog, bot, staff, _ = make(phase="prelaunch")
+    _ask(cog, {
+        "what is hard cover": "What is Hard Cover?",
+        "when is the release date": "When does it come out?",
+        "can i download the game": "Can I play it now?",
+        "how do i become a playtester": "How do I get into a playtest?",
+        "is it made in unreal": "Which engine does it run on?",
+        "what are the system requirements": "What do I need to run it?",
+        "is this free to play?": "How much will it cost?",
+        "who is the developer": "Who makes it?",
+        "do i have to grind for weapons": "Is there anything to unlock or grind?",
+        "which game modes": "Which game modes are there?",
+        "can I practice offline against bots": "Does it have bots?",
+        "how do i play": "Can I play it now?",
+        "how do i report a player": "How do I report someone on this Discord?",
+        "is there a clan war mode": "Is there a mode for clan matches?",
+        "i found a bug": "How do I report a bug?",
+        "i have an idea for a feature": "How do I suggest a feature?",
+        "how do i turn off pings": "How do I choose which pings I get?",
+        "where can i follow development": "How do I follow development?",
+    })
+    assert cog.answer("pug queue") is None and cog.answer("how does xp work") is None    # live answers stay out
+    assert cog.answer("what is hard cover").url == "https://hardcovergame.com/"
+    with pytest.raises(UserFacingError):          # nothing to appeal while there are no game servers
+        run(support.Support.cmd_appeal.callback(cog, inter(7)))
+
+
+def test_ask_finds_the_right_answers_when_live():
+    cog, bot, staff, _ = make()
+    try:
+        _ask(cog, {
+            "what is hard cover": "What is Hard Cover?",
+            "why am i not showing on the leaderboard": "How do the leaderboards and ranks work?",
+            "how can i link my discord": "How do I link my Discord account",
+            "there is a cheater on the server": "How do I report a cheater",
+            "I got banned": "I was banned. Can I appeal?",
+            "pug queue": "How does the pickup queue work?",
+            "how do seasons work": "How do the seasons work?",
+        })
+        assert cog.answer("when is the release date") is None
+    finally:
+        faq.select("prelaunch")
 
 
 def test_ask_staff_passes_the_question_on_once():

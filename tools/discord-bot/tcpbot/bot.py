@@ -21,17 +21,32 @@ from .store import Store
 log = logging.getLogger("tcpbot")
 
 # Shown under "About me" on the bot's profile
-ABOUT = ("The official bot of TrueCombat: Platinum, the modern return of TrueCombat: Elite.\n\n"
-         "Live server status, player profiles and leaderboards, pickup games, match reports and "
-         "devlog news. Try /profile, /top and /servers.\n\n"
-         "truecombat.eu")
+ABOUT = {
+    "prelaunch": ("The official bot of Hard Cover, a tactical shooter for PC. One life a round, no respawns.\n\n"
+                  "The game is in development. Playtest invites, progress updates and first footage land here "
+                  "first. Try /notify, /events and /ask.\n\n"
+                  "%s"),
+    "live": ("The official bot of Hard Cover, a tactical shooter for PC. One life a round, no respawns.\n\n"
+             "Live server status, player profiles and leaderboards, pickup games and match reports. "
+             "Try /profile, /top and /servers.\n\n"
+             "%s"),
+}
 
-EXTENSIONS = (
+# Loaded in every phase: nothing here needs a game server, the stats service or player accounts to be useful.
+COMMUNITY_EXTENSIONS = (
+    "tcpbot.cogs.core",
+    "tcpbot.cogs.news",
+    "tcpbot.cogs.community",
+    "tcpbot.cogs.feedback",
+    "tcpbot.cogs.support",
+    "tcpbot.cogs.staffportal",
+    "tcpbot.cogs.health",
+)
+# Loaded only when phase is "live".
+GAME_EXTENSIONS = (
     "tcpbot.cogs.status",
     "tcpbot.cogs.stats",
     "tcpbot.cogs.linking",
-    "tcpbot.cogs.news",
-    "tcpbot.cogs.community",
     "tcpbot.cogs.reports",
     "tcpbot.cogs.admin",
     "tcpbot.cogs.pickup",
@@ -39,15 +54,20 @@ EXTENSIONS = (
     "tcpbot.cogs.alerts",
     "tcpbot.cogs.clans",
     "tcpbot.cogs.clanhub",
-    "tcpbot.cogs.feedback",
     "tcpbot.cogs.mapvote",
     "tcpbot.cogs.chatbridge",
-    "tcpbot.cogs.support",
     "tcpbot.cogs.accounts",
-    "tcpbot.cogs.staffportal",
-    "tcpbot.cogs.health",
     "tcpbot.cogs.clannotify",
 )
+EXTENSIONS = COMMUNITY_EXTENSIONS + GAME_EXTENSIONS
+
+
+# Commands of always-loaded modules that only make sense with game servers; taken out of the tree before launch.
+PRELAUNCH_HIDDEN = ("appeal",)
+
+
+def extensions_for(phase: str) -> tuple[str, ...]:
+    return EXTENSIONS if phase == "live" else COMMUNITY_EXTENSIONS
 
 
 class UserFacingError(app_commands.AppCommandError):
@@ -76,20 +96,28 @@ class TCPBot(commands.Bot):
 
     # ------------------------------------------------------------ lifecycle
     async def setup_hook(self):
-        self.http_session = aiohttp.ClientSession(headers={"User-Agent": "TrueCombatBot/%s" % __version__})
+        self.http_session = aiohttp.ClientSession(headers={"User-Agent": "HardCoverBot/%s" % __version__})
         self.stats = StatsAPI(self.http_session, self.cfg["api_url"])
         self.releases = Releases(self.http_session, self.cfg["releases"]["repo"])
         from .cogs.feedback import secret
         self.accounts = AccountsAPI(self.http_session, self.cfg["accounts"]["url"],
                                     secret(self.cfg["accounts"]["token_credential"]))
-        for ext in EXTENSIONS:
-            await self.load_extension(ext)
+        await self.load_phase()
+        log.info("phase %s: %d modules loaded", self.cfg["phase"], len(self.extensions))
         guild = discord.Object(id=int(self.cfg["guild_id"]))
         self.tree.copy_global_to(guild=guild)
         self.tree.clear_commands(guild=None)
         synced = await self.tree.sync(guild=guild)
         await self.tree.sync()   # removes any stale global commands
         log.info("synced %d slash commands to guild %s", len(synced), guild.id)
+
+    async def load_phase(self):
+        """Loads the modules of the configured phase and drops the commands that phase doesn't offer."""
+        for ext in extensions_for(self.cfg["phase"]):
+            await self.load_extension(ext)
+        if not self.cfg.live:
+            for name in PRELAUNCH_HIDDEN:
+                self.tree.remove_command(name)
 
     async def close(self):
         if self.http_session:
@@ -98,6 +126,7 @@ class TCPBot(commands.Bot):
 
     async def on_ready(self):
         log.info("connected as %s (%s), version %s", self.user, self.user.id, __version__)
+        await self.sync_name()
         await self.sync_avatar()
         if not getattr(self, "_dressed", False):
             self._dressed = True
@@ -112,13 +141,14 @@ class TCPBot(commands.Bot):
         except OSError as e:
             log.warning("could not draw the banner: %s", e)
             return
-        digest = hashlib.sha256(banner + ABOUT.encode()).hexdigest()
+        about = ABOUT["live" if self.cfg.live else "prelaunch"] % self.cfg.site_label
+        digest = hashlib.sha256(banner + about.encode()).hexdigest()
         if self.store.get("profile_sha256") == digest:
             return
         try:
             await self.user.edit(banner=banner)
             info = await self.application_info()
-            await info.edit(description=ABOUT)
+            await info.edit(description=about)
         except discord.HTTPException as e:
             log.warning("could not update the bot profile yet (%s); will retry on the next start", e)
             return
@@ -135,6 +165,23 @@ class TCPBot(commands.Bot):
             await self.change_presence(activity=discord.Activity(type=discord.ActivityType.watching, name=text))
         except (discord.HTTPException, ConnectionError) as e:
             log.debug("presence not updated: %s", e)
+
+    async def sync_name(self):
+        """Sets the account name from bot_name when it differs. Discord allows two changes an hour, so a
+        refusal is remembered for an hour instead of being retried on every reconnect."""
+        want = str(self.cfg.get("bot_name") or "").strip()
+        if not want or self.user.name == want:
+            return
+        import time
+        if time.time() < float(self.store.get("name_retry_after") or 0):
+            return
+        try:
+            await self.user.edit(username=want)
+        except discord.HTTPException as e:
+            self.store.set("name_retry_after", time.time() + 3600)
+            log.warning("could not rename the bot to %r yet (%s); next try in an hour", want, e)
+            return
+        log.info("bot renamed to %s", want)
 
     async def sync_avatar(self):
         """Uploads assets/avatar.png as the bot's profile picture when it changed.

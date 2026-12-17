@@ -24,7 +24,8 @@ spec.loader.exec_module(tcp_stats)
 @pytest.fixture(scope="module")
 def cfg(tmp_path_factory):
     p = tmp_path_factory.mktemp("cfg") / "config.json"
-    p.write_text(json.dumps({"guild_id": 1, "channels": {"status": 1},
+    p.write_text(json.dumps({"guild_id": 1, "phase": "live", "channels": {"status": 1},
+                             "maps": {"obj_ridge": "Ridge", "obj_hamlet": "Hamlet", "obj_depot": "Depot"},
                              "servers": [{"key": "official1", "channel": 1},
                                          {"key": "official2", "name": "Official #2 Unranked", "port": 27961,
                                           "public_address": "2.24.59.195:27961", "match_type": "Unranked"}]}))
@@ -51,7 +52,7 @@ def stats():
                                         "MP5": {"kills": k - k // 2, "shots": 200, "hits": 40},
                                         "Knife": {"kills": 0}}})
         store.ingest({"schema": "tcp-match/1", "id": "m%d" % m, "server": "Official", "map": rng.choice(
-            ["obj_snow", "obj_village", "obj_delta"]), "mode": "Team elimination", "practice": False,
+            ["obj_ridge", "obj_hamlet", "obj_depot"]), "mode": "Team elimination", "practice": False,
             "started": (ended - dt.timedelta(minutes=20)).isoformat(), "ended": ended.isoformat(),
             "duration": 1200, "rounds": 10, "winner": rng.choice(["specops", "terrorists"]),
             "players": players}, "local", trusted=True)
@@ -79,7 +80,7 @@ def check(e: discord.Embed):
 
 
 def status_packet(players):
-    head = b"\xff\xff\xff\xffstatusResponse\n\\mapname\\obj_snow\\tcp_mode\\Team elimination\\sv_maxclients\\16" \
+    head = b"\xff\xff\xff\xffstatusResponse\n\\mapname\\obj_ridge\\tcp_mode\\Team elimination\\sv_maxclients\\16" \
            b"\\tcp_version\\0.33.0\n"
     return head + b"".join(b'%d %d "%s"\n' % (s, p, n.encode()) for n, s, p in players)
 
@@ -93,10 +94,10 @@ def test_server_card_online_offline(cfg, stats):
     assert "`██▒░░░░░░░░░░░░░`  2 / 16 players" in d["description"]
     assert d["color"] == embeds.LIVE
     fields = {f["name"]: f["value"] for f in d["fields"]}
-    assert fields["Map"] == "Snow" and fields["Bots"] == "1 filling empty slots"
+    assert fields["Map"] == "Ridge" and fields["Bots"] == "1 filling empty slots"
     assert fields["On the server"].index("Gianni") < fields["On the server"].index("RedFox")
     assert fields["Community servers"].startswith("1 online · 3 players")   # official #2 is not "community"
-    assert d["image"]["url"].endswith("/img/maps/snow-hd.webp")
+    assert d["image"]["url"].endswith("/img/maps/ridge-hd.webp")
     assert d["footer"]["text"].startswith("Version 0.33.0")
     off = check(embeds.server_card(cfg, cfg["servers"][1], None, board, None, 1_700_000_000))
     assert off["description"].startswith("**Offline** since <t:1700000000:R>")
@@ -121,7 +122,7 @@ def test_profile_leaderboard_compare(cfg, stats):
 
 
 def test_server_list(cfg):
-    servers = {"servers": [{"address": "1.2.3.%d:27960" % i, "name": "^2Server %d" % i, "map": "obj_delta",
+    servers = {"servers": [{"address": "1.2.3.%d:27960" % i, "name": "^2Server %d" % i, "map": "obj_depot",
                             "mode": "Bomb", "players": i, "bots": 2, "maxPlayers": 16, "ranked": i % 2 == 0,
                             "password": i == 3} for i in range(14)]}
     d = check(embeds.server_list(cfg, servers))
@@ -131,13 +132,13 @@ def test_server_list(cfg):
 
 RELEASE = {"id": 1, "tag_name": "v0.33.0-sandbox24", "html_url": "https://github.com/x/y/releases/tag/v0.33.0",
            "published_at": "2026-11-08T20:00:00Z",
-           "assets": [{"name": "TrueCombat-Platinum-Setup.exe", "browser_download_url": "https://dl/setup.exe"}],
+           "assets": [{"name": "Hard-Cover-Setup.exe", "browser_download_url": "https://dl/setup.exe"}],
            "body": (HERE / "fixtures" / "release-body.md").read_text(encoding="utf-8")}
 
 
 def test_release_announcement(cfg):
     d = check(embeds.release_announcement(cfg, RELEASE))
-    assert d["title"] == "TrueCombat: Platinum 0.33.0 is out"
+    assert d["title"] == "Hard Cover 0.33.0 is out"
     names = [f["name"] for f in d["fields"]]
     assert names[0] == "ULTRA VISUALS (DIRECTX 12)"
     assert "DEVELOPMENT" not in names and names[-1] == "Get it"
@@ -147,8 +148,8 @@ def test_release_announcement(cfg):
 def test_devlog(cfg):
     feed = (HERE / "fixtures" / "devlog.xml").read_text(encoding="utf-8")
     entries = parse_devlog(feed)
-    assert entries and entries[0]["url"].startswith("https://truecombat.eu/devlog-")
-    d = check(embeds.devlog_post(cfg, entries[0], "https://truecombat.eu/img/og.jpg"))
+    assert entries and entries[0]["url"].startswith("https://hardcovergame.com/devlog-")
+    d = check(embeds.devlog_post(cfg, entries[0], "https://hardcovergame.com/img/og.jpg"))
     assert d["author"]["name"].startswith("Devlog · ")
 
 
@@ -169,16 +170,16 @@ def test_devlog_card_reads_the_article(cfg):
     from tcpbot.sources import article_meta
     site = HERE / "fixtures" / "site"
     # clean addresses (no .html) and old ones both resolve to the local file
-    meta = article_meta(str(site), "https://truecombat.eu/devlog-smarter-bots")
-    assert meta == article_meta(str(site), "https://truecombat.eu/devlog-smarter-bots.html")
+    meta = article_meta(str(site), "https://hardcovergame.com/devlog-smarter-bots")
+    assert meta == article_meta(str(site), "https://hardcovergame.com/devlog-smarter-bots.html")
     assert meta["image"].endswith("og-devlog-smarter-bots.jpg") and meta["minutes"] == 3
     assert meta["state"] == "Shipped in v0.33.0" and meta["sections"][0] == "Starting from nothing"
-    assert article_meta(str(site), "https://truecombat.eu/../etc/passwd") == {}
-    article = {"title": "Teaching bots to play like people", "url": "https://truecombat.eu/devlog-smarter-bots",
+    assert article_meta(str(site), "https://hardcovergame.com/../etc/passwd") == {}
+    article = {"title": "Teaching bots to play like people", "url": "https://hardcovergame.com/devlog-smarter-bots",
                "summary": "Bots that never miss are no fun. " * 20, "category": "Bots",
                "published": "2026-11-08T12:00:00Z"}
     d = check(embeds.devlog_post(cfg, article, meta))
-    assert d["image"]["url"] == meta["image"] and d["author"]["icon_url"].endswith("icon-192.png")
+    assert d["image"]["url"] == meta["image"] and d["author"]["icon_url"].endswith("/hc-192.png")
     assert "**Inside this post**" in d["description"] and "› Starting from nothing" in d["description"]
     assert d["description"].split("\n")[0].endswith(".")          # hook cut at a sentence end
     assert [f["name"] for f in d["fields"]] == ["Read time", "Topic", "Status"]
@@ -202,24 +203,25 @@ def test_emoji_markup_only_after_upload(cfg):
     from tcpbot import emoji as E
     E.load({})
     assert E.get("live") == "" and E.tier(5) == "" and E.medal(1) == ""
-    E.load({"tcp_live": 11, "tcp_rank03": 22, "tcp_medal1": 33, "tcp_specops": 44})
+    E.load({"hc_live": 11, "hc_rank_nco": 22, "hc_medal1": 33, "hc_specops": 44, "hc_insurgents": 55})
     try:
-        assert E.get("live") == "<:tcp_live:11>" and E.tier(5) == "<:tcp_rank03:22>"
-        assert E.medal(1) == "<:tcp_medal1:33>" and E.team("blue") == "" and E.team("specops") == "<:tcp_specops:44>"
+        assert E.get("live") == "<:hc_live:11>" and E.tier(5) == "<:hc_rank_nco:22>"
+        assert E.medal(1) == "<:hc_medal1:33>" and E.team("blue") == "" and E.team("specops") == "<:hc_specops:44>"
+        assert E.team("terrorists") == "<:hc_insurgents:55>"      # the stats service's key for the second side
     finally:
         E.load({})
 
 
 def test_presence_line():
     from tcpbot.cogs.status import presence_line
-    assert presence_line([], 0, "truecombat.eu") == "truecombat.eu"
-    seen = [("Official #1", 6, "obj_village"), ("Official #2", 2, "obj_snow")]
-    assert presence_line(seen, 0, "x") == "6 players on Official #1 · Village"
+    assert presence_line([], 0, "hardcovergame.com") == "hardcovergame.com"
+    seen = [("Official #1", 6, "obj_hamlet"), ("Official #2", 2, "obj_ridge")]
+    assert presence_line(seen, 0, "x") == "6 players on Official #1 · Hamlet"
     assert presence_line(seen, 2, "x") == "8 players across our servers"
-    idle = [("Official #1", 0, "obj_village"), ("Official #2", 0, "obj_snow")]
-    assert presence_line(idle, 0, "x") == "Village on Official #1 · join now"
-    assert presence_line(idle, 3, "x") == "Snow on Official #2 · join now"
-    assert presence_line(idle, 2, "truecombat.eu") == "truecombat.eu"
+    idle = [("Official #1", 0, "obj_hamlet"), ("Official #2", 0, "obj_ridge")]
+    assert presence_line(idle, 0, "x") == "Hamlet on Official #1 · join now"
+    assert presence_line(idle, 3, "x") == "Ridge on Official #2 · join now"
+    assert presence_line(idle, 2, "hardcovergame.com") == "hardcovergame.com"
 
 
 def test_release_links_point_to_the_website(cfg, tmp_path):

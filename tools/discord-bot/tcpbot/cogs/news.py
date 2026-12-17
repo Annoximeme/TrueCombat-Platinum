@@ -5,7 +5,7 @@ new release is staged in the private staff channel with Publish, Add patch
 notes and Skip buttons; nothing reaches the community until staff press
 Publish. With "auto" the published GitHub release is itself the approval, and
 the post waits (up to PAGE_WAIT) until the version's patch-notes page is live
-on the website. Every patch-notes link points at truecombat.eu, never GitHub.
+on the website. Every patch-notes link points at the website, never GitHub.
 
 Devlog: new articles in the website's Atom feed are posted automatically
 (they are already public on the site).
@@ -166,7 +166,7 @@ class News(commands.Cog):
     async def briefing_post(self, rel: dict, ping: str = "") -> dict:
         """send() arguments for the Briefing card: the layout, plus the banner as an attachment."""
         b = briefing.plan(rel, self.cfg.site, self.cfg["devlog"]["site_root"], embeds.patch_notes_url(self.cfg, rel))
-        out, art = {}, embeds.banner(self.cfg, "og-news")
+        out, art = {}, embeds.banner(self.cfg, "cover")
         if self.cfg["cards"]["enabled"]:
             try:
                 data = await asyncio.to_thread(cards.release_banner, b.version, b.title, b.chips, b.art)
@@ -320,6 +320,9 @@ class News(commands.Cog):
                                  default_permissions=discord.Permissions(manage_guild=True))
 
     async def _find(self, version: str | None) -> dict:
+        if not self.cfg["releases"]["repo"]:
+            raise UserFacingError("No release repository is configured yet (`releases.repo`), so there is nothing "
+                                  "to announce.")
         rels = await self.bot.releases.published()
         if not rels:
             raise UserFacingError("GitHub didn't return any releases. Try again in a minute.")

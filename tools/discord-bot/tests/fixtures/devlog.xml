@@ -1,34 +1,34 @@
 <?xml version="1.0" encoding="utf-8"?>
 <feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en">
-  <title>TrueCombat: Platinum devlog</title>
-  <link href="https://truecombat.eu/devlog.html"/>
-  <link rel="self" href="https://truecombat.eu/devlog.xml"/>
-  <id>https://truecombat.eu/devlog.html</id>
+  <title>Hard Cover devlog</title>
+  <link href="https://hardcovergame.com/devlog.html"/>
+  <link rel="self" href="https://hardcovergame.com/devlog.xml"/>
+  <id>https://hardcovergame.com/devlog.html</id>
   <updated>2026-11-08T12:00:00Z</updated>
   <entry>
     <title>New light for old maps</title>
-    <link href="https://truecombat.eu/devlog-ultra-visuals.html"/>
-    <id>https://truecombat.eu/devlog-ultra-visuals.html</id>
+    <link href="https://hardcovergame.com/devlog-ultra-visuals.html"/>
+    <id>https://hardcovergame.com/devlog-ultra-visuals.html</id>
     <published>2026-11-08T12:00:00Z</published>
     <updated>2026-11-08T12:00:00Z</updated>
     <category term="Graphics"/>
-    <summary>The Ultra preset brings modern lighting, real surface materials and sun shadows to every map on DirectX 12. Here is how we built it without changing how TC:E plays.</summary>
+    <summary>The Ultra preset brings modern lighting, real surface materials and sun shadows to every map on DirectX 12. Here is how we built it without changing how the old build plays.</summary>
     <author><name>Team Terminus</name></author>
   </entry>
   <entry>
     <title>Teaching bots to play like people</title>
-    <link href="https://truecombat.eu/devlog-smarter-bots.html"/>
-    <id>https://truecombat.eu/devlog-smarter-bots.html</id>
+    <link href="https://hardcovergame.com/devlog-smarter-bots.html"/>
+    <id>https://hardcovergame.com/devlog-smarter-bots.html</id>
     <published>2026-11-08T12:00:00Z</published>
     <updated>2026-11-08T12:00:00Z</updated>
     <category term="Bots"/>
-    <summary>Bots that never miss are no fun, and bots that ignore the objective are worse. This is how we test every change to Platinum's bots before it reaches a server.</summary>
+    <summary>Bots that never miss are no fun, and bots that ignore the objective are worse. This is how we test every change to Hard Cover's bots before it reaches a server.</summary>
     <author><name>Team Terminus</name></author>
   </entry>
   <entry>
     <title>When the test is wrong</title>
-    <link href="https://truecombat.eu/devlog-recoil-check.html"/>
-    <id>https://truecombat.eu/devlog-recoil-check.html</id>
+    <link href="https://hardcovergame.com/devlog-recoil-check.html"/>
+    <id>https://hardcovergame.com/devlog-recoil-check.html</id>
     <published>2026-11-08T12:00:00Z</published>
     <updated>2026-11-08T12:00:00Z</updated>
     <category term="Testing"/>
@@ -37,8 +37,8 @@
   </entry>
   <entry>
     <title>What keeps the official servers running</title>
-    <link href="https://truecombat.eu/devlog-official-servers.html"/>
-    <id>https://truecombat.eu/devlog-official-servers.html</id>
+    <link href="https://hardcovergame.com/devlog-official-servers.html"/>
+    <id>https://hardcovergame.com/devlog-official-servers.html</id>
     <published>2026-11-08T12:00:00Z</published>
     <updated>2026-11-08T12:00:00Z</updated>
     <category term="Servers"/>
@@ -47,42 +47,42 @@
   </entry>
   <entry>
     <title>One small installer, every version</title>
-    <link href="https://truecombat.eu/devlog-installer.html"/>
-    <id>https://truecombat.eu/devlog-installer.html</id>
+    <link href="https://hardcovergame.com/devlog-installer.html"/>
+    <id>https://hardcovergame.com/devlog-installer.html</id>
     <published>2026-11-08T12:00:00Z</published>
     <updated>2026-11-08T12:00:00Z</updated>
     <category term="Launcher"/>
-    <summary>Platinum used to be a zip of almost 800 MB. Now it is a 7 MB installer, a launcher that only downloads what changed, and a button that takes you back to any earlier release.</summary>
+    <summary>Hard Cover used to be a zip of almost 800 MB. Now it is a 7 MB installer, a launcher that only downloads what changed, and a button that takes you back to any earlier release.</summary>
     <author><name>Team Terminus</name></author>
   </entry>
   <entry>
     <title>Every shot leaves a mark</title>
-    <link href="https://truecombat.eu/devlog-every-shot.html"/>
-    <id>https://truecombat.eu/devlog-every-shot.html</id>
+    <link href="https://hardcovergame.com/devlog-every-shot.html"/>
+    <id>https://hardcovergame.com/devlog-every-shot.html</id>
     <published>2026-11-08T12:00:00Z</published>
     <updated>2026-11-08T12:00:00Z</updated>
     <category term="Gameplay"/>
-    <summary>Bullet holes, impact sounds, the crack of a near miss and the original weapon animations. How the next update brings back the feel of a TC:E firefight.</summary>
+    <summary>Bullet holes, impact sounds, the crack of a near miss and the original weapon animations. How the next update brings back the feel of a the old build firefight.</summary>
     <author><name>Team Terminus</name></author>
   </entry>
   <entry>
     <title>Match mode, built for clan nights</title>
-    <link href="https://truecombat.eu/devlog-match-mode.html"/>
-    <id>https://truecombat.eu/devlog-match-mode.html</id>
+    <link href="https://hardcovergame.com/devlog-match-mode.html"/>
+    <id>https://hardcovergame.com/devlog-match-mode.html</id>
     <published>2026-11-07T12:00:00Z</published>
     <updated>2026-11-07T12:00:00Z</updated>
     <category term="Competitive"/>
-    <summary>Clan matches are where TC:E lived. Platinum 0.32 brings a full match flow to every server, with a pause that freezes the whole world.</summary>
+    <summary>Clan matches are where the old build lived. Hard Cover 0.32 brings a full match flow to every server, with a pause that freezes the whole world.</summary>
     <author><name>Team Terminus</name></author>
   </entry>
   <entry>
     <title>Back to full speed</title>
-    <link href="https://truecombat.eu/devlog-full-speed.html"/>
-    <id>https://truecombat.eu/devlog-full-speed.html</id>
+    <link href="https://hardcovergame.com/devlog-full-speed.html"/>
+    <id>https://hardcovergame.com/devlog-full-speed.html</id>
     <published>2026-11-07T12:00:00Z</published>
     <updated>2026-11-07T12:00:00Z</updated>
     <category term="Gameplay"/>
-    <summary>For months Platinum felt a step slower than the game we remember. The cause turned out to be a single scaling factor, applied in the wrong place.</summary>
+    <summary>For months Hard Cover felt a step slower than the game we remember. The cause turned out to be a single scaling factor, applied in the wrong place.</summary>
     <author><name>Team Terminus</name></author>
   </entry>
 </feed>

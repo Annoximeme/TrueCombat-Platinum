@@ -1,11 +1,11 @@
-**TRUECOMBAT: PLATINUM — v0.38.0**
+**HARD COVER — v0.38.0**
 **Patch Notes #64**
 **Packaged Native Sandbox** 0.38.0-sandbox34
 
-Our biggest update yet. Content from TrueCombat: CQB arrives on an experimental front, you can now take weapons off the battlefield, there's a firing range, and a long list of changes makes every firefight hit harder.
+Our biggest update yet. Content from Close Quarters arrives on an experimental front, you can now take weapons off the battlefield, there's a firing range, and a long list of changes makes every firefight hit harder.
 
-**Experimental: TrueCombat: CQB comes to Platinum**
-Content from TrueCombat: CQB by GrooveSix / Team Terminator, rebuilt for Platinum. It runs on servers that enable experimental content and stays out of Ranked play and the leaderboards while we tune it.
+**Experimental: Close Quarters comes to Hard Cover**
+Content from Close Quarters by the mapping community, rebuilt for Hard Cover. It runs on servers that enable experimental content and stays out of Ranked play and the leaderboards while we tune it.
 - **Harbour.** A new close-quarters map, fully rebuilt for DX12 with its own minimap and tactical map.
 - **Experimental Arsenal.** Thirteen weapons enter testing, including the M1911, USP .40, Shorty, MP9, Mini Uzi, SCAR, SG 552, REC7, G3 and the M110 marksman rifle, with dual M1911s and dual Shorties. Find them under the new Experimental tab in the Deployment Menu.
 - **CQB Rules.** A fast-paced playlist with Bodycount (first team to 20 kills, quick respawns), perks such as Lightweight, Protected, Tank and Commando, and health that recovers after a few seconds out of the fight.
@@ -44,7 +44,7 @@ Content from TrueCombat: CQB by GrooveSix / Team Terminator, rebuilt for Platinu
 - Hit and suppression effects now fade smoothly at the screen edges instead of showing dark bands.
 - Kill messages show long weapon names in full, for example the AK-74M Spetsnaz.
 - Grenades now appear by their proper names: M67, M84 and M83.
-- The game window is now titled TrueCombat: Platinum.
+- The game window is now titled Hard Cover.
 
 **Weapons and Visuals**
 - Upgraded first-person weapon models and materials, with sharper metal, wear and texture detail on DX12.
@@ -58,12 +58,12 @@ Content from TrueCombat: CQB by GrooveSix / Team Terminator, rebuilt for Platinu
 - New Play page artwork captured in-game.
 - Optional crash and hardware reports help us fix problems faster. The launcher asks once, and you can change your choice at any time under Settings > Privacy.
 - A much smaller installer: setup is now under 1 MB and fetches the latest verified launcher during installation.
-- Every download on truecombat.eu is now scanned by VirusTotal and listed with its SHA-256 checksum.
+- Every download on hardcovergame.com is now scanned by VirusTotal and listed with its SHA-256 checksum.
 
 **Fixes and Stability**
 - Cleaner map loading, with stray console errors removed.
 - We've tightened and expanded our security measures.
 
-Thanks to GrooveSix / Team Terminator for TrueCombat: CQB.
+Thanks to the mapping community for Close Quarters.
 
 *Your game updates automatically through the launcher. Thank you for playing, and keep the reports coming.*

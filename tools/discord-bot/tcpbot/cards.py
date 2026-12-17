@@ -1,8 +1,8 @@
-"""Image cards and icon art, drawn with Pillow in the game's HUD style.
+"""Image cards and icon art, drawn with Pillow in the Hard Cover brand style.
 
 Everything here is pure: data in, PNG bytes out. The cogs call these through
-asyncio.to_thread so drawing never blocks the bot. Fonts are the website's own
-(SIL Open Font License), converted to TTF in assets/fonts.
+asyncio.to_thread so drawing never blocks the bot. Fonts and logos come from the
+brand kit (fonts under the SIL Open Font License, see assets/fonts).
 """
 
 from __future__ import annotations
@@ -22,7 +22,7 @@ FONTS = ASSETS / "fonts"
 
 
 def _token(name: str, fallback: tuple[int, int, int]) -> tuple[int, int, int]:
-    """A colour from assets/tokens.json, the shared design tokens (website repo tools/design)."""
+    """A colour from assets/tokens.json, the brand palette."""
     try:
         import json
         value = json.loads((ASSETS / "tokens.json").read_text(encoding="utf-8"))[name].lstrip("#")
@@ -32,77 +32,48 @@ def _token(name: str, fallback: tuple[int, int, int]) -> tuple[int, int, int]:
 
 
 # Palette: the shared design tokens, with the bot's own extras (medals, card edges) below
-INK = _token("bg", (13, 16, 22))
-PANEL = _token("panel", (20, 25, 34))
-PANEL_HI = _token("panel2", (26, 32, 43))
-LINE = (52, 61, 76)            # card edges sit a step brighter than web hairlines
-TEXT = _token("fg", (232, 234, 239))
-MUTED = _token("muted", (154, 163, 179))
-RED = _token("red", (214, 59, 59))
-AMBER = _token("amber", (231, 167, 60))
-GREEN = _token("ok", (79, 191, 122))
+INK = _token("bg", (11, 13, 16))
+PANEL = _token("panel", (20, 24, 29))
+PANEL_HI = _token("panel2", (32, 37, 44))
+LINE = _token("line", (43, 50, 59))
+TEXT = _token("fg", (250, 247, 238))
+MUTED = _token("muted", (149, 155, 162))
+RED = _token("red", (235, 16, 45))
+AMBER = _token("amber", (217, 164, 65))
+GREEN = _token("ok", (95, 185, 138))
+FROST = _token("frost", (224, 228, 231))
 GOLD = (201, 162, 39)
 BLUE = (91, 155, 213)
 SILVER = (176, 186, 199)
 BRONZE = (184, 115, 51)
 GREY = (110, 118, 132)
 
-ORANGE = (242, 157, 31)       # Spec Ops orange, as in the game's own team emblem
-TEAM_COLOURS = {"specops": ORANGE, "blue": BLUE, "terrorists": RED, "red": RED}
-GAME_ICONS = ASSETS / "game-icons"
+TEAM_COLOURS = {"specops": FROST, "blue": FROST, "terrorists": RED, "red": RED}
 
-# The game's own rank insignia (gfx/hud/ranks), mapped onto the 21 player levels of tcp_stats.
-# Level:     1-4 PFC chevron, 5 corporal, 6-11 sergeant, 12-13 lieutenant, 14 captain, 15-16 major,
-#            17 colonel, 18 one star, 19 two stars, 20-21 three stars.
-INSIGNIA = ["rank02"] * 4 + ["rank03"] + ["rank04"] * 6 + ["rank05"] * 2 + ["rank06"] + ["rank07"] * 2 + \
-           ["rank08", "rank09", "rank10", "rank11", "rank11"]
-INSIGNIA_FILES = {"rank02": "rank02_private_first_class", "rank03": "rank03_corporal", "rank04": "rank04_sergeant",
-                  "rank05": "rank05_lieutenant", "rank06": "rank06_captain", "rank07": "rank07_major",
-                  "rank08": "rank08_colonel", "rank09": "rank09_brigadier_general",
-                  "rank10": "rank10_lieutenant_general", "rank11": "rank11_general"}
+# Rank marks are drawn here, one per rank tier (see rank_icon).
 
 
 def insignia_key(level: int) -> str:
-    return INSIGNIA[max(1, min(len(INSIGNIA), int(level or 1))) - 1]
-
-
-@lru_cache(maxsize=32)
-def _game_icon(name: str) -> Image.Image | None:
-    p = GAME_ICONS / ("%s.png" % name)
-    try:
-        return Image.open(p).convert("RGBA")
-    except OSError:
-        return None
-
-
-def _square(icon: Image.Image, size: int = 128, pad: float = 0.06) -> Image.Image:
-    """Centres an icon on a transparent square, keeping its proportions."""
-    out = Image.new("RGBA", (size, size), (0, 0, 0, 0))
-    inner = int(size * (1 - 2 * pad))
-    pic = icon.copy()
-    pic.thumbnail((inner, inner), Image.LANCZOS)
-    out.paste(pic, ((size - pic.width) // 2, (size - pic.height) // 2), pic)
-    return out
+    """Emoji name of the rank mark for a player level."""
+    return "rank_" + T.tier_for_level(level or 1)
 
 
 def insignia(level: int, size: int = 128) -> Image.Image:
-    pic = _game_icon(INSIGNIA_FILES[insignia_key(level)])
-    return _square(pic, size) if pic is not None else rank_icon(T.tier_for_level(level or 1)).resize((size, size))
+    pic = rank_icon(T.tier_for_level(level or 1))
+    return pic if size == 128 else pic.resize((size, size), Image.LANCZOS)
+
+
 TIER_COLOURS = {k: ((c >> 16) & 255, (c >> 8) & 255, c & 255) for k, _n, _f, c in T.RANK_TIERS}
 
 
 # ================================================================ basics
 @lru_cache(maxsize=64)
 def font(kind: str, size: int, weight: int = 400) -> ImageFont.FreeTypeFont:
-    name = {"head": "saira-condensed-600-latin.ttf", "body": "ibm-plex-sans-latin.ttf",
-            "mono": "jetbrains-mono-latin.ttf"}[kind]
-    f = ImageFont.truetype(str(FONTS / name), size)
-    if kind != "head":
-        try:
-            f.set_variation_by_axes([weight])
-        except (OSError, ValueError):
-            pass
-    return f
+    """Barlow Condensed Bold for headlines, IBM Plex Sans for copy (bold from weight 600), DM Mono for labels."""
+    name = {"head": "barlow-condensed-700.ttf",
+            "body": "ibm-plex-sans-700.ttf" if weight >= 600 else "ibm-plex-sans-400.ttf",
+            "mono": "dm-mono-400.ttf"}[kind]
+    return ImageFont.truetype(str(FONTS / name), size)
 
 
 def png(img: Image.Image) -> bytes:
@@ -160,34 +131,32 @@ def _header(d: ImageDraw.ImageDraw, w: int, kicker: str, title: str, accent=RED,
     return 120
 
 
-_TT_MARK: Image.Image | None = None
+BRAND = ASSETS / "brand"
+SITE_LABEL = "hardcovergame.com"
 
 
-def _tt_mark(size: int) -> Image.Image | None:
-    """The Team Terminus plate mark (brand kit, small-size cut), or None if the asset is missing."""
-    global _TT_MARK
-    if _TT_MARK is None:
-        p = ASSETS / "team-terminus-mark.png"
-        if not p.is_file():
-            return None
-        _TT_MARK = Image.open(p).convert("RGBA")
-    return _TT_MARK.resize((size, size), Image.LANCZOS)
+@lru_cache(maxsize=16)
+def _brand_art(name: str, height: int) -> Image.Image | None:
+    """A brand kit logo (assets/brand) scaled to a height, or None if the file is missing."""
+    p = BRAND / name
+    if not p.is_file():
+        return None
+    pic = Image.open(p).convert("RGBA")
+    return pic.resize((max(1, round(pic.width * height / pic.height)), height), Image.LANCZOS)
 
 
-def _footer(d: ImageDraw.ImageDraw, w: int, h: int, left: str = "truecombat.eu"):
+def _footer(d: ImageDraw.ImageDraw, w: int, h: int, left: str = SITE_LABEL):
+    """Wordmark on the left, studio and address on the right in mono."""
     d.line((40, h - 46, w - 40, h - 46), fill=LINE, width=1)
-    head = font("head", 20)
-    d.text((40, h - 36), "TRUECOMBAT: PLATINUM", font=head, fill=MUTED)
-    # the studio signature: plate mark + TEAM TERMINUS after the game name
-    x = 40 + head.getlength("TRUECOMBAT: PLATINUM") + 18
-    mark = _tt_mark(22)
     img = getattr(d, "_image", None)
+    mark = _brand_art("wordmark.png", 18)
     if mark is not None and img is not None:
-        img.paste(mark, (int(x), h - 35), mark)
-        x += 22 + 8
-    d.text((x, h - 36), "TEAM TERMINUS", font=head, fill=MUTED)
-    f = font("mono", 16)
-    d.text((w - 40 - f.getlength(left), h - 33), left, font=f, fill=AMBER)
+        img.paste(mark, (40, h - 33), mark)
+    else:
+        d.text((40, h - 36), "HARD COVER", font=font("head", 22), fill=TEXT)
+    f = font("mono", 15)
+    label = "TEAM TERMINUS  /  " + left.upper()
+    d.text((w - 40 - f.getlength(label), h - 32), label, font=f, fill=MUTED)
 
 
 def map_art(site_root: str | None, mapname: str | None) -> Path | None:
@@ -203,6 +172,7 @@ def map_art(site_root: str | None, mapname: str | None) -> Path | None:
 
 
 # ================================================================ icons
+# Flat marks in the brand style: ivory and signal red on ink plates, chamfered corners, the down chevron.
 def _canvas(size: int = 128):
     img = Image.new("RGBA", (size * 4, size * 4), (0, 0, 0, 0))
     return img, ImageDraw.Draw(img), size * 4
@@ -213,8 +183,9 @@ def _done(img: Image.Image, size: int = 128) -> Image.Image:
 
 
 def _chevron(d, cx, y, w, h, thick, fill):
-    d.polygon([(cx - w, y), (cx, y + h), (cx + w, y), (cx + w, y + thick), (cx, y + h + thick),
-               (cx - w, y + thick)], fill=fill)
+    """A down chevron: top edge at y, tip at y + h + thick."""
+    d.polygon([(cx - w, y), (cx - w + thick * 1.15, y), (cx, y + h), (cx + w - thick * 1.15, y), (cx + w, y),
+               (cx, y + h + thick)], fill=fill)
 
 
 def _star(d, cx, cy, r, fill, points=5):
@@ -226,99 +197,90 @@ def _star(d, cx, cy, r, fill, points=5):
     d.polygon(pts, fill=fill)
 
 
-def _shield(d, s, fill, edge):
-    m = s * 0.08
-    pts = [(m, m * 1.2), (s - m, m * 1.2), (s - m, s * 0.55), (s / 2, s - m * 0.6), (m, s * 0.55)]
-    d.polygon(pts, fill=edge)
-    k = s * 0.05
-    inner = [(m + k, m * 1.2 + k), (s - m - k, m * 1.2 + k), (s - m - k, s * 0.55 - k * 0.3),
-             (s / 2, s - m * 0.6 - k * 1.6), (m + k, s * 0.55 - k * 0.3)]
-    d.polygon(inner, fill=fill)
+def _plate(d, s, fill, edge=None, cut: float = 0.16, margin: float = 0.06):
+    """A square plate with the top-right and bottom-left corners cut, as on the logo's letters."""
+    def pts(m):
+        c = s * cut
+        return [(m, m), (s - m - c, m), (s - m, m + c), (s - m, s - m), (m + c, s - m), (m, s - m - c)]
+    m = s * margin
+    if edge is not None:
+        d.polygon(pts(m), fill=edge)
+        m += s * 0.045
+    d.polygon(pts(m), fill=fill)
+
+
+def _diamond(d, cx, cy, r, fill):
+    d.polygon([(cx, cy - r), (cx + r, cy), (cx, cy + r), (cx - r, cy)], fill=fill)
+
+
+RANK_MARKS = {"enlisted": 1, "nco": 2, "officer": 3, "general": 3}
 
 
 def rank_icon(tier: str) -> Image.Image:
-    """Insignia per rank tier: chevrons for enlisted and NCOs, bars for officers, stars for generals."""
+    """Rank mark per tier: one, two or three chevrons on an ink plate; generals carry a red centre chevron."""
     img, d, s = _canvas()
-    col = TIER_COLOURS.get(tier, SILVER)
-    _shield(d, s, _tint(col, 0.22), col)
-    cx = s / 2
-    if tier == "enlisted":
-        _chevron(d, cx, s * 0.30, s * 0.26, s * 0.20, s * 0.09, col)
-    elif tier == "nco":
-        for i in range(3):
-            _chevron(d, cx, s * (0.22 + 0.12 * i), s * 0.26, s * 0.18, s * 0.07, col)
-    elif tier == "officer":
-        for i in range(2):
-            y = s * (0.30 + 0.17 * i)
-            d.rounded_rectangle((s * 0.27, y, s * 0.73, y + s * 0.10), radius=s * 0.02, fill=col)
-    else:
-        _star(d, cx, s * 0.36, s * 0.16, col)
-        _star(d, cx - s * 0.17, s * 0.58, s * 0.10, col)
-        _star(d, cx + s * 0.17, s * 0.58, s * 0.10, col)
+    _plate(d, s, PANEL, LINE)
+    n = RANK_MARKS.get(tier, 1)
+    cx, w, h, thick = s / 2, s * 0.27, s * 0.17, s * 0.075
+    gap = s * 0.135
+    top = s * 0.5 - (h + thick + gap * (n - 1)) / 2
+    for i in range(n):
+        col = RED if (tier == "general" and i == 1) else TEXT
+        _chevron(d, cx, top + gap * i, w, h, thick, col)
     return _done(img)
 
 
 def medal_icon(place: int) -> Image.Image:
     img, d, s = _canvas()
-    col = {1: GOLD, 2: SILVER, 3: BRONZE}.get(place, GREY)
-    d.polygon([(s * 0.30, 0), (s * 0.45, 0), (s * 0.58, s * 0.40), (s * 0.43, s * 0.40)], fill=_tint(RED, 0.9))
-    d.polygon([(s * 0.55, 0), (s * 0.70, 0), (s * 0.57, s * 0.40), (s * 0.42, s * 0.40)], fill=_tint(BLUE, 0.9))
-    d.ellipse((s * 0.18, s * 0.32, s * 0.82, s * 0.96), fill=_tint(col, 0.55))
-    d.ellipse((s * 0.23, s * 0.37, s * 0.77, s * 0.91), fill=col)
-    f = ImageFont.truetype(str(FONTS / "saira-condensed-600-latin.ttf"), int(s * 0.38))
-    t = str(place)
-    d.text((s / 2 - f.getlength(t) / 2, s * 0.40), t, font=f, fill=_tint(col, 0.35))
+    fill, ink = {1: (RED, TEXT), 2: (FROST, INK), 3: (MUTED, INK)}.get(place, (GREY, INK))
+    _plate(d, s, fill)
+    f = ImageFont.truetype(str(FONTS / "barlow-condensed-700.ttf"), int(s * 0.74))
+    d.text((s / 2, s * 0.53), str(place), font=f, fill=ink, anchor="mm")
     return _done(img)
 
 
 def team_icon(team: str) -> Image.Image:
-    key = {"blue": "specops", "red": "terrorists"}.get(team, team)
-    pic = _game_icon("flag_" + key) if key in ("specops", "terrorists") else None
-    if pic is not None:
-        sq = _square(pic, 128, 0.04)
-        mask = Image.new("L", sq.size, 0)
-        ImageDraw.Draw(mask).rounded_rectangle((5, 5, 123, 123), radius=18, fill=255)
-        sq.putalpha(Image.composite(sq.getchannel("A"), mask, mask))
-        return sq
+    """Team plate with the side's initial: frost for Special Operations, signal red for Insurgents."""
+    key = {"blue": "specops", "red": "terrorists", "insurgents": "terrorists"}.get(team, team)
     img, d, s = _canvas()
-    col = TEAM_COLOURS.get(team, GREY)
-    _shield(d, s, _tint(col, 0.30), col)
-    if team in ("specops", "blue"):
-        # crosshair: the counter-terror unit
-        cx, cy, r = s / 2, s * 0.47, s * 0.20
-        d.ellipse((cx - r, cy - r, cx + r, cy + r), outline=col, width=int(s * 0.05))
-        for dx, dy in ((0, -1), (0, 1), (-1, 0), (1, 0)):
-            d.line((cx + dx * r * 0.5, cy + dy * r * 0.5, cx + dx * r * 1.45, cy + dy * r * 1.45),
-                   fill=col, width=int(s * 0.05))
+    if key == "specops":
+        fill, ink, letter = FROST, INK, "S"
+    elif key == "terrorists":
+        fill, ink, letter = RED, TEXT, "I"
     else:
-        # crossed blades
-        w = int(s * 0.07)
-        d.line((s * 0.30, s * 0.25, s * 0.70, s * 0.70), fill=col, width=w)
-        d.line((s * 0.70, s * 0.25, s * 0.30, s * 0.70), fill=col, width=w)
+        fill, ink, letter = GREY, INK, "?"
+    _plate(d, s, fill)
+    f = ImageFont.truetype(str(FONTS / "barlow-condensed-700.ttf"), int(s * 0.74))
+    d.text((s / 2, s * 0.53), letter, font=f, fill=ink, anchor="mm")
     return _done(img)
 
 
 def dot_icon(colour) -> Image.Image:
+    """Status pip: a diamond, as on the logo's rule."""
     img, d, s = _canvas()
-    d.ellipse((s * 0.14, s * 0.14, s * 0.86, s * 0.86), fill=_tint(colour, 0.35))
-    d.ellipse((s * 0.26, s * 0.26, s * 0.74, s * 0.74), fill=colour)
+    _diamond(d, s / 2, s / 2, s * 0.40, _tint(colour, 0.38))
+    _diamond(d, s / 2, s / 2, s * 0.27, colour)
     return _done(img)
 
 
-def star_icon(colour=GOLD) -> Image.Image:
+def star_icon(colour=RED) -> Image.Image:
     img, d, s = _canvas()
-    _star(d, s / 2, s * 0.53, s * 0.46, _tint(colour, 0.5))
-    _star(d, s / 2, s * 0.53, s * 0.38, colour)
+    _plate(d, s, PANEL, LINE)
+    _star(d, s / 2, s * 0.52, s * 0.32, colour)
     return _done(img)
+
+
+EMOJI_PREFIX = "hc_"
 
 
 def icon_set() -> dict[str, Image.Image]:
     """Every bot emoji, by name. Names are prefixed so they never clash with server emoji."""
-    out = {"tcp_" + k: insignia(INSIGNIA.index(k) + 1) for k in INSIGNIA_FILES}
-    out.update({"tcp_medal%d" % i: medal_icon(i) for i in (1, 2, 3)})
-    out.update({"tcp_specops": team_icon("specops"), "tcp_terrorists": team_icon("terrorists")})
-    out.update({"tcp_live": dot_icon(GREEN), "tcp_filling": dot_icon(AMBER), "tcp_empty": dot_icon(GREY),
-                "tcp_offline": dot_icon(RED), "tcp_mvp": star_icon(GOLD)})
+    out = {EMOJI_PREFIX + "rank_" + k: rank_icon(k) for k in RANK_MARKS}
+    out.update({EMOJI_PREFIX + "medal%d" % i: medal_icon(i) for i in (1, 2, 3)})
+    out.update({EMOJI_PREFIX + "specops": team_icon("specops"), EMOJI_PREFIX + "insurgents": team_icon("terrorists")})
+    out.update({EMOJI_PREFIX + "live": dot_icon(GREEN), EMOJI_PREFIX + "filling": dot_icon(AMBER),
+                EMOJI_PREFIX + "empty": dot_icon(GREY), EMOJI_PREFIX + "offline": dot_icon(RED),
+                EMOJI_PREFIX + "mvp": star_icon(RED)})
     return out
 
 
@@ -401,7 +363,7 @@ def profile_card(p: dict, site_root: str | None = None) -> bytes:
         y += 38
     if not recent:
         d.text((640, y), "No ranked matches yet", font=font("body", 22), fill=MUTED)
-    _footer(d, W, H, "truecombat.eu/player")
+    _footer(d, W, H)
     return png(img)
 
 
@@ -444,7 +406,7 @@ def leaderboard_card(board: dict, sort: str = "rating", period: str = "all") -> 
         f = font("head", 32)
         d.text((W - 60 - f.getlength(v), y), v, font=f, fill=AMBER if i == 0 else TEXT)
         y += 56
-    _footer(d, W, H, "truecombat.eu/leaderboards")
+    _footer(d, W, H)
     return png(img)
 
 
@@ -529,52 +491,23 @@ def match_card(row: dict, detail: dict | None, site_root: str | None = None) -> 
         d.text((80, y), "PLAYER OF THE MATCH", font=font("body", 16, 700), fill=GOLD)
         d.text((80, y + 20), "%s · %s" % (T.clean(best["name"], 32), ", ".join(bits)), font=font("body", 22, 500),
                fill=TEXT)
-    _footer(d, W, H, "truecombat.eu/match")
+    _footer(d, W, H)
     return png(img)
 
 
 def _team_name(key: str) -> str:
-    return {"specops": "Special Ops", "terrorists": "Terrorists", "red": "Red", "blue": "Blue"}.get(
+    return {"specops": "Special Operations", "terrorists": "Insurgents", "red": "Red", "blue": "Blue"}.get(
         (key or "").lower(), (key or "Team").title())
 
 
 def banner(site_root: str | None = None) -> bytes:
-    """The bot's profile banner (shown at 600x240). The avatar overlaps the bottom left,
-    so the logo and line sit on the right over dimmed map art."""
-    W, H = 1500, 600
-    art = None
-    if site_root:
-        for name in ("railhouse", "village", "snow"):
-            p = Path(site_root) / "img" / "maps" / ("%s-hd.webp" % name)
-            if p.is_file():
-                art = p
-                break
-    img = _background(W, H, art, 0.55)
-    d = ImageDraw.Draw(img)
-    d.rectangle((0, H - 12, W, H), fill=RED)
-    logo = Path(site_root) / "img" / "logo.webp" if site_root else None
-    x0 = W - 820
-    if logo is not None and logo.is_file():
-        pic = Image.open(logo).convert("RGBA")
-        pic.thumbnail((720, 380), Image.LANCZOS)
-        img.paste(pic, (x0 + (720 - pic.width) // 2, 40), pic)
-        y = 40 + pic.height + 10
-    else:
-        d.text((x0, 120), "TRUECOMBAT", font=font("head", 130), fill=TEXT)
-        d.text((x0 + 4, 250), "PLATINUM", font=font("head", 76), fill=MUTED)
-        y = 370
-    line = "Tactical team combat, rebuilt."
-    f = font("body", 40, 500)
-    d.text((x0 + (720 - f.getlength(line)) / 2, y), line, font=f, fill=TEXT)
-    f = font("mono", 30)
-    d.text((x0 + (720 - f.getlength("truecombat.eu")) / 2, y + 60), "truecombat.eu", font=f, fill=AMBER)
-    return png(img)
+    """The bot's profile banner: the brand kit's Discord profile banner, as shipped."""
+    return (BRAND / "profile-banner.png").read_bytes()
 
 
 # ================================================================ release briefing banner
-STEEL = _token("steel", (176, 184, 198))
-INK_DEEP = _token("ink", (9, 11, 15))
-BRAND = ASSETS / "brand"
+STEEL = _token("steel", (149, 155, 162))
+INK_DEEP = _token("ink", (11, 13, 16))
 
 
 def jpeg(img: Image.Image, quality: int = 90) -> bytes:
@@ -626,16 +559,18 @@ def _wrap_title(title: str, width: int, sizes=(142, 124, 108, 94, 82, 72)) -> tu
 
 def release_banner(version: str, title: str = "", chips: list[str] | None = None,
                    art: Path | None = None) -> bytes:
-    """The Briefing post's banner, 1600x640 (shown about 600 wide): map art on the right, chrome
-    wordmark, kicker, the update's title (or its version) and the headline features on the left."""
+    """The Briefing post's banner, 1600x640 (shown about 600 wide): artwork on the right (contour lines
+    when the release has none), wordmark, kicker, the update's title (or its version) and the headline
+    features on the left."""
     W, H = 1600, 640
     img = Image.new("RGB", (W, H), INK)
-    if art and Path(art).is_file():
-        try:
-            pic = _cover(Image.open(art).convert("RGB"), W, H, 0.62, 0.5)
-            img = Image.blend(img, pic, 0.92)
-        except OSError:
-            pass
+    if not (art and Path(art).is_file()):
+        art = BRAND / "contours-night.jpg"
+    try:
+        pic = _cover(Image.open(art).convert("RGB"), W, H, 0.62, 0.5)
+        img = Image.blend(img, pic, 0.92)
+    except OSError:
+        pass
     # left-to-right and bottom shades so the text always reads
     ramp = [(0.0, 0.96), (0.30, 0.86), (0.62, 0.25), (0.80, 0.0), (1.0, 0.0)]
     row = Image.new("L", (W, 1))
@@ -656,10 +591,10 @@ def release_banner(version: str, title: str = "", chips: list[str] | None = None
     wm_path = BRAND / "wordmark.png"
     if wm_path.is_file():
         wm = Image.open(wm_path).convert("RGBA")
-        wm = wm.resize((400, round(wm.height * 400 / wm.width)), Image.LANCZOS)
+        wm = wm.resize((300, round(wm.height * 300 / wm.width)), Image.LANCZOS)
         img.paste(wm, (72, 64), wm)
     else:
-        d.text((72, 64), "TRUECOMBAT: PLATINUM", font=font("head", 48), fill=TEXT)
+        d.text((72, 64), "HARD COVER", font=font("head", 48), fill=TEXT)
 
     if title:
         lines, f, size = _wrap_title(title, 820)
@@ -681,7 +616,7 @@ def release_banner(version: str, title: str = "", chips: list[str] | None = None
     mono = font("mono", 24, 500)
     kb = first - cap - 34                           # kicker baseline, just above the title
     d.rectangle((72, kb - 10, 118, kb - 8), fill=RED)
-    kicker = ("Update %s  /  Patch notes" % version) if title else "TrueCombat: Platinum  /  Patch notes"
+    kicker = ("Update %s  /  Patch notes" % version) if title else "Hard Cover  /  Patch notes"
     _spaced(d, 134, kb, kicker.upper(), mono, STEEL, 2.0, "ls")
 
     if chips:
@@ -699,5 +634,5 @@ def release_banner(version: str, title: str = "", chips: list[str] | None = None
     d.rectangle((W - 40 - s, H - 40 - b, W - 40, H - 40), fill=edge)
     d.rectangle((W - 40 - b, H - 40 - s, W - 40, H - 40), fill=edge)
     small = font("mono", 18)
-    _spaced(d, W - 92 - _spaced_len("truecombat.eu", small, 1.5), H - 64, "truecombat.eu", small, edge, 1.5)
+    _spaced(d, W - 92 - _spaced_len(SITE_LABEL, small, 1.5), H - 64, SITE_LABEL, small, edge, 1.5)
     return jpeg(img)

@@ -1,11 +1,11 @@
 #!/bin/sh
-# Installs or updates the TrueCombat: Platinum Discord bot on the VPS.
+# Installs or updates the Hard Cover Discord bot on the VPS.
 #
 #   sudo ./deploy/install.sh                     install or update the code, keep config and token
 #   sudo ./deploy/install.sh --token-stdin       also store a new bot token, read from stdin:
 #        read -rs T && printf '%s' "$T" | sudo ./deploy/install.sh --token-stdin; unset T
 #   sudo ./deploy/install.sh --retire-webhook    also stop the old webhook status feed (tcp-status timers)
-#   sudo ./deploy/install.sh --rcon-from-cfg rcon-official1=/var/lib/tcpgame/home/tcetest/official-private.cfg
+#   sudo ./deploy/install.sh --rcon-from-cfg rcon-official1=/path/to/official-private.cfg
 #        copy a game server's rcon password (set rconpassword "...") into a bot credential, for /admin and pickups
 #   sudo ./deploy/install.sh --secret-stdin github-token
 #        store another secret from stdin (the GitHub token for "File on GitHub" on bug reports)
@@ -72,7 +72,7 @@ rm -rf "$APP/tcpbot.old"
 [ -d "$APP/tcpbot" ] && mv "$APP/tcpbot" "$APP/tcpbot.old"
 mv "$APP/tcpbot.new" "$APP/tcpbot"
 rm -rf "$APP/assets.new"
-cp -r "$SRC/assets" "$APP/assets.new"          # avatar, fonts and the game's icons for the bot emoji
+cp -r "$SRC/assets" "$APP/assets.new"          # avatar, fonts and brand art
 find "$APP/assets.new" -type d -exec chmod 0755 {} + && find "$APP/assets.new" -type f -exec chmod 0644 {} +
 rm -rf "$APP/assets" && mv "$APP/assets.new" "$APP/assets"
 install -m 0644 "$SRC/requirements.lock" "$SRC/README.md" "$APP/"
@@ -138,12 +138,12 @@ for f in "$ETC"/rcon-* "$ETC"/github-token "$ETC"/accounts-token "$ETC"/portal-t
 done
 
 # ---------------------------------------------------------------- link folders
-# The game server (user tcpgame) writes link requests and player reports; the bot reads and clears them.
+# Only once the game is live: the game server writes link requests and player reports into the
+# folders named in the config (linking.dirs, reports.dirs); the bot reads and clears them.
 LINK_DIRS=$("$PY" - "$ETC/config.json" <<'PYEOF'
 import json, sys
 cfg = json.load(open(sys.argv[1]))
-home = "/var/lib/tcpgame/home/tcetest"
-dirs = cfg.get("linking", {}).get("dirs", [home + "/links"]) + cfg.get("reports", {}).get("dirs", [home + "/reports"])
+dirs = cfg.get("linking", {}).get("dirs", []) + cfg.get("reports", {}).get("dirs", [])
 print("\n".join(dict.fromkeys(dirs)))
 PYEOF
 )
@@ -174,7 +174,7 @@ done
 for d in $("$PY" - "$ETC/config.json" <<'PYEOF'
 import json, os, sys
 cfg = json.load(open(sys.argv[1]))
-for r in cfg.get("reports", {}).get("dirs", ["/var/lib/tcpgame/home/tcetest/reports"]):
+for r in cfg.get("reports", {}).get("dirs", []):
     print(os.path.join(os.path.dirname(r.rstrip("/")), "svdemos"))
 PYEOF
 ); do

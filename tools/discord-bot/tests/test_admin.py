@@ -9,12 +9,12 @@ import time
 from tcpbot.cogs import admin, reports
 from tcpbot.rcon import parse_banlist, parse_status, password_for, rcon, safe_arg
 
-STATUS = ("map                   : obj_village\n\n"
+STATUS = ("map                   : obj_hamlet\n\n"
           "num score ping name                                lastmsg address               qport rate  lastConnectTime\n"
           "--- ----- ---- ----------------------------------- ------- --------------------- ----- ----- ---------------\n"
           "  0     5   48 Gianni                                    0 203.0.113.7:27960     1234 25000 1000\n"
           "  1     0    0 [BOT] Raven                               0 bot                       0 16384 25625\n")
-BANLIST = ("2 ban(s) in tcetest/banlist.txt\n"
+BANLIST = ("2 ban(s) in game/banlist.txt\n"
            "#1   ip 203.0.113.*        guid -                                name '' added 2026-11-09 00:17:47 (30 min left) reason: range\n"
            "#2   ip 203.0.113.7        guid FEDCBA9876543210FEDCBA9876543210 name 'Cheater' added 2026-11-09 00:17:47 reason: aimbot\n")
 
@@ -52,7 +52,7 @@ def test_rcon_round_trip_and_parsers():
         finally:
             tr.close()
     st, bl, refused = asyncio.run(go())
-    assert st["map"] == "obj_village"
+    assert st["map"] == "obj_hamlet"
     assert [(p["slot"], p["name"], p["bot"], p["ping"]) for p in st["players"]] == [(0, "Gianni", False, 48),
                                                                                    (1, "[BOT] Raven", True, 0)]
     assert bl[0]["ip"] == "203.0.113.*" and bl[0]["minutes_left"] == 30 and bl[0]["guid"] == ""
@@ -81,8 +81,8 @@ def test_length_label():
 
 def test_find_demo_picks_covering_demo():
     d = pathlib.Path(tempfile.mkdtemp())
-    a = d / "Official_1_2026-11-09-20-00-00_obj_village.sv_84"
-    b = d / "Official_1_2026-11-09-20-20-00_obj_snow.sv_84"
+    a = d / "Official_1_2026-11-09-20-00-00_obj_hamlet.sv_84"
+    b = d / "Official_1_2026-11-09-20-20-00_obj_ridge.sv_84"
     for f in (a, b):
         f.write_bytes(b"x")
     import datetime as dt

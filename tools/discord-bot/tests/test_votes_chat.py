@@ -29,27 +29,27 @@ def test_map_vote_limits_and_result():
     assert len(card.kwargs["view"].children) == 6
     with pytest.raises(UserFacingError):
         run(cog.start(48))                                     # one vote at a time
-    snow, village, delta = (d["maps"].index(m) for m in ("obj_snow", "obj_village", "obj_delta"))
-    cog.cast(1, d["id"], snow)
-    cog.cast(1, d["id"], village)
+    ridge, hamlet, depot = (d["maps"].index(m) for m in ("obj_ridge", "obj_hamlet", "obj_depot"))
+    cog.cast(1, d["id"], ridge)
+    cog.cast(1, d["id"], hamlet)
     with pytest.raises(UserFacingError):
-        cog.cast(1, d["id"], delta)                            # out of votes
-    _, text = cog.cast(1, d["id"], village)                    # take one back
+        cog.cast(1, d["id"], depot)                            # out of votes
+    _, text = cog.cast(1, d["id"], hamlet)                    # take one back
     assert "taken back" in text
-    cog.cast(1, d["id"], delta)
-    cog.cast(2, d["id"], snow)
-    cog.cast(3, d["id"], delta)
-    cog.cast(3, d["id"], snow)
+    cog.cast(1, d["id"], depot)
+    cog.cast(2, d["id"], ridge)
+    cog.cast(3, d["id"], depot)
+    cog.cast(3, d["id"], ridge)
     d = bot.store.doc("mapvote", d["id"])
-    assert mapvote.tally(d)[:2] == [("obj_snow", 3), ("obj_delta", 2)]
+    assert mapvote.tally(d)[:2] == [("obj_ridge", 3), ("obj_depot", 2)]
     run(cog.housekeeping(dt.datetime.fromtimestamp(d["closes"] + 1, dt.timezone.utc)))
     d = bot.store.doc("mapvote", d["id"])
-    assert d["state"] == "closed" and d["winners"] == ["obj_snow", "obj_delta"]
-    assert "Snow" in chans[20].edits[-1][1]["embed"].description and chans[20].edits[-1][1]["view"] is None
+    assert d["state"] == "closed" and d["winners"] == ["obj_ridge", "obj_depot"]
+    assert "Ridge" in chans[20].edits[-1][1]["embed"].description and chans[20].edits[-1][1]["view"] is None
     note = chans[30].sent[0].kwargs["embed"].description
-    assert "obj_snow obj_delta" in note and "not changed automatically" in note
+    assert "obj_ridge obj_depot" in note and "not changed automatically" in note
     with pytest.raises(UserFacingError):
-        cog.cast(4, d["id"], snow)
+        cog.cast(4, d["id"], ridge)
 
 
 def test_map_vote_opens_on_schedule_once():

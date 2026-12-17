@@ -36,7 +36,7 @@ def test_parse_when_rejects(text):
         T.parse_when(text, "Europe/Brussels", NOW)
 
 
-BODY = """**TRUECOMBAT: PLATINUM — v0.33.0**
+BODY = """**HARD COVER — v0.33.0**
 **Patch Notes #54**
 **Packaged Native Sandbox** 0.33.0-sandbox24
 
@@ -50,13 +50,13 @@ Our biggest visual update yet. Ledge climbing returns.
 - Ledge climbing returns.
 
 **DEVELOPMENT**
-- Developed by RaziC* — Team Terminus.
+- Developed by Gianni — Team Terminus.
 """
 
 
 def test_parse_release_body():
     p = T.parse_release_body(BODY)
-    assert p["header"][0].startswith("TRUECOMBAT")
+    assert p["header"][0].startswith("HARD COVER")
     assert len(p["header"]) == 3
     assert p["intro"].startswith("Our biggest visual update yet.")
     assert [s["title"] for s in p["sections"]] == ["ULTRA VISUALS (DIRECTX 12)", "MOVEMENT", "DEVELOPMENT"]
@@ -82,9 +82,19 @@ def test_split_notes_markers_and_limits():
 def test_names_are_cleaned_and_escaped():
     assert T.clean("^1Red^7Fox") == "RedFox"
     assert T.md("*bold* @everyone") == "\\*bold\\* @​everyone"
-    assert T.map_label("obj_snow") == "Snow"
+    assert T.map_label("obj_ridge") == "Ridge"
     assert T.map_label("ctf_frost_bite") == "Frost Bite"
-    assert T.map_image("https://truecombat.eu", "obj_village").endswith("/img/maps/village-hd.webp")
+    old = dict(T.MAP_NAMES)      # filled by whichever config was loaded last
+    T.MAP_NAMES.clear()
+    try:
+        assert T.map_label("obj_ridge") == "Ridge"
+        assert T.map_image("https://hardcovergame.com", "obj_hamlet") is None   # no artwork for a map we don't list
+        T.MAP_NAMES["obj_hamlet"] = "Old Hamlet"
+        assert T.map_label("obj_hamlet") == "Old Hamlet"
+        assert T.map_image("https://hardcovergame.com/", "obj_hamlet").endswith("/img/maps/old hamlet-hd.webp")
+    finally:
+        T.MAP_NAMES.clear()
+        T.MAP_NAMES.update(old)
 
 
 def test_tiers_and_bars():

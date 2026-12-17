@@ -1,10 +1,10 @@
 """Where the bot's data comes from. All of it is local to the VPS except GitHub.
 
 * Game servers: UDP ``getstatus``, the same query the server browser sends.
-* Stats bridge: http://127.0.0.1:8090 (the service behind api.truecombat.eu).
+* Stats bridge: http://127.0.0.1:8090 (the stats service on this machine).
 * Devlog: the Atom feed in the website folder Caddy serves.
 * Releases: the public GitHub Releases API, with conditional requests. Every
-  link the bot posts for a release points at truecombat.eu, never at GitHub.
+  link the bot posts for a release points at the website, never at GitHub.
 """
 
 from __future__ import annotations
@@ -23,7 +23,7 @@ import aiohttp
 from .text import clean
 
 log = logging.getLogger("tcpbot.sources")
-USER_AGENT = "TrueCombatBot/1.0 (+https://truecombat.eu)"
+USER_AGENT = "HardCoverBot/1.0 (+https://hardcovergame.com)"
 
 
 # ---------------------------------------------------------------- game servers
@@ -331,7 +331,7 @@ def release_version(rel: dict) -> str:
 def release_download(rel: dict) -> str:
     """The installer file itself, or "" (callers then link the website's download page)."""
     for a in rel.get("assets") or []:
-        if a.get("name") == "TrueCombat-Platinum-Setup.exe":
+        if str(a.get("name") or "").endswith("Setup.exe"):
             return a["browser_download_url"]
     return ""
 
@@ -356,7 +356,7 @@ def release_page_ready(site_root: str, rel: dict) -> bool:
 
 
 def release_notes_url(site: str, site_root: str, rel: dict) -> str:
-    """Where a release's patch notes live on truecombat.eu: the version's own page
+    """Where a release's patch notes live on the website: the version's own page
     when it is up, otherwise its entry on the patch notes page."""
     site = site.rstrip("/")
     slug = release_slug(rel)

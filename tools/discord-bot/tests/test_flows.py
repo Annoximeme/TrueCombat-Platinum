@@ -79,9 +79,17 @@ class FakeBot:
         return await TCPBot.draw(self, name, fn, *args)
 
 
+MAPS = {"obj_ridge": "Ridge", "obj_hamlet": "Hamlet", "obj_depot": "Depot", "obj_quarry": "Quarry",
+        "obj_foundry": "Foundry", "obj_canal": "Canal"}
+
+
 def make_cfg(**extra):
-    raw = {"guild_id": 1, "channels": {"status": 10, "announcements": 20, "staff": 30, "events": 40}}
-    raw.update(extra)
+    raw = {"guild_id": 1, "phase": "live", "channels": {"status": 10, "announcements": 20, "staff": 30, "events": 40},
+           "maps": dict(MAPS), "releases": {"enabled": True, "repo": "example/hard-cover"}}
+    for k, v in extra.items():
+        raw[k] = dict(raw[k], **v) if isinstance(raw.get(k), dict) and isinstance(v, dict) else v
+    for part in ("pickup", "map_votes"):
+        raw.setdefault(part, {}).setdefault("maps", list(MAPS))
     p = pathlib.Path(tempfile.mkdtemp()) / "config.json"
     p.write_text(json.dumps(raw))
     return config.load(str(p))
@@ -91,7 +99,7 @@ def run(coro):
     return asyncio.run(coro)
 
 
-STATUS = {"cvars": {"mapname": "obj_snow", "sv_maxclients": "16", "tcp_mode": "Team elimination"},
+STATUS = {"cvars": {"mapname": "obj_ridge", "sv_maxclients": "16", "tcp_mode": "Team elimination"},
           "players": [{"name": "A", "score": 1, "ping": 30}]}
 
 
@@ -175,7 +183,7 @@ def test_release_draft_then_publish_with_notes():
     cog.set_notes(2, notes)
     ok, where = run(cog.publish(2))
     assert ok and where == ann.mention
-    assert ann.sent[0].kwargs["embed"].title == "TrueCombat: Platinum 0.33.0 is out"
+    assert ann.sent[0].kwargs["embed"].title == "Hard Cover 0.33.0 is out"
     assert len(ann.sent) == 1 + notes.count("NEXT DISCORD MESSAGE") + 1
     assert all(len(m.kwargs["content"]) <= 2000 for m in ann.sent[1:])
     assert cog.draft(2)["state"] == "published"
@@ -275,7 +283,7 @@ def test_reports_are_posted_and_filed(tmp_path):
     staff = FakeChannel(30)
     bot = FakeBot(cfg, {30: staff})
     cog = reports.Reports(bot)
-    rep = {"schema": "tcp-report/1", "time": "2026-11-08T18:20:00Z", "server": "Official #1", "map": "obj_snow",
+    rep = {"schema": "tcp-report/1", "time": "2026-11-08T18:20:00Z", "server": "Official #1", "map": "obj_ridge",
            "level_time_ms": 1, "reporter": {"slot": 2, "name": "Kestrel", "id": "a" * 16},
            "reported": {"slot": 5, "bot": False, "name": "^1Sus", "id": "b" * 16, "kills": 31, "deaths": 2,
                         "shots": 120, "hits": 96, "team_kills": 0}, "reason": "aimbot, snaps through smoke"}
