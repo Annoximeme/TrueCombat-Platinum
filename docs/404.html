@@ -24,7 +24,6 @@ a{display:inline-flex;align-items:center;min-height:52px;padding:0 26px;backgrou
 a:hover{background:#A3081F}
 a:focus-visible{outline:2px solid #FAF7EE;outline-offset:3px}
 /* truecombat.eu shows only this notice */
-.moved{display:none}
 .tc,.tc body{height:100%}
 .tc body{display:block;padding:0;overflow:hidden}
 .tc body>:not(.moved){display:none!important}
@@ -40,16 +39,10 @@ a:focus-visible{outline:2px solid #FAF7EE;outline-offset:3px}
 .moved a:focus-visible{outline:2px solid #FAF7EE;outline-offset:3px}
 .moved a svg{width:20px;height:20px;flex:none}
 </style>
-<script>if(/(^|\.)truecombat\.eu$/.test(location.hostname)){document.documentElement.classList.add('tc');document.title='Hard Cover has moved'}</script>
+<script>if(/(^|\.)truecombat\.eu$/.test(location.hostname)){document.documentElement.classList.add('tc');document.title='Hard Cover has moved';document.head.insertAdjacentHTML('beforeend','<meta name="robots" content="noindex">')}</script>
 </head>
 <body>
-<div class="moved" role="main">
-  <img src="/img/hc/hc-primary-night.svg" width="1536" height="816" alt="Hard Cover">
-  <p class="k">New address</p>
-  <h1>We&rsquo;ve moved</h1>
-  <p class="t">Hard Cover has a home of its own now. Everything about the game lives there.</p>
-  <a href="https://hardcovergame.com/">Go to hardcovergame.com<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" d="M4 12h15m-6-6 6 6-6 6"/></svg></a>
-</div>
+<script>if(document.documentElement.classList.contains('tc'))document.body.insertAdjacentHTML('afterbegin',"<div class=\"moved\" role=\"main\"><img src=\"/img/hc/hc-primary-night.svg\" width=\"1536\" height=\"816\" alt=\"Hard Cover\"><p class=\"k\">New address<\/p><h1>We’ve moved<\/h1><p class=\"t\">Hard Cover has a home of its own now. Everything about the game lives there.<\/p><a href=\"https://hardcovergame.com/\">Go to hardcovergame.com<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" d=\"M4 12h15m-6-6 6 6-6 6\"/><\/svg><\/a><\/div>")</script>
 <main>
   <img src="/img/hc/hc-monogram-night.svg" width="310" height="386" alt="Hard Cover">
   <h1>Off the map</h1>
