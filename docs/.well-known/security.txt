@@ -1,4 +1,4 @@
-# Found a security problem in Hard Cover, hardcovergame.com, truecombat.eu or one of their services?
+# Found a security problem in Hard Cover or one of its services?
 # Please tell us privately first, through a direct message to a staff member on Discord,
 # and give us a reasonable time to fix it before you publish anything.
 Contact: https://discord.gg/7Dg4yhhvGF
