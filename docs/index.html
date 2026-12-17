@@ -121,16 +121,6 @@ header .btn{min-height:44px;padding:0 18px;font-size:14px}
 .sides .intro{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(28px,5vw,80px);align-items:end}
 .sides .intro p{color:var(--frost)}
 
-/* modes */
-.modes{background:var(--ink)}
-.modes .grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(28px,5vw,80px);align-items:start}
-.modes .grid>div>p:not(.lbl){color:var(--frost)}
-.modes ol{list-style:none;margin:0;padding:0;border-top:1px solid rgba(149,155,162,.18);counter-reset:m}
-.modes li{counter-increment:m;display:grid;grid-template-columns:44px minmax(0,190px) minmax(0,1fr);gap:4px 16px;align-items:baseline;padding:18px 0;border-bottom:1px solid rgba(149,155,162,.18)}
-.modes li::before{content:"0" counter(m);font:400 13px/1 var(--label);letter-spacing:.14em;color:var(--signal)}
-.modes li b{font:700 clamp(22px,2vw,26px)/1.05 var(--display);text-transform:uppercase;color:var(--ivory)}
-.modes li span{color:var(--steel);font-size:16px}
-
 /* features */
 .feat{background:var(--graphite)}
 .feat .top{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(28px,5vw,80px);align-items:end;margin-bottom:clamp(40px,6vw,72px)}
@@ -139,9 +129,7 @@ header .btn{min-height:44px;padding:0 18px;font-size:14px}
 .kit article{background:var(--ink);padding:clamp(24px,2.6vw,36px)}
 .kit .lbl{margin-bottom:14px;display:flex;align-items:center;gap:10px}
 .kit .lbl::before{content:"";width:14px;height:2px;background:var(--signal)}
-.kit ul{list-style:none;margin:16px 0 0;padding:0}
-.kit li{position:relative;padding:9px 0 9px 18px;border-top:1px solid rgba(149,155,162,.14);color:var(--steel);font-size:16px;line-height:1.5}
-.kit li::before{content:"";position:absolute;left:0;top:19px;width:8px;height:2px;background:var(--slate)}
+.kit p:not(.lbl){color:var(--steel);font-size:16px;margin:0}
 
 /* engine */
 .engine{background:var(--ink)}
@@ -178,7 +166,6 @@ footer .links a:hover{color:var(--ivory)}
 @media (max-width:1000px){
   .pillars{grid-template-columns:repeat(2,minmax(0,1fr))}
   .game .top,.sides .intro,.engine .grid,.feat .top{grid-template-columns:minmax(0,1fr);gap:0}
-  .modes .grid{grid-template-columns:minmax(0,1fr);gap:24px}
   .kit{grid-template-columns:repeat(2,minmax(0,1fr))}
   header nav a.ln{display:none}
   .engine .big{margin-bottom:40px}
@@ -186,8 +173,6 @@ footer .links a:hover{color:var(--ivory)}
 @media (max-width:700px){
   header .brand img{width:124px}
   .kit{grid-template-columns:minmax(0,1fr)}
-  .modes li{grid-template-columns:44px minmax(0,1fr)}
-  .modes li span{grid-column:2}
   .hero{min-height:auto}
   .pillars{grid-template-columns:minmax(0,1fr)}
   .pillars article{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:14px;align-items:center}
@@ -218,7 +203,6 @@ footer .links a:hover{color:var(--ivory)}
     <nav aria-label="Main">
       <a class="ln" href="#game">The game</a>
       <a class="ln" href="#sides">Two sides</a>
-      <a class="ln" href="#modes">Modes</a>
       <a class="ln" href="#features">Features</a>
       <a class="ln" href="#engine">Engine</a>
       <a class="btn pri" href="https://discord.gg/7Dg4yhhvGF" rel="noopener">Discord</a>
@@ -302,124 +286,45 @@ footer .links a:hover{color:var(--ivory)}
     </div>
   </section>
 
-  <section class="modes band" id="modes" aria-labelledby="modes-title">
-    <div class="wrap grid">
-      <div>
-        <p class="lbl">Game modes</p>
-        <h2 id="modes-title">Seven ways<br>to fight</h2>
-        <p>The round modes are the heart of it: one life, a clock and something to take or hold. The rest are there when you want a faster pace or a quiet map to learn.</p>
-      </div>
-      <ol>
-        <li><b>Team Elimination</b><span>Two teams, one life each. The round ends when one side is gone.</span></li>
-        <li><b>Bomb</b><span>Attackers get five minutes to plant at one of two sites. Defenders have to stop them.</span></li>
-        <li><b>Flag Capture</b><span>Take their flag and get it home. First team to three.</span></li>
-        <li><b>Point Capture</b><span>One point on the map. Take it, then keep it.</span></li>
-        <li><b>Team Deathmatch</b><span>Respawns on. First team to twenty kills.</span></li>
-        <li><b>Elimination</b><span>No teams. One life, everyone for themselves.</span></li>
-        <li><b>Practice</b><span>An empty map and a set of targets. Learn the routes before they matter.</span></li>
-      </ol>
-    </div>
-  </section>
-
   <section class="feat band" id="features" aria-labelledby="feat-title">
     <div class="wrap">
       <div class="top">
         <div>
           <p class="lbl">Features</p>
-          <h2 id="feat-title">The full<br>loadout</h2>
+          <h2 id="feat-title">What sets<br>it apart</h2>
         </div>
-        <p>This is what Hard Cover is built around. Nothing is locked behind progression: every weapon is yours from the first round.</p>
+        <p>You already know how a shooter works. These are the parts of Hard Cover you won&rsquo;t find in most of them, across seven modes from Team Elimination and Bomb to Flag Capture.</p>
       </div>
       <div class="kit">
         <article>
-          <p class="lbl">Movement</p>
-          <h3>Sprint, lean, crawl</h3>
-          <ul>
-            <li>Sprint on a stamina bar. Heavier weapons drain it faster.</li>
-            <li>Lean left and right around corners and door frames.</li>
-            <li>Crouch, go prone, climb ladders and swim.</li>
-            <li>Jumping costs stamina, so nobody bunny-hops through a firefight.</li>
-          </ul>
-        </article>
-        <article>
-          <p class="lbl">Arsenal</p>
-          <h3>Over thirty weapons</h3>
-          <ul>
-            <li>Assault rifles, carbines, submachine guns, shotguns, sniper rifles and pistols, with suppressed and paired variants.</li>
-            <li>Frag, concussion and smoke grenades, a knife and explosive charges.</li>
-            <li>Selectable fire modes, and recoil that belongs to each gun.</li>
-            <li>Pick your loadout when you join. Pick up what the other side drops.</li>
-          </ul>
+          <p class="lbl">Sound</p>
+          <h3>Hear them coming</h3>
+          <p>Footsteps carry through the floor above and the wall beside you. Voice chat comes from the player who&rsquo;s talking, and the radio behaves like a real one.</p>
         </article>
         <article>
           <p class="lbl">Ballistics</p>
-          <h3>Every round counts</h3>
-          <ul>
-            <li>Head, body and leg hits each do their own damage.</li>
-            <li>Rounds go through doors, thin walls and crates, and lose power on the way.</li>
-            <li>Crouched and prone players are smaller targets.</li>
-            <li>Tracers show where the fire is coming from.</li>
-          </ul>
-        </article>
-        <article>
-          <p class="lbl">Sound</p>
-          <h3>Hear them coming</h3>
-          <ul>
-            <li>Voice chat comes from the player who is talking, not from a menu.</li>
-            <li>A team radio for calls across the map.</li>
-            <li>Footsteps carry through the floor above and the wall beside you.</li>
-            <li>Rooms, streets and open ground each sound their size.</li>
-          </ul>
+          <h3>Shoot through it</h3>
+          <p>Rounds go through doors, thin walls and crates, and lose power with every surface. If you know where they&rsquo;re hiding, you don&rsquo;t have to wait for them to come out.</p>
         </article>
         <article>
           <p class="lbl">World</p>
-          <h3>Maps that react</h3>
-          <ul>
-            <li>Live weather that changes from one match to the next.</li>
-            <li>Shoot out the lamps and the room goes dark.</li>
-            <li>Cloth moves when it&rsquo;s hit, and debris stays where it falls.</li>
-            <li>A clean HUD: compass, stamina, round clock and a body outline that shows where you&rsquo;re hurt.</li>
-          </ul>
+          <h3>Kill the lights</h3>
+          <p>Shoot out the lamps and the room goes dark. Cloth moves when it&rsquo;s hit, debris stays where it falls, and the weather is different from one match to the next.</p>
         </article>
         <article>
-          <p class="lbl">Teamplay</p>
-          <h3>Call it, mark it</h3>
-          <ul>
-            <li>Location pings to mark a doorway or a contact for your team.</li>
-            <li>Team and all chat, plus voice and radio.</li>
-            <li>Clans with verified tags, rosters and a shared match record.</li>
-            <li>A kill cam, so you know what you missed.</li>
-          </ul>
-        </article>
-        <article>
-          <p class="lbl">Competitive</p>
-          <h3>Ranked and match mode</h3>
-          <ul>
-            <li>Ranked official servers with ratings and leaderboards.</li>
-            <li>Match mode on any server: ready-up, a knife round for sides, half-time and a final score.</li>
-            <li>Tactical timeouts that freeze the whole match, grenades in flight included.</li>
-            <li>Optional player accounts with profile, stats and friends.</li>
-          </ul>
+          <p class="lbl">Loadout</p>
+          <h3>Nothing to unlock</h3>
+          <p>Every weapon is yours from the first round, and you can pick up whatever the other side drops. Carry something heavy and your sprint runs out sooner.</p>
         </article>
         <article>
           <p class="lbl">Bots</p>
-          <h3>Train offline</h3>
-          <ul>
-            <li>Bots fight as fireteams. They move in bounds, cover each other and clear rooms together.</li>
-            <li>They react to what they hear and call out what they see.</li>
-            <li>Drills: clear a building, or hold one.</li>
-            <li>Offline practice in one click, no server needed.</li>
-          </ul>
+          <h3>Bots that work as a team</h3>
+          <p>They move in bounds, cover each other, clear rooms together and react to what they hear. Run a drill offline: clear a building, or hold one.</p>
         </article>
         <article>
-          <p class="lbl">Servers</p>
-          <h3>Host your own</h3>
-          <ul>
-            <li>Host a match from the launcher in any mode, with your own name, player slots, map rotation and bots.</li>
-            <li>A live server browser with filters and favourites.</li>
-            <li>Dedicated servers at up to 128&nbsp;Hz.</li>
-            <li>Every match is recorded. One key keeps the last thirty seconds, and photo mode does the rest.</li>
-          </ul>
+          <p class="lbl">Competitive</p>
+          <h3>Match mode, built in</h3>
+          <p>Ready-up, a knife round for sides, half-time and tactical timeouts that freeze everything, grenades in flight included. Every match is recorded, and one key keeps the last thirty seconds.</p>
         </article>
       </div>
     </div>
