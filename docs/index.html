@@ -78,79 +78,114 @@ header nav a.ln[aria-current]{box-shadow:inset 0 -2px var(--signal)}
 header .btn{min-height:44px;padding:0 18px;font-size:14px}
 
 /* hero */
-.hero{position:relative;isolation:isolate;overflow:hidden;min-height:calc(100svh - 68px);display:flex;align-items:center;padding:clamp(48px,7vw,96px) var(--gut) clamp(64px,8vw,110px);
-  background:var(--ink)}
+.hero{position:relative;isolation:isolate;overflow:hidden;min-height:calc(100svh - 68px - 58px);display:flex;align-items:center;padding:clamp(48px,7vw,96px) var(--gut) clamp(56px,7vw,96px);background:var(--ink)}
 .hero .bg{position:absolute;inset:-5%;z-index:-2;background:url(img/hc/hc-contours-night.svg) center/cover no-repeat;will-change:transform;animation:drift 70s ease-in-out infinite alternate}
+.hero .glow{position:absolute;inset:0;z-index:-1;background:radial-gradient(60% 55% at 50% 42%,rgba(190,10,36,.16),transparent 70%),linear-gradient(transparent 70%,var(--ink))}
 @keyframes drift{to{transform:translate3d(-2.5%,1.5%,0) scale(1.05)}}
-.hero::before,.hero::after{content:"";position:absolute;width:min(205px,32vw);aspect-ratio:205/13;z-index:-1;
+.hero::before,.hero::after{content:"";position:absolute;width:min(205px,32vw);aspect-ratio:205/13;
   background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 205 13'%3E%3Cpath fill='%23EB102D' d='M0 0H180L167 13H0Z M190 0H205L192 13H177Z'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat}
 .hero::before{left:0;top:0}
 .hero::after{right:0;bottom:0;transform:rotate(180deg)}
 .hero .wrap{width:100%;display:grid;justify-items:center;text-align:center}
-.hero h1{margin:0;width:min(100%,880px)}
+.hero h1{margin:0;width:min(100%,900px)}
 .hero h1 img{width:100%}
 .hero .lead{font:400 clamp(19px,2.1vw,26px)/1.4 var(--body);color:var(--ivory);margin:clamp(28px,3.5vw,44px) auto 0;max-width:30ch}
 .hero .lbl{margin:18px 0 0}
 .hero .cta{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;margin-top:clamp(28px,3.5vw,40px)}
 
+/* ticker */
+.tick{overflow:hidden;background:var(--ink);border-block:1px solid rgba(149,155,162,.18);height:58px;display:flex;align-items:center}
+.tick .run{display:flex;flex:none;animation:tick 48s linear infinite}
+.tick ul{display:flex;flex:none;list-style:none;margin:0;padding:0}
+.tick li{display:flex;align-items:center;font:700 22px/1 var(--display);text-transform:uppercase;letter-spacing:.04em;color:var(--ivory);white-space:nowrap}
+.tick li::after{content:"";width:9px;height:18px;margin:0 28px;background:var(--signal);transform:skewX(-24deg)}
+
+.tick:hover .run{animation-play-state:paused}
+@keyframes tick{to{transform:translateX(-50%)}}
+
+/* section label */
+.lbl b{font-weight:400;color:var(--signal);margin-right:12px}
+
 /* the game */
-.game{background:var(--ink);border-top:1px solid rgba(149,155,162,.12)}
-.game .top{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(28px,5vw,80px);align-items:end;margin-bottom:clamp(40px,6vw,72px)}
-.game .top p:not(.lbl){font-size:clamp(17px,1.5vw,19px);color:var(--frost)}
-.pillars{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;background:rgba(149,155,162,.14);border:2px solid rgba(149,155,162,.14)}
-.pillars article{position:relative;background:var(--ink);padding:clamp(24px,2.6vw,36px);transition:background .2s}
-.pillars article::before{content:"";position:absolute;left:0;top:0;height:2px;width:100%;background:var(--signal);transform:scaleX(0);transform-origin:left;transition:transform .25s}
-.pillars article:hover{background:#101318}
-.pillars article:hover::before{transform:scaleX(1)}
-.pillars svg{width:44px;height:19px;margin-bottom:26px}
-.pillars p{color:var(--steel);font-size:16px;margin:0}
+.game{background:var(--ink)}
+.game h2{font-size:clamp(56px,11.5vw,176px);line-height:.86;margin:0 0 clamp(28px,4vw,56px)}
+.game h2 em{font-style:normal;color:transparent;-webkit-text-stroke:2px var(--ivory)}
+@supports not (-webkit-text-stroke:2px #fff){.game h2 em{color:var(--steel)}}
+.game .intro{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(28px,5vw,80px);margin-bottom:clamp(40px,6vw,80px)}
+.game .intro p{font-size:clamp(18px,1.6vw,22px);line-height:1.5;color:var(--frost);margin:0}
+.rules{list-style:none;margin:0;padding:0;border-top:1px solid rgba(149,155,162,.2)}
+.rules li{position:relative;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,4fr) minmax(0,5fr);gap:clamp(16px,3vw,48px);align-items:center;padding:clamp(22px,2.6vw,36px) 0;border-bottom:1px solid rgba(149,155,162,.2);transition:background .2s,padding .2s}
+.rules li::before{content:"";position:absolute;left:0;top:-1px;bottom:-1px;width:4px;background:var(--signal);transform:scaleY(0);transform-origin:top;transition:transform .25s}
+.rules li:hover{background:#101318;padding-left:24px}
+.rules li:hover::before{transform:scaleY(1)}
+.rules .n{font:700 clamp(44px,6vw,96px)/.9 var(--display);color:var(--slate);transition:color .2s}
+.rules li:hover .n{color:var(--signal)}
+.rules h3{font-size:clamp(32px,4.2vw,60px);line-height:.95;margin:0}
+.rules p{color:var(--steel);margin:0;font-size:17px}
 
 /* two sides */
-.sides{background:linear-gradient(rgba(32,37,44,.88),rgba(32,37,44,.88)),var(--graphite) url(img/hc/hc-contours-night.svg) center/cover no-repeat;overflow:hidden}
-.face{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:end;gap:clamp(20px,4vw,64px);margin-top:clamp(36px,5vw,64px)}
-.face figure{margin:0}
-.vs{align-self:stretch;display:flex;flex-direction:column;align-items:center;gap:16px;padding-bottom:8px}
-.vs::before,.vs::after{content:"";flex:1;width:1px;background:linear-gradient(transparent,rgba(149,155,162,.4),transparent)}
-.vs svg{width:40px;height:18px;flex:none}
-.face figcaption{display:flex;align-items:baseline;justify-content:space-between;gap:12px;border-top:2px solid var(--signal);margin-top:20px;padding-top:16px}
-.face figcaption b{font:700 clamp(24px,2.4vw,32px)/1 var(--display);text-transform:uppercase;color:var(--ivory)}
-.face figcaption span{font:400 13px/1.4 var(--label);letter-spacing:.14em;text-transform:uppercase;color:var(--steel)}
-.face .r figcaption{flex-direction:row-reverse}
-.face p{color:var(--steel);font-size:16px;margin-top:12px}
-.face .r p{margin-left:auto;text-align:right}
-.sides .intro{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(28px,5vw,80px);align-items:end}
-.sides .intro p{color:var(--frost)}
+.sides{background:var(--ink);border-top:1px solid rgba(149,155,162,.12)}
+.sides .head{padding:clamp(56px,8vw,120px) var(--gut) clamp(36px,5vw,64px);text-align:center}
+.sides .head .lbl,.status .lbl{margin-inline:auto}
+.sides .head h2{font-size:clamp(48px,8vw,120px);line-height:.9}
+.sides .head p:not(.lbl){margin:0 auto;color:var(--frost);font-size:clamp(17px,1.5vw,20px)}
+.duel{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.side{display:flex;flex-direction:column;padding:clamp(40px,5vw,80px) var(--gut) clamp(40px,5vw,72px)}
+.side.a{background:linear-gradient(rgba(32,37,44,.86),rgba(32,37,44,.86)),var(--graphite) url(img/hc/hc-contours-night.svg) left center/cover no-repeat;padding-right:clamp(48px,7vw,120px)}
+.side.b{background:linear-gradient(rgba(120,8,26,.34),rgba(120,8,26,.34)),#101216 url(img/hc/hc-contours-night.svg) right center/cover no-repeat;align-items:flex-end;text-align:right;margin-left:-64px;padding-left:calc(64px + clamp(48px,7vw,120px));clip-path:polygon(64px 0,100% 0,100% 100%,0 100%)}
+.side img{width:min(100%,600px)}
+.side .tag{font:400 13px/1.4 var(--label);letter-spacing:.14em;text-transform:uppercase;color:var(--steel);margin:clamp(24px,3vw,40px) 0 10px}
+.side.b .tag{color:var(--frost)}
+.side h3{font-size:clamp(40px,5.6vw,88px);line-height:.9;margin:0 0 14px}
+.side p:not(.tag){color:var(--frost);margin:0;max-width:34ch;font-size:17px}
+.duel .vs{position:absolute;left:50%;top:50%;width:84px;height:84px;margin:-42px 0 0 -42px;display:grid;place-items:center;background:var(--ink);border:2px solid var(--signal);transform:rotate(45deg)}
+.duel .vs svg{width:40px;height:18px;transform:rotate(-45deg)}
 
 /* features */
-.feat{background:var(--graphite)}
-.feat .top{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(28px,5vw,80px);align-items:end;margin-bottom:clamp(40px,6vw,72px)}
-.feat .top p:not(.lbl){color:var(--frost)}
-.kit{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;background:rgba(149,155,162,.2);border:2px solid rgba(149,155,162,.2)}
-.kit article{background:var(--ink);padding:clamp(24px,2.6vw,36px)}
-.kit .lbl{margin-bottom:14px;display:flex;align-items:center;gap:10px}
-.kit .lbl::before{content:"";width:14px;height:2px;background:var(--signal)}
-.kit p:not(.lbl){color:var(--steel);font-size:16px;margin:0}
+.feat{background:var(--ink)}
+.feat .top{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(28px,5vw,80px);align-items:end;margin-bottom:clamp(40px,6vw,72px)}
+.feat h2{font-size:clamp(48px,8vw,120px);line-height:.9;margin:0}
+.feat .top p:not(.lbl){color:var(--frost);font-size:clamp(17px,1.5vw,20px);margin:0}
+.kit{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:2px;background:rgba(149,155,162,.2);border:2px solid rgba(149,155,162,.2)}
+.kit article{position:relative;grid-column:span 4;background:var(--graphite);padding:clamp(24px,2.8vw,40px);display:flex;flex-direction:column;min-height:260px;transition:background .2s}
+.kit article::before{content:"";position:absolute;left:0;top:0;height:3px;width:100%;background:var(--signal);transform:scaleX(0);transform-origin:left;transition:transform .3s}
+.kit article:hover{background:#262c34}
+.kit article:hover::before{transform:scaleX(1)}
+.kit .lbl{display:flex;justify-content:space-between;gap:12px;margin:0 0 auto;padding-bottom:28px;max-width:none}
+.kit .lbl i{font-style:normal;color:var(--slate)}
+.kit h3{font-size:clamp(28px,2.6vw,36px);margin:0 0 12px}
+.kit p:not(.lbl){color:var(--frost);opacity:.82;font-size:16px;margin:0}
+.kit .big{grid-column:span 7;min-height:340px}
+.kit .big+.big{grid-column:span 5}
+.kit .big h3{font-size:clamp(36px,4.4vw,64px);line-height:.95}
+.kit .big p:not(.lbl){font-size:18px;max-width:44ch}
+.kit .wide{grid-column:span 12;min-height:0;background:var(--crimson)}
+.kit .wide:hover{background:#A3081F}
+.kit .wide::before{background:var(--ivory)}
+.kit .wide .lbl,.kit .wide .lbl i{color:var(--ivory)}
+.kit .wide .row{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(20px,4vw,64px);align-items:end}
+.kit .wide h3{font-size:clamp(36px,4.4vw,64px);line-height:.95;margin:0}
+.kit .wide p:not(.lbl){color:var(--ivory);opacity:1;font-size:18px}
 
 /* engine */
-.engine{background:var(--ink)}
-.engine .grid{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(32px,6vw,96px);align-items:center}
-.engine .big{font:700 clamp(120px,19vw,260px)/.82 var(--display);color:var(--ivory);letter-spacing:.01em;margin:0}
-@supports (-webkit-text-stroke:2px #fff){.engine .big{color:transparent;-webkit-text-stroke:2px var(--ivory)}}
-.engine .big small{display:block;-webkit-text-stroke:0;font:400 13px/1.4 var(--label);letter-spacing:.14em;text-transform:uppercase;color:var(--steel);margin-top:22px}
-.engine ul{list-style:none;margin:28px 0 0;padding:0;border-top:1px solid rgba(149,155,162,.18)}
-.engine li{display:grid;grid-template-columns:150px minmax(0,1fr);gap:16px;padding:16px 0;border-bottom:1px solid rgba(149,155,162,.18);font-size:16px}
-.engine li b{font:400 13px/1.9 var(--label);letter-spacing:.14em;text-transform:uppercase;color:var(--ivory)}
-.engine li span{color:var(--steel)}
+.engine{position:relative;isolation:isolate;overflow:hidden;background:var(--ink)}
+.engine .ghost{position:absolute;z-index:-1;right:-2vw;top:50%;transform:translateY(-52%);font:700 clamp(280px,46vw,720px)/.8 var(--display);letter-spacing:-.01em;color:#101318;margin:0;user-select:none}
+@supports (-webkit-text-stroke:2px #fff){.engine .ghost{color:transparent;-webkit-text-stroke:2px rgba(149,155,162,.22)}}
+.engine h2{font-size:clamp(48px,8vw,120px);line-height:.9;max-width:9ch}
+.engine .wrap>p:not(.lbl){font-size:clamp(18px,1.6vw,22px);line-height:1.5;color:var(--frost);max-width:40ch}
+.specs{list-style:none;margin:clamp(36px,5vw,64px) 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;background:rgba(149,155,162,.2);border:2px solid rgba(149,155,162,.2)}
+.specs li{background:rgba(11,13,16,.92);padding:clamp(20px,2.4vw,32px)}
+.specs b{display:block;font:700 clamp(26px,2.4vw,32px)/1 var(--display);text-transform:uppercase;color:var(--ivory);margin-bottom:10px}
+.specs span{color:var(--steel);font-size:16px}
 
-/* status */
-.status{background:linear-gradient(rgba(162,8,33,.6),rgba(162,8,33,.6)),var(--crimson) url(img/hc/hc-contours-signal.svg) center/cover no-repeat;color:var(--ivory)}
+/* call to action */
+.status{position:relative;background:linear-gradient(rgba(162,8,33,.6),rgba(162,8,33,.6)),var(--crimson) url(img/hc/hc-contours-signal.svg) center/cover no-repeat;color:var(--ivory);text-align:center}
 .status .lbl{color:var(--ivory)}
-.status .btn.pri{background:var(--ink)}
+.status h2{font-size:clamp(56px,11.5vw,176px);line-height:.86;margin:0 0 clamp(20px,2.4vw,32px)}
+.status p:not(.lbl){color:var(--ivory);margin:0 auto clamp(28px,3.5vw,44px);font-size:clamp(17px,1.5vw,20px);max-width:52ch}
+.status .btn.pri{background:var(--ink);min-height:60px;padding:0 34px;font-size:18px}
 .status .btn.pri:hover{background:var(--graphite)}
 .status :focus-visible{outline-color:var(--ivory)}
-.status .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(28px,5vw,64px);align-items:center}
-.status h2{margin-bottom:14px}
-.status p{color:var(--ivory);margin:0}
 
 /* footer */
 footer{background:var(--ink);padding:56px var(--gut) 40px}
@@ -163,36 +198,53 @@ footer .links{display:flex;gap:24px}
 footer .links a{font:400 13px/1 var(--label);letter-spacing:.14em;text-transform:uppercase;color:var(--steel);text-decoration:none;padding:16px 0}
 footer .links a:hover{color:var(--ivory)}
 
+/* scroll progress and reveal */
+.prog{position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--signal);transform:scaleX(0);transform-origin:left}
+@supports (animation-timeline:scroll()){.prog{animation:prog linear both;animation-timeline:scroll(root)}}
+@keyframes prog{to{transform:scaleX(1)}}
+.js .rv{opacity:0;transform:translateY(28px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
+.js .rv.in{opacity:1;transform:none}
+
 @media (max-width:1000px){
-  .pillars{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .game .top,.sides .intro,.engine .grid,.feat .top{grid-template-columns:minmax(0,1fr);gap:0}
-  .kit{grid-template-columns:repeat(2,minmax(0,1fr))}
   header nav a.ln{display:none}
-  .engine .big{margin-bottom:40px}
+  .game .intro,.feat .top{grid-template-columns:minmax(0,1fr);gap:16px}
+  .rules li{grid-template-columns:72px minmax(0,1fr);align-items:start;row-gap:8px}
+  .rules p{grid-column:2}
+  .kit article,.kit .big,.kit .big+.big{grid-column:span 6;min-height:240px}
+  .kit .big,.kit .big+.big,.kit .wide,.kit article:nth-child(5){grid-column:span 12}
+  .kit article:nth-child(5){min-height:0}
+  .kit .wide .row{grid-template-columns:minmax(0,1fr);gap:12px}
 }
 @media (max-width:700px){
   header .brand img{width:124px}
-  .kit{grid-template-columns:minmax(0,1fr)}
   .hero{min-height:auto}
-  .pillars{grid-template-columns:minmax(0,1fr)}
-  .pillars article{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:14px;align-items:center}
-  .pillars svg{width:34px;height:15px;margin:0 0 8px}
-  .pillars p{grid-column:1/-1}
   .hero .cta{flex-direction:column;align-self:stretch;width:100%;max-width:320px}
   .hero .cta .btn{justify-content:center}
-  .face{grid-template-columns:minmax(0,1fr);gap:48px}
-  .vs{display:none}
-  .face .r figcaption{flex-direction:row}
-  .face .r p{margin-left:0;text-align:left}
-  .status .wrap{grid-template-columns:minmax(0,1fr)}
-  .engine li{grid-template-columns:minmax(0,1fr);gap:2px}
+  .tick li{font-size:18px}
+  .tick li::after{margin:0 20px}
+  .rules li{grid-template-columns:52px minmax(0,1fr)}
+  .rules li:hover{padding-left:12px}
+  .duel{grid-template-columns:minmax(0,1fr)}
+  .side.a{padding-right:var(--gut)}
+  .side.b{margin:0;padding-left:var(--gut);clip-path:none}
+  .duel .vs{display:none}
+  .kit article,.kit .big,.kit .big+.big{grid-column:span 12;min-height:0}
+  .kit .lbl{padding-bottom:20px}
+  .specs{grid-template-columns:minmax(0,1fr)}
+  .engine .ghost{top:0;transform:none;right:-6vw;font-size:64vw}
   footer .wrap{grid-template-columns:minmax(0,1fr)}
 }
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn,.pillars article,.pillars article::before{transition:none}.hero .bg{animation:none}}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .btn,.rules li,.rules li::before,.rules .n,.kit article,.kit article::before{transition:none}
+  .hero .bg,.tick .run{animation:none}
+  .js .rv{opacity:1;transform:none;transition:none}
+}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"Hard Cover","url":"https://hardcovergame.com/","description":"One life a round and no respawns. A tactical shooter, realized in Unreal Engine 5.9.","genre":["Tactical shooter","First-person shooter"],"gamePlatform":"PC","playMode":"MultiPlayer","image":"https://hardcovergame.com/img/hc/og-hard-cover.jpg","author":{"@type":"Organization","name":"Team Terminus"},"publisher":{"@type":"Organization","name":"Team Terminus"}}</script>
 </head>
 <body>
+<script>document.documentElement.classList.add('js')</script>
 <a class="skip" href="#main">Skip to content</a>
 <div class="move" id="move" role="note" hidden>Hard Cover has moved. Find us at <a href="https://hardcovergame.com/">hardcovergame.com</a></div>
 <script>{const h=location.hostname;if(/(^|\.)truecombat\.eu$/.test(h))document.getElementById('move').hidden=false}</script>
@@ -208,11 +260,13 @@ footer .links a:hover{color:var(--ivory)}
       <a class="btn pri" href="https://discord.gg/7Dg4yhhvGF" rel="noopener">Discord</a>
     </nav>
   </div>
+  <div class="prog" aria-hidden="true"></div>
 </header>
 
 <main id="main">
   <section class="hero" aria-labelledby="hero-title">
     <div class="bg" aria-hidden="true"></div>
+    <div class="glow" aria-hidden="true"></div>
     <div class="wrap">
       <h1 id="hero-title"><img src="img/hc/hc-primary-night.svg" width="1536" height="816" alt="Hard Cover"></h1>
       <p class="lead">A tactical shooter, realized in Unreal&nbsp;Engine&nbsp;5.9.</p>
@@ -227,131 +281,119 @@ footer .links a:hover{color:var(--ivory)}
     </div>
   </section>
 
+  <div class="tick" aria-hidden="true">
+    <div class="run">
+      <ul><li>One life</li><li>No respawns</li><li>Shoot through walls</li><li>Kill the lights</li><li>Seven modes</li><li>Nothing to unlock</li><li>Unreal Engine 5.9</li></ul>
+      <ul><li>One life</li><li>No respawns</li><li>Shoot through walls</li><li>Kill the lights</li><li>Seven modes</li><li>Nothing to unlock</li><li>Unreal Engine 5.9</li></ul>
+      <ul><li>One life</li><li>No respawns</li><li>Shoot through walls</li><li>Kill the lights</li><li>Seven modes</li><li>Nothing to unlock</li><li>Unreal Engine 5.9</li></ul>
+      <ul><li>One life</li><li>No respawns</li><li>Shoot through walls</li><li>Kill the lights</li><li>Seven modes</li><li>Nothing to unlock</li><li>Unreal Engine 5.9</li></ul>
+    </div>
+  </div>
+
   <section class="game band" id="game" aria-labelledby="game-title">
     <div class="wrap">
-      <div class="top">
-        <div>
-          <p class="lbl">The game</p>
-          <h2 id="game-title">No second<br>chances</h2>
-        </div>
+      <h2 id="game-title" class="rv">No second <em>chances</em></h2>
+      <div class="intro rv">
+        <p class="lbl"><b>01</b>The game</p>
         <p>One life a round. No respawns, no recharging health, nowhere to hide a bad decision. A rifle puts you down in one or two hits, so most rounds are won before the first shot by whoever picked the better corner.</p>
       </div>
-      <div class="pillars">
-        <article>
-          <svg viewBox="646 675 436 190" aria-hidden="true"><path fill="#FAF7EE" d="M646 675H718L864 802L1010 675H1082L864 865Z"/><path fill="#EB102D" d="M758 682H802L864 736L926 682H970L864 775Z"/></svg>
-          <h3>One life</h3>
-          <p>Die and you sit the round out. Your team plays on without you, and you get to watch every second of it.</p>
-        </article>
-        <article>
-          <svg viewBox="646 675 436 190" aria-hidden="true"><path fill="#FAF7EE" d="M646 675H718L864 802L1010 675H1082L864 865Z"/><path fill="#EB102D" d="M758 682H802L864 736L926 682H970L864 775Z"/></svg>
-          <h3>Use your cover</h3>
-          <p>Lean out, fire, get back in. Stand in the open for two seconds and somebody will make you regret it.</p>
-        </article>
-        <article>
-          <svg viewBox="646 675 436 190" aria-hidden="true"><path fill="#FAF7EE" d="M646 675H718L864 802L1010 675H1082L864 865Z"/><path fill="#EB102D" d="M758 682H802L864 736L926 682H970L864 775Z"/></svg>
-          <h3>Guns that kick</h3>
-          <p>Every weapon fights you in its own way. Learn the recoil or put your magazine into the ceiling.</p>
-        </article>
-        <article>
-          <svg viewBox="646 675 436 190" aria-hidden="true"><path fill="#FAF7EE" d="M646 675H718L864 802L1010 675H1082L864 865Z"/><path fill="#EB102D" d="M758 682H802L864 736L926 682H970L864 775Z"/></svg>
-          <h3>Play the objective</h3>
-          <p>Kills don&rsquo;t win rounds. The bomb does, and so does the flag. A squad that talks will beat five lone heroes all night.</p>
-        </article>
-      </div>
+      <ol class="rules">
+        <li class="rv"><span class="n" aria-hidden="true">01</span><h3>One life</h3><p>Die and you sit the round out. Your team plays on without you, and you get to watch every second of it.</p></li>
+        <li class="rv"><span class="n" aria-hidden="true">02</span><h3>Use your cover</h3><p>Lean out, fire, get back in. Stand in the open for two seconds and somebody will make you regret it.</p></li>
+        <li class="rv"><span class="n" aria-hidden="true">03</span><h3>Guns that kick</h3><p>Every weapon fights you in its own way. Learn the recoil or put your magazine into the ceiling.</p></li>
+        <li class="rv"><span class="n" aria-hidden="true">04</span><h3>Play the objective</h3><p>Kills don&rsquo;t win rounds. The bomb does, and so does the flag. A squad that talks will beat five lone heroes all night.</p></li>
+      </ol>
     </div>
   </section>
 
-  <section class="sides band" id="sides" aria-labelledby="sides-title">
-    <div class="wrap">
-      <div class="intro">
-        <div>
-          <p class="lbl">Two sides</p>
-          <h2 id="sides-title">One objective</h2>
-        </div>
-        <p>Special forces against insurgents, on maps built by hand for close, ugly fights. Every window is a firing position and every stairwell is a gamble.</p>
-      </div>
-      <div class="face">
-        <figure>
-          <img src="img/hc/hc-operator.svg" width="646" height="273" alt="Special operations soldier aiming a carbine">
-          <figcaption><b>Special Operations</b><span>Team one</span></figcaption>
-          <p>Better kit and tighter drills. They take the building one room at a time.</p>
-        </figure>
-        <div class="vs" aria-hidden="true"><svg viewBox="646 675 436 190"><path fill="#FAF7EE" d="M646 675H718L864 802L1010 675H1082L864 865Z"/><path fill="#EB102D" d="M758 682H802L864 736L926 682H970L864 775Z"/></svg></div>
-        <figure class="r">
-          <img src="img/hc/hc-insurgent.svg" width="663" height="273" alt="Masked insurgent aiming a rifle">
-          <figcaption><b>Insurgents</b><span>Team two</span></figcaption>
-          <p>Lighter gear on home ground. They decide where the fight happens.</p>
-        </figure>
-      </div>
+  <section class="sides" id="sides" aria-labelledby="sides-title">
+    <div class="head rv">
+      <p class="lbl"><b>02</b>Two sides</p>
+      <h2 id="sides-title">One objective</h2>
+      <p>Special forces against insurgents, on maps built by hand for close, ugly fights. Every window is a firing position and every stairwell is a gamble.</p>
+    </div>
+    <div class="duel">
+      <article class="side a">
+        <img class="rv" src="img/hc/hc-operator.svg" width="646" height="273" alt="Special operations soldier aiming a carbine">
+        <p class="tag">Team one</p>
+        <h3>Special Operations</h3>
+        <p>Better kit and tighter drills. They take the building one room at a time.</p>
+      </article>
+      <article class="side b">
+        <img class="rv" src="img/hc/hc-insurgent.svg" width="663" height="273" alt="Masked insurgent aiming a rifle">
+        <p class="tag">Team two</p>
+        <h3>Insurgents</h3>
+        <p>Lighter gear on home ground. They decide where the fight happens.</p>
+      </article>
+      <div class="vs" aria-hidden="true"><svg viewBox="646 675 436 190"><path fill="#FAF7EE" d="M646 675H718L864 802L1010 675H1082L864 865Z"/><path fill="#EB102D" d="M758 682H802L864 736L926 682H970L864 775Z"/></svg></div>
     </div>
   </section>
 
   <section class="feat band" id="features" aria-labelledby="feat-title">
     <div class="wrap">
-      <div class="top">
+      <div class="top rv">
         <div>
-          <p class="lbl">Features</p>
-          <h2 id="feat-title">Not your<br>usual shooter</h2>
+          <p class="lbl"><b>03</b>Features</p>
+          <h2 id="feat-title">Not your usual shooter</h2>
         </div>
         <p>Plenty of shooters let you aim and pull a trigger. This is what makes Hard Cover play differently, in seven modes from Team Elimination to Bomb.</p>
       </div>
       <div class="kit">
-        <article>
-          <p class="lbl">Sound</p>
+        <article class="big rv">
+          <p class="lbl">Sound<i>01</i></p>
           <h3>Hear them coming</h3>
           <p>That creak above you is a player. Footsteps come through floors and walls, voices come from whoever is talking, and the radio crackles like a radio should.</p>
         </article>
-        <article>
-          <p class="lbl">Ballistics</p>
+        <article class="big rv">
+          <p class="lbl">Ballistics<i>02</i></p>
           <h3>Shoot through it</h3>
           <p>A wooden door is not cover. Rounds punch through doors, thin walls and crates and lose power on the way. Know where he&rsquo;s hiding and you can end it from the hallway.</p>
         </article>
-        <article>
-          <p class="lbl">World</p>
+        <article class="rv">
+          <p class="lbl">World<i>03</i></p>
           <h3>Kill the lights</h3>
           <p>Shoot out the lamps and take the room in the dark. Cloth jumps when a round goes through it, rubble stays where it lands, and you never get the same weather two matches running.</p>
         </article>
-        <article>
-          <p class="lbl">Loadout</p>
+        <article class="rv">
+          <p class="lbl">Loadout<i>04</i></p>
           <h3>Nothing to unlock</h3>
           <p>No grind. Every weapon is on the table from your first round, and if you like the other guy&rsquo;s rifle better, take it off him. Just remember that heavy kit eats your sprint.</p>
         </article>
-        <article>
-          <p class="lbl">Bots</p>
+        <article class="rv">
+          <p class="lbl">Bots<i>05</i></p>
           <h3>Bots that hunt in packs</h3>
           <p>Ours don&rsquo;t run at you in a line. They move in bounds, cover each other, clear rooms as a fireteam and turn when they hear you. Beat them offline before you take on people.</p>
         </article>
-        <article>
-          <p class="lbl">Competitive</p>
-          <h3>Match mode, built in</h3>
-          <p>Clan night needs no plugins. Ready up, knife for sides, swap at half-time and call a timeout that freezes the whole match with the grenades still in the air. Every match is recorded, and one key saves your last thirty seconds.</p>
+        <article class="wide rv">
+          <p class="lbl">Competitive<i>06</i></p>
+          <div class="row">
+            <h3>Match mode, built in</h3>
+            <p>Clan night needs no plugins. Ready up, knife for sides, swap at half-time and call a timeout that freezes the whole match with the grenades still in the air. Every match is recorded, and one key saves your last thirty seconds.</p>
+          </div>
         </article>
       </div>
     </div>
   </section>
 
   <section class="engine band" id="engine" aria-labelledby="engine-title">
-    <div class="wrap grid">
-      <p class="big" aria-hidden="true">5.9<small>Unreal Engine</small></p>
-      <div>
-        <h2 id="engine-title">Built in Unreal Engine 5.9</h2>
-        <p>Hard Cover runs on Unreal Engine 5.9 with fully real-time lighting. A dark stairwell stays dark until somebody opens the door.</p>
-        <ul>
-          <li><b>Lighting</b><span>Lumen global illumination and reflections, all of it real time.</span></li>
-          <li><b>Detail</b><span>Nanite geometry. Walk right up to a wall and it still holds.</span></li>
-          <li><b>Feel</b><span>Movement, gunplay and netcode tuned for competitive play.</span></li>
-        </ul>
-      </div>
+    <p class="ghost" aria-hidden="true">5.9</p>
+    <div class="wrap">
+      <p class="lbl rv"><b>04</b>Engine</p>
+      <h2 id="engine-title" class="rv">Built in Unreal Engine 5.9</h2>
+      <p class="rv">Hard Cover runs on Unreal Engine 5.9 with fully real-time lighting. A dark stairwell stays dark until somebody opens the door.</p>
+      <ul class="specs rv">
+        <li><b>Lighting</b><span>Lumen global illumination and reflections, all of it real time.</span></li>
+        <li><b>Detail</b><span>Nanite geometry. Walk right up to a wall and it still holds.</span></li>
+        <li><b>Feel</b><span>Movement, gunplay and netcode tuned for competitive play.</span></li>
+      </ul>
     </div>
   </section>
 
   <section class="status band" id="status" aria-labelledby="status-title">
-    <div class="wrap">
-      <div>
-        <p class="lbl">In development</p>
-        <h2 id="status-title">Be there first</h2>
-        <p>No public build yet. Playtest invites go to our Discord first, along with every progress update and the first footage. Get in early.</p>
-      </div>
+    <div class="wrap rv">
+      <p class="lbl">In development</p>
+      <h2 id="status-title">Be there first</h2>
+      <p>No public build yet. Playtest invites go to our Discord first, along with every progress update and the first footage. Get in early.</p>
       <a class="btn pri" href="https://discord.gg/7Dg4yhhvGF" rel="noopener">Join the Discord</a>
     </div>
   </section>
@@ -373,10 +415,13 @@ footer .links a:hover{color:var(--ivory)}
 <script>{
 const links=[...document.querySelectorAll('header a.ln')];
 const map=new Map(links.map(a=>[a.hash.slice(1),a]));
+const rv=document.querySelectorAll('.rv');
 if('IntersectionObserver' in window){
   const spy=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){links.forEach(a=>a.removeAttribute('aria-current'));map.get(e.target.id)?.setAttribute('aria-current','true')}},{rootMargin:'-45% 0px -50% 0px'});
   document.querySelectorAll('main > section').forEach(el=>spy.observe(el));
-}
+  const show=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){e.target.classList.add('in');show.unobserve(e.target)}},{rootMargin:'0px 0px -8% 0px'});
+  rv.forEach(el=>show.observe(el));
+}else rv.forEach(el=>el.classList.add('in'));
 }</script>
 </body>
 </html>
