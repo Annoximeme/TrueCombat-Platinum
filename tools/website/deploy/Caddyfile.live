@@ -123,6 +123,49 @@ www.truecombat.eu {
 	redir https://truecombat.eu{uri} permanent
 }
 
+# Hard Cover (2026-12-17): hardcovergame.com serves the same folder as truecombat.eu. The page shows a
+# "new home" strip only when it is opened on truecombat.eu. DNS for hardcovergame.com points straight at
+# the VPS (no Cloudflare), so there is no cloudflare-only import here; Caddy gets the certificate itself.
+hardcovergame.com {
+	import /etc/caddy/security-headers.caddy
+	import /etc/caddy/clean-urls.caddy
+	root * /var/www/truecombat
+	encode zstd gzip
+	header -Server
+	header X-Content-Type-Options nosniff
+	header Referrer-Policy strict-origin-when-cross-origin
+	@hidden {
+		path /.*
+		not path /.well-known/*
+	}
+	respond @hidden 404
+	@assets path /img/* *.css *.js
+	header @assets Cache-Control "public, max-age=3600"
+	file_server
+	handle_errors {
+		header Cache-Control "no-cache"
+		@404 expression {err.status_code} == 404
+		handle @404 {
+			rewrite * /404.html
+			file_server
+		}
+		@405 expression {err.status_code} == 405
+		handle @405 {
+			header Allow "GET, HEAD"
+			respond "405 Method Not Allowed" 405
+		}
+		handle {
+			respond "{err.status_code} {err.status_text}" {err.status_code}
+		}
+	}
+}
+
+www.hardcovergame.com {
+	header -Server
+	header Strict-Transport-Security "max-age=31536000; includeSubDomains"
+	redir https://hardcovergame.com{uri} permanent
+}
+
 # Staff portal. Appended to /etc/caddy/Caddyfile by install.sh --caddy (after a backup and caddy validate).
 staff.truecombat.eu {
 	encode zstd gzip
