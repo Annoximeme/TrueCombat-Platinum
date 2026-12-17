@@ -106,24 +106,20 @@ header .btn{min-height:44px;padding:0 18px;font-size:14px}
 .pillars p{color:var(--steel);font-size:16px;margin:0}
 
 /* two sides */
-.sides{background:var(--ivory) url(img/hc/hc-contours-day.svg) center/cover no-repeat;color:var(--ink);overflow:hidden}
-.sides h2{color:var(--ink)}
-.sides .lbl{color:var(--slate)}
-.sides ::selection{background:var(--ink)}
-.sides :focus-visible{outline-color:var(--crimson)}
+.sides{background:linear-gradient(rgba(32,37,44,.88),rgba(32,37,44,.88)),var(--graphite) url(img/hc/hc-contours-night.svg) center/cover no-repeat;overflow:hidden}
 .face{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:end;gap:clamp(20px,4vw,64px);margin-top:clamp(36px,5vw,64px)}
 .face figure{margin:0}
 .vs{align-self:stretch;display:flex;flex-direction:column;align-items:center;gap:16px;padding-bottom:8px}
-.vs::before,.vs::after{content:"";flex:1;width:1px;background:linear-gradient(transparent,rgba(11,13,16,.3),transparent)}
+.vs::before,.vs::after{content:"";flex:1;width:1px;background:linear-gradient(transparent,rgba(149,155,162,.4),transparent)}
 .vs svg{width:40px;height:18px;flex:none}
-.face figcaption{display:flex;align-items:baseline;justify-content:space-between;gap:12px;border-top:2px solid var(--crimson);margin-top:20px;padding-top:16px}
-.face figcaption b{font:700 clamp(24px,2.4vw,32px)/1 var(--display);text-transform:uppercase;color:var(--ink)}
-.face figcaption span{font:400 13px/1.4 var(--label);letter-spacing:.14em;text-transform:uppercase;color:var(--slate)}
+.face figcaption{display:flex;align-items:baseline;justify-content:space-between;gap:12px;border-top:2px solid var(--signal);margin-top:20px;padding-top:16px}
+.face figcaption b{font:700 clamp(24px,2.4vw,32px)/1 var(--display);text-transform:uppercase;color:var(--ivory)}
+.face figcaption span{font:400 13px/1.4 var(--label);letter-spacing:.14em;text-transform:uppercase;color:var(--steel)}
 .face .r figcaption{flex-direction:row-reverse}
-.face p{color:#3B434B;font-size:16px;margin-top:12px}
+.face p{color:var(--steel);font-size:16px;margin-top:12px}
 .face .r p{margin-left:auto;text-align:right}
 .sides .intro{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(28px,5vw,80px);align-items:end}
-.sides .intro p{color:var(--graphite)}
+.sides .intro p{color:var(--frost)}
 
 /* engine */
 .engine{background:var(--ink)}
@@ -263,13 +259,13 @@ footer .links a:hover{color:var(--ivory)}
       </div>
       <div class="face">
         <figure>
-          <img src="img/hc/hc-operator-day.svg" width="646" height="273" alt="Special operations soldier aiming a carbine">
+          <img src="img/hc/hc-operator.svg" width="646" height="273" alt="Special operations soldier aiming a carbine">
           <figcaption><b>Special Operations</b><span>Team one</span></figcaption>
           <p>Better kit, tighter drills. They take ground one room at a time.</p>
         </figure>
-        <div class="vs" aria-hidden="true"><svg viewBox="646 675 436 190"><path fill="#0B0D10" d="M646 675H718L864 802L1010 675H1082L864 865Z"/><path fill="#BE0A24" d="M758 682H802L864 736L926 682H970L864 775Z"/></svg></div>
+        <div class="vs" aria-hidden="true"><svg viewBox="646 675 436 190"><path fill="#FAF7EE" d="M646 675H718L864 802L1010 675H1082L864 865Z"/><path fill="#EB102D" d="M758 682H802L864 736L926 682H970L864 775Z"/></svg></div>
         <figure class="r">
-          <img src="img/hc/hc-insurgent-day.svg" width="663" height="273" alt="Masked insurgent aiming a rifle">
+          <img src="img/hc/hc-insurgent.svg" width="663" height="273" alt="Masked insurgent aiming a rifle">
           <figcaption><b>Insurgents</b><span>Team two</span></figcaption>
           <p>Lighter gear, home ground. They choose where the fight happens.</p>
         </figure>
