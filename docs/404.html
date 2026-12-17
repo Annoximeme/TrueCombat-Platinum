@@ -12,6 +12,7 @@
 @font-face{font-family:"Barlow Condensed";font-weight:700;font-display:swap;src:url(/fonts/barlow-condensed-700.woff2) format("woff2")}
 @font-face{font-family:"IBM Plex Sans";font-weight:400;font-display:swap;src:url(/fonts/plex-sans-400.woff2) format("woff2")}
 @font-face{font-family:"IBM Plex Sans";font-weight:700;font-display:swap;src:url(/fonts/plex-sans-700.woff2) format("woff2")}
+@font-face{font-family:"DM Mono";font-weight:400;font-display:swap;src:url(/fonts/dm-mono-400.woff2) format("woff2")}
 *{box-sizing:border-box}
 html,body{height:100%;margin:0}
 body{display:grid;place-items:center;padding:24px;background:#0B0D10 url(/img/hc/hc-contours-night.svg) center/cover no-repeat;color:#E0E4E7;font:17px/1.6 "IBM Plex Sans",Arial,sans-serif;text-align:center}
@@ -22,9 +23,33 @@ p{margin:0 0 28px;color:#959BA2}
 a{display:inline-flex;align-items:center;min-height:52px;padding:0 26px;background:#BE0A24;color:#FAF7EE;font-weight:700;text-decoration:none}
 a:hover{background:#A3081F}
 a:focus-visible{outline:2px solid #FAF7EE;outline-offset:3px}
+/* truecombat.eu shows only this notice */
+.moved{display:none}
+.tc,.tc body{height:100%}
+.tc body{display:block;padding:0;overflow:hidden}
+.tc body>:not(.moved){display:none!important}
+.tc .moved{position:relative;isolation:isolate;display:flex;flex-direction:column;align-items:center;height:100%;padding:40px 24px;text-align:center;background:#0B0D10;overflow:auto}
+.moved::before{content:"";position:absolute;inset:0;z-index:-2;background:url(/img/hc/hc-contours-night.svg) center/cover no-repeat}
+.moved::after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(60% 55% at 50% 40%,rgba(190,10,36,.16),transparent 70%)}
+.moved img{width:min(440px,82vw,60vh);max-width:none;height:auto;margin:auto 0 clamp(24px,5vh,48px);display:block}
+.moved .k{font:400 13px/1.4 "DM Mono",ui-monospace,Menlo,monospace;letter-spacing:.14em;text-transform:uppercase;color:#959BA2;margin:0 0 14px;max-width:none}
+.moved h1{font:700 clamp(48px,9vw,96px)/.9 "Barlow Condensed",Impact,sans-serif;text-transform:uppercase;letter-spacing:0;color:#FAF7EE;margin:0 0 18px}
+.moved .t{font:400 clamp(17px,1.5vw,20px)/1.6 "IBM Plex Sans",Arial,sans-serif;color:#E0E4E7;margin:0 0 32px;max-width:34ch}
+.moved a{margin-bottom:auto;display:inline-flex;align-items:center;gap:12px;min-height:60px;padding:0 clamp(18px,6vw,30px);white-space:nowrap;background:#BE0A24;color:#FAF7EE;font:700 clamp(16px,4.6vw,18px)/1 "IBM Plex Sans",Arial,sans-serif;text-decoration:none;transition:background .15s}
+.moved a:hover{background:#A3081F}
+.moved a:focus-visible{outline:2px solid #FAF7EE;outline-offset:3px}
+.moved a svg{width:20px;height:20px;flex:none}
 </style>
+<script>if(/(^|\.)truecombat\.eu$/.test(location.hostname)){document.documentElement.classList.add('tc');document.title='Hard Cover has moved'}</script>
 </head>
 <body>
+<div class="moved" role="main">
+  <img src="/img/hc/hc-primary-night.svg" width="1536" height="816" alt="Hard Cover">
+  <p class="k">New address</p>
+  <h1>We&rsquo;ve moved</h1>
+  <p class="t">Hard Cover has a home of its own now. Everything about the game lives there.</p>
+  <a href="https://hardcovergame.com/">Go to hardcovergame.com<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" d="M4 12h15m-6-6 6 6-6 6"/></svg></a>
+</div>
 <main>
   <img src="/img/hc/hc-monogram-night.svg" width="310" height="386" alt="Hard Cover">
   <h1>Off the map</h1>
