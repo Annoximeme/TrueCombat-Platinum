@@ -119,6 +119,9 @@ DEFAULTS: dict = {
         # Role pinged with every new post. 0 = the "Devlog" opt-in role from /setup roles.
         "ping_role_id": 0,
     },
+    # The dev diary: every entry on the website's updates page (read from devlog.site_root) is posted as a card
+    # in channels.devlog. ping_role_id 0 = the "Dev updates" opt-in role from /setup roles.
+    "diary": {"enabled": True, "page": "updates.html", "interval_minutes": 5, "ping_role_id": 0},
     "linking": {
         "enabled": True,
         # Folders where game servers drop link requests (<game home>/<fs_game>/links)

@@ -59,7 +59,7 @@ def test_prelaunch_command_tree():
     payloads, cogs = asyncio.run(go())
     assert sorted(p["name"] for p in payloads) == sorted([
         "help", "notify", "events", "event", "setup", "release", "bug", "suggest", "suggestion", "ask", "mod",
-        "staff", "health"])
+        "staff", "health", "diary"])
     assert cogs == ["Community", "Core", "Feedback", "Health", "News", "StaffPortal", "Support"]
     for p in payloads:
         assert 1 <= len(p["description"]) <= 100, p["name"]
