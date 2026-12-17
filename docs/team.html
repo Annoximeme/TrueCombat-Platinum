@@ -106,6 +106,25 @@ header .btn{min-height:44px;padding:0 18px;font-size:14px}
 .member ul{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0}
 .member li{font:400 13px/1 var(--label);letter-spacing:.1em;text-transform:uppercase;color:var(--frost);border:1px solid rgba(149,155,162,.3);padding:9px 12px}
 
+/* values */
+.creed{background:var(--graphite);padding:clamp(64px,9vw,136px) var(--gut)}
+.creed .top{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(20px,5vw,80px);align-items:end;margin:0 0 clamp(36px,5vw,64px)}
+.creed h2,.aim h2{font-size:clamp(48px,8vw,120px);line-height:.88;margin:0}
+.creed .top p:not(.lbl){font-size:clamp(17px,1.5vw,20px);color:var(--frost);margin:0}
+.vals{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:rgba(149,155,162,.22);border:1px solid rgba(149,155,162,.22)}
+.vals li{background:var(--graphite);padding:clamp(24px,3vw,40px);transition:background .2s}
+.vals li:hover{background:#252b33}
+.vals .n{display:flex;align-items:center;gap:12px;font:400 13px/1 var(--label);letter-spacing:.14em;color:var(--ivory);margin:0 0 clamp(28px,4vw,56px)}
+.vals .n::before{content:"";width:22px;height:2px;background:var(--signal)}
+.vals h3{font:700 clamp(28px,2.6vw,38px)/1 var(--display);text-transform:uppercase;color:var(--ivory);margin:0 0 12px}
+.vals p{color:var(--frost);margin:0;font-size:17px;line-height:1.6}
+
+/* goal */
+.aim{position:relative;isolation:isolate;background:var(--ink);padding:clamp(64px,9vw,136px) var(--gut)}
+.aim .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(24px,5vw,80px);align-items:start}
+.aim .txt p{font-size:clamp(17px,1.5vw,20px);color:var(--frost);margin:0 0 20px;max-width:58ch}
+.aim .txt p.big{font:700 clamp(26px,2.6vw,38px)/1.1 var(--display);text-transform:uppercase;color:var(--ivory);margin:28px 0 0;padding-top:28px;border-top:2px solid var(--signal);max-width:none}
+
 /* call to action */
 .status{position:relative;background:linear-gradient(rgba(162,8,33,.6),rgba(162,8,33,.6)),var(--crimson) url(img/hc/hc-contours-signal.svg) center/cover no-repeat;color:var(--ivory);text-align:center}
 .status .lbl{color:var(--ivory)}
@@ -137,12 +156,17 @@ footer .links a:hover{color:var(--ivory)}
   header nav a.ln:not(.keep){display:none}
   header nav a.keep{padding:16px 4px}
   .lead-in .intro{grid-template-columns:minmax(0,1fr);gap:16px}
+  .creed .top,.aim .wrap{grid-template-columns:minmax(0,1fr);gap:22px}
+  .aim h2{margin-bottom:12px}
+  .vals{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media (max-width:700px){
   header .brand img{width:124px}
   .member,.member.r{grid-template-columns:minmax(0,1fr);gap:28px}
   .member.r .shot{order:0}
   .shot{max-width:280px;margin-left:10px}
+  .vals{grid-template-columns:minmax(0,1fr)}
+  .vals .n{margin-bottom:22px}
   footer .wrap{grid-template-columns:minmax(0,1fr)}
 }
 @media (prefers-reduced-motion:reduce){
@@ -227,6 +251,41 @@ footer .links a:hover{color:var(--ivory)}
           <ul><li>Discord</li><li>Playtests</li><li>Match nights</li><li>Feedback</li></ul>
         </div>
       </article>
+    </div>
+  </section>
+
+  <section class="creed" id="values" aria-labelledby="values-title">
+    <div class="wrap">
+      <div class="top rv">
+        <div>
+          <p class="lbl"><b>Values</b>Team Terminus</p>
+          <h2 id="values-title">What we stand for</h2>
+        </div>
+        <p>We started Team Terminus because we kept complaining about other people&rsquo;s shooters, and at some point you either build your own or shut up. This is what we agreed on before we wrote a line of code.</p>
+      </div>
+      <ol class="vals rv">
+        <li><p class="n" aria-hidden="true">01</p><h3>Skill decides</h3><p>The better player wins. Not whoever has played the longest, and definitely not whoever spent the most. If you lose, that one&rsquo;s on you. Sorry.</p></li>
+        <li><p class="n" aria-hidden="true">02</p><h3>You&rsquo;re in the room</h3><p>You see the game early, ugly bits included. Tell us what&rsquo;s wrong with it. You will anyway, so we might as well listen, and what you say decides what gets fixed first.</p></li>
+        <li><p class="n" aria-hidden="true">03</p><h3>Straight talk</h3><p>We don&rsquo;t promise what we can&rsquo;t ship. If something is late, broken or cut, you hear it from us first. Probably at two in the morning, because that&rsquo;s when we find out.</p></li>
+        <li><p class="n" aria-hidden="true">04</p><h3>Depth over noise</h3><p>One mechanic you&rsquo;re still learning after a thousand hours beats fifty you&rsquo;ve forgotten by Friday.</p></li>
+        <li><p class="n" aria-hidden="true">05</p><h3>Your time is yours</h3><p>No grind, no daily chores, no login streaks. You have a life. Come back because last night&rsquo;s match was good.</p></li>
+        <li><p class="n" aria-hidden="true">06</p><h3>Built to last</h3><p>We do it properly or we do it again. Usually both. A game you put years into should still hold up years from now.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="aim" id="goal" aria-labelledby="goal-title">
+    <div class="wrap">
+      <div class="rv">
+        <p class="lbl"><b>The goal</b>Where this goes</p>
+        <h2 id="goal-title">What we&rsquo;re building</h2>
+      </div>
+      <div class="txt rv">
+        <p>Hard Cover comes first. We want it to be the shooter people bring up when they talk about fair, tense matches that leave your hands shaking a little. Something a group of friends plays for years and clans plan their week around. It should never ask anything of you except to get better.</p>
+        <p>After that, we want the Team Terminus name on a game to mean something: the people who made it actually play it, they answer when you talk to them, and they cared more about getting it right than getting it out the door.</p>
+        <p>There are two of us. Yes, we counted. We think that&rsquo;s enough, and we plan to prove it.</p>
+        <p class="big">Two people. No excuses.</p>
+      </div>
     </div>
   </section>
 
