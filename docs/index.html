@@ -186,6 +186,7 @@ header .btn{min-height:44px;padding:0 18px;font-size:14px}
 /* call to action */
 /* team pointer */
 .crew-link{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:14px 24px;padding:26px var(--gut);background:var(--graphite);border-top:1px solid rgba(149,155,162,.14);color:var(--frost);text-decoration:none;font-size:17px;text-align:center}
+.crew-link.diary{background:var(--ink)}
 .crew-link .faces{display:flex;flex:none}
 .crew-link .faces img{width:48px;height:48px;border-radius:50%;object-fit:cover;filter:grayscale(1);border:2px solid var(--graphite);background:var(--ink);transition:filter .25s}
 .crew-link .faces img+img{margin-left:-14px}
@@ -231,6 +232,7 @@ footer .links a:hover{color:var(--ivory)}
 @media (max-width:1000px){
   header nav a.ln:not(.keep){display:none}
   header nav a.keep{padding:16px 4px}
+  header nav{gap:14px}
   .game .intro,.feat .top{grid-template-columns:minmax(0,1fr);gap:16px}
   .rules li{grid-template-columns:72px minmax(0,1fr);align-items:start;row-gap:8px}
   .rules p{grid-column:2}
@@ -241,6 +243,10 @@ footer .links a:hover{color:var(--ivory)}
 }
 @media (max-width:700px){
   header .brand img{width:124px}
+  header .wrap{gap:10px}
+  header nav{gap:6px}
+  header nav a.keep{letter-spacing:.08em;font-size:12px}
+  header .btn{padding:0 12px}
   .hero{min-height:auto}
   .hero .cta{flex-direction:column;align-self:stretch;width:100%;max-width:320px}
   .hero .cta .btn{justify-content:center}
@@ -298,6 +304,7 @@ footer .links a:hover{color:var(--ivory)}
       <a class="ln" href="#sides">Two sides</a>
       <a class="ln" href="#features">Features</a>
       <a class="ln" href="#engine">Engine</a>
+      <a class="ln keep" href="updates">Diary</a>
       <a class="ln keep" href="team">Team</a>
       <a class="btn pri" href="https://discord.gg/7Dg4yhhvGF" rel="noopener">Discord</a>
     </nav>
@@ -431,6 +438,10 @@ footer .links a:hover{color:var(--ivory)}
     </div>
   </section>
 
+  <a class="crew-link diary" href="updates#001">
+    <span class="txt"><b>Dev diary, 17 December.</b> Grey boxes and a ghost lean.</span>
+    <span class="go">Read the entry<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" d="M4 12h15m-6-6 6 6-6 6"/></svg></span>
+  </a>
   <a class="crew-link" href="team">
     <span class="faces" aria-hidden="true"><img src="img/hc/team-gianni.webp" width="640" height="640" alt="" loading="lazy"><img src="img/hc/team-ravoc.webp" width="368" height="368" alt="" loading="lazy"></span>
     <span class="txt"><b>Two people make Hard Cover.</b> No publisher, no committee.</span>
@@ -455,6 +466,7 @@ footer .links a:hover{color:var(--ivory)}
       <p>Unreal and Unreal Engine are trademarks or registered trademarks of Epic Games, Inc. in the United States of America and elsewhere.</p>
     </div>
     <nav class="links" aria-label="Footer">
+      <a href="updates">Diary</a>
       <a href="team">Team</a>
       <a href="https://discord.gg/7Dg4yhhvGF" rel="noopener">Discord</a>
       <a href="#main">Top</a>

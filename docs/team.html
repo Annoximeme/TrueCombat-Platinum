@@ -158,6 +158,7 @@ footer .links a:hover{color:var(--ivory)}
 @media (max-width:1000px){
   header nav a.ln:not(.keep){display:none}
   header nav a.keep{padding:16px 4px}
+  header nav{gap:14px}
   .lead-in .intro{grid-template-columns:minmax(0,1fr);gap:16px}
   .creed .top,.aim .wrap{grid-template-columns:minmax(0,1fr);gap:22px}
   .aim h2{margin-bottom:12px}
@@ -165,6 +166,10 @@ footer .links a:hover{color:var(--ivory)}
 }
 @media (max-width:700px){
   header .brand img{width:124px}
+  header .wrap{gap:10px}
+  header nav{gap:6px}
+  header nav a.keep{letter-spacing:.08em;font-size:12px}
+  header .btn{padding:0 12px}
   .member,.member.r{grid-template-columns:minmax(0,1fr);gap:28px}
   .member.r .shot{order:0}
   .shot{max-width:280px;margin-left:10px}
@@ -210,6 +215,7 @@ footer .links a:hover{color:var(--ivory)}
       <a class="ln" href="./#sides">Two sides</a>
       <a class="ln" href="./#features">Features</a>
       <a class="ln" href="./#engine">Engine</a>
+      <a class="ln keep" href="updates">Diary</a>
       <a class="ln keep" href="team" aria-current="page">Team</a>
       <a class="btn pri" href="https://discord.gg/7Dg4yhhvGF" rel="noopener">Discord</a>
     </nav>
@@ -306,6 +312,7 @@ footer .links a:hover{color:var(--ivory)}
     </div>
     <nav class="links" aria-label="Footer">
       <a href="./">Home</a>
+      <a href="updates">Diary</a>
       <a href="https://discord.gg/7Dg4yhhvGF" rel="noopener">Discord</a>
       <a href="#main">Top</a>
     </nav>

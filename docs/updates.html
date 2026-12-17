@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dev diary | Hard Cover</title>
+<meta name="description" content="The Hard Cover dev diary. Gianni writes down what got built, what broke and what comes next, one entry at a time.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#0B0D10">
+<link rel="canonical" href="https://hardcovergame.com/updates">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:site_name" content="Hard Cover">
+<meta property="og:title" content="Dev diary | Hard Cover">
+<meta property="og:description" content="What got built, what broke and what comes next. Written by Gianni.">
+<meta property="og:url" content="https://hardcovergame.com/updates">
+<meta property="og:image" content="https://hardcovergame.com/img/hc/og-hard-cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Hard Cover logo: a special operations soldier and an insurgent aiming at each other above the Hard Cover wordmark">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Dev diary | Hard Cover">
+<meta name="twitter:description" content="What got built, what broke and what comes next. Written by Gianni.">
+<meta name="twitter:image" content="https://hardcovergame.com/img/hc/og-hard-cover.jpg">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<link rel="preload" href="fonts/barlow-condensed-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/plex-sans-400.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Barlow Condensed";font-weight:700;font-style:normal;font-display:swap;src:url(fonts/barlow-condensed-700.woff2) format("woff2")}
+@font-face{font-family:"IBM Plex Sans";font-weight:400;font-style:normal;font-display:swap;src:url(fonts/plex-sans-400.woff2) format("woff2")}
+@font-face{font-family:"IBM Plex Sans";font-weight:700;font-style:normal;font-display:swap;src:url(fonts/plex-sans-700.woff2) format("woff2")}
+@font-face{font-family:"DM Mono";font-weight:400;font-style:normal;font-display:swap;src:url(fonts/dm-mono-400.woff2) format("woff2")}
+:root{
+  color-scheme:dark;
+  --ink:#0B0D10;--ivory:#FAF7EE;--signal:#EB102D;--steel:#959BA2;--frost:#E0E4E7;
+  --graphite:#20252C;--slate:#555F69;--crimson:#BE0A24;
+  --display:"Barlow Condensed",Impact,"Arial Narrow",sans-serif;
+  --body:"IBM Plex Sans",Arial,sans-serif;
+  --label:"DM Mono",ui-monospace,Consolas,monospace;
+  --gut:max(5vw,16px);
+}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--ink);scroll-behavior:smooth;scroll-padding-top:80px;scrollbar-color:var(--slate) var(--ink)}
+body{margin:0;background:var(--ink);color:var(--frost);font:17px/1.6 var(--body);overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+::selection{background:var(--crimson);color:var(--ivory)}
+:focus-visible{outline:2px solid var(--signal);outline-offset:3px}
+.skip{position:absolute;left:-9999px;top:0}
+.skip:focus{left:16px;top:12px;z-index:10;background:var(--ivory);color:var(--ink);padding:10px 14px}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(56px,8vw,120px) var(--gut)}
+.lbl{font:400 13px/1.4 var(--label);letter-spacing:.14em;text-transform:uppercase;color:var(--steel);margin:0 0 18px}
+h2{font:700 clamp(40px,6vw,72px)/1 var(--display);text-transform:uppercase;color:var(--ivory);margin:0 0 24px;letter-spacing:.005em}
+h3{font:700 clamp(26px,2.4vw,32px)/1.05 var(--display);text-transform:uppercase;color:var(--ivory);margin:0 0 10px}
+p{margin:0 0 16px;max-width:62ch}
+.btn{display:inline-flex;align-items:center;gap:12px;min-height:52px;padding:0 26px;font:700 16px/1 var(--body);text-decoration:none;letter-spacing:.02em;transition:background .15s,color .15s,border-color .15s}
+.btn.pri{background:var(--crimson);color:var(--ivory)}
+.btn:active{transform:translateY(1px)}
+.btn.pri:hover{background:#A3081F}
+
+
+/* top bar */
+header{position:sticky;top:0;z-index:5;background:rgba(11,13,16,.88);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid rgba(149,155,162,.14)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;height:68px;padding:0 var(--gut);max-width:calc(1240px + 2*var(--gut))}
+header .brand{display:flex;align-items:center;min-height:44px}
+header .brand img{width:150px}
+header nav{display:flex;align-items:center;gap:clamp(14px,2.4vw,32px)}
+header nav a.ln{font:400 13px/1 var(--label);letter-spacing:.14em;text-transform:uppercase;color:var(--steel);text-decoration:none;padding:16px 0}
+header nav a.ln:hover,header nav a.ln[aria-current]{color:var(--ivory)}
+header nav a.ln[aria-current]{box-shadow:inset 0 -2px var(--signal)}
+header .btn{min-height:44px;padding:0 18px;font-size:14px}
+
+/* section label */
+.lbl b{font-weight:400;color:var(--ivory);margin-right:12px}
+.lbl b::before{content:"";display:inline-block;width:14px;height:2px;background:var(--signal);margin-right:10px;vertical-align:middle}
+
+/* team intro */
+.lead-in{position:relative;isolation:isolate;overflow:hidden;background:var(--ink);padding:clamp(64px,9vw,140px) var(--gut) clamp(48px,6vw,88px)}
+.lead-in .bg{position:absolute;inset:0;z-index:-1;background:linear-gradient(rgba(11,13,16,.55),var(--ink)),url(img/hc/hc-contours-night.svg) center/cover no-repeat}
+.lead-in h1{font:700 clamp(56px,11.5vw,176px)/.86 var(--display);text-transform:uppercase;color:var(--ivory);margin:0 0 clamp(28px,4vw,56px);letter-spacing:.005em}
+.lead-in h1 em{display:block;font-style:normal;color:transparent;-webkit-text-stroke:2px var(--ivory)}
+@supports not (-webkit-text-stroke:2px #fff){.lead-in h1 em{color:var(--steel)}}
+.lead-in .intro{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(28px,5vw,80px)}
+.lead-in .intro p:not(.lbl){font-size:clamp(18px,1.6vw,22px);line-height:1.5;color:var(--frost);margin:0}
+
+.status .lbl{margin-inline:auto}
+
+/* entries */
+.log{background:var(--ink);padding:0 var(--gut) clamp(64px,9vw,136px)}
+.entry{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:clamp(24px,5vw,80px);padding:clamp(36px,5vw,72px) 0;border-top:1px solid rgba(149,155,162,.2);scroll-margin-top:80px}
+.entry:last-child{border-bottom:1px solid rgba(149,155,162,.2)}
+.entry .meta{font:400 13px/1.4 var(--label);letter-spacing:.14em;text-transform:uppercase;color:var(--steel)}
+.entry .meta .no{display:block;font:700 clamp(56px,7vw,104px)/.86 var(--display);letter-spacing:.005em;color:transparent;-webkit-text-stroke:2px var(--slate);margin:0 0 14px}
+@supports not (-webkit-text-stroke:2px #fff){.entry .meta .no{color:var(--slate)}}
+.entry .meta time{display:block;color:var(--ivory)}
+.entry h2{font-size:clamp(40px,5.4vw,80px);line-height:.92;margin:0 0 clamp(20px,2.4vw,32px);max-width:16ch}
+.entry .body p{font-size:clamp(17px,1.5vw,20px);line-height:1.65;color:var(--frost);margin:0 0 20px;max-width:62ch}
+.entry .body p.first{color:var(--ivory);font-size:clamp(19px,1.8vw,24px);line-height:1.5}
+.entry .body p.sig{display:flex;align-items:center;gap:14px;margin:clamp(24px,3vw,36px) 0 0;font:400 13px/1.4 var(--label);max-width:none;letter-spacing:.14em;text-transform:uppercase;color:var(--steel)}
+.entry .sig img{width:44px;height:44px;border-radius:50%;object-fit:cover;filter:grayscale(1)}
+.entry .sig b{display:block;font:700 22px/1 var(--display);letter-spacing:.02em;color:var(--ivory);margin-bottom:4px}
+
+/* call to action */
+.status{position:relative;background:linear-gradient(rgba(162,8,33,.6),rgba(162,8,33,.6)),var(--crimson) url(img/hc/hc-contours-signal.svg) center/cover no-repeat;color:var(--ivory);text-align:center}
+.status .lbl{color:var(--ivory)}
+.status h2{font-size:clamp(44px,7.5vw,112px);line-height:.9;margin:0 0 clamp(20px,2.4vw,32px)}
+.status p:not(.lbl){color:var(--ivory);margin:0 auto clamp(28px,3.5vw,44px);font-size:clamp(17px,1.5vw,20px);max-width:52ch}
+.status .btn.pri{background:var(--ink);min-height:60px;padding:0 34px;font-size:18px}
+.status .btn.pri:hover{background:var(--graphite)}
+.status :focus-visible{outline-color:var(--ivory)}
+
+/* footer */
+footer{background:var(--ink);padding:56px var(--gut) 40px}
+footer .wrap{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:28px 48px;align-items:start}
+footer .mono{display:block}
+footer .mono img{width:46px}
+footer p{font-size:13px;line-height:1.6;color:var(--steel);margin:0 0 8px;max-width:78ch}
+footer p.own{color:var(--frost);font-size:14px}
+footer .links{display:flex;gap:24px}
+footer .links a{font:400 13px/1 var(--label);letter-spacing:.14em;text-transform:uppercase;color:var(--steel);text-decoration:none;padding:16px 0}
+footer .links a:hover{color:var(--ivory)}
+
+/* scroll progress and reveal */
+.prog{position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--signal);transform:scaleX(0);transform-origin:left}
+@supports (animation-timeline:scroll()){.prog{animation:prog linear both;animation-timeline:scroll(root)}}
+@keyframes prog{to{transform:scaleX(1)}}
+.js .rv{opacity:0;transform:translateY(28px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
+.js .rv.in{opacity:1;transform:none}
+
+@media (max-width:1000px){
+  header nav a.ln:not(.keep){display:none}
+  header nav a.keep{padding:16px 4px}
+  header nav{gap:14px}
+  .lead-in .intro{grid-template-columns:minmax(0,1fr);gap:16px}
+}
+@media (max-width:700px){
+  header .brand img{width:124px}
+  header .wrap{gap:10px}
+  header nav{gap:6px}
+  header nav a.keep{letter-spacing:.08em;font-size:12px}
+  header .btn{padding:0 12px}
+  .entry{grid-template-columns:minmax(0,1fr);gap:20px}
+  .entry .meta{display:flex;align-items:baseline;gap:16px}
+  .entry .meta .no{margin:0;font-size:56px}
+  footer .wrap{grid-template-columns:minmax(0,1fr)}
+}
+@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .btn{transition:none}
+  .js .rv{opacity:1;transform:none;transition:none}
+}
+/* truecombat.eu shows only this notice */
+.tc,.tc body{height:100%}
+.tc body{display:block;padding:0;overflow:hidden}
+.tc body>:not(.moved){display:none!important}
+.tc .moved{position:relative;isolation:isolate;display:flex;flex-direction:column;align-items:center;height:100%;padding:40px 24px;text-align:center;background:#0B0D10;overflow:auto}
+.moved::before{content:"";position:absolute;inset:0;z-index:-2;background:url(/img/hc/hc-contours-night.svg) center/cover no-repeat}
+.moved::after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(60% 55% at 50% 40%,rgba(190,10,36,.16),transparent 70%)}
+.moved img{width:min(440px,82vw,60vh);max-width:none;height:auto;margin:auto 0 clamp(24px,5vh,48px);display:block}
+.moved .k{font:400 13px/1.4 "DM Mono",ui-monospace,Menlo,monospace;letter-spacing:.14em;text-transform:uppercase;color:#959BA2;margin:0 0 14px;max-width:none}
+.moved h1{font:700 clamp(48px,9vw,96px)/.9 "Barlow Condensed",Impact,sans-serif;text-transform:uppercase;letter-spacing:0;color:#FAF7EE;margin:0 0 18px}
+.moved .t{font:400 clamp(17px,1.5vw,20px)/1.6 "IBM Plex Sans",Arial,sans-serif;color:#E0E4E7;margin:0 0 32px;max-width:34ch}
+.moved a{margin-bottom:auto;display:inline-flex;align-items:center;gap:12px;min-height:60px;padding:0 clamp(18px,6vw,30px);white-space:nowrap;background:#BE0A24;color:#FAF7EE;font:700 clamp(16px,4.6vw,18px)/1 "IBM Plex Sans",Arial,sans-serif;text-decoration:none;transition:background .15s}
+.moved a:hover{background:#A3081F}
+.moved a:focus-visible{outline:2px solid #FAF7EE;outline-offset:3px}
+.moved a svg{width:20px;height:20px;flex:none}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://hardcovergame.com/#site","name":"Hard Cover","url":"https://hardcovergame.com/"},{"@type":"Blog","@id":"https://hardcovergame.com/updates#blog","url":"https://hardcovergame.com/updates","name":"Hard Cover dev diary","inLanguage":"en","isPartOf":{"@id":"https://hardcovergame.com/#site"},"author":{"@type":"Person","name":"Gianni"},"blogPost":[{"@type":"BlogPosting","headline":"Grey boxes and a ghost lean","datePublished":"2026-12-17","url":"https://hardcovergame.com/updates#001","author":{"@type":"Person","name":"Gianni"}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Hard Cover","item":"https://hardcovergame.com/"},{"@type":"ListItem","position":2,"name":"Dev diary","item":"https://hardcovergame.com/updates"}]}]}</script>
+<script>if(/(^|\.)truecombat\.eu$/.test(location.hostname)){document.documentElement.classList.add('tc');document.title='Hard Cover has moved'}</script>
+</head>
+<body>
+<script>if(document.documentElement.classList.contains('tc'))document.body.insertAdjacentHTML('afterbegin',"<div class=\"moved\" role=\"main\"><img src=\"/img/hc/hc-primary-night.svg\" width=\"1536\" height=\"816\" alt=\"Hard Cover\"><p class=\"k\">New address<\/p><h1>We’ve moved<\/h1><p class=\"t\">Hard Cover has a home of its own now. Everything about the game lives there.<\/p><a href=\"https://hardcovergame.com/team\">Go to hardcovergame.com<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" d=\"M4 12h15m-6-6 6 6-6 6\"/><\/svg><\/a><\/div>")</script>
+<script>document.documentElement.classList.add('js')</script>
+<a class="skip" href="#main">Skip to content</a>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="./" aria-label="Hard Cover home"><img src="img/hc/hc-wordmark-night.svg" width="1474" height="246" alt=""></a>
+    <nav aria-label="Main">
+      <a class="ln" href="./#game">The game</a>
+      <a class="ln" href="./#sides">Two sides</a>
+      <a class="ln" href="./#features">Features</a>
+      <a class="ln" href="./#engine">Engine</a>
+      <a class="ln keep" href="updates" aria-current="page">Diary</a>
+      <a class="ln keep" href="team">Team</a>
+      <a class="btn pri" href="https://discord.gg/7Dg4yhhvGF" rel="noopener">Discord</a>
+    </nav>
+  </div>
+  <div class="prog" aria-hidden="true"></div>
+</header>
+
+<main id="main">
+  <section class="lead-in" aria-labelledby="diary-title">
+    <div class="bg" aria-hidden="true"></div>
+    <div class="wrap">
+      <h1 id="diary-title">Dev <em>diary</em></h1>
+      <div class="intro">
+        <p class="lbl"><b>Updates</b>Written by Gianni</p>
+        <p>I&rsquo;m Gianni. I build Hard Cover, and this is where I keep track of it: what got done, what broke, and whatever I learned the hard way. Expect a new entry every week or two.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="log" aria-label="Entries">
+    <div class="wrap">
+      <article class="entry rv" id="001">
+        <p class="meta"><span class="no" aria-hidden="true">001</span><time datetime="2026-12-17">17 December 2026</time></p>
+        <div class="body">
+          <h2>Grey boxes and a ghost lean</h2>
+          <p class="first">First entry, so let me lower expectations right away: Hard Cover currently looks like a warehouse built out of grey cubes.</p>
+          <p>That&rsquo;s on purpose. A map has to play right before it&rsquo;s allowed to look good, so the first test level is blocked out in plain boxes. 554 of them. I counted. Fine, the editor counted. I&rsquo;ve been timing the routes: attackers need about fifteen seconds to reach either bomb site, and the defenders get there roughly seven seconds sooner. That&rsquo;s the head start I was aiming for.</p>
+          <p>Movement went in this week as well. You can lean, vault, climb, mantle and swim. Leaning took two tries. In the first version you could lean straight through a couple of walls that were supposed to stop you, which is a great feature if you&rsquo;re a ghost and a terrible one in a tactical shooter. Fixed.</p>
+          <p>Dumbest hour of the week: the editor wouldn&rsquo;t start, and it turned out Spotify had grabbed the network port it wanted. I&rsquo;ve since taught the editor to pick another port instead of sulking. I&rsquo;m not proud of how long that took to find.</p>
+          <p>Also, once swimming worked, five of my test routes turned out to start underwater. Nobody drowned.</p>
+          <p>Weapons are next. That&rsquo;s the part I&rsquo;ve been looking forward to.</p>
+          <p class="sig"><img src="img/hc/team-gianni.webp" width="640" height="640" alt="" loading="lazy"><span><b>Gianni</b>Lead Developer</span></p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="status band" id="status" aria-labelledby="status-title">
+    <div class="wrap rv">
+      <p class="lbl">Talk back</p>
+      <h2 id="status-title">Tell me I&rsquo;m wrong</h2>
+      <p>Every entry gets posted on the Discord too. If you think I&rsquo;m building something the wrong way, that&rsquo;s where to say it.</p>
+      <a class="btn pri" href="https://discord.gg/7Dg4yhhvGF" rel="noopener">Join the Discord</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="mono" href="./" aria-label="Hard Cover home"><img src="img/hc/hc-monogram-night.svg" width="310" height="386" alt=""></a>
+    <div>
+      <p class="own">&copy; 2026 Team Terminus. Hard Cover is in development.</p>
+      <p>Unreal and Unreal Engine are trademarks or registered trademarks of Epic Games, Inc. in the United States of America and elsewhere.</p>
+    </div>
+    <nav class="links" aria-label="Footer">
+      <a href="./">Home</a>
+      <a href="team">Team</a>
+      <a href="https://discord.gg/7Dg4yhhvGF" rel="noopener">Discord</a>
+      <a href="#main">Top</a>
+    </nav>
+  </div>
+</footer>
+<script>{
+const rv=document.querySelectorAll('.rv');
+if('IntersectionObserver' in window){
+  const show=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){e.target.classList.add('in');show.unobserve(e.target)}},{rootMargin:'0px 0px -8% 0px'});
+  rv.forEach(el=>show.observe(el));
+}else rv.forEach(el=>el.classList.add('in'));
+if(!document.documentElement.classList.contains('tc'))console.log('%cHARD COVER%c\nReading the source? Good instinct. Check your corners.\nWe talk shop on the Discord: https://discord.gg/7Dg4yhhvGF','font:700 28px Impact,sans-serif;color:#EB102D','font:13px monospace;color:#959BA2');
+}</script>
+</body>
+</html>
