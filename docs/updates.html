@@ -184,20 +184,11 @@ header .btn{min-height:44px;padding:0 18px;font-size:14px}
 .hood[open] summary::after{content:"\2212"}
 .hood summary:hover .t{color:#fff}
 .entry .body .hood p{font-size:16px;line-height:1.6;margin:0;padding:4px 18px 16px;max-width:none}
-.hood .code{position:relative;background:var(--ink);margin:0 18px 18px;border:1px solid rgba(149,155,162,.2)}
-.hood pre{margin:0;padding:16px;overflow-x:auto;font:400 14px/1.65 var(--label);color:var(--frost);tab-size:4;-moz-tab-size:4;white-space:pre}
-.hood pre:focus-visible{outline-offset:-2px}
-.hood code{font:inherit}
-.hood .c{color:var(--steel);font-style:normal}
-.hood .s{color:#D9C7A3}
-.hood .n{color:#9FC1D6}
-.hood .w{color:#FF5A6E}
-.hood .y{color:var(--ivory)}
-.hood .p{color:#B7A6D9}
-.hood .copy{position:absolute;top:8px;right:8px;min-height:32px;padding:0 10px;background:var(--graphite);border:1px solid var(--slate);color:var(--frost);font:400 12px/1 var(--label);letter-spacing:.12em;text-transform:uppercase;cursor:pointer}
-.hood .copy:hover{border-color:var(--signal)}
-.hood .code.cp pre{padding-top:50px}
-.hood .code.cp::before{content:"C++";position:absolute;left:16px;top:17px;font:400 12px/1 var(--label);letter-spacing:.14em;color:var(--steel)}
+.entry .body .hood ol.flow{list-style:none;counter-reset:step;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px 26px;margin:0;padding:4px 18px 20px}
+.hood .flow li{position:relative;counter-increment:step;padding:12px 14px 14px;background:var(--ink);border:1px solid rgba(149,155,162,.2);font-size:15px;line-height:1.45;color:var(--frost)}
+.hood .flow li::before{content:counter(step,decimal-leading-zero);display:block;margin:0 0 6px;font:400 12px/1 var(--label);letter-spacing:.14em;color:var(--signal)}
+.hood .flow li+li::after{content:"\2192";position:absolute;left:-21px;top:50%;transform:translateY(-50%);font:400 16px/1 var(--label);color:var(--slate)}
+.hood .flow b{display:block;font:700 19px/1.05 var(--display);letter-spacing:.01em;text-transform:uppercase;color:var(--ivory);margin:0 0 4px}
 .salute,.share-btn{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 16px;background:var(--graphite);border:1px solid var(--slate);color:var(--ivory);font:400 13px/1 var(--label);letter-spacing:.14em;text-transform:uppercase;cursor:pointer;transition:border-color .15s,background .15s}
 .entry .sig .acts{display:flex;flex-wrap:wrap;gap:10px;margin-left:clamp(0px,3vw,34px)}
 .salute svg{width:20px;height:9px;flex:none}
@@ -261,6 +252,8 @@ footer .links a:hover{color:var(--ivory)}
   .entry .meta{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 16px;position:static}
   .entry .meta .len,.entry .meta .reads{margin:0}
   .jump{left:12px;right:12px;bottom:12px;max-width:none}
+  .entry .body .hood ol.flow{grid-template-columns:minmax(0,1fr);gap:26px}
+  .hood .flow li+li::after{content:"\2193";left:50%;top:-22px;transform:translateX(-50%)}
   .pn{grid-template-columns:minmax(0,1fr)}
   .pn a.nx{grid-column:auto;text-align:left}
   .idx .bar .lbl{flex-basis:100%}
@@ -454,24 +447,6 @@ if('IntersectionObserver' in window){
   const show=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){e.target.classList.add('in');show.unobserve(e.target)}},{rootMargin:'0px 0px -8% 0px'});
   rv.forEach(el=>show.observe(el));
 }else rv.forEach(el=>el.classList.add('in'));
-for(const code of document.querySelectorAll('.hood pre code')){
-  const src=code.textContent.replace(/^\n+|\s+$/g,''),pre=code.parentNode,box=document.createElement('div');
-  const rx=/(\/\/[^\n]*|\/\*[\s\S]*?\*\/)|("(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*')|(^[ \t]*#[^\n]*)|\b(0[xX][0-9a-fA-F']+|\d[\d']*(?:\.\d+)?(?:[eE][+-]?\d+)?[fFuUlL]*)\b|\b(alignas|alignof|auto|bool|break|case|catch|char|class|const|constexpr|const_cast|continue|default|delete|do|double|dynamic_cast|else|enum|explicit|extern|false|final|float|for|friend|if|inline|int|long|mutable|namespace|new|noexcept|nullptr|operator|override|private|protected|public|return|short|signed|sizeof|static|static_cast|struct|switch|template|this|throw|true|try|typedef|typename|union|unsigned|using|virtual|void|volatile|while)\b|\b([A-Z][A-Za-z0-9_]*|[a-z0-9_]+_t|u?int(?:8|16|32|64))\b/gm;
-  const out=document.createDocumentFragment();let last=0,m;
-  while((m=rx.exec(src))){
-    if(m.index>last)out.append(src.slice(last,m.index));
-    const s=document.createElement('span');s.className=m[1]?'c':m[2]?'s':m[3]?'p':m[4]?'n':m[5]?'w':'y';s.textContent=m[0];out.append(s);
-    last=rx.lastIndex;
-  }
-  out.append(src.slice(last));code.replaceChildren(out);
-  pre.tabIndex=0;pre.setAttribute('aria-label','C++ code');
-  box.className='code';pre.replaceWith(box);box.append(pre);
-  if(navigator.clipboard&&navigator.clipboard.writeText){
-    const b=document.createElement('button');b.type='button';b.className='copy';b.textContent='Copy';
-    b.addEventListener('click',()=>navigator.clipboard.writeText(src).then(()=>{b.textContent='Copied';setTimeout(()=>{b.textContent='Copy'},1800)},()=>{}));
-    box.append(b);box.classList.add('cp');
-  }
-}
 const arts=[...document.querySelectorAll('article.entry[id]')];
 if(!document.documentElement.classList.contains('tc'))for(const a of arts){
   const sig=a.querySelector('.sig'),h2=a.querySelector('h2');
@@ -591,7 +566,7 @@ if(!document.documentElement.classList.contains('tc')&&arts.length>1){
   }
   addEventListener('keydown',ev=>{
     if(ev.defaultPrevented||ev.altKey||ev.ctrlKey||ev.metaKey||ev.shiftKey||(ev.key!=='ArrowLeft'&&ev.key!=='ArrowRight'))return;
-    const t=ev.target;if(t&&t.closest&&t.closest('input,select,textarea,pre,[contenteditable]'))return;
+    const t=ev.target;if(t&&t.closest&&t.closest('input,select,textarea,[contenteditable]'))return;
     const i=at(cur)+(ev.key==='ArrowLeft'?-1:1);
     if(i>=0&&i<info.length){ev.preventDefault();go(info[i].id)}
   });

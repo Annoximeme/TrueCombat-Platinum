@@ -15,20 +15,23 @@ is added by the script at the end of that page, so an entry is plain markup.
 
 ## Under the hood box
 
-Optional, one per entry at most: a folded box with a short piece of real code and one plain paragraph on what it
-does. Keep it to 5 to 15 lines. Never show hit registration, anti-cheat or server security code.
+Optional, one per entry at most: a folded box that explains how one thing works, in plain words, with a small
+step diagram when it helps. It never contains source code from the game, not even a simplified version, and
+nothing about hit checks, anti-cheat, server security, network messages, addresses or file paths.
 
 ```html
 <details class="hood">
   <summary><span class="k">Under the hood</span><span class="t">Short title</span></summary>
-  <p>What this does and why, in plain words.</p>
-  <pre><code>
-// C++ goes here as text. Write &lt; &gt; &amp; for < > &. Indent with tabs.
-</code></pre>
+  <p>What it does and why, in plain words.</p>
+  <ol class="flow">
+    <li><b>First step</b>One short line.</li>
+    <li><b>Second step</b>One short line.</li>
+    <li><b>Third step</b>One short line.</li>
+  </ol>
 </details>
 ```
 
-The page colours the code itself; no markup goes inside `<code>`.
+The step list is optional; three to five steps read best.
 
 ## Read counts and salutes
 
