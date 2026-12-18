@@ -1,0 +1,7 @@
+	# Dev diary read counts and salutes (tools/diary). Goes INSIDE the hardcovergame.com site block,
+	# before the file server. install.sh --caddy adds it (backup + caddy validate + reload).
+	handle /api/diary/* {
+		reverse_proxy 127.0.0.1:8099 {
+			header_up X-Forwarded-For {client_ip}
+		}
+	}
