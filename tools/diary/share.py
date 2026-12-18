@@ -7,7 +7,9 @@ own, docs/diary/<number>.html, with that entry's title, summary and preview
 card. Visitors who open it land on the entry itself.
 
   python share.py            write docs/diary/<number>.html for every entry
-  python share.py --cards    also draw docs/img/hc/og-diary-<number>.jpg
+  python share.py --cards    also draw docs/img/hc/og-diary-<number>.jpg and the
+                             small picture for the entry list on the diary page,
+                             docs/img/hc/thumb-diary-<number>.jpg
                              (needs Playwright with a Chromium browser)
   python share.py --check    exit 1 if a share page is missing or out of date
 
@@ -166,6 +168,14 @@ h1{{margin-top:auto;max-width:880px;font:700 {size}px/.9 "Barlow Condensed",Impa
 """
 
 
+THUMB = """<!doctype html>
+<html><head><meta charset="utf-8"><style>
+*{{margin:0}}
+body{{width:480px;height:270px;overflow:hidden;background:#20252C url("{image}") center/cover no-repeat}}
+</style></head><body></body></html>
+"""
+
+
 def page_for(entry):
     return PAGE.format(site=SITE, **{k: html.escape(v, quote=True) for k, v in entry.items()})
 
@@ -188,6 +198,15 @@ def draw_cards(items, browser_path=""):
                 out = DOCS / "img" / "hc" / ("og-diary-%s.jpg" % e["number"])
                 page.screenshot(path=str(out), type="jpeg", quality=88)
                 print("drew", out.relative_to(ROOT))
+                if e["image"]:
+                    tmp.write_text(THUMB.format(image=(DOCS / e["image"]).as_uri()), encoding="utf-8")
+                    page.set_viewport_size({"width": 480, "height": 270})
+                    page.goto(tmp.as_uri())
+                    page.wait_for_timeout(200)
+                    out = DOCS / "img" / "hc" / ("thumb-diary-%s.jpg" % e["number"])
+                    page.screenshot(path=str(out), type="jpeg", quality=80)
+                    print("drew", out.relative_to(ROOT))
+                    page.set_viewport_size({"width": 1200, "height": 630})
             finally:
                 tmp.unlink()
         browser.close()
@@ -216,8 +235,9 @@ def main(argv=None):
                 path.write_text(body, encoding="utf-8")
                 print("wrote", path.relative_to(ROOT))
     for e in items:
-        if args.check and not (DOCS / "img" / "hc" / ("og-diary-%s.jpg" % e["number"])).is_file():
-            stale.append("og-diary-%s.jpg" % e["number"])
+        for name in ["og-diary-%s.jpg" % e["number"]] + (["thumb-diary-%s.jpg" % e["number"]] if e["image"] else []):
+            if args.check and not (DOCS / "img" / "hc" / name).is_file():
+                stale.append(name)
     if args.check:
         if stale:
             sys.exit("out of date: %s (run tools/diary/share.py --cards)" % ", ".join(stale))
