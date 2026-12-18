@@ -97,7 +97,7 @@ header .btn{min-height:44px;padding:0 18px;font-size:14px}
 .entry .meta .no{display:block;font:700 clamp(56px,7vw,104px)/.86 var(--display);letter-spacing:.005em;color:transparent;-webkit-text-stroke:2px var(--slate);margin:0 0 14px}
 @supports not (-webkit-text-stroke:2px #fff){.entry .meta .no{color:var(--slate)}}
 .entry .meta time{display:block;color:var(--ivory)}
-.entry .meta .len{display:block;margin-top:6px}
+.entry .meta .len,.entry .meta .reads{display:block;margin-top:6px}
 .entry .tags{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:0 0 clamp(18px,2vw,24px);padding:0}
 .entry .tags li{font:400 12px/1 var(--label);letter-spacing:.12em;text-transform:uppercase;color:var(--frost);border:1px solid rgba(149,155,162,.3);padding:8px 10px}
 .entry .tags li:first-child{border-color:var(--signal);color:var(--ivory)}
@@ -134,9 +134,28 @@ header .btn{min-height:44px;padding:0 18px;font-size:14px}
 .entry h2{font-size:clamp(40px,5.4vw,80px);line-height:.92;margin:0 0 clamp(20px,2.4vw,32px);max-width:16ch}
 .entry .body p{font-size:clamp(17px,1.5vw,20px);line-height:1.65;color:var(--frost);margin:0 0 20px;max-width:62ch}
 .entry .body p.first{color:var(--ivory);font-size:clamp(19px,1.8vw,24px);line-height:1.5}
-.entry .body p.sig{display:flex;align-items:center;gap:14px;margin:clamp(24px,3vw,36px) 0 0;font:400 13px/1.4 var(--label);max-width:none;letter-spacing:.14em;text-transform:uppercase;color:var(--steel)}
+.entry .body p.sig{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin:clamp(24px,3vw,36px) 0 0;font:400 13px/1.4 var(--label);max-width:none;letter-spacing:.14em;text-transform:uppercase;color:var(--steel)}
 .entry .sig img{width:44px;height:44px;border-radius:50%;object-fit:cover;filter:grayscale(1)}
 .entry .sig b{display:block;font:700 22px/1 var(--display);letter-spacing:.02em;color:var(--ivory);margin-bottom:4px}
+.salute,.share-btn{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 16px;background:var(--graphite);border:1px solid var(--slate);color:var(--ivory);font:400 13px/1 var(--label);letter-spacing:.14em;text-transform:uppercase;cursor:pointer;transition:border-color .15s,background .15s}
+.entry .sig .acts{display:flex;flex-wrap:wrap;gap:10px;margin-left:clamp(0px,3vw,34px)}
+.salute svg{width:20px;height:9px;flex:none}
+.share-btn svg{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:2}
+.share-btn:hover,.share-btn[aria-expanded="true"]{border-color:var(--signal)}
+.share{max-width:760px;margin:14px 0 0;padding:18px;background:var(--graphite);border-left:3px solid var(--signal)}
+.entry .body .share p.k{margin:0 0 12px;font:400 13px/1.4 var(--label);letter-spacing:.14em;text-transform:uppercase;color:var(--steel)}
+.share .url{display:flex;gap:8px;margin:0 0 8px}
+.share input{flex:1;min-width:0;min-height:44px;padding:0 12px;background:var(--ink);border:1px solid var(--slate);color:var(--frost);font:400 14px/1 var(--label)}
+.entry .body .share ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:8px}
+.share a,.share button{display:flex;align-items:center;justify-content:center;width:100%;min-height:44px;padding:0 12px;background:var(--ink);border:1px solid var(--slate);color:var(--ivory);font:400 13px/1.2 var(--label);letter-spacing:.12em;text-transform:uppercase;text-decoration:none;text-align:center;cursor:pointer;transition:border-color .15s,background .15s}
+.share .url button{width:auto;flex:none;background:var(--crimson);border-color:var(--crimson);min-width:118px}
+.share a:hover,.share button:hover{border-color:var(--signal)}
+.share .url button:hover{background:#A3081F}
+.share .done{border-color:var(--signal)}
+.salute .n{padding-left:10px;border-left:1px solid var(--slate);color:var(--frost)}
+.salute:hover{border-color:var(--signal)}
+.salute[aria-pressed="true"]{border-color:var(--signal);background:rgba(235,16,45,.14);cursor:default}
+.salute[aria-pressed="true"] .n{border-left-color:var(--crimson)}
 
 /* call to action */
 .status{position:relative;background:linear-gradient(rgba(162,8,33,.6),rgba(162,8,33,.6)),var(--crimson) url(img/hc/hc-contours-signal.svg) center/cover no-repeat;color:var(--ivory);text-align:center}
@@ -179,7 +198,7 @@ footer .links a:hover{color:var(--ivory)}
   header .btn{padding:0 12px}
   .entry{grid-template-columns:minmax(0,1fr);gap:20px}
   .entry .meta{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 16px;position:static}
-  .entry .meta .len{margin:0}
+  .entry .meta .len,.entry .meta .reads{margin:0}
   .nums{grid-template-columns:repeat(2,minmax(0,1fr))}
   .entry figure.pair div{grid-template-columns:minmax(0,1fr)}
   .entry .meta .no{margin:0;font-size:56px}
@@ -188,7 +207,7 @@ footer .links a:hover{color:var(--ivory)}
 @media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
-  .btn,.entry figure img{transition:none}
+  .btn,.salute,.share-btn,.share a,.share button,.entry figure img{transition:none}
   .dot{animation:none}
   .js .rv{opacity:1;transform:none;transition:none}
 }
@@ -369,6 +388,93 @@ if('IntersectionObserver' in window){
   const show=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){e.target.classList.add('in');show.unobserve(e.target)}},{rootMargin:'0px 0px -8% 0px'});
   rv.forEach(el=>show.observe(el));
 }else rv.forEach(el=>el.classList.add('in'));
+const arts=[...document.querySelectorAll('article.entry[id]')];
+if(!document.documentElement.classList.contains('tc'))for(const a of arts){
+  const sig=a.querySelector('.sig'),h2=a.querySelector('h2');
+  if(!sig||!h2)continue;
+  const el=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt)e.textContent=txt;return e};
+  const url='https://hardcovergame.com/diary/'+a.id,title='Hard Cover dev diary '+a.id+': '+h2.textContent.trim(),q=encodeURIComponent;
+  const acts=el('span','acts'),btn=el('button','share-btn'),panel=el('div','share'),row=el('div','url'),box=el('input'),list=el('ul');
+  btn.type='button';btn.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3M7 8l5-5 5 5M5 12v8h14v-8"/></svg>';
+  btn.append(el('span','','Share'));btn.setAttribute('aria-expanded','false');btn.setAttribute('aria-controls','share-'+a.id);
+  panel.id='share-'+a.id;panel.hidden=true;
+  box.type='text';box.readOnly=true;box.value=url;box.setAttribute('aria-label','Link to this entry');
+  box.addEventListener('focus',()=>box.select());
+  const copy=(b,text)=>{
+    const label=b.textContent,ok=()=>{b.textContent='Copied';b.classList.add('done');setTimeout(()=>{b.textContent=label;b.classList.remove('done')},1800)};
+    const old=()=>{const v=box.value;box.value=text;box.select();let done=false;try{done=document.execCommand('copy')}catch(e){}box.value=v;if(done)ok()};
+    if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(text).then(ok,old);else old();
+  };
+  const add=(label,href,act)=>{
+    const li=el('li'),c=el(href?'a':'button','',label);
+    if(href){c.href=href;c.target='_blank';c.rel='noopener noreferrer'}else{c.type='button';c.addEventListener('click',()=>act(c))}
+    li.append(c);list.append(li);
+  };
+  const link=el('button','','Copy link');link.type='button';link.addEventListener('click',()=>copy(link,url));
+  row.append(box,link);
+  add('Copy for Discord','',c=>copy(c,'**'+title+'**\n'+url));
+  add('X','https://x.com/intent/post?text='+q(title)+'&url='+q(url));
+  add('Reddit','https://www.reddit.com/submit?url='+q(url)+'&title='+q(title));
+  add('Bluesky','https://bsky.app/intent/compose?text='+q(title+' '+url));
+  add('WhatsApp','https://wa.me/?text='+q(title+' '+url));
+  add('Facebook','https://www.facebook.com/sharer/sharer.php?u='+q(url));
+  if(navigator.share)add('More apps','',()=>{navigator.share({title:title,url:url}).catch(()=>{})});
+  panel.append(el('p','k','Share entry '+a.id),row,list);
+  const toggle=open=>{panel.hidden=!open;btn.setAttribute('aria-expanded',String(open));if(open)link.focus()};
+  btn.addEventListener('click',()=>toggle(panel.hidden));
+  panel.addEventListener('keydown',e=>{if(e.key==='Escape'){toggle(false);btn.focus()}});
+  acts.append(btn);sig.append(acts);sig.after(panel);
+}
+if(!document.documentElement.classList.contains('tc')&&arts.length&&window.fetch){
+  const api='/api/diary/';
+  const short=n=>n<1000?String(n):n<10000?(Math.floor(n/100)/10).toFixed(1).replace('.0','')+'k':Math.floor(n/1000)+'k';
+  const post=(what,id)=>fetch(api+what,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({entry:id})}).then(r=>r.ok?r.json():Promise.reject());
+  let mine=[];
+  try{mine=JSON.parse(localStorage.getItem('hc-salutes')||'[]')}catch(e){}
+  if(!Array.isArray(mine))mine=[];
+  fetch(api+'counts.json').then(r=>r.ok?r.json():Promise.reject()).then(d=>{
+    if(!d||d.schema!=='hc-diary/1')return;
+    for(const a of arts){
+      const c=(d.entries&&d.entries[a.id])||{},meta=a.querySelector('.meta'),sig=a.querySelector('.sig');
+      if(meta&&Number.isInteger(c.views)&&c.views>0){
+        const s=document.createElement('span');s.className='reads';s.textContent=short(c.views)+(c.views===1?' read':' reads');meta.append(s);
+      }
+      if(!sig)continue;
+      let n=Number.isInteger(c.salutes)&&c.salutes>0?c.salutes:0,on=mine.includes(a.id),busy=false;
+      const b=document.createElement('button'),lbl=document.createElement('span'),num=document.createElement('span');
+      b.type='button';b.className='salute';num.className='n';
+      b.innerHTML='<svg viewBox="646 675 436 190" aria-hidden="true"><path fill="#FAF7EE" d="M646 675H718L864 802L1010 675H1082L864 865Z"/><path fill="#EB102D" d="M758 682H802L864 736L926 682H970L864 775Z"/></svg>';
+      b.append(lbl,num);
+      const draw=()=>{
+        b.setAttribute('aria-pressed',String(on));
+        b.setAttribute('aria-label',(on?'You saluted this entry':'Salute this entry')+(n?', '+n+(n===1?' salute':' salutes')+' so far':''));
+        lbl.textContent=on?'Saluted':'Salute';num.textContent=n?short(n):'';num.hidden=!n;
+      };
+      b.addEventListener('click',()=>{
+        if(on||busy)return;
+        busy=true;on=true;n++;draw();
+        post('salute',a.id).then(r=>{
+          if(Number.isInteger(r.salutes)&&r.salutes>0)n=r.salutes;
+          if(!mine.includes(a.id))mine.push(a.id);
+          try{localStorage.setItem('hc-salutes',JSON.stringify(mine.slice(-200)))}catch(e){}
+        }).catch(()=>{on=false;n--}).then(()=>{busy=false;draw()});
+      });
+      draw();(sig.querySelector('.acts')||sig).prepend(b);
+    }
+    if(!('IntersectionObserver' in window))return;
+    const timers=new Map();
+    const seen=new IntersectionObserver(es=>{for(const e of es){
+      const a=e.target;clearTimeout(timers.get(a));
+      if(!e.isIntersecting)continue;
+      const tick=()=>{
+        if(document.visibilityState!=='visible'){timers.set(a,setTimeout(tick,5000));return}
+        seen.unobserve(a);post('view',a.id).catch(()=>{});
+      };
+      timers.set(a,setTimeout(tick,5000));
+    }},{rootMargin:'-45% 0px -45% 0px'});
+    arts.forEach(a=>seen.observe(a));
+  }).catch(()=>{});
+}
 if(!document.documentElement.classList.contains('tc'))console.log('%cHARD COVER%c\nReading the source? Good instinct. Check your corners.\nWe talk shop on the Discord: https://discord.gg/7Dg4yhhvGF','font:700 28px Impact,sans-serif;color:#EB102D','font:13px monospace;color:#959BA2');
 }</script>
 </body>

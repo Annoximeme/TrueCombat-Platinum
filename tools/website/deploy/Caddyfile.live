@@ -127,6 +127,13 @@ www.truecombat.eu {
 # "new home" strip only when it is opened on truecombat.eu. DNS for hardcovergame.com points straight at
 # the VPS (no Cloudflare), so there is no cloudflare-only import here; Caddy gets the certificate itself.
 hardcovergame.com {
+	# Dev diary read counts and salutes (tools/diary). Goes INSIDE the hardcovergame.com site block,
+	# before the file server. install.sh --caddy adds it (backup + caddy validate + reload).
+	handle /api/diary/* {
+		reverse_proxy 127.0.0.1:8099 {
+			header_up X-Forwarded-For {client_ip}
+		}
+	}
 	import /etc/caddy/security-headers.caddy
 	import /etc/caddy/clean-urls.caddy
 	root * /var/www/truecombat
