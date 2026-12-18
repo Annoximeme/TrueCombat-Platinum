@@ -116,6 +116,14 @@ header .btn{min-height:44px;padding:0 18px;font-size:14px}
 .entry figure a::after{right:-8px;bottom:-8px;border-left:0;border-top:0}
 .entry figcaption{display:flex;gap:12px;margin-top:18px;font:400 13px/1.5 var(--label);letter-spacing:.06em;color:var(--steel);min-height:26px}
 .entry figcaption b{flex:none;font-weight:400;letter-spacing:.14em;text-transform:uppercase;color:var(--ivory)}
+.entry figure.pair div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;position:relative}
+.entry figure.pair img{aspect-ratio:2/1}
+.entry figure.pair a::before,.entry figure.pair a::after{content:none}
+.entry figure.pair div::before,.entry figure.pair div::after{content:"";position:absolute;width:48px;height:48px;border:3px solid var(--signal);pointer-events:none;z-index:1}
+.entry figure.pair div::before{left:-8px;top:-8px;border-right:0;border-bottom:0}
+.entry figure.pair div::after{right:-8px;bottom:-8px;border-left:0;border-top:0}
+.entry figure.pair a span{position:absolute;left:10px;top:10px;font:400 12px/1 var(--label);letter-spacing:.14em;text-transform:uppercase;color:var(--ivory);background:rgba(11,13,16,.82);padding:7px 9px}
+.entry .next a{color:inherit;text-decoration-color:var(--signal);text-underline-offset:4px}
 .entry .body blockquote{margin:clamp(24px,3vw,36px) 0;padding:4px 0 4px clamp(18px,2vw,28px);border-left:3px solid var(--signal);font:700 clamp(26px,3vw,40px)/1.05 var(--display);text-transform:uppercase;color:var(--ivory);max-width:20ch}
 .entry .body p.next{display:flex;align-items:center;gap:14px;margin:clamp(24px,3vw,36px) 0 0;padding:16px 18px;background:var(--graphite);max-width:760px;font:400 13px/1.4 var(--label);letter-spacing:.12em;text-transform:uppercase;color:var(--steel)}
 .entry .body p.next b{font-weight:400;color:var(--ivory)}
@@ -173,6 +181,7 @@ footer .links a:hover{color:var(--ivory)}
   .entry .meta{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 16px;position:static}
   .entry .meta .len{margin:0}
   .nums{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .entry figure.pair div{grid-template-columns:minmax(0,1fr)}
   .entry .meta .no{margin:0;font-size:56px}
   footer .wrap{grid-template-columns:minmax(0,1fr)}
 }
@@ -199,7 +208,7 @@ footer .links a:hover{color:var(--ivory)}
 .moved a:focus-visible{outline:2px solid #FAF7EE;outline-offset:3px}
 .moved a svg{width:20px;height:20px;flex:none}
 </style>
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://hardcovergame.com/#site","name":"Hard Cover","url":"https://hardcovergame.com/"},{"@type":"Blog","@id":"https://hardcovergame.com/updates#blog","url":"https://hardcovergame.com/updates","name":"Hard Cover dev diary","inLanguage":"en","isPartOf":{"@id":"https://hardcovergame.com/#site"},"author":{"@type":"Person","name":"Gianni"},"blogPost":[{"@type":"BlogPosting","headline":"Grey boxes and a ghost lean","image":"https://hardcovergame.com/img/hc/diary-001-greybox.webp","datePublished":"2026-12-17","url":"https://hardcovergame.com/updates#001","author":{"@type":"Person","name":"Gianni"}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Hard Cover","item":"https://hardcovergame.com/"},{"@type":"ListItem","position":2,"name":"Dev diary","item":"https://hardcovergame.com/updates"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://hardcovergame.com/#site","name":"Hard Cover","url":"https://hardcovergame.com/"},{"@type":"Blog","@id":"https://hardcovergame.com/updates#blog","url":"https://hardcovergame.com/updates","name":"Hard Cover dev diary","inLanguage":"en","isPartOf":{"@id":"https://hardcovergame.com/#site"},"author":{"@type":"Person","name":"Gianni"},"blogPost":[{"@type":"BlogPosting","headline":"Making a rifle kick","image":"https://hardcovergame.com/img/hc/diary-002-yard.webp","datePublished":"2026-12-18","url":"https://hardcovergame.com/updates#002","author":{"@type":"Person","name":"Gianni"}},{"@type":"BlogPosting","headline":"Grey boxes and a ghost lean","image":"https://hardcovergame.com/img/hc/diary-001-greybox.webp","datePublished":"2026-12-17","url":"https://hardcovergame.com/updates#001","author":{"@type":"Person","name":"Gianni"}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Hard Cover","item":"https://hardcovergame.com/"},{"@type":"ListItem","position":2,"name":"Dev diary","item":"https://hardcovergame.com/updates"}]}]}</script>
 <script>if(/(^|\.)truecombat\.eu$/.test(location.hostname)){document.documentElement.classList.add('tc');document.title='Hard Cover has moved'}</script>
 </head>
 <body>
@@ -232,7 +241,7 @@ footer .links a:hover{color:var(--ivory)}
         <p class="lbl"><b>Updates</b>Written by Gianni</p>
         <div>
         <p>I&rsquo;m Gianni. I build Hard Cover, and this is where I keep track of it: what got done, what broke, and whatever I learned the hard way. Expect a new entry every week or two.</p>
-        <p class="now"><span class="dot" aria-hidden="true"></span>On my desk right now: <b>weapons</b></p>
+        <p class="now"><span class="dot" aria-hidden="true"></span>On my desk right now: <b>performance</b></p>
         </div>
       </div>
     </div>
@@ -240,6 +249,61 @@ footer .links a:hover{color:var(--ivory)}
 
   <section class="log" aria-label="Entries">
     <div class="wrap">
+      <article class="entry rv" id="002">
+        <p class="meta"><span class="no" aria-hidden="true">002</span><time datetime="2026-12-18">18 December 2026</time><span class="len">3 min read</span></p>
+        <div class="body">
+          <ul class="tags" aria-label="Topics"><li>Weapons</li><li>Netcode</li><li>Map</li></ul>
+          <h2>Making a rifle kick</h2>
+          <p class="first">Last time I promised a rifle that kicks. I&rsquo;ve got one. I don&rsquo;t have hands yet, so right now it&rsquo;s a rifle floating in front of my face, kicking. Baby steps.</p>
+          <figure>
+            <a href="img/hc/diary-002-rifle.webp"><img src="img/hc/diary-002-rifle.webp" width="1600" height="900" alt="First-person view of a yard between brick warehouses, with a pale untextured rifle floating at the bottom of the screen and no hands holding it" loading="lazy"></a>
+            <figcaption><b>Fig. 1</b><span>The rifle, minus the hands. They&rsquo;re on the list.</span></figcaption>
+          </figure>
+          <p>It fires 750 rounds a minute from a 30-round magazine. Every shot pushes your view up a little, and when you let go of the trigger the rifle pulls back down at about 14 degrees a second. But only by what that burst owes you. Empty a whole magazine and you end up aiming a bit higher than where you started. That&rsquo;s on purpose. It&rsquo;s also the part I&rsquo;m least sure about, so I&rsquo;ll have people try it blind before I decide.</p>
+          <p>Aimed, it&rsquo;s accurate: shots land within 0.07 of a degree. From the hip they spread over about 4 degrees. Translation: aim. A body hit does 45 damage, the head 90, the legs 22.</p>
+          <blockquote>Two body hits and you&rsquo;re still standing. Three and you&rsquo;re not.</blockquote>
+          <p>The kick was the easy part. The hard part is making a hit count. Because of your ping, everyone on your screen is a little in the past, so the server rewinds every player to where you saw them and checks the shot there. I tested it with a fake 100 ms delay: 100 hits out of 100 confirmed, 95 of them within 2.3 centimetres of where the shooter saw them. That&rsquo;s about the width of a euro coin.</p>
+          <ul class="nums" aria-label="This week in numbers">
+            <li><b>750</b>Rounds a minute</li>
+            <li><b>100<i>/100</i></b>Hits confirmed at 100 ms</li>
+            <li><b>16</b>Bots on the test server</li>
+            <li><b>128</b>Server ticks a second</li>
+          </ul>
+          <p>To test the server I needed sixteen players who&rsquo;d happily play at 3 a.m., so I made bots. They run around, shoot at the other side and are bad at it: in half an hour they fired 14,784 shots and hit 2,160. When a bot ends up in the canal it dives until it drowns. I&rsquo;ve decided that&rsquo;s a feature.</p>
+          <p>This week the server ran on Linux for the first time: sixteen bots, thirty minutes, 125.6 ticks a second on average, 636 MB of memory. Here&rsquo;s the catch. That 636 doesn&rsquo;t sit still. It grows about 9 MB a minute, somewhere in physics and networking. Fine for one match, not fine for a server that runs all evening. I haven&rsquo;t found it yet, and it&rsquo;s first on my list.</p>
+          <p>Dumbest afternoon of the week: to build a Linux server you first have to build the engine yourself. The first try ate 20 GB of memory and slowed to one file at a time. The second ran out of disk, because the debug files alone wanted about 100 GB. The third time I told it to skip them. 103 minutes.</p>
+          <p>Meanwhile the grey boxes from last time got walls. Every part of the map is dressed now, twelve days ahead of my own deadline.</p>
+          <figure>
+            <a href="img/hc/diary-002-yard.webp"><img src="img/hc/diary-002-yard.webp" width="1600" height="900" alt="A dockside yard seen from above: brick warehouses, concrete shelters, crates, a lorry and a bridge" loading="lazy"></a>
+            <figcaption><b>Fig. 2</b><span>Same boxes as last week. They&rsquo;re wearing bricks now.</span></figcaption>
+          </figure>
+          <figure>
+            <a href="img/hc/diary-002-bridge.webp"><img src="img/hc/diary-002-bridge.webp" width="1320" height="742" alt="View along a covered bridge with a wooden walkway down the middle, looking out over a yard with containers and warehouses" loading="lazy"></a>
+            <figcaption><b>Fig. 3</b><span>Looking across the covered bridge. Nice view. Terrible place to stand still.</span></figcaption>
+          </figure>
+          <figure>
+            <a href="img/hc/diary-002-silos.webp"><img src="img/hc/diary-002-silos.webp" width="1600" height="900" alt="Two tall rusted steel silos in dark frames next to a red brick warehouse" loading="lazy"></a>
+            <figcaption><b>Fig. 4</b><span>Rusty silos by the bridge. Somebody else waited forty years for that rust. I just placed it.</span></figcaption>
+          </figure>
+          <figure class="pair">
+            <div>
+              <a href="img/hc/diary-002-light-before.webp"><img src="img/hc/diary-002-light-before.webp" width="1280" height="640" alt="A brick yard with a lorry trailer in warm, yellowish daylight" loading="lazy"><span>Before</span></a>
+              <a href="img/hc/diary-002-light-after.webp"><img src="img/hc/diary-002-light-after.webp" width="1280" height="640" alt="The same yard in cooler, greyer daylight with deeper shadows" loading="lazy"><span>After</span></a>
+            </div>
+            <figcaption><b>Fig. 5</b><span>Same yard, before and after I took the yellow out of the daylight. It&rsquo;s meant to be a grey November afternoon, not a holiday brochure.</span></figcaption>
+          </figure>
+          <p>The test model from last time is still around. It can die properly now, and it seems to enjoy it.</p>
+          <figure class="pair">
+            <div>
+              <a href="img/hc/diary-002-test-model.webp"><img src="img/hc/diary-002-test-model.webp" width="1280" height="640" alt="A white test mannequin lying face down on a brick pavement beside a warehouse wall, its rifle next to it" loading="lazy"></a>
+              <a href="img/hc/diary-002-test-model-wall.webp"><img src="img/hc/diary-002-test-model-wall.webp" width="1280" height="640" alt="The same mannequin slumped against a brick wall with its head down and its rifle at its feet" loading="lazy"></a>
+            </div>
+            <figcaption><b>Fig. 6</b><span>Three body hits, as advertised. The second time it at least found a wall to sit against.</span></figcaption>
+          </figure>
+          <p class="next"><span class="dot" aria-hidden="true"></span><span>Next entry: <b>chasing 120 frames a second</b></span></p>
+          <p class="sig"><img src="img/hc/team-gianni.webp" width="640" height="640" alt="" loading="lazy"><span><b>Gianni</b>Lead Developer</span></p>
+        </div>
+      </article>
       <article class="entry rv" id="001">
         <p class="meta"><span class="no" aria-hidden="true">001</span><time datetime="2026-12-17">17 December 2026</time><span class="len">2 min read</span></p>
         <div class="body">
@@ -267,7 +331,7 @@ footer .links a:hover{color:var(--ivory)}
             <a href="img/hc/diary-001-test-model.webp"><img src="img/hc/diary-001-test-model.webp" width="1600" height="900" alt="A white test mannequin lying face down at the bottom of a concrete staircase under a single lamp" loading="lazy"></a>
             <figcaption><b>Fig. 2</b><span>The test model, around 3 a.m.</span></figcaption>
           </figure>
-          <p class="next"><span class="dot" aria-hidden="true"></span><span>Next entry: <b>making a rifle kick</b></span></p>
+          <p class="next"><span>Next entry: <b><a href="#002">making a rifle kick</a></b></span></p>
           <p class="sig"><img src="img/hc/team-gianni.webp" width="640" height="640" alt="" loading="lazy"><span><b>Gianni</b>Lead Developer</span></p>
         </div>
       </article>
