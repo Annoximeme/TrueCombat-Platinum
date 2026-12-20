@@ -269,7 +269,7 @@ footer .links a:hover{color:var(--ivory)}
 .moved a:focus-visible{outline:2px solid #FAF7EE;outline-offset:3px}
 .moved a svg{width:20px;height:20px;flex:none}
 </style>
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://hardcovergame.com/#site","name":"Hard Cover","url":"https://hardcovergame.com/"},{"@type":"Blog","@id":"https://hardcovergame.com/updates#blog","url":"https://hardcovergame.com/updates","name":"Hard Cover dev diary","inLanguage":"en","isPartOf":{"@id":"https://hardcovergame.com/#site"},"author":{"@type":"Person","name":"Gianni"},"blogPost":[{"@type":"BlogPosting","headline":"Making a rifle kick","image":"https://hardcovergame.com/img/hc/diary-002-yard.webp","datePublished":"2026-12-18","url":"https://hardcovergame.com/updates#002","author":{"@type":"Person","name":"Gianni"}},{"@type":"BlogPosting","headline":"Grey boxes and a ghost lean","image":"https://hardcovergame.com/img/hc/diary-001-greybox.webp","datePublished":"2026-12-17","url":"https://hardcovergame.com/updates#001","author":{"@type":"Person","name":"Gianni"}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Hard Cover","item":"https://hardcovergame.com/"},{"@type":"ListItem","position":2,"name":"Dev diary","item":"https://hardcovergame.com/updates"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://hardcovergame.com/#site","name":"Hard Cover","url":"https://hardcovergame.com/"},{"@type":"Blog","@id":"https://hardcovergame.com/updates#blog","url":"https://hardcovergame.com/updates","name":"Hard Cover dev diary","inLanguage":"en","isPartOf":{"@id":"https://hardcovergame.com/#site"},"author":{"@type":"Person","name":"Gianni"},"blogPost":[{"@type":"BlogPosting","headline":"The wrong cores","image":"https://hardcovergame.com/img/hc/diary-003-pallets-after.webp","datePublished":"2026-12-20","url":"https://hardcovergame.com/updates#003","author":{"@type":"Person","name":"Gianni"}},{"@type":"BlogPosting","headline":"Making a rifle kick","image":"https://hardcovergame.com/img/hc/diary-002-yard.webp","datePublished":"2026-12-18","url":"https://hardcovergame.com/updates#002","author":{"@type":"Person","name":"Gianni"}},{"@type":"BlogPosting","headline":"Grey boxes and a ghost lean","image":"https://hardcovergame.com/img/hc/diary-001-greybox.webp","datePublished":"2026-12-17","url":"https://hardcovergame.com/updates#001","author":{"@type":"Person","name":"Gianni"}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Hard Cover","item":"https://hardcovergame.com/"},{"@type":"ListItem","position":2,"name":"Dev diary","item":"https://hardcovergame.com/updates"}]}]}</script>
 <script>if(/(^|\.)truecombat\.eu$/.test(location.hostname)){document.documentElement.classList.add('tc');document.title='Hard Cover has moved'}</script>
 </head>
 <body>
@@ -302,7 +302,7 @@ footer .links a:hover{color:var(--ivory)}
         <p class="lbl"><b>Updates</b>Written by Gianni</p>
         <div>
         <p>I&rsquo;m Gianni. I build Hard Cover, and this is where I keep track of it: what got done, what broke, and whatever I learned the hard way. Expect a new entry every week or two.</p>
-        <p class="now"><span class="dot" aria-hidden="true"></span>On my desk right now: <b>performance</b></p>
+        <p class="now"><span class="dot" aria-hidden="true"></span>On my desk right now: <b>the weekly build</b></p>
         </div>
       </div>
     </div>
@@ -310,6 +310,66 @@ footer .links a:hover{color:var(--ivory)}
 
   <section class="log" aria-label="Entries">
     <div class="wrap">
+      <article class="entry rv" id="003">
+        <p class="meta"><span class="no" aria-hidden="true">003</span><time datetime="2026-12-20">20 December 2026</time><span class="len">4 min read</span></p>
+        <div class="body">
+          <ul class="tags" aria-label="Topics"><li>Performance</li><li>Server</li><li>Map</li></ul>
+          <h2>The wrong cores</h2>
+          <p class="first">I promised 120 frames a second. That means every frame has to be finished in 8.33 milliseconds. On Saturday the slow frames took 11.7 to 13, in every one of the twelve spots I measure. So I spent most of a day blaming the wrong things.</p>
+          <p>First suspect, the graphics card. Innocent. It needs about 7 ms a frame, and when I halved the resolution its share dropped to 4 while the frame time didn&rsquo;t move at all. Whatever was slow, it was on the processor.</p>
+          <p>Second suspect, the map itself. It&rsquo;s built from several thousand separate pieces and I was sure that was it. It wasn&rsquo;t. Third, the roughly 2,200 decals: stains, cracks, painted lines. I made them fade out sooner and got nothing back. All of them together cost about half a millisecond. Ray tracing off: nothing. Eight different threading settings: three gave me crumbs, two made it a full millisecond worse.</p>
+          <p>Then the lamps. Switching the 24 lamps off beyond 45 metres bought up to 1.9 ms, and I nearly kept it. The price was one warm glow on a wall about 50 metres away, which you&rsquo;d only notice if you knew it used to be there. I knew.</p>
+          <blockquote>The game was doing its most important job on the slowest cores in the machine.</blockquote>
+          <p>The real answer was embarrassing. My processor has eight fast cores and a pile of slower ones that are meant for background chores. Windows kept parking the part of the game that prepares each frame on the slow ones. So now the game asks Windows which cores are the fast ones when it starts, and stays there.</p>
+          <p>Slow frames went from 11.7&ndash;13 ms to 6.9&ndash;8.2. All twelve spots are under the line, at 1440p on High. In the packaged build the gap is even sillier: 6.8 to 8.1 ms with the fix, 13.5 to 16.1 without. Nothing on the map changed, and the lamps get to keep their glow, because with the fix in place that cut-off was worth 0.2 ms at best.</p>
+          <ul class="nums" aria-label="This week in numbers">
+            <li><b>8.33<i> ms</i></b>What 120 fps allows per frame</li>
+            <li><b>8.2<i> ms</i></b>Slowest spot now, was 13</li>
+            <li><b>362<i> MB</i></b>Server memory, flat</li>
+            <li><b>29</b>New cover spots</li>
+          </ul>
+          <p>One thing nearly went wrong. The first version applied the rule to everything that starts the game, including the sixteen bot clients I use for server tests. That would have crammed sixteen copies of the game onto the same eight cores. Caught it on a re-read. The fix still has to survive a second look before I call it done, and it has only seen my own machine so far. Other processors are next.</p>
+          <p>Last entry ended with a server that grew 9 MB a minute and me not knowing why. Found it. The server kept two lists that got a little longer on every tick and were never emptied. At 128 ticks a second, that adds up. They&rsquo;re cleared once a second now. Same test as before, sixteen bots for thirty minutes: 362 MB, and it stays there. Growth is down to 0.09 MB a minute, which I&rsquo;m happy to call zero.</p>
+          <p>The map got its small stuff. 48 props went in as 29 new cover spots: pallets, crates, barrels, a hand cart. I gave myself three rules. Nothing inside a bomb site or a spawn. Nothing within two metres of a route. Nothing taller than low cover. The map check enforces them now, so future me can&rsquo;t cheat.</p>
+          <figure class="pair">
+            <div>
+              <a href="img/hc/diary-003-pallets-before.webp"><img src="img/hc/diary-003-pallets-before.webp" width="1280" height="640" alt="Two plain box-shaped stand-in crates with wooden doors in a yard in front of a lorry" loading="lazy"><span>Before</span></a>
+              <a href="img/hc/diary-003-pallets-after.webp"><img src="img/hc/diary-003-pallets-after.webp" width="1280" height="640" alt="The same spot with a tall stack of weathered pallets and two wrapped loads on a pallet" loading="lazy"><span>After</span></a>
+            </div>
+            <figcaption><b>Fig. 1</b><span>Same cover, same size. One of them looks like somebody actually works here.</span></figcaption>
+          </figure>
+          <figure class="pair">
+            <div>
+              <a href="img/hc/diary-003-crates-before.webp"><img src="img/hc/diary-003-crates-before.webp" width="1280" height="640" alt="A low box-shaped stand-in shed between brick walls" loading="lazy"><span>Before</span></a>
+              <a href="img/hc/diary-003-crates-after.webp"><img src="img/hc/diary-003-crates-after.webp" width="1280" height="640" alt="The same spot with a block of stacked wooden fruit crates" loading="lazy"><span>After</span></a>
+            </div>
+            <figcaption><b>Fig. 2</b><span>The mystery shed is now a few hundred empty crates. Still chest high, still good to hide behind.</span></figcaption>
+          </figure>
+          <figure>
+            <a href="img/hc/diary-003-cart.webp"><img src="img/hc/diary-003-cart.webp" width="1600" height="900" alt="An old flat hand cart with red spoked wheels parked against a brick wall" loading="lazy"></a>
+            <figcaption><b>Fig. 3</b><span>New cover spot number something. The red wheels are the most colourful thing on the map and I&rsquo;m keeping them.</span></figcaption>
+          </figure>
+          <figure>
+            <a href="img/hc/diary-003-barrels.webp"><img src="img/hc/diary-003-barrels.webp" width="1600" height="900" alt="Two dented steel drums and a blue plastic barrel standing against a brick wall" loading="lazy"></a>
+            <figcaption><b>Fig. 4</b><span>Two steel drums and one blue barrel that clearly belongs to someone else.</span></figcaption>
+          </figure>
+          <p>I also planted 190 weeds along the walls, and all 190 came out nearly black. They looked less like weeds and more like something had burnt there. The leaves were only being lit from one side. Fixed, and they&rsquo;re green now.</p>
+          <figure class="pair">
+            <div>
+              <a href="img/hc/diary-003-weeds-before.webp"><img src="img/hc/diary-003-weeds-before.webp" width="1280" height="640" alt="A dustbin against a brick wall with two small plants on the ground that look almost black" loading="lazy"><span>Before</span></a>
+              <a href="img/hc/diary-003-weeds-after.webp"><img src="img/hc/diary-003-weeds-after.webp" width="1280" height="640" alt="The same dustbin and wall with the two small plants now green" loading="lazy"><span>After</span></a>
+            </div>
+            <figcaption><b>Fig. 5</b><span>Left of the bin. Scorch mark before, weed after. Small thing, but I couldn&rsquo;t unsee it.</span></figcaption>
+          </figure>
+          <p>The good news is that none of it costs anything. With every prop and weed in, the graphics card&rsquo;s share moved by five hundredths of a millisecond at most. And I settled on how bright the daylight is, after looking at the same four views at three settings for longer than I&rsquo;d like to admit.</p>
+          <figure>
+            <a href="img/hc/diary-003-quay.webp"><img src="img/hc/diary-003-quay.webp" width="1600" height="900" alt="A canal basin seen from above with stone steps on both sides, a footbridge and brick warehouses behind it" loading="lazy"></a>
+            <figcaption><b>Fig. 6</b><span>The basin in the middle of the map, at the brightness I picked. Nobody&rsquo;s drowned in it since last week.</span></figcaption>
+          </figure>
+          <p class="next"><span class="dot" aria-hidden="true"></span><span>Next entry: <b>the first weekly build</b></span></p>
+          <p class="sig"><img src="img/hc/team-gianni.webp" width="640" height="640" alt="" loading="lazy"><span><b>Gianni</b>Lead Developer</span></p>
+        </div>
+      </article>
       <article class="entry rv" id="002">
         <p class="meta"><span class="no" aria-hidden="true">002</span><time datetime="2026-12-18">18 December 2026</time><span class="len">3 min read</span></p>
         <div class="body">
