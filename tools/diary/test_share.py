@@ -37,6 +37,16 @@ class ShareTest(unittest.TestCase):
         self.assertFalse(share.opening_is_current(link % ("002", "001"), newest))
         self.assertFalse(share.opening_is_current("", newest))
 
+    def test_front_page(self):
+        items = share.entries(PAGE)
+        card = '<a class="card" href="updates#%s"><span>%s</span><b>%s</b></a>'
+        new = card % ("002", "18 December 2026", "Making a rifle kick")
+        old = card % ("001", "17 December 2026", "Grey boxes")
+        self.assertTrue(share.front_is_current(new + old, items))
+        self.assertFalse(share.front_is_current(old + new, items))
+        self.assertFalse(share.front_is_current(new, items))
+        self.assertFalse(share.front_is_current(new + old.replace("Grey", "Gray"), items))
+
     def test_page_escapes_and_links(self):
         page = share.page_for(share.entries(PAGE)[0])
         self.assertIn('<meta property="og:description" content="I\u2019ve got one. It says &quot;hi&quot; &amp; kicks.">', page)

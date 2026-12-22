@@ -15,7 +15,7 @@ card. Visitors who open it land on the entry itself.
 
 An article with data-cover="img/hc/<file>" uses that picture in the entry list
 instead of its first one. The opening of the diary page has to show the newest
-entry; every run checks that.
+entry, and the front page the newest three; every run checks that.
 
 Run it from anywhere; paths are relative to the repository.
 """
@@ -32,6 +32,7 @@ SITE = "https://hardcovergame.com"
 ARTICLE = re.compile(r'<article\b[^>]*\bclass="entry\b[^>]*\bid="([0-9]{3})"([^>]*)>(.*?)</article>', re.S)
 COVER = re.compile(r'\bdata-cover="(img/hc/[A-Za-z0-9._-]+)"')
 LATEST = re.compile(r'<a\b[^>]*\bid="latest" href="#([0-9]{3})">(.*?)</a>', re.S)
+FRONT = re.compile(r'<a class="card" href="updates#([0-9]{3})">(.*?)</a>', re.S)
 TIME = re.compile(r'<time datetime="([0-9]{4}-[0-9]{2}-[0-9]{2})">([^<]+)</time>')
 TITLE = re.compile(r"<h2>(.*?)</h2>", re.S)
 FIRST = re.compile(r'<p class="first">(.*?)</p>', re.S)
@@ -78,6 +79,15 @@ def opening_is_current(page, newest):
     latest = LATEST.search(page)
     return bool(latest) and latest.group(1) == newest["number"] and newest["title"] in text(latest.group(2)) \
         and "entry " + newest["number"] in text(latest.group(2))
+
+
+def front_is_current(page, items):
+    """The front page has to show the newest three entries, newest first."""
+    newest = sorted(items, key=lambda e: e["number"], reverse=True)[:3]
+    cards = FRONT.findall(page)
+    return len(cards) == len(newest) and all(
+        number == e["number"] and e["title"] in text(card) and e["date"] in text(card)
+        for (number, card), e in zip(cards, newest))
 
 
 PAGE = """<!doctype html>
@@ -256,6 +266,8 @@ def main(argv=None):
                 stale.append(name)
     if not opening_is_current(diary, max(items, key=lambda e: e["number"])):
         sys.exit("the opening of docs/updates.html (the link with id=\"latest\") does not show the newest entry")
+    if not front_is_current((DOCS / "index.html").read_text(encoding="utf-8"), items):
+        sys.exit("the diary cards on docs/index.html do not show the newest three entries")
     if args.check:
         if stale:
             sys.exit("out of date: %s (run tools/diary/share.py --cards)" % ", ".join(stale))
