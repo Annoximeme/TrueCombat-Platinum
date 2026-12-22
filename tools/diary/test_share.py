@@ -5,13 +5,13 @@ import unittest
 import share
 
 PAGE = '''
-<article class="entry rv" id="002">
+<article class="entry" id="002">
   <p class="meta"><span class="no">002</span><time datetime="2026-12-18">18 December 2026</time></p>
   <div class="body"><h2>Making a <em>rifle</em> kick</h2>
   <p class="first">I&rsquo;ve got one. It says &quot;hi&quot; &amp; kicks.</p>
   <figure><a href="img/hc/a.webp"><img src="img/hc/a.webp" width="1" height="1" alt="A &amp; B" loading="lazy"></a></figure></div>
 </article>
-<article class="entry rv" id="001">
+<article class="entry" id="001">
   <p class="meta"><time datetime="2026-12-17">17 December 2026</time></p>
   <div class="body"><h2>Grey boxes</h2><p class="first">No picture here.</p></div>
 </article>
@@ -22,8 +22,20 @@ class ShareTest(unittest.TestCase):
     def test_entries(self):
         a, b = share.entries(PAGE)
         self.assertEqual(a, {"number": "002", "iso": "2026-12-18", "date": "18 December 2026", "title": "Making a rifle kick",
-                             "summary": "I\u2019ve got one. It says \"hi\" & kicks.", "image": "img/hc/a.webp", "alt": "A & B"})
+                             "summary": "I\u2019ve got one. It says \"hi\" & kicks.", "image": "img/hc/a.webp", "alt": "A & B", "cover": "img/hc/a.webp"})
         self.assertEqual((b["number"], b["image"], b["title"]), ("001", "", "Grey boxes"))
+
+    def test_cover(self):
+        entry = share.entries(PAGE.replace('id="002">', 'id="002" data-cover="img/hc/b.webp">'))[0]
+        self.assertEqual((entry["image"], entry["cover"]), ("img/hc/a.webp", "img/hc/b.webp"))
+
+    def test_opening(self):
+        newest = share.entries(PAGE)[0]
+        link = '<a class="latest" id="latest" href="#%s"><span>Making a rifle kick</span> <span>Read entry %s</span></a>'
+        self.assertTrue(share.opening_is_current(link % ("002", "002"), newest))
+        self.assertFalse(share.opening_is_current(link % ("001", "002"), newest))
+        self.assertFalse(share.opening_is_current(link % ("002", "001"), newest))
+        self.assertFalse(share.opening_is_current("", newest))
 
     def test_page_escapes_and_links(self):
         page = share.page_for(share.entries(PAGE)[0])
