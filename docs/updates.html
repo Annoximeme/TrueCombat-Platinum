@@ -122,6 +122,13 @@ header .btn{min-height:44px;padding:0 18px;font-size:14px}
 .entry figure.pair div::before,.entry figure.pair div::after{content:"";position:absolute;width:48px;height:48px;border:3px solid var(--signal);pointer-events:none;z-index:1}
 .entry figure.pair div::before{left:-8px;top:-8px;border-right:0;border-bottom:0}
 .entry figure.pair div::after{right:-8px;bottom:-8px;border-left:0;border-top:0}
+.entry figure.clip div{position:relative;background:var(--graphite)}
+.entry figure.clip div::before,.entry figure.clip div::after{content:"";position:absolute;width:48px;height:48px;border:3px solid var(--signal);pointer-events:none;z-index:1}
+.entry figure.clip div::before{left:-8px;top:-8px;border-right:0;border-bottom:0}
+.entry figure.clip div::after{right:-8px;bottom:-8px;border-left:0;border-top:0}
+.entry figure.clip video{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+.entry figure.clip button{position:absolute;left:10px;bottom:10px;z-index:2;min-width:84px;min-height:44px;padding:0 14px;background:rgba(11,13,16,.82);border:1px solid rgba(149,155,162,.4);color:var(--ivory);font:400 12px/1 var(--label);letter-spacing:.14em;text-transform:uppercase;cursor:pointer}
+.entry figure.clip button:hover{border-color:var(--signal)}
 .entry figure.pair a span{position:absolute;left:10px;top:10px;font:400 12px/1 var(--label);letter-spacing:.14em;text-transform:uppercase;color:var(--ivory);background:rgba(11,13,16,.82);padding:7px 9px}
 .entry .next a{color:inherit;text-decoration-color:var(--signal);text-underline-offset:4px}
 .entry .body blockquote{margin:clamp(24px,3vw,36px) 0;padding:4px 0 4px clamp(18px,2vw,28px);border-left:3px solid var(--signal);font:700 clamp(26px,3vw,40px)/1.05 var(--display);text-transform:uppercase;color:var(--ivory);max-width:20ch}
@@ -269,7 +276,7 @@ footer .links a:hover{color:var(--ivory)}
 .moved a:focus-visible{outline:2px solid #FAF7EE;outline-offset:3px}
 .moved a svg{width:20px;height:20px;flex:none}
 </style>
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://hardcovergame.com/#site","name":"Hard Cover","url":"https://hardcovergame.com/"},{"@type":"Blog","@id":"https://hardcovergame.com/updates#blog","url":"https://hardcovergame.com/updates","name":"Hard Cover dev diary","inLanguage":"en","isPartOf":{"@id":"https://hardcovergame.com/#site"},"author":{"@type":"Person","name":"Gianni"},"blogPost":[{"@type":"BlogPosting","headline":"The wrong cores","image":"https://hardcovergame.com/img/hc/diary-003-pallets-after.webp","datePublished":"2026-12-20","url":"https://hardcovergame.com/updates#003","author":{"@type":"Person","name":"Gianni"}},{"@type":"BlogPosting","headline":"Making a rifle kick","image":"https://hardcovergame.com/img/hc/diary-002-yard.webp","datePublished":"2026-12-18","url":"https://hardcovergame.com/updates#002","author":{"@type":"Person","name":"Gianni"}},{"@type":"BlogPosting","headline":"Grey boxes and a ghost lean","image":"https://hardcovergame.com/img/hc/diary-001-greybox.webp","datePublished":"2026-12-17","url":"https://hardcovergame.com/updates#001","author":{"@type":"Person","name":"Gianni"}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Hard Cover","item":"https://hardcovergame.com/"},{"@type":"ListItem","position":2,"name":"Dev diary","item":"https://hardcovergame.com/updates"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://hardcovergame.com/#site","name":"Hard Cover","url":"https://hardcovergame.com/"},{"@type":"Blog","@id":"https://hardcovergame.com/updates#blog","url":"https://hardcovergame.com/updates","name":"Hard Cover dev diary","inLanguage":"en","isPartOf":{"@id":"https://hardcovergame.com/#site"},"author":{"@type":"Person","name":"Gianni"},"blogPost":[{"@type":"BlogPosting","headline":"A rifle-shaped dry spot","image":"https://hardcovergame.com/img/hc/diary-004-rain.webp","datePublished":"2026-12-23","url":"https://hardcovergame.com/updates#004","author":{"@type":"Person","name":"Gianni"}},{"@type":"BlogPosting","headline":"The wrong cores","image":"https://hardcovergame.com/img/hc/diary-003-pallets-after.webp","datePublished":"2026-12-20","url":"https://hardcovergame.com/updates#003","author":{"@type":"Person","name":"Gianni"}},{"@type":"BlogPosting","headline":"Making a rifle kick","image":"https://hardcovergame.com/img/hc/diary-002-yard.webp","datePublished":"2026-12-18","url":"https://hardcovergame.com/updates#002","author":{"@type":"Person","name":"Gianni"}},{"@type":"BlogPosting","headline":"Grey boxes and a ghost lean","image":"https://hardcovergame.com/img/hc/diary-001-greybox.webp","datePublished":"2026-12-17","url":"https://hardcovergame.com/updates#001","author":{"@type":"Person","name":"Gianni"}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Hard Cover","item":"https://hardcovergame.com/"},{"@type":"ListItem","position":2,"name":"Dev diary","item":"https://hardcovergame.com/updates"}]}]}</script>
 <script>if(/(^|\.)truecombat\.eu$/.test(location.hostname)){document.documentElement.classList.add('tc');document.title='Hard Cover has moved'}</script>
 </head>
 <body>
@@ -302,7 +309,7 @@ footer .links a:hover{color:var(--ivory)}
         <p class="lbl"><b>Updates</b>Written by Gianni</p>
         <div>
         <p>I&rsquo;m Gianni. I build Hard Cover, and this is where I keep track of it: what got done, what broke, and whatever I learned the hard way. Expect a new entry every week or two.</p>
-        <p class="now"><span class="dot" aria-hidden="true"></span>On my desk right now: <b>the weekly build</b></p>
+        <p class="now"><span class="dot" aria-hidden="true"></span>On my desk right now: <b>the brewery lane</b></p>
         </div>
       </div>
     </div>
@@ -310,6 +317,72 @@ footer .links a:hover{color:var(--ivory)}
 
   <section class="log" aria-label="Entries">
     <div class="wrap">
+      <article class="entry rv" id="004">
+        <p class="meta"><span class="no" aria-hidden="true">004</span><time datetime="2026-12-23">23 December 2026</time><span class="len">5 min read</span></p>
+        <div class="body">
+          <ul class="tags" aria-label="Topics"><li>Weather</li><li>Lighting</li><li>Bugs</li></ul>
+          <h2>A rifle-shaped dry spot</h2>
+          <p class="first">It rains now. Five minutes into a match the sky has gone dark, the wind is up and a proper downpour comes across the yards. Three and a half minutes later it&rsquo;s over, and you&rsquo;re running through puddles while the sun comes out.</p>
+          <figure>
+            <a href="img/hc/diary-004-rain.webp"><img src="img/hc/diary-004-rain.webp" width="1600" height="900" alt="A brick courtyard with large crates in heavy rain, the wet ground covered in dark puddles that reflect the walls" loading="lazy"></a>
+            <figcaption><b>Fig. 1</b><span>One of the bomb sites in the downpour. There&rsquo;s no umbrella in the loadout.</span></figcaption>
+          </figure>
+          <p>It started with the sky, because I didn&rsquo;t really have one. I had a grey lid. Now there are real clouds up there. They drift with the wind, they drag their shadows across the ground, and they can go from solid overcast to a clear day in a minute and a half. I expected a bill for that. Compared to the lid it&rsquo;s somewhere between a quarter of a millisecond faster and 0.15 slower, depending on where you stand, so I&rsquo;m calling it free.</p>
+          <figure class="pair">
+            <div>
+              <a href="img/hc/diary-004-sky-before.webp"><img src="img/hc/diary-004-sky-before.webp" width="1280" height="640" alt="Brick warehouses and rusty silos under a flat, empty grey sky" loading="lazy"><span>Before</span></a>
+              <a href="img/hc/diary-004-sky-after.webp"><img src="img/hc/diary-004-sky-after.webp" width="1280" height="640" alt="The same warehouses and silos under broken white clouds with blue sky between them" loading="lazy"><span>After</span></a>
+            </div>
+            <figcaption><b>Fig. 2</b><span>Before, a lid. After, a sky. Testing it involved a lot of standing still and looking up.</span></figcaption>
+          </figure>
+          <p>The clouds had a bug you can&rsquo;t see when you test alone. Somebody who joined late got the same weather, but their clouds sat up to 90 metres away from everyone else&rsquo;s. Clouds decide where the shadows are, so you&rsquo;d be standing in the shade on your screen and in full sun on mine. We&rsquo;re within 0.9 metres of each other now.</p>
+          <p>Then the lamps. Again. The little wall lamps in the tunnel were putting out 18,000 to 24,000 candela each, which is roughly what comes out of a car headlight. So the tunnel was one even orange tube from end to end. They&rsquo;re at about 2,600 now. You get pools of light with darker stretches in between, and if somebody&rsquo;s standing in there, you see their outline.</p>
+          <figure class="pair">
+            <div>
+              <a href="img/hc/diary-004-tunnel-before.webp"><img src="img/hc/diary-004-tunnel-before.webp" width="1280" height="640" alt="A concrete tunnel with stairs at the far end, lit in one even orange glow" loading="lazy"><span>Before</span></a>
+              <a href="img/hc/diary-004-tunnel-after.webp"><img src="img/hc/diary-004-tunnel-after.webp" width="1280" height="640" alt="The same tunnel, darker and less orange, with a test dummy standing out clearly against the light at the far end" loading="lazy"><span>After</span></a>
+            </div>
+            <figcaption><b>Fig. 3</b><span>Before, a very enthusiastic wall lamp. After, the same lamp, told to calm down. The gentleman is a test dummy. He&rsquo;s there so I can check that you&rsquo;d see him.</span></figcaption>
+          </figure>
+          <p>Your eyes need a moment when you come out of the daylight into that tunnel. In my first version there was about a second, at the foot of the stairs, where you couldn&rsquo;t make out somebody standing further in. Realistic, maybe. Also a rotten way to lose a round. It&rsquo;s quicker now.</p>
+          <p>Worst find of the week: on the lowest graphics setting, the engine quietly throws out shadows and clouds. So on Low, my grey November afternoon turned into a lovely sunny day, with the sun shining straight through a roof and into that tunnel. Low keeps both now, in a cheaper form. You can turn the quality down. You can&rsquo;t turn the weather off.</p>
+          <p>With the sky and the lamps in place, the rain itself took one night and one day. It&rsquo;s the same storm for everyone. I had one player join halfway through and another one after it, and both got the same wet streets as the rest, to within 0.6%. The rain slants with the wind and stops where there&rsquo;s a roof. Puddles fill up, and slowly shrink again once it&rsquo;s over.</p>
+          <figure class="clip">
+            <div>
+              <video controls muted loop playsinline preload="none" poster="img/hc/diary-004-storm.webp" width="1280" height="720" aria-label="Rain clears over a canal basin between brick warehouses: the clouds break, the sun comes out and the wet ground starts to shine"><source src="img/hc/diary-004-storm.mp4" type="video/mp4"></video>
+            </div>
+            <figcaption><b>Fig. 4</b><span>The storm giving up, squeezed into ten seconds. In a match that takes a bit over a minute.</span></figcaption>
+          </figure>
+          <p>That roof part is where it got silly. To know where the ground stays dry, the game takes a picture of the map from straight above, and everything it sees up there counts as cover. Everything included the rifle somebody was holding when the match started.</p>
+          <blockquote>The rifle counted as a roof. Under it, a dry patch in the shape of a rifle.</blockquote>
+          <p>People, and everything they carry, are left out of the picture now.</p>
+          <p>Then the real bill. In the downpour, the slowest spot I measure took 8.50 ms, and the line for 120 frames a second is 8.33. The wet streets afterwards were worse: 8.56. The culprit was bricks. Every damp brick, every bit of wet street and every sheet-metal wall was getting full mirror reflections, and nobody has ever checked their hair in a wet brick. Only puddles, glass and ice get them now. The slowest spot in the rain is down to 8.02.</p>
+          <ul class="nums" aria-label="This week in numbers">
+            <li><b>16</b>Kinds of weather</li>
+            <li><b>5<i> min</i></b>Until the first rain</li>
+            <li><b>8.02<i> ms</i></b>Slowest spot in the rain</li>
+            <li><b>0.9<i> m</i></b>Between your clouds and mine</li>
+          </ul>
+          <figure>
+            <a href="img/hc/diary-004-after.webp"><img src="img/hc/diary-004-after.webp" width="1600" height="900" alt="A street between brick warehouses after rain, in warm low sun, with a deep blue sky reflected in the puddles" loading="lazy"></a>
+            <figcaption><b>Fig. 5</b><span>After the rain. The best this place has looked so far, and it&rsquo;s the puddles doing the work.</span></figcaption>
+          </figure>
+          <p>There are sixteen kinds of weather in total, including sea fog, snow, hail, freezing rain and a very black storm. Matches run the loop I picked: four minutes of grey, one minute of it getting worse, three and a half of downpour, five of wet streets, seven of clear sky, and round again. The other weathers work. They just don&rsquo;t have a job yet.</p>
+          <figure class="pair">
+            <div>
+              <a href="img/hc/diary-004-fog.webp"><img src="img/hc/diary-004-fog.webp" width="1280" height="640" alt="A plastered warehouse front with a gateway and a blue barrel, fading into thick grey fog" loading="lazy"><span>Sea fog</span></a>
+              <a href="img/hc/diary-004-snow.webp"><img src="img/hc/diary-004-snow.webp" width="1280" height="640" alt="The same warehouse front with a layer of snow on the ground and a few flakes in the air" loading="lazy"><span>Snow</span></a>
+            </div>
+            <figcaption><b>Fig. 6</b><span>Two of the unemployed ones, same spot. The blue barrel still isn&rsquo;t mine.</span></figcaption>
+          </figure>
+          <p>Two things I built and then switched off: other people&rsquo;s wet footprints, and their breath in the cold. Both look great. Both also tell you exactly who just went round that corner. And I kept the lightning to one strike a second at most, never a strobe, because fast flicker is dangerous for some people.</p>
+          <p>Somewhere past three that night my whole PC froze, with the storm half finished. I blamed the storm. As far as I can tell the main culprit was my code editor&rsquo;s updater, which wakes up every three hours and keeps an entire drive busy while it looks for something new. It&rsquo;s switched off. I&rsquo;ll check for updates by hand, like an animal.</p>
+          <p>Still missing: water running down glass, and gutters that overflow. The rain, the wind and the thunder do have sounds, but I haven&rsquo;t listened to any of them yet. It could be thunder. It could be a filing cabinet falling down the stairs.</p>
+          <p>And the weekly build I promised last time exists. One shortcut starts the map, a second one starts a bare course for trying out how moving feels, and neither needs the editor. It was ready just before the sky went in, so it&rsquo;s also the last dry one. It&rsquo;s only for me right now, so don&rsquo;t go looking for a download button.</p>
+          <p class="next"><span class="dot" aria-hidden="true"></span><span>Next entry: <b>the brewery lane</b></span></p>
+          <p class="sig"><img src="img/hc/team-gianni.webp" width="640" height="640" alt="" loading="lazy"><span><b>Gianni</b>Lead Developer</span></p>
+        </div>
+      </article>
       <article class="entry rv" id="003">
         <p class="meta"><span class="no" aria-hidden="true">003</span><time datetime="2026-12-20">20 December 2026</time><span class="len">4 min read</span></p>
         <div class="body">
@@ -366,7 +439,7 @@ footer .links a:hover{color:var(--ivory)}
             <a href="img/hc/diary-003-quay.webp"><img src="img/hc/diary-003-quay.webp" width="1600" height="900" alt="A canal basin seen from above with stone steps on both sides, a footbridge and brick warehouses behind it" loading="lazy"></a>
             <figcaption><b>Fig. 6</b><span>The basin in the middle of the map, at the brightness I picked. Nobody&rsquo;s drowned in it since last week.</span></figcaption>
           </figure>
-          <p class="next"><span class="dot" aria-hidden="true"></span><span>Next entry: <b>the first weekly build</b></span></p>
+          <p class="next"><span>Next entry: <b><a href="#004">the first weekly build</a></b></span></p>
           <p class="sig"><img src="img/hc/team-gianni.webp" width="640" height="640" alt="" loading="lazy"><span><b>Gianni</b>Lead Developer</span></p>
         </div>
       </article>
@@ -421,7 +494,7 @@ footer .links a:hover{color:var(--ivory)}
             </div>
             <figcaption><b>Fig. 6</b><span>Three body hits, as advertised. The second time it at least found a wall to sit against.</span></figcaption>
           </figure>
-          <p class="next"><span class="dot" aria-hidden="true"></span><span>Next entry: <b>chasing 120 frames a second</b></span></p>
+          <p class="next"><span>Next entry: <b><a href="#003">chasing 120 frames a second</a></b></span></p>
           <p class="sig"><img src="img/hc/team-gianni.webp" width="640" height="640" alt="" loading="lazy"><span><b>Gianni</b>Lead Developer</span></p>
         </div>
       </article>
@@ -490,6 +563,17 @@ if('IntersectionObserver' in window){
   const show=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){e.target.classList.add('in');show.unobserve(e.target)}},{rootMargin:'0px 0px -8% 0px'});
   rv.forEach(el=>show.observe(el));
 }else rv.forEach(el=>el.classList.add('in'));
+for(const v of document.querySelectorAll('figure.clip video')){
+  const b=document.createElement('button');
+  let stopped=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  const label=()=>{b.textContent=v.paused?'Play':'Pause';b.setAttribute('aria-label',(v.paused?'Play':'Pause')+' the clip')};
+  const play=()=>{const p=v.play();if(p)p.catch(()=>{})};
+  b.type='button';v.controls=false;v.muted=true;label();
+  v.addEventListener('play',label);v.addEventListener('pause',label);
+  b.addEventListener('click',()=>{stopped=!v.paused;if(stopped)v.pause();else play()});
+  v.parentNode.append(b);
+  if('IntersectionObserver' in window)new IntersectionObserver(es=>{const e=es[es.length-1];if(!e.isIntersecting)v.pause();else if(!stopped)play()},{threshold:.35}).observe(v);
+}
 const arts=[...document.querySelectorAll('article.entry[id]')];
 if(!document.documentElement.classList.contains('tc'))for(const a of arts){
   const sig=a.querySelector('.sig'),h2=a.querySelector('h2');
