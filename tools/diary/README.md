@@ -1,17 +1,28 @@
 # Dev diary tools
 
-The diary is one page, `docs/updates.html`. Entries are `<article class="entry rv" id="NNN">` blocks, newest on top.
-Everything a reader can press (entry list, reading order, previous and next, jump bar, Share, Salute, read counts)
-is added by the script at the end of that page, so an entry is plain markup.
+The diary is one page, `docs/updates.html`. Entries are `<article class="entry" id="NNN">` blocks, newest on top.
+The page shows one entry at a time. Everything a reader can press (entry list, reading order, previous and next,
+jump bar, picture viewer, before and after slider, Share, Salute, read counts) is added by the script at the end of
+that page, so an entry is plain markup. Without scripts the page shows all entries below each other.
+
+Pictures inside an entry:
+
+- `<figure>` is a full-width picture. Two of them in a row end up side by side; in a row of three the first stays large.
+- `<figure class="pair">` holds two shots of the same spot. With a `<span>` label on both ("Before", "After") they
+  become one picture with a slider. Without labels they stay side by side.
+- `<figure class="clip">` is a silent looping video that plays while it is on screen.
 
 ## Adding an entry
 
-1. Copy the newest `<article>` in `docs/updates.html`, give it the next number, and write the entry.
+1. Copy the newest `<article>` in `docs/updates.html`, give it the next number, and write the entry. The entry list
+   shows its first picture; to pick another, add `data-cover="img/hc/<file>"` after the `id`.
+   Update the opening of the page as well: the picture, and the date, title and number in the `id="latest"` link.
 2. Add the entry to the `blogPost` list in the JSON-LD block in the page head, point the teaser strip on
    `docs/index.html` at it, and set today's date for `/updates` in `docs/sitemap.xml`.
 3. Run `python tools/diary/share.py --cards`. It writes the share page `docs/diary/NNN.html` and draws the preview
    card `docs/img/hc/og-diary-NNN.jpg` and the small list picture `docs/img/hc/thumb-diary-NNN.jpg`.
-   `python tools/diary/share.py --check` fails when any of them is missing or out of date.
+   `python tools/diary/share.py --check` fails when any of them is missing or out of date, or when the opening of the
+   page does not show the newest entry.
 
 ## Read counts and salutes
 

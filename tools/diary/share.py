@@ -13,6 +13,10 @@ card. Visitors who open it land on the entry itself.
                              (needs Playwright with a Chromium browser)
   python share.py --check    exit 1 if a share page is missing or out of date
 
+An article with data-cover="img/hc/<file>" uses that picture in the entry list
+instead of its first one. The opening of the diary page has to show the newest
+entry; every run checks that.
+
 Run it from anywhere; paths are relative to the repository.
 """
 import argparse
@@ -25,7 +29,9 @@ ROOT = pathlib.Path(__file__).resolve().parents[2]
 DOCS = ROOT / "docs"
 SITE = "https://hardcovergame.com"
 
-ARTICLE = re.compile(r'<article\b[^>]*\bclass="entry\b[^>]*\bid="([0-9]{3})"[^>]*>(.*?)</article>', re.S)
+ARTICLE = re.compile(r'<article\b[^>]*\bclass="entry\b[^>]*\bid="([0-9]{3})"([^>]*)>(.*?)</article>', re.S)
+COVER = re.compile(r'\bdata-cover="(img/hc/[A-Za-z0-9._-]+)"')
+LATEST = re.compile(r'<a\b[^>]*\bid="latest" href="#([0-9]{3})">(.*?)</a>', re.S)
 TIME = re.compile(r'<time datetime="([0-9]{4}-[0-9]{2}-[0-9]{2})">([^<]+)</time>')
 TITLE = re.compile(r"<h2>(.*?)</h2>", re.S)
 FIRST = re.compile(r'<p class="first">(.*?)</p>', re.S)
@@ -49,8 +55,9 @@ def summary(first, limit=200):
 
 def entries(page):
     out = []
-    for number, body in ARTICLE.findall(page):
+    for number, attrs, body in ARTICLE.findall(page):
         when, title, first, image = TIME.search(body), TITLE.search(body), FIRST.search(body), IMAGE.search(body)
+        cover = COVER.search(attrs)
         if not (when and title and first):
             sys.exit("entry %s: no date, title or opening paragraph found" % number)
         out.append({
@@ -61,8 +68,16 @@ def entries(page):
             "summary": summary(text(first.group(1))),
             "image": image.group(1) if image else "",
             "alt": html.unescape(image.group(2)) if image else "",
+            "cover": cover.group(1) if cover else image.group(1) if image else "",
         })
     return out
+
+
+def opening_is_current(page, newest):
+    """The opening of the diary page has to name and link the newest entry."""
+    latest = LATEST.search(page)
+    return bool(latest) and latest.group(1) == newest["number"] and newest["title"] in text(latest.group(2)) \
+        and "entry " + newest["number"] in text(latest.group(2))
 
 
 PAGE = """<!doctype html>
@@ -171,7 +186,7 @@ h1{{margin-top:auto;max-width:880px;font:700 {size}px/.9 "Barlow Condensed",Impa
 THUMB = """<!doctype html>
 <html><head><meta charset="utf-8"><style>
 *{{margin:0}}
-body{{width:480px;height:270px;overflow:hidden;background:#20252C url("{image}") center/cover no-repeat}}
+body{{width:640px;height:360px;overflow:hidden;background:#20252C url("{image}") center/cover no-repeat}}
 </style></head><body></body></html>
 """
 
@@ -198,9 +213,9 @@ def draw_cards(items, browser_path=""):
                 out = DOCS / "img" / "hc" / ("og-diary-%s.jpg" % e["number"])
                 page.screenshot(path=str(out), type="jpeg", quality=88)
                 print("drew", out.relative_to(ROOT))
-                if e["image"]:
-                    tmp.write_text(THUMB.format(image=(DOCS / e["image"]).as_uri()), encoding="utf-8")
-                    page.set_viewport_size({"width": 480, "height": 270})
+                if e["cover"]:
+                    tmp.write_text(THUMB.format(image=(DOCS / e["cover"]).as_uri()), encoding="utf-8")
+                    page.set_viewport_size({"width": 640, "height": 360})
                     page.goto(tmp.as_uri())
                     page.wait_for_timeout(200)
                     out = DOCS / "img" / "hc" / ("thumb-diary-%s.jpg" % e["number"])
@@ -219,7 +234,8 @@ def main(argv=None):
     ap.add_argument("--check", action="store_true", help="change nothing; fail if a share page is missing or stale")
     args = ap.parse_args(argv)
 
-    items = entries((DOCS / "updates.html").read_text(encoding="utf-8"))
+    diary = (DOCS / "updates.html").read_text(encoding="utf-8")
+    items = entries(diary)
     if not items:
         sys.exit("no entries found in docs/updates.html")
     wanted = {"index.html": INDEX}
@@ -235,9 +251,11 @@ def main(argv=None):
                 path.write_text(body, encoding="utf-8")
                 print("wrote", path.relative_to(ROOT))
     for e in items:
-        for name in ["og-diary-%s.jpg" % e["number"]] + (["thumb-diary-%s.jpg" % e["number"]] if e["image"] else []):
+        for name in ["og-diary-%s.jpg" % e["number"]] + (["thumb-diary-%s.jpg" % e["number"]] if e["cover"] else []):
             if args.check and not (DOCS / "img" / "hc" / name).is_file():
                 stale.append(name)
+    if not opening_is_current(diary, max(items, key=lambda e: e["number"])):
+        sys.exit("the opening of docs/updates.html (the link with id=\"latest\") does not show the newest entry")
     if args.check:
         if stale:
             sys.exit("out of date: %s (run tools/diary/share.py --cards)" % ", ".join(stale))
