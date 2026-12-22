@@ -41,9 +41,10 @@
   --body:"IBM Plex Sans",Arial,sans-serif;
   --label:"DM Mono",ui-monospace,Consolas,monospace;
   --gut:max(5vw,16px);
+  --line:rgba(149,155,162,.22);--rail:240px;--gap:clamp(72px,10vw,152px);
 }
 *{box-sizing:border-box;min-width:0}
-html{background:var(--ink);scroll-behavior:smooth;scroll-padding-top:80px;scrollbar-color:var(--slate) var(--ink)}
+html{background:var(--ink);scroll-behavior:smooth;scroll-padding-top:68px;scrollbar-color:var(--slate) var(--ink)}
 body{margin:0;background:var(--ink);color:var(--frost);font:17px/1.6 var(--body);overflow-x:clip;-webkit-font-smoothing:antialiased}
 img{max-width:100%;height:auto;display:block}
 a{color:inherit}
@@ -54,14 +55,15 @@ a{color:inherit}
 .wrap{max-width:1240px;margin:0 auto}
 .band{padding:clamp(56px,8vw,120px) var(--gut)}
 .lbl{font:400 13px/1.4 var(--label);letter-spacing:.14em;text-transform:uppercase;color:var(--steel);margin:0 0 18px}
-h2{font:700 clamp(40px,6vw,72px)/1 var(--display);text-transform:uppercase;color:var(--ivory);margin:0 0 24px;letter-spacing:.005em}
-h3{font:700 clamp(26px,2.4vw,32px)/1.05 var(--display);text-transform:uppercase;color:var(--ivory);margin:0 0 10px}
-p{margin:0 0 16px;max-width:62ch}
-.btn{display:inline-flex;align-items:center;gap:12px;min-height:52px;padding:0 26px;font:700 16px/1 var(--body);text-decoration:none;letter-spacing:.02em;transition:background .15s,color .15s,border-color .15s}
+h2,h3{font-family:var(--display);font-weight:700;text-transform:uppercase;color:var(--ivory);margin:0}
+h2{font-size:clamp(56px,8.9vw,128px);line-height:.86;letter-spacing:-.005em;text-wrap:balance}
+h3{font-size:clamp(34px,3.6vw,52px);line-height:.94;text-wrap:balance}
+p{margin:0;max-width:62ch}
+.lead{font-size:clamp(20px,1.8vw,25px);line-height:1.5;color:var(--ivory);text-wrap:pretty}
+.btn{display:inline-flex;align-items:center;gap:12px;min-height:52px;padding:0 26px;font:700 16px/1 var(--body);text-decoration:none;letter-spacing:.02em;white-space:nowrap;transition:background .15s,color .15s,border-color .15s}
 .btn.pri{background:var(--crimson);color:var(--ivory)}
 .btn:active{transform:translateY(1px)}
 .btn.pri:hover{background:#A3081F}
-
 
 /* top bar */
 header{position:sticky;top:0;z-index:5;background:rgba(11,13,16,.88);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid rgba(149,155,162,.14)}
@@ -73,66 +75,55 @@ header nav a.ln{font:400 13px/1 var(--label);letter-spacing:.14em;text-transform
 header nav a.ln:hover,header nav a.ln[aria-current]{color:var(--ivory)}
 header nav a.ln[aria-current]{box-shadow:inset 0 -2px var(--signal)}
 header .btn{min-height:44px;padding:0 18px;font-size:14px}
+.prog{position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--signal);transform:scaleX(0);transform-origin:left}
+@supports (animation-timeline:scroll()){.prog{animation:prog linear both;animation-timeline:scroll(root)}}
+@keyframes prog{to{transform:scaleX(1)}}
 
-/* section label */
-.lbl b{font-weight:400;color:var(--ivory);margin-right:12px}
-.lbl b::before{content:"";display:inline-block;width:14px;height:2px;background:var(--signal);margin-right:10px;vertical-align:middle}
+/* opening */
+.open{position:relative;isolation:isolate;display:flex;align-items:flex-end;min-height:min(92svh,980px);margin-top:-69px;padding:clamp(180px,24vh,300px) var(--gut) clamp(36px,5vw,64px);overflow:hidden;background:#080705}
+.open .shot{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:50% 62%}
+.open::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(to top,var(--ink) 1%,rgba(11,13,16,.78) 26%,rgba(11,13,16,.05) 66%,rgba(11,13,16,.5))}
+.open .wrap{width:100%;display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:24px clamp(24px,4vw,56px);align-items:end}
+.open h1{font:700 clamp(76px,11.4vw,168px)/.82 var(--display);text-transform:uppercase;letter-spacing:-.005em;color:var(--ivory);margin:0 0 0 -.03em}
+.open .lead{font-size:clamp(18px,1.5vw,21px);line-height:1.55;padding-bottom:.5em}
+.src{margin:20px auto 0;max-width:1240px;font-size:15px;color:var(--steel)}
+.under{padding:0 var(--gut)}
 
-/* team intro */
-.lead-in{position:relative;isolation:isolate;overflow:hidden;background:var(--ink);padding:clamp(64px,9vw,140px) var(--gut) clamp(48px,6vw,88px)}
-.lead-in .bg{position:absolute;inset:0;z-index:-1;background:linear-gradient(rgba(11,13,16,.55),var(--ink)),url(img/hc/hc-contours-night.svg) center/cover no-repeat}
-.lead-in h1{font:700 clamp(56px,11.5vw,176px)/.86 var(--display);text-transform:uppercase;color:var(--ivory);margin:0 0 clamp(28px,4vw,56px);letter-spacing:.005em}
-.lead-in h1 em{display:block;font-style:normal;color:transparent;-webkit-text-stroke:2px var(--ivory)}
-@supports not (-webkit-text-stroke:2px #fff){.lead-in h1 em{color:var(--steel)}}
-.lead-in .intro{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(28px,5vw,80px)}
-.lead-in .intro p:not(.lbl){font-size:clamp(18px,1.6vw,22px);line-height:1.5;color:var(--frost);margin:0}
-
-.status .lbl{margin-inline:auto}
-
-/* members */
-.crew{background:var(--ink);padding:0 var(--gut) clamp(56px,8vw,120px)}
-.member{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:center;padding:clamp(36px,5vw,72px) 0;border-top:1px solid rgba(149,155,162,.2)}
-.member:last-child{border-bottom:1px solid rgba(149,155,162,.2)}
-.member.r{grid-template-columns:minmax(0,1fr) minmax(0,320px)}
-.member.r .shot{order:2}
-.shot{position:relative;margin:0}
-.shot img{width:100%;aspect-ratio:1;object-fit:cover;filter:grayscale(1) contrast(1.05);transition:filter .3s}
-.member:hover .shot img{filter:none}
-.shot::before,.shot::after{content:"";position:absolute;width:56px;height:56px;border:3px solid var(--signal);pointer-events:none}
-.shot::before{left:-10px;top:-10px;border-right:0;border-bottom:0}
-.shot::after{right:-10px;bottom:-10px;border-left:0;border-top:0}
-.member .role{font:400 13px/1.4 var(--label);letter-spacing:.14em;text-transform:uppercase;color:var(--steel);margin:0 0 12px}
-.member h2{font-size:clamp(56px,9vw,136px);line-height:.86;margin:0 0 clamp(18px,2vw,28px)}
-.member .say{font-size:clamp(17px,1.5vw,20px);color:var(--frost);max-width:52ch;margin:0 0 22px}
-.member ul{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0}
-.member li{font:400 13px/1 var(--label);letter-spacing:.1em;text-transform:uppercase;color:var(--frost);border:1px solid rgba(149,155,162,.3);padding:9px 12px}
+/* who we are */
+.crew{padding:clamp(56px,8vw,120px) var(--gut) 0}
+.member{display:grid;grid-template-columns:minmax(0,368px) minmax(0,1fr);gap:28px clamp(28px,6vw,96px);align-items:center;padding:clamp(28px,4vw,56px) 0;border-top:1px solid var(--line)}
+.member:last-child{border-bottom:1px solid var(--line)}
+.member img{width:100%;aspect-ratio:1;object-fit:cover;filter:grayscale(1);transition:filter .3s}
+.member:hover img{filter:none}
+.member h2{font-size:clamp(72px,11.6vw,168px);line-height:.8;margin:0 0 0 -.02em}
+.member .role{margin:22px 0 14px;font-size:clamp(17px,1.4vw,19px);color:var(--steel)}
+.member .say{max-width:56ch;font-size:clamp(18px,1.5vw,21px);line-height:1.6}
+.member ul{list-style:none;display:flex;flex-wrap:wrap;margin:22px 0 0;padding:0;font-size:16px;color:var(--steel)}
+.member li:not(:last-child)::after{content:"";display:inline-block;width:5px;height:12px;margin:0 12px;background:var(--signal);transform:skewX(-24deg)}
 
 /* values */
-.creed{background:var(--graphite);padding:clamp(64px,9vw,136px) var(--gut)}
-.creed .top{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(20px,5vw,80px);align-items:end;margin:0 0 clamp(36px,5vw,64px)}
-.creed h2,.aim h2{font-size:clamp(48px,8vw,120px);line-height:.88;margin:0}
-.creed .top p:not(.lbl){font-size:clamp(17px,1.5vw,20px);color:var(--frost);margin:0}
-.vals{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:rgba(149,155,162,.22);border:1px solid rgba(149,155,162,.22)}
-.vals li{position:relative;background:var(--graphite);padding:clamp(24px,3vw,40px);transition:background .2s}
-.vals li::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(280px circle at var(--mx,50%) var(--my,50%),rgba(250,247,238,.07),transparent 70%);opacity:0;transition:opacity .25s}
-.vals li:hover::after{opacity:1}
-.vals li:hover{background:#252b33}
-.vals .n{display:flex;align-items:center;gap:12px;font:400 13px/1 var(--label);letter-spacing:.14em;color:var(--ivory);margin:0 0 clamp(28px,4vw,56px)}
-.vals .n::before{content:"";width:22px;height:2px;background:var(--signal)}
-.vals h3{font:700 clamp(28px,2.6vw,38px)/1 var(--display);text-transform:uppercase;color:var(--ivory);margin:0 0 12px}
-.vals p{color:var(--frost);margin:0;font-size:17px;line-height:1.6}
+.creed{padding:var(--gap) var(--gut) 0}
+.top{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:20px clamp(24px,4vw,56px);align-items:end;margin:0 auto clamp(40px,5vw,72px)}
+.top p{padding-bottom:.4em;font-size:clamp(17px,1.4vw,19px);text-wrap:pretty}
+.vals{list-style:none;margin:0 auto;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(24px,4vw,56px)}
+.vals li{position:relative;padding:clamp(24px,2.6vw,36px) 0 clamp(32px,3.6vw,52px);border-top:1px solid var(--line)}
+.vals li::before{content:"";position:absolute;left:0;right:0;top:-1px;height:2px;background:var(--signal);transform:scaleX(0);transform-origin:left;transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+.vals li:hover::before{transform:none}
+.vals p{margin:14px 0 0;max-width:52ch}
 
-/* goal */
-.aim{position:relative;isolation:isolate;background:var(--ink);padding:clamp(64px,9vw,136px) var(--gut)}
-.aim .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(24px,5vw,80px);align-items:start}
-.aim .txt p{font-size:clamp(17px,1.5vw,20px);color:var(--frost);margin:0 0 20px;max-width:58ch}
-.aim .txt p.big{font:700 clamp(26px,2.6vw,38px)/1.1 var(--display);text-transform:uppercase;color:var(--ivory);margin:28px 0 0;padding-top:28px;border-top:2px solid var(--signal);max-width:none}
+/* where this goes */
+.aim{padding:var(--gap) var(--gut)}
+.aim h2{margin:0 0 clamp(28px,3.4vw,48px)}
+.aim p{text-wrap:pretty;margin:0 0 1.25em var(--rail);max-width:38em;font-size:clamp(18px,1.5vw,21px);line-height:1.65}
+.aim .lead{font-size:clamp(20px,1.8vw,25px);line-height:1.5}
+.aim .big{position:relative;margin:clamp(40px,5vw,72px) 0 0 var(--rail);max-width:none;font:700 clamp(56px,8.9vw,128px)/.86 var(--display);text-transform:uppercase;color:var(--ivory)}
+.aim .big::before{content:"";position:absolute;right:calc(100% + clamp(20px,3vw,44px));top:.06em;width:clamp(56px,10vw,150px);aspect-ratio:436/190;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='646 675 436 190'%3E%3Cpath fill='%23FAF7EE' d='M646 675H718L864 802L1010 675H1082L864 865Z'/%3E%3Cpath fill='%23EB102D' d='M758 682H802L864 736L926 682H970L864 775Z'/%3E%3C/svg%3E") center/contain no-repeat}
 
 /* call to action */
 .status{position:relative;background:linear-gradient(rgba(162,8,33,.6),rgba(162,8,33,.6)),var(--crimson) url(img/hc/hc-contours-signal.svg) center/cover no-repeat;color:var(--ivory);text-align:center}
-.status .lbl{color:var(--ivory)}
-.status h2{font-size:clamp(44px,7.5vw,112px);line-height:.9;margin:0 0 clamp(20px,2.4vw,32px)}
-.status p:not(.lbl){color:var(--ivory);margin:0 auto clamp(28px,3.5vw,44px);font-size:clamp(17px,1.5vw,20px);max-width:52ch}
+.status .lbl{margin-inline:auto;color:var(--ivory)}
+.status h2{font-size:clamp(56px,10.4vw,152px);margin:0 0 clamp(20px,2.4vw,32px)}
+.status p:not(.lbl){margin:0 auto clamp(28px,3.5vw,44px);font-size:clamp(17px,1.5vw,20px);max-width:52ch}
 .status .btn.pri{background:var(--ink);min-height:60px;padding:0 34px;font-size:18px}
 .status .btn.pri:hover{background:var(--graphite)}
 .status :focus-visible{outline-color:var(--ivory)}
@@ -148,40 +139,37 @@ footer .links{display:flex;gap:24px}
 footer .links a{font:400 13px/1 var(--label);letter-spacing:.14em;text-transform:uppercase;color:var(--steel);text-decoration:none;padding:16px 0}
 footer .links a:hover{color:var(--ivory)}
 
-/* scroll progress and reveal */
-.prog{position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--signal);transform:scaleX(0);transform-origin:left}
-@supports (animation-timeline:scroll()){.prog{animation:prog linear both;animation-timeline:scroll(root)}}
-@keyframes prog{to{transform:scaleX(1)}}
-.js .rv{opacity:0;transform:translateY(28px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
-.js .rv.in{opacity:1;transform:none}
-
 @media (max-width:1000px){
+  :root{--rail:clamp(0px,17vw,190px)}
   header nav a.ln:not(.keep){display:none}
   header nav a.keep{padding:16px 4px}
   header nav{gap:14px}
-  .lead-in .intro{grid-template-columns:minmax(0,1fr);gap:16px}
-  .creed .top,.aim .wrap{grid-template-columns:minmax(0,1fr);gap:22px}
-  .aim h2{margin-bottom:12px}
-  .vals{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .open .wrap,.top{grid-template-columns:minmax(0,1fr)}
+  .member{grid-template-columns:minmax(0,260px) minmax(0,1fr)}
 }
 @media (max-width:700px){
+  :root{--rail:0px}
   header .brand img{width:124px}
   header .wrap{gap:10px}
   header nav{gap:6px}
   header nav a.keep{letter-spacing:.08em;font-size:12px}
   header .btn{padding:0 12px}
-  .member,.member.r{grid-template-columns:minmax(0,1fr);gap:28px}
-  .member.r .shot{order:0}
-  .shot{max-width:280px;margin-left:10px}
+  .open{min-height:min(92svh,780px)}
+  .open .shot{object-position:40% 50%}
+  .open h1{font-size:clamp(52px,18.6vw,128px)}
+  .member{grid-template-columns:minmax(0,1fr)}
   .vals{grid-template-columns:minmax(0,1fr)}
-  .vals .n{margin-bottom:22px}
+  .aim .big::before{position:static;display:block;margin:0 0 18px}
   footer .wrap{grid-template-columns:minmax(0,1fr)}
 }
-@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}
+@media (prefers-reduced-motion:no-preference){
+  @view-transition{navigation:auto}
+  .open .shot{animation:settle 2s cubic-bezier(.2,.7,.2,1) both}
+  @keyframes settle{from{opacity:0;transform:scale(1.05)}}
+}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
-  .btn,.shot img{transition:none}
-  .js .rv{opacity:1;transform:none;transition:none}
+  *,*::before,*::after{transition:none!important;animation:none!important}
 }
 /* truecombat.eu shows only this notice */
 .tc,.tc body{height:100%}
@@ -224,33 +212,31 @@ footer .links a:hover{color:var(--ivory)}
 </header>
 
 <main id="main">
-  <section class="lead-in" aria-labelledby="team-title">
-    <div class="bg" aria-hidden="true"></div>
+  <section class="open" aria-labelledby="team-title">
+    <img class="shot" src="img/hc/team-basement.webp" width="2000" height="1112" fetchpriority="high" alt="A concrete stairwell underground, lit by a single wall lamp">
     <div class="wrap">
-      <h1 id="team-title">Two people. <em>One game.</em></h1>
-      <div class="intro">
-        <p class="lbl"><b>Studio</b>Team Terminus</p>
-        <p>Hard Cover is made by two players who got tired of waiting for the shooter they wanted. No publisher and no committee. If something in the game feels wrong, you know exactly who to tell.</p>
-      </div>
+      <h1 id="team-title">Two people. <br>One game.</h1>
+      <p class="lead">Team Terminus is two players who got tired of waiting for the shooter they wanted. No publisher and no committee. If something in Hard Cover feels wrong, you know exactly who to tell.</p>
     </div>
   </section>
+  <div class="under"><p class="src">That&rsquo;s the tunnel on our test map, not the office. Easy mistake.</p></div>
 
   <section class="crew" aria-label="The team">
     <div class="wrap">
-      <article class="member rv">
-        <figure class="shot"><img src="img/hc/team-gianni.webp" width="640" height="640" alt="Portrait of Gianni"></figure>
+      <article class="member">
+        <img src="img/hc/team-gianni.webp" width="640" height="640" alt="Portrait of Gianni">
         <div>
-          <p class="role">Founder &middot; Lead Developer</p>
           <h2>Gianni</h2>
+          <p class="role">Founder, Lead Developer</p>
           <p class="say">Gianni builds the game. The engine work, the gameplay code, the netcode and the servers all go through his hands, and every development decision ends on his desk. If a rifle kicks the way it should, that&rsquo;s him. If it doesn&rsquo;t, that&rsquo;s also him.</p>
           <ul><li>Engine</li><li>Gameplay</li><li>Netcode</li><li>Servers</li><li>Direction</li></ul>
         </div>
       </article>
-      <article class="member r rv">
-        <figure class="shot"><img src="img/hc/team-ravoc.webp" width="368" height="368" alt="Portrait of RavoC"></figure>
+      <article class="member">
+        <img src="img/hc/team-ravoc.webp" width="368" height="368" alt="Portrait of RavoC">
         <div>
-          <p class="role">Co-founder &middot; Community Lead</p>
           <h2>RavoC</h2>
+          <p class="role">Co-founder, Community Lead</p>
           <p class="say">RavoC runs everything with people in it: the Discord, the playtests, the match nights and the feedback that decides what gets fixed first. Got something to say about Hard Cover? He&rsquo;s the one who makes sure it gets heard.</p>
           <ul><li>Discord</li><li>Playtests</li><li>Match nights</li><li>Feedback</li></ul>
         </div>
@@ -260,41 +246,33 @@ footer .links a:hover{color:var(--ivory)}
 
   <section class="creed" id="values" aria-labelledby="values-title">
     <div class="wrap">
-      <div class="top rv">
-        <div>
-          <p class="lbl"><b>Values</b>Team Terminus</p>
-          <h2 id="values-title">What we stand for</h2>
-        </div>
+      <div class="top">
+        <h2 id="values-title">What we stand for</h2>
         <p>We started Team Terminus because we kept complaining about other people&rsquo;s shooters, and at some point you either build your own or shut up. This is what we agreed on before we wrote a line of code.</p>
       </div>
-      <ol class="vals rv">
-        <li><p class="n" aria-hidden="true">01</p><h3>Skill decides</h3><p>The better player wins. Not whoever has played the longest, and definitely not whoever spent the most. If you lose, that one&rsquo;s on you. Sorry.</p></li>
-        <li><p class="n" aria-hidden="true">02</p><h3>You&rsquo;re in the room</h3><p>You see the game early, ugly bits included. Tell us what&rsquo;s wrong with it. You will anyway, so we might as well listen, and what you say decides what gets fixed first.</p></li>
-        <li><p class="n" aria-hidden="true">03</p><h3>Straight talk</h3><p>We don&rsquo;t promise what we can&rsquo;t ship. If something is late, broken or cut, you hear it from us first. Probably at two in the morning, because that&rsquo;s when we find out.</p></li>
-        <li><p class="n" aria-hidden="true">04</p><h3>Depth over noise</h3><p>One mechanic you&rsquo;re still learning after a thousand hours beats fifty you&rsquo;ve forgotten by Friday.</p></li>
-        <li><p class="n" aria-hidden="true">05</p><h3>Your time is yours</h3><p>No grind, no daily chores, no login streaks. You have a life. Come back because last night&rsquo;s match was good.</p></li>
-        <li><p class="n" aria-hidden="true">06</p><h3>Built to last</h3><p>We do it properly or we do it again. Usually both. A game you put years into should still hold up years from now.</p></li>
-      </ol>
+      <ul class="vals">
+        <li><h3>Skill decides</h3><p>The better player wins. Not whoever has played the longest, and definitely not whoever spent the most. If you lose, that one&rsquo;s on you. Sorry.</p></li>
+        <li><h3>You&rsquo;re in the room</h3><p>You see the game early, ugly bits included. Tell us what&rsquo;s wrong with it. You will anyway, so we might as well listen, and what you say decides what gets fixed first.</p></li>
+        <li><h3>Straight talk</h3><p>We don&rsquo;t promise what we can&rsquo;t ship. If something is late, broken or cut, you hear it from us first. Probably at two in the morning, because that&rsquo;s when we find out.</p></li>
+        <li><h3>Depth over noise</h3><p>One mechanic you&rsquo;re still learning after a thousand hours beats fifty you&rsquo;ve forgotten by Friday.</p></li>
+        <li><h3>Your time is yours</h3><p>No grind, no daily chores, no login streaks. You have a life. Come back because last night&rsquo;s match was good.</p></li>
+        <li><h3>Built to last</h3><p>We do it properly or we do it again. Usually both. A game you put years into should still hold up years from now.</p></li>
+      </ul>
     </div>
   </section>
 
   <section class="aim" id="goal" aria-labelledby="goal-title">
     <div class="wrap">
-      <div class="rv">
-        <p class="lbl"><b>The goal</b>Where this goes</p>
-        <h2 id="goal-title">What we&rsquo;re building</h2>
-      </div>
-      <div class="txt rv">
-        <p>Hard Cover comes first. We want it to be the shooter people bring up when they talk about fair, tense matches that leave your hands shaking a little. Something a group of friends plays for years and clans plan their week around. It should never ask anything of you except to get better.</p>
-        <p>After that, we want the Team Terminus name on a game to mean something: the people who made it actually play it, they answer when you talk to them, and they cared more about getting it right than getting it out the door.</p>
-        <p>There are two of us. Yes, we counted. We think that&rsquo;s enough, and we plan to prove it.</p>
-        <p class="big">Two people. No excuses.</p>
-      </div>
+      <h2 id="goal-title">What we&rsquo;re building</h2>
+      <p class="lead">Hard Cover comes first. We want it to be the shooter people bring up when they talk about fair, tense matches that leave your hands shaking a little. Something a group of friends plays for years and clans plan their week around. It should never ask anything of you except to get better.</p>
+      <p>After that, we want the Team Terminus name on a game to mean something: the people who made it actually play it, they answer when you talk to them, and they cared more about getting it right than getting it out the door.</p>
+      <p>There are two of us. Yes, we counted. We think that&rsquo;s enough, and we plan to prove it.</p>
+      <p class="big">Two people. <br>No excuses.</p>
     </div>
   </section>
 
   <section class="status band" id="status" aria-labelledby="status-title">
-    <div class="wrap rv">
+    <div class="wrap">
       <p class="lbl">Find us</p>
       <h2 id="status-title">Come say it to our faces</h2>
       <p>We&rsquo;re both on the Discord most days. Bring your questions, your ideas and your complaints.</p>
@@ -318,16 +296,6 @@ footer .links a:hover{color:var(--ivory)}
     </nav>
   </div>
 </footer>
-<script>{
-const rv=document.querySelectorAll('.rv');
-if('IntersectionObserver' in window){
-  const show=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){e.target.classList.add('in');show.unobserve(e.target)}},{rootMargin:'0px 0px -8% 0px'});
-  rv.forEach(el=>show.observe(el));
-}else rv.forEach(el=>el.classList.add('in'));
-if(matchMedia('(hover:hover) and (pointer:fine)').matches){
-  document.querySelectorAll('.vals li').forEach(el=>el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect();el.style.setProperty('--mx',(e.clientX-r.left)+'px');el.style.setProperty('--my',(e.clientY-r.top)+'px')}));
-}
-if(!document.documentElement.classList.contains('tc'))console.log('%cHARD COVER%c\nReading the source? Good instinct. Check your corners.\nWe talk shop on the Discord: https://discord.gg/7Dg4yhhvGF','font:700 28px Impact,sans-serif;color:#EB102D','font:13px monospace;color:#959BA2');
-}</script>
+<script>if(!document.documentElement.classList.contains('tc'))console.log('%cHARD COVER%c\nReading the source? Good instinct. Check your corners.\nWe talk shop on the Discord: https://discord.gg/7Dg4yhhvGF','font:700 28px Impact,sans-serif;color:#EB102D','font:13px monospace;color:#959BA2');</script>
 </body>
 </html>
