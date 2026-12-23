@@ -31,10 +31,13 @@ class ShareTest(unittest.TestCase):
 
     def test_opening(self):
         newest = share.entries(PAGE)[0]
-        link = '<a class="latest" id="latest" href="#%s"><span>Making a rifle kick</span> <span>Read entry %s</span></a>'
-        self.assertTrue(share.opening_is_current(link % ("002", "002"), newest))
-        self.assertFalse(share.opening_is_current(link % ("001", "002"), newest))
-        self.assertFalse(share.opening_is_current(link % ("002", "001"), newest))
+        page = '<source media="(max-width:600px)" srcset="img/hc/open-diary-%s.webp" width="760" height="900">\n' \
+               '<img class="shot" src="img/hc/a.webp" alt="">' \
+               '<a class="latest" id="latest" href="#%s"><span>Making a rifle kick</span> <span>Read entry %s</span></a>'
+        self.assertTrue(share.opening_is_current(page % ("002", "002", "002"), newest))
+        self.assertFalse(share.opening_is_current(page % ("001", "002", "002"), newest))
+        self.assertFalse(share.opening_is_current(page % ("002", "001", "002"), newest))
+        self.assertFalse(share.opening_is_current(page % ("002", "002", "001"), newest))
         self.assertFalse(share.opening_is_current("", newest))
 
     def test_front_page(self):

@@ -44,10 +44,11 @@
   --line:rgba(149,155,162,.22);--rail:240px;--gap:clamp(72px,10vw,152px);
 }
 *{box-sizing:border-box;min-width:0}
-html{background:var(--ink);scroll-behavior:smooth;scroll-padding-top:68px;scrollbar-color:var(--slate) var(--ink)}
+html{background:var(--ink);-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-top:68px;scrollbar-color:var(--slate) var(--ink)}
 body{margin:0;background:var(--ink);color:var(--frost);font:17px/1.6 var(--body);overflow-x:clip;-webkit-font-smoothing:antialiased}
 img{max-width:100%;height:auto;display:block}
 a{color:inherit}
+a,button,input{scroll-margin-block:12px}
 ::selection{background:var(--crimson);color:var(--ivory)}
 :focus-visible{outline:2px solid var(--signal);outline-offset:3px}
 .skip{position:absolute;left:-9999px;top:0}
@@ -162,13 +163,18 @@ footer .links a:hover{color:var(--ivory)}
   .aim .big::before{position:static;display:block;margin:0 0 18px}
   footer .wrap{grid-template-columns:minmax(0,1fr)}
 }
+@media (forced-colors:active){
+  header nav a.ln[aria-current]{text-decoration:underline}
+  header .brand img,.mono img{forced-color-adjust:none;background:#0B0D10}
+  .member li::after{forced-color-adjust:none}
+}
 @media (prefers-reduced-motion:no-preference){
+  html.smooth{scroll-behavior:smooth}
   @view-transition{navigation:auto}
   .open .shot{animation:settle 2s cubic-bezier(.2,.7,.2,1) both}
   @keyframes settle{from{opacity:0;transform:scale(1.05)}}
 }
 @media (prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto}
   *,*::before,*::after{transition:none!important;animation:none!important}
 }
 /* truecombat.eu shows only this notice */
@@ -296,6 +302,7 @@ footer .links a:hover{color:var(--ivory)}
     </nav>
   </div>
 </footer>
-<script>if(!document.documentElement.classList.contains('tc'))console.log('%cHARD COVER%c\nReading the source? Good instinct. Check your corners.\nWe talk shop on the Discord: https://discord.gg/7Dg4yhhvGF','font:700 28px Impact,sans-serif;color:#EB102D','font:13px monospace;color:#959BA2');</script>
+<script>addEventListener('load',()=>document.documentElement.classList.add('smooth'));
+if(!document.documentElement.classList.contains('tc'))console.log('%cHARD COVER%c\nReading the source? Good instinct. Check your corners.\nWe talk shop on the Discord: https://discord.gg/7Dg4yhhvGF','font:700 28px Impact,sans-serif;color:#EB102D','font:13px monospace;color:#959BA2');</script>
 </body>
 </html>

@@ -15,11 +15,13 @@ card. Visitors who open it land on the entry itself.
 
 An article with data-cover="img/hc/<file>" uses that picture in the entry list
 instead of its first one. The opening of the diary page has to show the newest
-entry, and the front page the newest three; every run checks that.
+entry, and the front page the newest three; every run checks that. Phones get a
+narrow cut of the opening picture, docs/img/hc/open-diary-NNN.webp.
 
 Run it from anywhere; paths are relative to the repository.
 """
 import argparse
+import base64
 import html
 import pathlib
 import re
@@ -32,6 +34,7 @@ SITE = "https://hardcovergame.com"
 ARTICLE = re.compile(r'<article\b[^>]*\bclass="entry\b[^>]*\bid="([0-9]{3})"([^>]*)>(.*?)</article>', re.S)
 COVER = re.compile(r'\bdata-cover="(img/hc/[A-Za-z0-9._-]+)"')
 LATEST = re.compile(r'<a\b[^>]*\bid="latest" href="#([0-9]{3})">(.*?)</a>', re.S)
+OPEN = re.compile(r'srcset="img/hc/open-diary-([0-9]{3})\.webp"[^>]*>\s*<img class="shot" src="(img/hc/[A-Za-z0-9._-]+)"')
 FRONT = re.compile(r'<a class="card" href="updates#([0-9]{3})">(.*?)</a>', re.S)
 TIME = re.compile(r'<time datetime="([0-9]{4}-[0-9]{2}-[0-9]{2})">([^<]+)</time>')
 TITLE = re.compile(r"<h2>(.*?)</h2>", re.S)
@@ -75,10 +78,10 @@ def entries(page):
 
 
 def opening_is_current(page, newest):
-    """The opening of the diary page has to name and link the newest entry."""
-    latest = LATEST.search(page)
-    return bool(latest) and latest.group(1) == newest["number"] and newest["title"] in text(latest.group(2)) \
-        and "entry " + newest["number"] in text(latest.group(2))
+    """The opening of the diary page has to name, link and picture the newest entry."""
+    latest, picture = LATEST.search(page), OPEN.search(page)
+    return bool(latest and picture) and latest.group(1) == picture.group(1) == newest["number"] \
+        and newest["title"] in text(latest.group(2)) and "entry " + newest["number"] in text(latest.group(2))
 
 
 def front_is_current(page, items):
@@ -124,7 +127,7 @@ PAGE = """<!doctype html>
 @font-face{{font-family:"IBM Plex Sans";font-weight:700;font-display:swap;src:url(/fonts/plex-sans-700.woff2) format("woff2")}}
 @font-face{{font-family:"DM Mono";font-weight:400;font-display:swap;src:url(/fonts/dm-mono-400.woff2) format("woff2")}}
 *{{box-sizing:border-box}}
-html{{height:100%}}
+html{{height:100%;-webkit-text-size-adjust:100%;text-size-adjust:100%}}
 body{{min-height:100%;margin:0}}
 body{{display:grid;place-items:center;padding:32px 24px;background:#0B0D10 url(/img/hc/hc-contours-night.svg) center/cover no-repeat;color:#E0E4E7;font:17px/1.6 "IBM Plex Sans",Arial,sans-serif}}
 main{{max-width:640px}}
@@ -205,11 +208,34 @@ def page_for(entry):
     return PAGE.format(site=SITE, **{k: html.escape(v, quote=True) for k, v in entry.items()})
 
 
-def draw_cards(items, browser_path=""):
+CUT = """async src => {
+  const img = new Image(); img.src = src; await img.decode();
+  const h = Math.min(900, img.naturalHeight), w = Math.round(h * 760 / 900), c = document.createElement("canvas");
+  c.width = w; c.height = h;
+  const s = h / img.naturalHeight, x = (img.naturalWidth * s - w) * .42;
+  c.getContext("2d").drawImage(img, -x, 0, img.naturalWidth * s, h);
+  return c.toDataURL("image/webp", .78).split(",")[1];
+}"""
+
+
+def draw_opening(page, number, source):
+    """Cut the phone version of the opening picture, placed the way the page places it."""
+    page.goto("about:blank")
+    data = base64.b64encode((DOCS / source).read_bytes()).decode()
+    out = DOCS / "img" / "hc" / ("open-diary-%s.webp" % number)
+    out.write_bytes(base64.b64decode(page.evaluate(CUT, "data:image/webp;base64," + data)))
+    print("drew", out.relative_to(ROOT))
+    for old in out.parent.glob("open-diary-*.webp"):
+        if old != out:
+            old.unlink()
+
+
+def draw_cards(items, opening, browser_path=""):
     from playwright.sync_api import sync_playwright
     with sync_playwright() as p:
         browser = p.chromium.launch(executable_path=browser_path or None)
         page = browser.new_page(viewport={"width": 1200, "height": 630})
+        draw_opening(page, *opening)
         for e in items:
             size = 150 if len(e["title"]) <= 20 else 128 if len(e["title"]) <= 30 else 104
             card = CARD.format(docs=DOCS.as_uri(), image=(DOCS / e["image"]).as_uri() if e["image"] else "",
@@ -265,7 +291,10 @@ def main(argv=None):
             if args.check and not (DOCS / "img" / "hc" / name).is_file():
                 stale.append(name)
     if not opening_is_current(diary, max(items, key=lambda e: e["number"])):
-        sys.exit("the opening of docs/updates.html (the link with id=\"latest\") does not show the newest entry")
+        sys.exit("the opening of docs/updates.html (its picture and the link with id=\"latest\") does not show the newest entry")
+    opening = OPEN.search(diary).groups()
+    if args.check and not (DOCS / "img" / "hc" / ("open-diary-%s.webp" % opening[0])).is_file():
+        stale.append("open-diary-%s.webp" % opening[0])
     if not front_is_current((DOCS / "index.html").read_text(encoding="utf-8"), items):
         sys.exit("the diary cards on docs/index.html do not show the newest three entries")
     if args.check:
@@ -274,7 +303,7 @@ def main(argv=None):
         print("share pages up to date (%d entries)" % len(items))
         return
     if args.cards:
-        draw_cards(items, args.browser)
+        draw_cards(items, opening, args.browser)
 
 
 if __name__ == "__main__":

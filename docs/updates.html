@@ -44,10 +44,11 @@
   --line:rgba(149,155,162,.22);--rail:240px;--text:700px;
 }
 *{box-sizing:border-box;min-width:0}
-html{background:var(--ink);scroll-behavior:smooth;scrollbar-color:var(--slate) var(--ink)}
+html{background:var(--ink);-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding:68px 0 80px;scrollbar-color:var(--slate) var(--ink)}
 body{margin:0;background:var(--ink);color:var(--frost);font:17px/1.6 var(--body);overflow-x:clip;-webkit-font-smoothing:antialiased}
 img{max-width:100%;height:auto;display:block}
 a{color:inherit}
+a,button,input,select{scroll-margin-block:12px}
 ::selection{background:var(--crimson);color:var(--ivory)}
 :focus-visible{outline:2px solid var(--signal);outline-offset:3px}
 .skip{position:absolute;left:-9999px;top:0}
@@ -101,7 +102,7 @@ header .btn{min-height:44px;padding:0 18px;font-size:14px}
 
 /* list of entries */
 .log{padding:0 var(--gut) clamp(64px,8vw,120px)}
-.idx{padding:clamp(28px,3vw,40px) 0 clamp(48px,6vw,80px);border-top:1px solid var(--line);scroll-margin-top:68px}
+.idx{padding:clamp(28px,3vw,40px) 0 clamp(48px,6vw,80px);border-top:1px solid var(--line)}
 .idx .bar{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:0 0 28px}
 .idx h2{font-size:clamp(34px,3.4vw,48px);margin:0 auto 0 0}
 .idx h2 span{color:var(--steel);margin-left:.3em}
@@ -129,7 +130,7 @@ header .btn{min-height:44px;padding:0 18px;font-size:14px}
 @media (hover:none),(pointer:coarse){.idx .keys{display:none}}
 
 /* an entry */
-.entry{padding:clamp(32px,4.4vw,60px) 0 0;border-top:1px solid var(--line);scroll-margin-top:68px}
+.entry{padding:clamp(32px,4.4vw,60px) 0 0;border-top:1px solid var(--line)}
 .entry[hidden]{display:none}
 .entry[hidden="until-found"]{display:block;padding:0;border:0;content-visibility:hidden}
 .entry+.entry{margin-top:clamp(64px,8vw,120px)}
@@ -137,7 +138,7 @@ header .btn{min-height:44px;padding:0 18px;font-size:14px}
 .entry.on{animation:on .45s both}
 @keyframes on{from{opacity:0}}
 .entry .meta{grid-area:1/full;margin:0;font-size:15px;line-height:1.5;color:var(--steel)}
-.entry .meta .no{display:block;font:700 clamp(64px,7vw,96px)/.78 var(--display);color:var(--slate);margin:0 0 18px -.02em}
+.entry .meta .no{display:block;font:700 clamp(64px,7vw,96px)/.78 var(--display);color:#6B757F;margin:0 0 18px -.02em}
 .entry .meta time{display:block;color:var(--frost)}
 .entry .meta .len,.entry .meta .reads{display:block}
 .entry .body{grid-area:1/1/2/-1}
@@ -178,7 +179,7 @@ header .btn{min-height:44px;padding:0 18px;font-size:14px}
 .cmp .bar{position:absolute;top:0;bottom:0;left:var(--x);width:2px;margin-left:-1px;background:var(--ivory);pointer-events:none}
 .cmp .bar i{position:absolute;left:50%;top:50%;width:38px;height:38px;margin:-19px 0 0 -19px;background:var(--ink);border:2px solid var(--signal);transform:rotate(45deg)}
 .cmp .bar svg{position:absolute;left:50%;top:50%;width:26px;height:14px;margin:-7px 0 0 -13px;fill:none;stroke:var(--ivory);stroke-width:2.4}
-.cmp input{position:absolute;left:0;bottom:0;width:100%;height:1px;margin:0;opacity:0;pointer-events:none}
+.cmp input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;pointer-events:none}
 .cmp input:focus-visible~.bar i{outline:2px solid var(--ivory);outline-offset:4px}
 .cmp .big{position:absolute;right:12px;bottom:12px}
 .big,.entry figure.clip button{min-width:44px;min-height:44px;background:rgba(11,13,16,.84);border-color:rgba(149,155,162,.45)}
@@ -208,8 +209,8 @@ header .btn{min-height:44px;padding:0 18px;font-size:14px}
 .salute svg{width:24px;height:11px;fill:currentColor;stroke:none;transition:transform .3s cubic-bezier(.2,.7,.2,1)}
 .salute:hover svg{transform:translateY(2px)}
 .salute .n{padding-left:12px;border-left:1px solid var(--slate);color:var(--steel)}
-.salute[aria-pressed="true"]{border-color:var(--signal);background:rgba(235,16,45,.14);cursor:default}
-.salute[aria-pressed="true"] .n{border-left-color:var(--crimson);color:var(--frost)}
+.salute.on{border-color:var(--signal);background:rgba(235,16,45,.14);cursor:default}
+.salute.on .n{border-left-color:var(--crimson);color:var(--frost)}
 .share{grid-column:text/end;margin:18px 0 0;padding:20px;background:var(--graphite)}
 .share .url{display:flex;gap:8px;margin:0 0 8px}
 .share input{flex:1;min-width:0;min-height:44px;padding:0 14px;background:var(--ink);border:1px solid var(--slate);border-radius:0;color:var(--frost);font:400 15px/1 var(--body)}
@@ -305,7 +306,7 @@ footer .links a:hover{color:var(--ivory)}
   .about .face{grid-row:1/3}
 }
 @media (max-width:1100px){
-  :root{--rail:clamp(132px,17vw,190px)}
+  :root{--rail:clamp(156px,19vw,190px)}
   .idx ol{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media (max-width:1000px){
@@ -336,7 +337,7 @@ footer .links a:hover{color:var(--ivory)}
   .idx .d{align-self:start}
   .idx .foot .ctl{flex:1}
   .entry .meta{grid-area:1/text;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 14px;margin:0 0 14px}
-  .entry .meta .no{font-size:44px;margin:0}
+  .entry .meta .no{flex:0 0 100%;font-size:56px;margin:0 0 10px}
   .entry .body{grid-row:2}
   .entry figure,.entry .two{margin-left:calc(-1*var(--gut));margin-right:calc(-1*var(--gut))}
   .entry .two{grid-template-columns:minmax(0,1fr);gap:clamp(36px,4.6vw,64px)}
@@ -355,13 +356,18 @@ footer .links a:hover{color:var(--ivory)}
   .jump{left:12px;right:12px;bottom:12px;max-width:none}
   footer .wrap{grid-template-columns:minmax(0,1fr)}
 }
+@media (forced-colors:active){
+  header nav a.ln[aria-current]{text-decoration:underline}
+  header .brand img,.mono img{forced-color-adjust:none;background:#0B0D10}
+  .idx [aria-current] .th{forced-color-adjust:none}
+}
 @media (prefers-reduced-motion:no-preference){
+  html.smooth{scroll-behavior:smooth}
   @view-transition{navigation:auto}
   .open .shot{animation:settle 1.8s cubic-bezier(.2,.7,.2,1) both}
 }
 @keyframes settle{from{transform:scale(1.07)}}
 @media (prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto}
   *:not(.prog),*::before,*::after{transition:none!important;animation:none!important}
   .js .rv{opacity:1;transform:none}
 }
@@ -385,7 +391,7 @@ footer .links a:hover{color:var(--ivory)}
 <script>if(/(^|\.)truecombat\.eu$/.test(location.hostname)){document.documentElement.classList.add('tc');document.title='Hard Cover has moved'}</script>
 </head>
 <body>
-<script>if(document.documentElement.classList.contains('tc'))document.body.insertAdjacentHTML('afterbegin',"<div class=\"moved\" role=\"main\"><img src=\"/img/hc/hc-primary-night.svg\" width=\"1536\" height=\"816\" alt=\"Hard Cover\"><p class=\"k\">New address<\/p><h1>We’ve moved<\/h1><p class=\"t\">Hard Cover has a home of its own now. Everything about the game lives there.<\/p><a href=\"https://hardcovergame.com/team\">Go to hardcovergame.com<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" d=\"M4 12h15m-6-6 6 6-6 6\"/><\/svg><\/a><\/div>")</script>
+<script>if(document.documentElement.classList.contains('tc'))document.body.insertAdjacentHTML('afterbegin',"<div class=\"moved\" role=\"main\"><img src=\"/img/hc/hc-primary-night.svg\" width=\"1536\" height=\"816\" alt=\"Hard Cover\"><p class=\"k\">New address<\/p><h1>We’ve moved<\/h1><p class=\"t\">Hard Cover has a home of its own now. Everything about the game lives there.<\/p><a href=\"https://hardcovergame.com/updates\">Go to hardcovergame.com<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" d=\"M4 12h15m-6-6 6 6-6 6\"/><\/svg><\/a><\/div>")</script>
 <script>document.documentElement.classList.add('js')</script>
 <a class="skip" href="#main">Skip to content</a>
 
@@ -407,7 +413,10 @@ footer .links a:hover{color:var(--ivory)}
 
 <main id="main">
   <section class="open" aria-labelledby="diary-title">
-    <img class="shot" src="img/hc/diary-004-rain.webp" width="1600" height="900" alt="" fetchpriority="high">
+    <picture>
+      <source media="(max-width:600px)" srcset="img/hc/open-diary-004.webp" width="760" height="900">
+      <img class="shot" src="img/hc/diary-004-rain.webp" width="1600" height="900" alt="" fetchpriority="high">
+    </picture>
     <div class="wrap">
       <h1 id="diary-title">Dev diary</h1>
       <a class="latest" id="latest" href="#004">
@@ -675,6 +684,8 @@ footer .links a:hover{color:var(--ivory)}
   </div>
 </footer>
 <script>{
+/* links on this page glide, links from another page land at once */
+addEventListener('load',()=>document.documentElement.classList.add('smooth'));
 const rv=document.querySelectorAll('.rv');
 if('IntersectionObserver' in window){
   const show=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){e.target.classList.add('in');show.unobserve(e.target)}},{rootMargin:'0px 0px -8% 0px'});
@@ -962,10 +973,9 @@ if(arts.length&&window.fetch){
       const b=document.createElement('button'),lbl=document.createElement('span'),num=document.createElement('span');
       b.type='button';b.className='ctl salute';num.className='n';
       b.innerHTML='<svg viewBox="646 675 436 190" aria-hidden="true"><path fill="#FAF7EE" d="M646 675H718L864 802L1010 675H1082L864 865Z"/><path fill="#EB102D" d="M758 682H802L864 736L926 682H970L864 775Z"/></svg>';
-      b.append(lbl,num);
+      b.append(lbl,' ',num);
       const draw=()=>{
-        b.setAttribute('aria-pressed',String(on));
-        b.setAttribute('aria-label',(on?'You saluted this entry':'Salute this entry')+(n?', '+n+(n===1?' salute':' salutes')+' so far':''));
+        b.classList.toggle('on',on);if(on)b.setAttribute('aria-disabled','true');else b.removeAttribute('aria-disabled');
         lbl.textContent=on?'Saluted':'Salute';num.textContent=n?short(n):'';num.hidden=!n;
       };
       b.addEventListener('click',()=>{

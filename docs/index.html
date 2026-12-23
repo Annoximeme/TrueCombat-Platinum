@@ -44,10 +44,11 @@
   --line:rgba(149,155,162,.22);--rail:240px;--gap:clamp(72px,10vw,152px);
 }
 *{box-sizing:border-box;min-width:0}
-html{background:var(--ink);scroll-behavior:smooth;scroll-padding-top:68px;scrollbar-color:var(--slate) var(--ink)}
+html{background:var(--ink);-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-top:68px;scrollbar-color:var(--slate) var(--ink)}
 body{margin:0;background:var(--ink);color:var(--frost);font:17px/1.6 var(--body);overflow-x:clip;-webkit-font-smoothing:antialiased}
 img{max-width:100%;height:auto;display:block}
 a{color:inherit}
+a,button,input{scroll-margin-block:12px}
 ::selection{background:var(--crimson);color:var(--ivory)}
 :focus-visible{outline:2px solid var(--signal);outline-offset:3px}
 .skip{position:absolute;left:-9999px;top:0}
@@ -169,7 +170,7 @@ a.ctl:hover svg{transform:translateX(3px)}
 
 /* the same yard in six kinds of weather */
 .wx{padding:0 var(--gut);margin-top:var(--gap)}
-.wx .t p{text-wrap:pretty}
+.wx .t p{text-wrap:balance}
 .wx .t{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:20px clamp(24px,4vw,56px);align-items:end;margin:0 0 clamp(28px,3.4vw,48px)}
 .sky{display:grid;grid-template-columns:max(var(--rail),200px) minmax(0,1fr);border:0;margin:0;padding:0}
 .sky legend{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
@@ -302,7 +303,13 @@ footer .links a:hover{color:var(--ivory)}
   .crew .faces{gap:12px}
   footer .wrap{grid-template-columns:minmax(0,1fr)}
 }
+@media (forced-colors:active){
+  header nav a.ln[aria-current]{text-decoration:underline}
+  header .brand img,h1 img,.mono img{forced-color-adjust:none;background:#0B0D10}
+  .now b::before,.sky label::before{forced-color-adjust:none}
+}
 @media (prefers-reduced-motion:no-preference){
+  html.smooth{scroll-behavior:smooth}
   @view-transition{navigation:auto}
   .hero .shot{animation:settle 2s cubic-bezier(.2,.7,.2,1) both}
   @keyframes settle{from{opacity:0;transform:scale(1.05)}}
@@ -316,7 +323,6 @@ footer .links a:hover{color:var(--ivory)}
   }
 }
 @media (prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto}
   *,*::before,*::after{transition:none!important;animation:none!important}
 }
 /* truecombat.eu shows only this notice */
@@ -393,7 +399,7 @@ footer .links a:hover{color:var(--ivory)}
   <section class="game" id="game" aria-labelledby="game-title">
     <div class="wrap">
       <h2 id="game-title">No second chances</h2>
-      <p class="lead">One life a round. No respawns, no recharging health, nowhere to hide a bad decision. A rifle puts you down in one or two hits, so most rounds are won before the first shot by whoever picked the better corner.</p>
+      <p class="lead">One life a round. No respawns, no recharging health, nowhere to hide a bad decision. A rifle puts you down in two or three hits, so most rounds are won before the first shot by whoever picked the better corner.</p>
       <ul class="rules">
         <li><h3>One life</h3><p>Die and you sit the round out. Your team plays on without you, and you get to watch every second of it.</p></li>
         <li><h3>Use your cover</h3><p>Lean out, fire, get back in. Stand in the open for two seconds and somebody will make you regret it.</p></li>
@@ -569,6 +575,8 @@ footer .links a:hover{color:var(--ivory)}
   </div>
 </footer>
 <script>{
+/* links on this page glide, links from another page land at once */
+addEventListener('load',()=>document.documentElement.classList.add('smooth'));
 const links=[...document.querySelectorAll('header a.ln[href^="#"]')];
 const map=new Map(links.map(a=>[a.hash.slice(1),a]));
 if('IntersectionObserver' in window){
