@@ -16,12 +16,14 @@ Pictures inside an entry:
 
 1. Copy the newest `<article>` in `docs/updates.html`, give it the next number, and write the entry. The entry list
    shows its first picture; to pick another, add `data-cover="img/hc/<file>"` after the `id`.
-   Update the opening of the page as well: the picture, and the date, title and number in the `id="latest"` link.
+   Update the opening of the page as well: the picture, the number in `open-diary-NNN.webp` (the phone cut of that
+   picture, step 3 draws it), and the date, title and number in the `id="latest"` link.
 2. Add the entry to the `blogPost` list in the JSON-LD block in the page head. On `docs/index.html`,
    put it first in the three diary cards and drop the oldest. Set today's date for `/` and `/updates` in
    `docs/sitemap.xml`.
 3. Run `python tools/diary/share.py --cards`. It writes the share page `docs/diary/NNN.html` and draws the preview
-   card `docs/img/hc/og-diary-NNN.jpg` and the small list picture `docs/img/hc/thumb-diary-NNN.jpg`.
+   card `docs/img/hc/og-diary-NNN.jpg`, the small list picture `docs/img/hc/thumb-diary-NNN.jpg` and the
+   phone cut of the opening picture `docs/img/hc/open-diary-NNN.webp`.
    `python tools/diary/share.py --check` fails when any of them is missing or out of date, when the opening of the
    page does not show the newest entry, or when the cards on the front page do not show the newest three.
 
